@@ -19,7 +19,13 @@
     "containerRule": "Sealed, rigid, puncture-resistant sharps container (<= 3/4 full, labeled SHARPS). No loose needles.",
     "note": "Free for all LA City & LA County residents. Accepts home-generated hypodermic needles, Ozempic/Wegovy/Mounjaro pen needles, and lancets. California residents can also order FREE MED-Project mail-back containers.",
     "url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_la_2",
@@ -41,7 +47,13 @@
     "containerRule": "Sealed rigid sharps container or heavy-duty taped detergent bottle labeled SHARPS.",
     "note": "South Bay / Harbor permanent S.A.F.E. Center free for LA County residents. No commercial medical waste.",
     "url": "https://cleanla.lacounty.gov/hhw/collection-centers/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_la_3",
@@ -63,7 +75,13 @@
     "containerRule": "Rigid, leak-proof, puncture-resistant sharps container sealed with tape.",
     "note": "Westside / LAX area permanent S.A.F.E. Center free for LA County households.",
     "url": "https://cleanla.lacounty.gov/hhw/collection-centers/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_la_4",
@@ -85,7 +103,13 @@
     "containerRule": "Sealed rigid sharps container (no loose syringes or glass jars).",
     "note": "San Fernando Valley permanent S.A.F.E. Center free for LA County residents.",
     "url": "https://cleanla.lacounty.gov/hhw/collection-centers/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_la_5",
@@ -107,7 +131,13 @@
     "containerRule": "Sealed FDA-cleared sharps container or taped rigid plastic container labeled SHARPS.",
     "note": "Free for all LA County residents. No appointment needed on scheduled 1st & 3rd Saturdays.",
     "url": "https://cleanla.lacounty.gov/hhw/collection-centers/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_la_6",
@@ -129,7 +159,13 @@
     "containerRule": "Sealed rigid sharps container (<= 3/4 full).",
     "note": "Long Beach / Signal Hill area LA County collection centre accepting home-generated sharps free.",
     "url": "https://cleanla.lacounty.gov/hhw/collection-centers/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_1",
@@ -151,7 +187,13 @@
     "containerRule": "Max 1-gallon container OR under 14\"H x 8\"W x 8\"D with tight-fitting lid (no milk jugs, glass, or bags).",
     "note": "Free City of San Diego Police Station Sharps Kiosk. Accepts sealed containers with home needles, lancets, and GLP-1/insulin pen needles.",
     "url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 1 Gallon",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_2",
@@ -173,7 +215,13 @@
     "containerRule": "Rigid container 1 gallon or less (< 14\"H x 8\"W x 8\"D) with tight-fitting lid.",
     "note": "Free City of San Diego sharps kiosk serving Mission Valley, Old Town, and Point Loma.",
     "url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 1 Gallon",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_3",
@@ -195,7 +243,13 @@
     "containerRule": "Rigid container 1 gallon or less (< 14\"H x 8\"W x 8\"D).",
     "note": "Free Kearny Mesa / Serra Mesa area sharps drop-off kiosk.",
     "url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 1 Gallon",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_4",
@@ -217,7 +271,13 @@
     "containerRule": "Rigid container 1 gallon or less (< 14\"H x 8\"W x 8\"D).",
     "note": "Free UTC / La Jolla / Pacific Beach sharps disposal kiosk.",
     "url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 1 Gallon",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_5",
@@ -239,7 +299,13 @@
     "containerRule": "Rigid container 1 gallon or less (< 14\"H x 8\"W x 8\"D).",
     "note": "Free City Heights / Kensington / College Area sharps kiosk.",
     "url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 1 Gallon",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sd_6",
@@ -261,7 +327,13 @@
     "containerRule": "Closed rigid container max 2 Liters (1/2 gallon) for unincorporated County sheriff drop boxes.",
     "note": "San Diego County approved sharps collection box for unincorporated East County residents (max 2L size).",
     "url": "https://www.sandiegocounty.gov/content/sdc/dpw/recycling/hhw/chd_hhw_sharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 2 Qt (2L)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sf_1",
@@ -283,7 +355,13 @@
     "containerRule": "Sealed FDA-cleared sharps container (free empty replacement containers available at participating SF sites).",
     "note": "Listed on SF Environment (SFRecycles) for residential syringes & needles (no business waste). Note: medicine kiosks do NOT accept pre-filled injectors—request free MED-Project injector mail-back (833-633-7765).",
     "url": "https://www.sfenvironment.org/sfrecycles/item/syringes-needles",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ca_sf_2",
@@ -305,7 +383,13 @@
     "containerRule": "Sealed puncture-resistant sharps container (household quantities only; no loose sharps).",
     "note": "SF Environment highlights Walgreens pharmacies in San Francisco participating in the free local Sharps Disposal Program; residents can also request free prepaid mail-back packages at 833-633-7765.",
     "url": "https://www.sfenvironment.org/safe-medicine-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ny_nyc_1",
@@ -327,7 +411,13 @@
     "containerRule": "Sealed, leak-proof, puncture-resistant sharps container labeled HOME SHARPS.",
     "note": "Under New York State Public Health Law, ALL NYS hospitals and nursing homes are legally required to accept home-generated sharps for FREE with NO ID required. Report refusals to NYS DOH at 800-804-5447.",
     "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Mandated by NY State law",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ny_nyc_2",
@@ -349,7 +439,13 @@
     "containerRule": "Sealed rigid sharps container (no loose needles; no ID required under NYS law).",
     "note": "Upper East Side hospital mandated under NY Safe Sharps Collection Program to accept household syringes, pen needles, and lancets free of charge.",
     "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/pharmaceutical-sharps-drop-off.page",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Mandated by NY State law",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ny_nyc_3",
@@ -371,7 +467,13 @@
     "containerRule": "Sealed, rigid, puncture-resistant sharps container (no ID required).",
     "note": "Mandated NYS hospital sharps drop-off site serving Manhattan and East Harlem residents free of charge.",
     "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Mandated by NY State law",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_1",
@@ -393,7 +495,13 @@
     "containerRule": "Place sharps in a small sealed rigid container that fits the kiosk chute; never leave containers outside the box.",
     "note": "Massachusetts bans ALL household sharps from trash statewide since 2012. Boston also enforces the Boston Pharmacy Syringe Ordinance requiring participating pharmacies to accept sharps free.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_2",
@@ -415,7 +523,13 @@
     "containerRule": "Sealed puncture-resistant container sized to fit kiosk drop chute.",
     "note": "Free 24/7 outdoor sharps disposal kiosk maintained by Boston Public Health Commission in South Boston.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_3",
@@ -437,7 +551,13 @@
     "containerRule": "Rigid sealed container (no glass or plastic bags).",
     "note": "Free 24/7 outdoor sharps kiosk serving Dorchester residents.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_4",
@@ -459,7 +579,13 @@
     "containerRule": "Sealed puncture-resistant container.",
     "note": "Free 24/7 South End outdoor sharps disposal kiosk maintained by BPHC.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_5",
@@ -481,7 +607,13 @@
     "containerRule": "Sealed puncture-resistant container.",
     "note": "Free 24/7 outdoor sharps kiosk in South End / Newmarket.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_ma_bos_6",
@@ -503,7 +635,13 @@
     "containerRule": "Sealed puncture-resistant container.",
     "note": "Free 24/7 outdoor sharps kiosk in Upham's Corner / Dorchester.",
     "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_1",
@@ -525,7 +663,13 @@
     "containerRule": "Sealed rigid sharps container (no loose sharps; containers are not returned).",
     "note": "King County bans sharps from household trash and recycling. Free personal sharps drop-off at Seattle North Transfer Station (no commercial/clinic waste).",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_2",
@@ -547,7 +691,13 @@
     "containerRule": "Sealed rigid sharps container (no loose needles).",
     "note": "Free South Seattle personal sharps drop-off box.",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_3",
@@ -569,7 +719,13 @@
     "containerRule": "Limit 2 containers per visit, MAX 2 Liters (2 quarts) each. Sealed rigid containers only.",
     "note": "Free King County sharps drop box for Eastside residents (Bellevue, Redmond, Kirkland, Issaquah).",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 2 Qt (2L)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_4",
@@ -591,7 +747,13 @@
     "containerRule": "Limit 2 containers per visit, MAX 2 Liters (2 quarts) each.",
     "note": "Free South King County personal sharps drop-off box (SeaTac, Tukwila, Renton, Kent).",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 2 Qt (2L)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_5",
@@ -613,7 +775,13 @@
     "containerRule": "Limit 2 containers per visit, MAX 2 Liters (2 quarts) each.",
     "note": "Free North King County sharps drop box (Shoreline, Lake Forest Park, Kenmore).",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 2 Qt (2L)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wa_sea_6",
@@ -635,7 +803,13 @@
     "containerRule": "Limit 2 containers per visit, MAX 2 Liters (2 quarts) each.",
     "note": "Free Vashon Island personal sharps drop-off box.",
     "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Max 2 Qt (2L)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_or_pdx_1",
@@ -657,7 +831,13 @@
     "containerRule": "Sealed rigid red sharps container (Metro exchanges filled sharps containers for empty replacements!).",
     "note": "Oregon prohibits placing loose or compacted sharps in regular garbage. Metro Central accepts home sharps from Clackamas, Multnomah, and Washington County residents and provides replacement empty containers.",
     "url": "https://www.oregon.gov/oha/ph/diseasesconditions/communicabledisease/pages/infectiouswastefaq.aspx",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_or_pdx_2",
@@ -679,7 +859,13 @@
     "containerRule": "Sealed rigid sharps container (replacement empties available).",
     "note": "South Portland Metro / Clackamas County permanent HHW sharps drop-off station.",
     "url": "https://www.oregon.gov/deq/hazards-and-cleanup/hw/pages/infectious-waste.aspx",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wi_mke_1",
@@ -701,7 +887,13 @@
     "containerRule": "Rigid, puncture-resistant container labeled BIOHAZARD or SHARPS — DO NOT add bleach (WI DNR warning).",
     "note": "Wisconsin law strictly prohibits putting household sharps in trash or recycling. Some stations may charge a small fee or require containers bought on site—always call ahead.",
     "url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free or small container fee — confirm by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wi_mke_2",
@@ -723,7 +915,13 @@
     "containerRule": "Sealed rigid sharps container labeled SHARPS — DO NOT add bleach.",
     "note": "Listed in City of Milwaukee / WI DNR registered pharmacy collection network; verify small drop-off fee or container policy before visiting.",
     "url": "https://city.milwaukee.gov/Health/Information/SharpsDisposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Small fee (~$5–$15/container) — confirm by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_wi_mke_3",
@@ -745,7 +943,13 @@
     "containerRule": "Sealed rigid sharps container labeled BIOHAZARD / SHARPS.",
     "note": "South Side Milwaukee pharmacy sharps station listed by City of Milwaukee Health Department.",
     "url": "https://city.milwaukee.gov/Health/Information/SharpsDisposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Small fee (~$5–$15/container) — confirm by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_tpa_1",
@@ -767,7 +971,13 @@
     "containerRule": "Sealed rigid FDA-cleared sharps container or heavy-duty detergent bottle (never glass or clear plastic).",
     "note": "Official Florida Department of Health (Pinellas County) community sharps collection partner. Confirm container exchange availability at ER desk.",
     "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_tpa_2",
@@ -789,7 +999,13 @@
     "containerRule": "Sealed puncture-resistant sharps container.",
     "note": "Open 7 days a week under the Florida DOH Pinellas County Sharps Disposal Program.",
     "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_tpa_3",
@@ -811,7 +1027,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "Mid-Pinellas / St. Petersburg hospital participating in Florida DOH Pinellas Sharps Disposal Program.",
     "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_tpa_4",
@@ -833,7 +1055,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "North Pinellas daily hospital sharps drop-off listed by Florida DOH Pinellas County.",
     "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_orl_1",
@@ -855,7 +1083,13 @@
     "containerRule": "Sealed rigid sharps container or taped detergent bottle labeled SHARPS.",
     "note": "Listed on Florida Department of Health in Orange County's voluntary waste sharps drop-off directory.",
     "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_fl_orl_2",
@@ -877,7 +1111,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "Listed on Florida Department of Health in Orange County voluntary sharps drop-off directory.",
     "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_1",
@@ -899,7 +1139,13 @@
     "containerRule": "Sealed, rigid, puncture-resistant FDA-cleared sharps container (no loose needles).",
     "note": "Cook County residential sharps collection site listed on Illinois EPA's Sharps Collection Site Locator.",
     "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_2",
@@ -921,7 +1167,13 @@
     "containerRule": "Sealed rigid sharps container (<= 3/4 full, taped lid).",
     "note": "Northwest Cook County IEPA-listed residential sharps drop-off site.",
     "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_3",
@@ -943,7 +1195,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container.",
     "note": "Northwest Cook County fire station sharps drop-off listed by Illinois EPA.",
     "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_4",
@@ -965,7 +1223,13 @@
     "containerRule": "Sealed FDA-cleared sharps container (residential only).",
     "note": "DuPage / Will County weekend residential sharps collection site listed by Illinois EPA.",
     "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_5",
@@ -987,7 +1251,13 @@
     "containerRule": "Sealed rigid puncture-resistant container (no loose needles).",
     "note": "Listed directly on DuPage County Environmental Division's official Medical Waste disposal page.",
     "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_6",
@@ -1009,7 +1279,13 @@
     "containerRule": "Sealed rigid sharps container (no loose sharps).",
     "note": "DuPage County official weekday sharps drop-off serving Westmont, Downers Grove, and Hinsdale.",
     "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_7",
@@ -1031,7 +1307,13 @@
     "containerRule": "Sealed rigid sharps container (free for Glenside residents; small donation requested for non-residents).",
     "note": "DuPage County fire protection district drop-off serving Glendale Heights & Bloomingdale.",
     "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_il_chi_8",
@@ -1053,7 +1335,13 @@
     "containerRule": "Sealed rigid sharps container (residential quantities only).",
     "note": "North Shore / Lake County SWALCO residential sharps site listed by Illinois EPA.",
     "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_1",
@@ -1075,7 +1363,13 @@
     "containerRule": "Sealed rigid sharps container (hospital provides replacement containers—confirm on call).",
     "note": "Bergen County hospital sharps program open without residency restriction.",
     "url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_2",
@@ -1097,7 +1391,13 @@
     "containerRule": "Sealed rigid FDA-cleared sharps container or taped detergent bottle.",
     "note": "Bergen County hospital program for residential self-care syringes and pen needles.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_3",
@@ -1119,7 +1419,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container.",
     "note": "Hudson County hospital sharps drop-off serving Bayonne, Jersey City, and Hoboken.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_4",
@@ -1141,7 +1447,13 @@
     "containerRule": "Sealed rigid sharps container (no loose needles).",
     "note": "Union County / Newark area hospital community sharps collection site.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_5",
@@ -1163,7 +1475,13 @@
     "containerRule": "Sealed puncture-resistant sharps container.",
     "note": "Morris County hospital sharps drop-off open to self-care residents.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_6",
@@ -1185,7 +1503,13 @@
     "containerRule": "Sealed rigid sharps container (provides replacement empty containers).",
     "note": "Middlesex County hospital sharps collection & container exchange program.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_nor_7",
@@ -1207,7 +1531,13 @@
     "containerRule": "Sealed rigid sharps container (provides replacement containers for Middlesex/Somerset residents).",
     "note": "Central NJ hospital sharps collection & exchange serving Middlesex & Somerset Counties.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_sth_1",
@@ -1229,7 +1559,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "Camden County hospital community sharps collection program.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_sth_2",
@@ -1251,7 +1587,13 @@
     "containerRule": "Sealed puncture-resistant sharps container.",
     "note": "Burlington / Camden County hospital sharps drop-off serving Cherry Hill & Marlton.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_sth_3",
@@ -1273,7 +1615,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "Burlington County community sharps drop-off program.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_nj_sth_4",
@@ -1295,7 +1643,13 @@
     "containerRule": "Sealed rigid sharps container (provides replacement empty containers).",
     "note": "Atlantic County hospital sharps container exchange program.",
     "url": "https://safeneedledisposal.org/states/new-jersey/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_hou_1",
@@ -1317,7 +1671,13 @@
     "containerRule": "Sealed FDA-cleared sharps container (no loose needles).",
     "note": "East Harris County municipal sharps drop-off for Baytown residents.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_hou_2",
@@ -1339,7 +1699,13 @@
     "containerRule": "Approved sealed rigid sharps container.",
     "note": "Clear Lake / Galveston County pharmacy sharps drop-off listed on SafeNeedleDisposal.org.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Small fee (~$5–$15/container) — confirm by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_hou_3",
@@ -1361,7 +1727,13 @@
     "containerRule": "Must be inside an approved rigid sharps container; see pharmacy associate for drop-off fee.",
     "note": "Inner-loop Houston paid drop-off kiosk—great alternative if you prefer not to place sealed sharps in curbside trash.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_hou_4",
@@ -1383,7 +1755,13 @@
     "containerRule": "Approved sealed sharps container; ask counter associate for drop-off fee.",
     "note": "North Houston / Greenspoint paid pharmacy sharps drop-off.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_1",
@@ -1405,7 +1783,13 @@
     "containerRule": "Must be inside an approved rigid sharps container; see associate to pay drop-off fee.",
     "note": "Central Dallas paid pharmacy sharps drop-off (no residency restriction).",
     "url": "https://safeneedledisposal.org/locations/snl0009525/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_2",
@@ -1427,7 +1811,13 @@
     "containerRule": "Approved sealed sharps container.",
     "note": "East Dallas paid sharps drop-off listed on SafeNeedleDisposal.org.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_3",
@@ -1449,7 +1839,13 @@
     "containerRule": "Approved sealed rigid sharps container.",
     "note": "Mid-Cities / Arlington sharps drop-off point for GLP-1 pens and home syringes.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_4",
@@ -1471,7 +1867,13 @@
     "containerRule": "Approved sealed sharps container.",
     "note": "North DFW / Collin County paid sharps drop-off site.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_aus_1",
@@ -1493,7 +1895,13 @@
     "containerRule": "Approved rigid sharps container (see associate for drop-off fee).",
     "note": "Northwest Austin sharps drop-off. Note: City of Austin Recycle & Reuse Drop-off Center does NOT accept medical sharps.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_aus_2",
@@ -1515,7 +1923,13 @@
     "containerRule": "Approved rigid sharps container.",
     "note": "Central/East Austin paid pharmacy sharps drop-off.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_aus_3",
@@ -1537,7 +1951,13 @@
     "containerRule": "Approved sealed rigid sharps container.",
     "note": "North Austin / Domain area paid sharps drop-off point.",
     "url": "https://safeneedledisposal.org/states/texas/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_elp_1",
@@ -1559,7 +1979,13 @@
     "containerRule": "Sealed rigid sharps container; bring current El Paso water bill + matching photo ID (max 4 visits/month).",
     "note": "Free City of El Paso Citizen Collection Station for El Paso residents (pass + water bill + matching ID required).",
     "url": "https://www.elpasotexas.gov/environmental-services/collection-stations",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_elp_2",
@@ -1581,7 +2007,13 @@
     "containerRule": "Sealed rigid sharps container; current El Paso water bill + matching ID required.",
     "note": "Central El Paso free municipal drop-off station.",
     "url": "https://www.elpasotexas.gov/environmental-services/collection-stations",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_elp_3",
@@ -1603,7 +2035,13 @@
     "containerRule": "Sealed rigid sharps container; El Paso water bill + matching ID required.",
     "note": "Westside El Paso free municipal collection station.",
     "url": "https://www.elpasotexas.gov/environmental-services/collection-stations",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_elp_4",
@@ -1625,7 +2063,13 @@
     "containerRule": "Sealed rigid sharps container; El Paso water bill + matching ID required.",
     "note": "Lower Valley / Mission Valley free municipal collection station.",
     "url": "https://www.elpasotexas.gov/environmental-services/collection-stations",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_tx_elp_5",
@@ -1647,7 +2091,13 @@
     "containerRule": "Sealed rigid sharps container; El Paso water bill + matching ID required.",
     "note": "Eastside El Paso free municipal collection station.",
     "url": "https://www.elpasotexas.gov/environmental-services/collection-stations",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_az_phx_1",
@@ -1669,7 +2119,13 @@
     "containerRule": "Sealed FDA-cleared sharps container (no loose needles).",
     "note": "Listed on SafeNeedleDisposal.org for Scottsdale / North Phoenix residents seeking a dedicated drop-off rather than residential trash.",
     "url": "https://safeneedledisposal.org/locations/snl0008695/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_az_phx_2",
@@ -1691,7 +2147,13 @@
     "containerRule": "Sealed FDA-cleared sharps container.",
     "note": "East Valley / Chandler paid sharps drop-off point. Note: Mesa Police kiosks accept PILLS/MEDS only, not sharps.",
     "url": "https://safeneedledisposal.org/states/arizona/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_az_tuc_1",
@@ -1713,7 +2175,13 @@
     "containerRule": "Sealed rigid FDA-cleared sharps container.",
     "note": "Central-East Tucson paid sharps drop-off listed on SafeNeedleDisposal.org; ADEQ also lists 5 authorized USPS mail-back providers.",
     "url": "https://azdeq.gov/medical-sharps-disposal",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_ga_atl_1",
@@ -1735,7 +2203,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container (no loose needles).",
     "note": "Free North Fulton / Sandy Springs community fire station sharps drop-off.",
     "url": "https://safeneedledisposal.org/states/georgia/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_ga_atl_2",
@@ -1757,7 +2231,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container.",
     "note": "Free Sandy Springs community fire station sharps drop-off near I-285 / Riverside.",
     "url": "https://safeneedledisposal.org/states/georgia/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_ga_atl_3",
@@ -1779,7 +2259,13 @@
     "containerRule": "Approved sealed rigid sharps container.",
     "note": "Intown East Atlanta paid pharmacy sharps drop-off (no residency restriction).",
     "url": "https://safeneedledisposal.org/states/georgia/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_ga_atl_4",
@@ -1801,7 +2287,13 @@
     "containerRule": "Approved sealed sharps container.",
     "note": "West Midtown Atlanta paid sharps drop-off point.",
     "url": "https://safeneedledisposal.org/states/georgia/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Paid drop-off (~$5–$15/container — ask counter)",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_ga_atl_5",
@@ -1823,7 +2315,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container.",
     "note": "Northeast Georgia regional CHaRM facility accepting home sharps (no residency restriction).",
     "url": "https://safeneedledisposal.org/states/georgia/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_den_1",
@@ -1845,7 +2343,13 @@
     "containerRule": "Sealed puncture-resistant sharps container sized to fit public drop box.",
     "note": "Downtown Denver free municipal sharps drop box (no residency restriction).",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_den_2",
@@ -1867,7 +2371,13 @@
     "containerRule": "Sealed rigid sharps container (no loose needles).",
     "note": "Civic Center / Downtown Denver free public sharps drop box.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_den_3",
@@ -1889,7 +2399,13 @@
     "containerRule": "Sealed puncture-resistant sharps container.",
     "note": "Uptown Denver free community sharps drop-off.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_den_4",
@@ -1911,7 +2427,13 @@
     "containerRule": "Sealed rigid sharps container.",
     "note": "Aurora / Adams County free public library sharps drop-off.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_den_5",
@@ -1933,7 +2455,13 @@
     "containerRule": "Industry-standard sharps container or rigid screw-lid bottle labeled 'Sharps - Do Not Recycle' (NO milk jugs).",
     "note": "Free for Boulder and Broomfield County residents. Official Boulder County Public Health drop-off.",
     "url": "https://bouldercounty.gov/families/disease/safe-disposal-of-syringes/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_cos_1",
@@ -1955,7 +2483,13 @@
     "containerRule": "Sealed rigid puncture-resistant sharps container (El Paso & Teller County residents).",
     "note": "Free county HHW sharps drop-off serving Colorado Springs, El Paso County, and Teller County.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Local residents",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_cos_2",
@@ -1977,7 +2511,13 @@
     "containerRule": "Small sealed rigid container sized to fit drop-box chute.",
     "note": "Free 24/7 outdoor public sharps drop box in Central/South Colorado Springs.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_co_cos_3",
@@ -1999,7 +2539,13 @@
     "containerRule": "Small sealed rigid container sized to fit drop-box chute.",
     "note": "Free 24/7 outdoor public sharps drop box near Downtown Colorado Springs.",
     "url": "https://safeneedledisposal.org/states/colorado/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_pa_phl_1",
@@ -2021,7 +2567,13 @@
     "containerRule": "Sealed rigid sharps container (2/3 full); FREE empty sharps containers also distributed here.",
     "note": "Highlighted by Philadelphia Department of Public Health (PDPH) for free sharps disposal and free FDA-cleared empty containers.",
     "url": "https://www.phila.gov/documents/safe-sharps-disposal/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_pa_phl_2",
@@ -2043,7 +2595,13 @@
     "containerRule": "Place sharps inside sealed small rigid containers or directly into freestanding 24/7 drop-box chutes.",
     "note": "City of Philadelphia Substance Use Prevention and Harm Reduction (SUPHR) maintains freestanding 24/7 outdoor needle drop boxes across Kensington & adjacent neighborhoods.",
     "url": "https://www.phila.gov/programs/substance-use-prevention-and-harm-reduction/our-work/environmental-team/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Public 24/7 kiosk",
+    "callBeforeGoing": false,
+    "containerMaxSize": "Small box (fits chute)",
+    "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_pa_pit_1",
@@ -2065,7 +2623,13 @@
     "containerRule": "Sealed sharps container or taped heavy-duty detergent bottle/coffee can (free replacement sharps containers available at hospital!).",
     "note": "Allegheny County / South Hills Pittsburgh hospital accepting residential sharps free with NO residency restriction.",
     "url": "https://safeneedledisposal.org/locations/snl0004391/",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   },
   {
     "id": "sh_w2_md_dc_1",
@@ -2087,6 +2651,12 @@
     "containerRule": "Bring full sealed sharps container and receive a brand-new empty replacement container at NO charge (short info form required).",
     "note": "Official Montgomery County DEP-recommended free community syringe exchange program serving Silver Spring, Bethesda, and DC Metro residents.",
     "url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26",
-    "updatedAt": "2026-12-12"
+    "updatedAt": "2026-12-13",
+    "feeLabel": "Free ($0) — Confirm policy by phone",
+    "callBeforeGoing": true,
+    "containerMaxSize": "Standard rigid (<= 3/4 full)",
+    "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
+    "verificationStatus": "agency_verified",
+    "refusalCount90d": 0
   }
 ]

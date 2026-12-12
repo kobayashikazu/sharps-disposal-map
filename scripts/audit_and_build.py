@@ -148,7 +148,10 @@ def main():
     if os.path.exists(args.mailback):
         mb = json.load(open(args.mailback, encoding="utf-8"))
         act = [k for k in mb.get("commercial_kits", []) if k.get("active")]
-        print(f"Mail-Back Partners: {len(mb.get('free_programs', []))} free official + {len(act)} active commercial kits.")
+        disc = len(mb.get("discontinued_watchlist", []))
+        missing_fee = sum(1 for s in all_spots if not str(s.get("feeLabel") or "").strip())
+        print(f"Fee Transparency Coverage: {len(all_spots) - missing_fee} / {len(all_spots)} sites have explicit feeLabel.")
+        print(f"Mail-Back & Lifecycle Monitor: {len(mb.get('free_programs', []))} active free + {len(act)} mail-back benchmarks + {disc} discontinued tracked.")
 
     hard_stale, due_now, due_soon, all_dues = [], [], [], []
     for s in all_spots:

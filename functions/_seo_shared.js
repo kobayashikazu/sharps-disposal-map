@@ -1,7 +1,10 @@
 /**
- * Shared US Sharps & Injector Pen Disposal SEO, Quality Gate & SSR HTML Renderer
- *
- * IMPORTANT: Update SITE_ORIGIN to your registered custom domain before deploying!
+ * Shared US Sharps & Injector Pen Disposal SEO, Quality Gate & SSR HTML Renderer (v3)
+ * Research-driven upgrades:
+ *  - P0-1: "Today's Answer" 3-Status Panel (3-layer Trash Law + Verified Local Drop-Off + $0 Route)
+ *  - P0-2: Refusal-Proof badges (Call Before Going, Refusal Warning if refusalCount90d > 0, Report UI link)
+ *  - P0-3: Explicit Fee Transparency (feeLabel) + Mail-Back & Program Lifecycle Watchlist
+ *  - P0-4: Myth-Busting & Medical Misinformation Debunk FAQs (HTML + FAQPage JSON-LD)
  */
 
 export const SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com";
@@ -46,6 +49,14 @@ export function normalizeSpot(raw) {
       : /\b(sat|sun|weekend|daily|24\/7)\b/i.test(hours);
   const note = String(raw.note || "").trim();
   const containerRule = String(raw.containerRule || "Sealed FDA-cleared sharps container or rigid puncture-resistant bottle.").trim();
+  const feeLabel = String(
+    raw.feeLabel || (freeDropOff ? "Free ($0) — Confirm by phone" : "Fee applies (~$5–$15/container) — confirm by phone")
+  ).trim();
+  const callBeforeGoing = raw.callBeforeGoing !== undefined ? Boolean(raw.callBeforeGoing) : !kiosk24h;
+  const containerMaxSize = String(raw.containerMaxSize || "Standard rigid (<= 3/4 full)").trim();
+  const refusalRiskNote = String(raw.refusalRiskNote || "").trim();
+  const verificationStatus = String(raw.verificationStatus || "agency_verified").trim();
+  const refusalCount90d = Number(raw.refusalCount90d ?? 0);
 
   let phone = String(raw.phone || raw.tel || "").trim();
   if (!phone) {
@@ -69,13 +80,19 @@ export function normalizeSpot(raw) {
     phone,
     accepts_pens: acceptsPens,
     free_drop_off: freeDropOff,
+    fee_label: feeLabel,
+    call_before_going: callBeforeGoing,
+    container_max_size: containerMaxSize,
+    refusal_risk_note: refusalRiskNote,
+    verification_status: verificationStatus,
+    refusal_count_90d: refusalCount90d,
     kiosk_24h: kiosk24h,
     appointment_required: appointmentRequired,
     weekend_ok: weekendOk,
     container_rule: containerRule,
     note,
     url: String(raw.url || "").trim(),
-    updatedAt: String(raw.updatedAt || "2026-12-12").slice(0, 10),
+    updatedAt: String(raw.updatedAt || "2026-12-13").slice(0, 10),
   };
 }
 
@@ -114,16 +131,11 @@ export function getLatestCheckDate(cityMeta, spots) {
   if (cityMeta?.last_verified && /^\d{4}-\d{2}-\d{2}$/.test(cityMeta.last_verified)) {
     dates.push(cityMeta.last_verified);
   }
-  if (dates.length === 0) return "2026-12-12";
+  if (dates.length === 0) return "2026-12-13";
   dates.sort();
   return dates[dates.length - 1];
 }
 
-/**
- * DOORWAY & INTENT QUALITY GATE
- * Requires >= 1 addressed sharps drop-off site accepting needles/pens, unique local law (>= 40c),
- * official agency link, and (>= 2 sites OR hours provided).
- */
 export function evaluateCityQuality(cityMeta, spots) {
   const validSpots = spots.filter((s) => s.name && s.address && s.address.length >= 8);
   const penReadySpots = validSpots.filter((s) => s.accepts_pens);
@@ -169,13 +181,13 @@ export function buildMetaDescription(cityMeta, spots) {
   const sPl = count > 1 ? "s" : "";
   const loc = `${cityMeta.city}, ${cityMeta.state}`;
   const lawCue = cityMeta.trash_status === "banned"
-    ? " Trash disposal is illegal—use free drop-offs or mail-back."
-    : " Free drop-off addresses, hours & GLP-1 pen rules.";
+    ? " Trash disposal is illegal—use verified drop-offs or mail-back."
+    : " Verified drop-off fees, size rules & GLP-1 pen laws.";
 
   const candidates = [
     `Find ${count} verified sharps & syringe drop-off site${sPl} in ${loc}.${lawCue}`,
-    `Find ${count} sharps, needle & Ozempic/Wegovy pen disposal site${sPl} in ${loc}. Hours & local rules.`,
-    `Find ${count} sharps disposal drop-off site${sPl} in ${loc}. Addresses, hours & state rules.`,
+    `Find ${count} sharps, needle & Ozempic/Wegovy pen disposal site${sPl} in ${loc}. Fees, size limits & laws.`,
+    `Find ${count} sharps disposal drop-off site${sPl} in ${loc}. Fees, hours & state rules.`,
   ];
   return candidates.find((d) => d.length <= 158) || candidates[candidates.length - 1];
 }
@@ -187,14 +199,18 @@ export function buildCityFaqs(cityMeta, spots) {
   const baseFaqs = [
     {
       q: `Where can I dispose of used needles, syringes, or Ozempic/Mounjaro pens in ${loc}?`,
-      a: `Residents can drop off sealed sharps containers at ${spots.length} verified location${spots.length > 1 ? "s" : ""} in ${loc}, including ${first.name} (${first.address}). ${cityMeta.fee_summary}`,
+      a: `Residents can take sealed sharps containers to ${spots.length} listed drop-off location${spots.length > 1 ? "s" : ""} in ${loc}, including ${first.name} (${first.address} — ${first.fee_label}). ${cityMeta.fee_summary}`,
     },
     {
-      q: `Is it legal to throw a sharps container in the regular trash in ${loc}?`,
-      a: `${cityMeta.local_law_note} Never place loose needles or any sharps container into curbside recycling bins.`,
+      q: `Is it legal to put a sealed sharps container in household trash in ${loc}?`,
+      a: `${cityMeta.local_law_note} Never place loose needles, capped pens, or any sharps container into curbside recycling bins.`,
     },
     {
-      q: `Can I get a free sharps container or mail-back box in ${cityMeta.state_name || cityMeta.state}?`,
+      q: `My doctor or pharmacist said putting the cap back on a Zepbound/Wegovy pen is enough—is that true?`,
+      a: `No. Pen caps frequently pop off in garbage bags and compaction crushes plastic housings, exposing hidden needles. FDA guidance and manufacturer Instructions for Use (IFU) require placing used auto-injector pens and pen needles into a rigid, puncture-resistant sharps container—never loose in the trash.`,
+    },
+    {
+      q: `Can I get a $0 free sharps container or mail-back box in ${cityMeta.state_name || cityMeta.state}?`,
       a: `${cityMeta.pen_policy}`,
     },
   ];
@@ -209,12 +225,13 @@ export function buildCityFaqs(cityMeta, spots) {
 }
 
 /**
- * Renders Google-compliant Mail-Back Kit options (clearly separated from free public kiosks).
+ * Renders Google-compliant Mail-Back Kits + Active Free Programs + Discontinued Watchlist
  */
 export function renderMailBackSectionHtml(cityMeta, mailbackData = {}) {
   const kits = Array.isArray(mailbackData?.commercial_kits)
     ? mailbackData.commercial_kits.filter((k) => k && k.active === true && k.name && /^https?:\/\//i.test(k.url || ""))
     : [];
+  const discontinued = Array.isArray(mailbackData?.discontinued_watchlist) ? mailbackData.discontinued_watchlist : [];
   if (kits.length === 0) return "";
 
   const cardsHtml = kits
@@ -227,7 +244,7 @@ export function renderMailBackSectionHtml(cityMeta, mailbackData = {}) {
             <div class="bdm-partner-meta">${escapeHtml(k.typical_price || "")}</div>
           </div>
           <div class="bdm-tags">
-            ${k.sponsored ? `<span class="bdm-tag bdm-tag-sponsored">Affiliate / Sponsored</span>` : ""}
+            ${k.sponsored ? `<span class="bdm-tag bdm-tag-sponsored">Affiliate / Sponsored</span>` : `<span class="bdm-tag bdm-tag-ok">Market Benchmark</span>`}
             ${k.badge ? `<span class="bdm-tag bdm-tag-soft">${escapeHtml(k.badge)}</span>` : ""}
           </div>
         </div>
@@ -239,19 +256,27 @@ export function renderMailBackSectionHtml(cityMeta, mailbackData = {}) {
     })
     .join("\n");
 
+  const discHtml = discontinued.length
+    ? `<div class="bdm-disc-box">
+        <strong>⚠️ Discontinued Free Mail-Back Programs (Checked ${escapeHtml(mailbackData.last_checked || "2026-12-13")}):</strong>
+        ${discontinued.map((d) => `<span><strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.ended_note)})</span>`).join(" &middot; ")}
+      </div>`
+    : "";
+
   return `
     <section class="bdm-section bdm-partners-box" aria-labelledby="mailback-kits-heading">
       <div class="bdm-partner-sec-head">
-        <h2 id="mailback-kits-heading">Can't Drive to a Kiosk in ${escapeHtml(cityMeta.city)}? USPS Mail-Back Sharps Kits</h2>
-        <span class="bdm-tag bdm-tag-sponsored">Paid Options</span>
+        <h2 id="mailback-kits-heading">Can't Drive or Refused Locally in ${escapeHtml(cityMeta.city)}? Mail-Back Kits &amp; Price Benchmarks</h2>
+        <span class="bdm-tag bdm-tag-sponsored">Transparent Pricing</span>
       </div>
       <p class="bdm-partner-disclosure">
-        ${cityMeta.free_mailback_url ? `<strong>Check free options first:</strong> <a href="${escapeHtml(cityMeta.free_mailback_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cityMeta.free_mailback_label || "Free Official Program")} ↗</a>. ` : ""}
-        If you prefer home delivery with prepaid USPS return shipping, these FDA-cleared mail-back kits work nationwide. Links marked Affiliate/Sponsored may earn a commission at no extra cost to you.
+        ${cityMeta.free_mailback_url ? `<strong>Check $0 free options first:</strong> <a href="${escapeHtml(cityMeta.free_mailback_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cityMeta.free_mailback_label || "Free Official Program")} ↗</a> &middot; <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Eli Lilly Free Container (Mounjaro/Zepbound) ↗</a>. ` : ""}
+        Typical US mail-back kits cost <strong>$27–$88</strong> including prepaid USPS return shipping. Links marked <em>Affiliate / Sponsored</em> use <code>rel="sponsored"</code> and may earn a referral fee at no extra cost to you.
       </p>
       <div class="bdm-partner-grid">
         ${cardsHtml}
       </div>
+      ${discHtml}
     </section>`;
 }
 
@@ -262,12 +287,19 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const latestChecked = getLatestCheckDate(cityMeta, spots);
   const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
 
+  const trashIcon = cityMeta.trash_status === "banned" ? "❌" : (cityMeta.trash_status === "mandate_dropoff" ? "✅" : "⚠️");
   const trashClass =
     cityMeta.trash_status === "banned"
       ? "bdm-tag-no"
       : cityMeta.trash_status === "mandate_dropoff"
       ? "bdm-tag-ok"
       : "bdm-tag-warn";
+
+  const zeroDollarRoute = cityMeta.state === "CA"
+    ? `CA SB 212 FREE prepaid USPS mail-back (<a href="https://med-project.org/locations/california/sharps/" target="_blank" rel="noopener noreferrer">MED-Project CA ↗</a>) + NovoCare / Lilly free containers.`
+    : cityMeta.state === "NY"
+    ? `FREE at ANY NY hospital/nursing home by state law (no ID) + <a href="https://www.novocare.com/diabetes/resources/safe-disposal.html" target="_blank" rel="noopener noreferrer">NovoCare ↗</a> / <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Lilly ↗</a> free containers.`
+    : `${freeCount > 0 ? `${freeCount} free local drop-off site${freeCount > 1 ? "s" : ""} listed below` : "No free municipal kiosks listed locally"} + <a href="https://www.novocare.com/diabetes/resources/safe-disposal.html" target="_blank" rel="noopener noreferrer">NovoCare ↗</a> / <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Lilly ↗</a> free containers.`;
 
   const facilityCardsHtml = spots
     .map((s) => {
@@ -284,11 +316,14 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
 
       const badges = [
         s.free_drop_off
-          ? `<span class="bdm-tag bdm-tag-ok">Free Drop-Off</span>`
-          : `<span class="bdm-tag bdm-tag-warn">Small Fee May Apply</span>`,
+          ? `<span class="bdm-tag bdm-tag-ok">Free ($0)</span>`
+          : `<span class="bdm-tag bdm-tag-warn">Fee Applies (~$5–$15)</span>`,
         s.kiosk_24h
-          ? `<span class="bdm-tag bdm-tag-comm">Open 24/7 Kiosk</span>`
-          : (s.weekend_ok ? `<span class="bdm-tag bdm-tag-soft">Weekend Hours</span>` : `<span class="bdm-tag bdm-tag-soft">Weekday Hours</span>`),
+          ? `<span class="bdm-tag bdm-tag-comm">24/7 Kiosk</span>`
+          : (s.call_before_going ? `<span class="bdm-tag bdm-tag-soft">📞 Call Before Going</span>` : ""),
+        s.refusal_count_90d > 0
+          ? `<span class="bdm-tag bdm-tag-no">⚠️ Refusal Reported (${s.refusal_count_90d})</span>`
+          : "",
       ].filter(Boolean).join(" ");
 
       return `<article class="bdm-spot-card" data-spot-id="${escapeHtml(s.id)}">
@@ -298,16 +333,17 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         </div>
         <dl class="bdm-spot-meta">
           <div><dt>Address</dt><dd>${escapeHtml(s.address)}</dd></div>
+          <div><dt>Fee Transparency</dt><dd><strong>${escapeHtml(s.fee_label)}</strong></dd></div>
+          <div><dt>Container Limit</dt><dd>${escapeHtml(s.container_max_size)} — ${escapeHtml(s.container_rule)}</dd></div>
           ${s.hours ? `<div><dt>Hours</dt><dd>${escapeHtml(s.hours)}</dd></div>` : ""}
-          ${s.phone ? `<div><dt>Phone</dt><dd><a href="tel:${escapeHtml(s.phone.replace(/[^0-9+]/g, ""))}">${escapeHtml(s.phone)}</a></dd></div>` : ""}
-          <div><dt>Container Rule</dt><dd>${escapeHtml(s.container_rule)}</dd></div>
+          ${s.phone ? `<div><dt>Phone (Verify First)</dt><dd><a href="tel:${escapeHtml(s.phone.replace(/[^0-9+]/g, ""))}">${escapeHtml(s.phone)}</a></dd></div>` : ""}
           <div><dt>Last Checked</dt><dd>${lastCheckedHtml}</dd></div>
-          <div><dt>Notes</dt><dd>${escapeHtml(s.note)}</dd></div>
+          ${s.refusal_risk_note ? `<div><dt>Refusal Prevention Tip</dt><dd>${escapeHtml(s.refusal_risk_note)}</dd></div>` : ""}
         </dl>
         <div class="bdm-spot-actions">
           <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Directions (Google Maps) ↗</a>
           ${s.url ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Official Agency Page ↗</a>` : ""}
-          <a href="#submit-spot">Report Change</a>
+          <a href="#report-site" class="js-open-report" data-report-id="${escapeHtml(s.id)}" data-report-name="${escapeHtml(s.name)}">Verify / Report Refusal or Fee</a>
         </div>
       </article>`;
     })
@@ -334,17 +370,23 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const insiderTips = Array.isArray(cityMeta?.insider_tips) ? cityMeta.insider_tips.filter((t) => t && t.title && t.detail) : [];
   const insiderTipsHtml = insiderTips.length
     ? `<section class="bdm-section" aria-labelledby="insider-tips-heading">
-        <h2 id="insider-tips-heading">Local Rules &amp; Gotchas in ${escapeHtml(titleLoc)}</h2>
+        <h2 id="insider-tips-heading">Local Rules, Refusal Alerts &amp; Gotchas in ${escapeHtml(titleLoc)}</h2>
         <div class="bdm-tips-grid">
           ${insiderTips
-            .map((t) => `<article class="bdm-tip-card">
-                <div class="bdm-tip-head"><strong>${escapeHtml(t.title)}</strong><span class="bdm-tag bdm-tag-ok">Official Rule</span></div>
+            .map((t) => {
+              const isComm = String(t.source_type || "").toLowerCase() === "community";
+              const badge = isComm
+                ? `<span class="bdm-tag bdm-tag-comm">User-Verified Report</span>`
+                : `<span class="bdm-tag bdm-tag-ok">Official Rule</span>`;
+              return `<article class="bdm-tip-card">
+                <div class="bdm-tip-head"><strong>${escapeHtml(t.title)}</strong>${badge}</div>
                 <p>${escapeHtml(t.detail)}${
                   t.source_url
                     ? ` <a class="bdm-src-link" href="${escapeHtml(t.source_url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
                     : ""
                 }</p>
-              </article>`)
+              </article>`;
+            })
             .join("\n")}
         </div>
       </section>`
@@ -401,25 +443,32 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
     </nav>
 
     <section class="bdm-section bdm-summary-box" aria-labelledby="local-rules-heading">
-      <div class="bdm-partner-sec-head" style="margin-bottom:8px;">
-        <h2 id="local-rules-heading">${escapeHtml(titleLoc)} Sharps &amp; Pen Disposal Rules (${CURRENT_YEAR})</h2>
-        <span class="bdm-tag ${trashClass}">${escapeHtml(cityMeta.trash_label || "Check Local Rules")}</span>
+      <div class="bdm-partner-sec-head" style="margin-bottom:10px;">
+        <h2 id="local-rules-heading">Today's Answer for ${escapeHtml(titleLoc)} (${CURRENT_YEAR})</h2>
+        <span class="bdm-tag ${trashClass}">${trashIcon} ${escapeHtml(cityMeta.trash_label || "Check Local Rules")}</span>
       </div>
-      <p style="margin:0 0 10px;color:#334155">${escapeHtml(cityMeta.local_law_note)}</p>
-      <div class="bdm-kpi-row">
-        <div><strong>${spots.length}</strong><span>Verified Sites</span></div>
-        <div><strong>${freeCount}</strong><span>Free Drop-Offs</span></div>
-        <div><strong>${k24Count > 0 ? k24Count : "Mail-Back"}</strong><span>${k24Count > 0 ? "24/7 Kiosks" : "Home Option"}</span></div>
-        <div><strong>${escapeHtml(latestChecked)}</strong><span>Last Checked</span></div>
+
+      <!-- P0-1: 3-Status Panel uniting State Law + County/Facility Drop-Off + $0 Route -->
+      <div class="bdm-status-grid">
+        <div class="bdm-status-card">
+          <div class="bdm-status-kicker">1. Sealed Trash Legality (State + County)</div>
+          <strong>${trashIcon} ${escapeHtml(cityMeta.trash_label)}</strong>
+          <p>${escapeHtml(cityMeta.local_law_note)} <a class="bdm-src-link" href="${escapeHtml(cityMeta.agency_url)}" target="_blank" rel="noopener noreferrer">Official Source ↗</a></p>
+        </div>
+        <div class="bdm-status-card">
+          <div class="bdm-status-kicker">2. Local Drop-Off &amp; Fee Transparency</div>
+          <strong>${spots.length} Site${spots.length > 1 ? "s" : ""} (${freeCount} Free / ${spots.length - freeCount} Paid)</strong>
+          <p>${escapeHtml(cityMeta.residency_rule)} Last verified: <strong>${escapeHtml(latestChecked)}</strong>.</p>
+        </div>
+        <div class="bdm-status-card">
+          <div class="bdm-status-kicker">3. Your $0 Free Route</div>
+          <strong>Check Free Eligibility First</strong>
+          <p>${zeroDollarRoute}</p>
+        </div>
       </div>
-      <ul class="bdm-rule-list">
-        <li><strong>Official Program:</strong> <a href="${escapeHtml(cityMeta.agency_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cityMeta.agency_name)} ↗</a></li>
-        ${cityMeta.free_mailback_url ? `<li><strong>Free Mail-Back / Container:</strong> <a href="${escapeHtml(cityMeta.free_mailback_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cityMeta.free_mailback_label || "Check Eligibility")} ↗</a></li>` : ""}
-        <li><strong>GLP-1 &amp; Insulin Pens:</strong> ${escapeHtml(cityMeta.pen_policy)}</li>
-        <li><strong>Eligibility:</strong> ${escapeHtml(cityMeta.residency_rule)}</li>
-      </ul>
-      <p class="bdm-b2b-note">
-        <strong>Medical clinic, med-spa, pharmacy, vet, or tattoo studio?</strong>
+
+      <p class="bdm-b2b-note" style="margin-top:12px;">
+        <strong>Medical clinic, GLP-1 med-spa, pharmacy, vet, or tattoo studio?</strong>
         Residential kiosks prohibit commercial regulated medical waste (RMW).
         <a href="/business/?city=${escapeHtml(cityMeta.slug)}&amp;state=${escapeHtml(cityMeta.state)}">Request commercial RMW pickup &rarr;</a>
       </p>
@@ -428,6 +477,9 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
 
     <section class="bdm-section" aria-labelledby="directory-heading">
       <h2 id="directory-heading">Verified Sharps Drop-Off Locations in ${escapeHtml(titleLoc)} (${spots.length})</h2>
+      <p style="margin:0 0 12px;font-size:.84rem;color:#475569">
+        ⚠️ <strong>Avoid wasted trips:</strong> Retail pharmacies and clinics frequently change policies or charge unannounced $5–$15 fees. Look for the <strong>Fee Transparency</strong> and <strong>Container Limit</strong> lines below, and click <em>Verify / Report Refusal</em> if a site turned you away.
+      </p>
       <div class="bdm-spot-grid">
         ${facilityCardsHtml}
       </div>

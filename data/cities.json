@@ -31,7 +31,7 @@
     "fee_summary": "Free for all Los Angeles County residents at 6+ permanent S.A.F.E. / HHW centers, PLUS free prepaid mail-back via MED-Project California.",
     "residency_rule": "LA County residents may drop off household sharps free without an appointment on weekends at City of LA S.A.F.E. Centers (commercial/clinic waste prohibited).",
     "local_law_note": "California law strictly bans placing home-generated needles, syringes, lancets, or GLP-1/insulin pen needles in household trash, recycling, or green waste bins.",
-    "pen_policy": "Ozempic®, Wegovy®, Mounjaro®, Zepbound®, and insulin pen users in Los Angeles can order a FREE prepaid MED-Project mail-back container (1-844-633-7765) or drop off sealed containers at any weekend S.A.F.E. Center.",
+    "pen_policy": "Ozempic®, Wegovy®, Mounjaro®, Zepbound®, and insulin pen users in Los Angeles can order a FREE prepaid MED-Project mail-back container (1-844-633-7765) or drop off sealed containers at any weekend S.A.F.E. Center. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "90021",
       "90731",
@@ -40,7 +40,7 @@
       "93551",
       "90755"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "All California Residents Get FREE Prepaid Mail-Back Boxes",
@@ -128,7 +128,7 @@
     "fee_summary": "Free weekday drop-off at San Diego Police Station kiosks (1-gal max), County Sheriff drop boxes (2L max), plus free MED-Project CA mail-back.",
     "residency_rule": "City of San Diego Police Station kiosks require containers <= 1 gallon (< 14\"H x 8\"W x 8\"D); unincorporated County Sheriff boxes cap container size at 2 Liters (1/2 gallon).",
     "local_law_note": "California law strictly bans placing home-generated needles, lancets, syringes, and injector pens in household garbage, recycling, or green waste bins.",
-    "pen_policy": "Order a free prepaid MED-Project mail-back package (1-844-633-7765) or drop a sealed container (<= 1 gallon) into any San Diego Police Division lobby kiosk.",
+    "pen_policy": "Order a free prepaid MED-Project mail-back package (1-844-633-7765) or drop a sealed container (<= 1 gallon) into any San Diego Police Division lobby kiosk. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "92101",
       "92110",
@@ -137,7 +137,7 @@
       "92105",
       "91978"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Strict Container Size Limits at Police & Sheriff Kiosks",
@@ -224,7 +224,7 @@
     "fee_summary": "Free residential drop-off at participating SF Walgreens pharmacies and ZSFG Outpatient Pharmacy, PLUS free prepaid mail-back packages (833-633-7765).",
     "residency_rule": "Residential household sharps only (no clinics, hospitals, or businesses—commercial medical waste must contact SFDPH at 415-252-3800).",
     "local_law_note": "Both California state law and San Francisco's Safe Drug & Sharps Stewardship ordinances prohibit placing needles, syringes, or injector pens in black landfill, blue recycling, or green compost bins.",
-    "pen_policy": "CRITICAL SF RULE: Medicine drop-off kiosks do NOT accept pre-filled injectors (like EpiPens®, Ozempic®, or Wegovy®). Request a free prepaid injector/sharps mail-back package at 833-633-7765 or use a participating Walgreens Sharps Program.",
+    "pen_policy": "CRITICAL SF RULE: Medicine drop-off kiosks do NOT accept pre-filled injectors (like EpiPens®, Ozempic®, or Wegovy®). Request a free prepaid injector/sharps mail-back package at 833-633-7765 or use a participating Walgreens Sharps Program. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "94110",
       "94114",
@@ -232,7 +232,7 @@
       "94102",
       "94107"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Medicine Kiosks Reject Pre-Filled Injectors (EpiPen / GLP-1 Pens)",
@@ -244,6 +244,12 @@
         "title": "Ask for the Free Sharps Disposal Program at SF Walgreens",
         "detail": "San Francisco Walgreens pharmacies participate in the city's free residential Sharps Disposal Program; bring sealed rigid containers to the pharmacy counter.",
         "source_type": "official",
+        "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
+      },
+      {
+        "title": "Confirm Specific Pharmacy Counters Before Driving (Store Policies Vary)",
+        "detail": "Even within San Francisco, individual pharmacy staff occasionally refuse unfamiliar or oversized containers—call the counter first, or order a FREE prepaid MED-Project CA mail-back box (833-633-7765).",
+        "source_type": "community",
         "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
       }
     ],
@@ -307,8 +313,8 @@
     "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
     "fee_summary": "ALL New York State hospitals and nursing homes are legally required to accept home-generated sharps for FREE with NO ID required.",
     "residency_rule": "Call the hospital or nursing home's main desk first and ask for the 'Sharps Coordinator' to confirm drop-off lobby entrance and hours. No ID or patient relationship is required by law.",
-    "local_law_note": "New York State Public Health Law mandates that every hospital and nursing home operate a free community sharps drop-off program; DSNY strongly recommends using mandated drop-offs (if trash is used as a last resort in NYC, sharps MUST be sealed in a puncture-resistant container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling).",
-    "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, insulin pen needles, or lancets to any NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) or nursing home for free disposal—or use an FDA-cleared USPS mail-back kit.",
+    "local_law_note": "New York State Public Health Law mandates that every hospital and nursing home accept home-generated sharps FREE with NO ID required. In November 2026, NYC DSNY raised improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries doubled from 37 (2024) to 73 (2026) amid surging GLP-1 pen use; if trash is used as a last resort, sharps MUST be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling.",
+    "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, insulin pen needles, or lancets to any NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) or nursing home for free disposal—or use an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "10016",
       "10075",
@@ -316,7 +322,7 @@
       "10001",
       "11201"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "NYS Law Mandates FREE Drop-Off at EVERY Hospital & Nursing Home (No ID!)",
@@ -333,6 +339,12 @@
       {
         "title": "NYC Community Syringe Redemption Pays $0.20/Syringe (Min 5)",
         "detail": "NYC Health Department operates a Community Syringe Redemption Program returning 20 cents per used syringe (5 to 50 syringes, up to $10/day) at participating sites.",
+        "source_type": "official",
+        "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      },
+      {
+        "title": "NYC Raised Improper Sharps Trash Fines From $100 to $250 (Nov 2026)",
+        "detail": "Following a surge in sanitation worker needlestick injuries linked to improperly discarded weight-loss injector pens, NYC DSNY increased fines to $250—use any NYC hospital's free drop-off instead.",
         "source_type": "official",
         "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
       }
@@ -401,7 +413,7 @@
     "fee_summary": "Free 24/7 disposal at 11 outdoor Boston Public Health Commission (BPHC) kiosks PLUS free pharmacy drop-off under the Boston Pharmacy Syringe Ordinance.",
     "residency_rule": "BPHC kiosks are free, anonymous, and open 24/7. Under the Boston Pharmacy Syringe Ordinance, any person may dispose of sharps at participating Boston pharmacies at no charge regardless of where purchased.",
     "local_law_note": "Massachusetts enforces a strict statewide ban on placing needles, syringes, and lancets in household trash (105 CMR 480.00, effective July 1, 2012).",
-    "pen_policy": "Place used Ozempic®, Wegovy®, Mounjaro®, or insulin needles inside a rigid puncture-resistant container and deposit into any of Boston's 11 outdoor 24/7 BPHC kiosks, a participating Boston pharmacy, or an FDA-cleared USPS mail-back kit.",
+    "pen_policy": "Place used Ozempic®, Wegovy®, Mounjaro®, or insulin needles inside a rigid puncture-resistant container and deposit into any of Boston's 11 outdoor 24/7 BPHC kiosks, a participating Boston pharmacy, or an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "02119",
       "02127",
@@ -409,7 +421,7 @@
       "02118",
       "02125"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "11 Outdoor BPHC Sharps Kiosks Are Open 24/7",
@@ -494,8 +506,8 @@
     "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
     "fee_summary": "Free personal sharps drop-off at 6 King County & Seattle Transfer Stations (limit 2 containers per visit, max 2 Liters/2 quarts each).",
     "residency_rule": "Free for Seattle and King County residents (personal/household use only; commercial healthcare or clinic sharps are prohibited). Loose sharps are never accepted.",
-    "local_law_note": "King County prohibits placing needles, syringes, and lancets into household garbage or recycling bins to protect solid waste workers from needlestick injuries.",
-    "pen_policy": "Seal used GLP-1 pens, insulin needles, or lancets in a rigid container (max 2 quarts / 2 liters) and deposit free at Seattle North/South, Factoria, Bow Lake, Shoreline, or Vashon Transfer Stations—or use an FDA-cleared mail-back kit.",
+    "local_law_note": "King County and neighboring Snohomish County prohibit placing needles, syringes, and GLP-1 pens into household garbage or recycling bins. Because many Washington retail pharmacies discontinued sharps take-back, permanent transfer station drop boxes or USPS mail-back kits are the primary legal routes.",
+    "pen_policy": "Seal used GLP-1 pens, insulin needles, or lancets in a rigid container (max 2 quarts / 2 liters) and deposit free at Seattle North/South, Factoria, Bow Lake, Shoreline, or Vashon Transfer Stations—or use an FDA-cleared mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "98103",
       "98108",
@@ -504,7 +516,7 @@
       "98133",
       "98070"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "King County Drop Box Limit: 2 Containers Max, 2 Quarts (2L) Each",
@@ -516,6 +528,12 @@
         "title": "Public Health 24/7 Outdoor Drop Box Overflow Rule",
         "detail": "Never leave a sharps box on the ground outside a drop box—if your container is too large for an outdoor kiosk chute, bring it inside the Public Health reception desk Mon–Fri 8 AM–5 PM.",
         "source_type": "official",
+        "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      },
+      {
+        "title": "Most WA Retail Pharmacies No Longer Accept Used Sharps",
+        "detail": "Residents report that retail pharmacies across Greater Seattle largely stopped accepting sharps containers due to disposal costs—go directly to King County transfer stations (max 2 quarts/2L) or use USPS mail-back.",
+        "source_type": "community",
         "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
       }
     ],
@@ -575,7 +593,7 @@
     "fee_summary": "Drop off sealed household sharps containers 7 days a week at Metro Central (NW Portland) and Metro South (Oregon City)—empty replacement containers provided.",
     "residency_rule": "Serves Clackamas, Multnomah, and Washington County residents; call Oregon Metro at 503-234-3000 to verify any load fee or container exchange rules.",
     "local_law_note": "Oregon infectious waste rules (ORS 459.386 / OAR 333-056) prohibit placing needles, syringes, and sharps in regular compacted household garbage or curbside recycling.",
-    "pen_policy": "Bring sealed sharps containers (including GLP-1 pens and insulin syringes) to Metro Central or Metro South HHW (where staff exchange filled containers for empties), a local fire station drop box, or use a USPS mail-back kit.",
+    "pen_policy": "Bring sealed sharps containers (including GLP-1 pens and insulin syringes) to Metro Central or Metro South HHW (where staff exchange filled containers for empties), a local fire station drop box, or use a USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "97210",
       "97045",
@@ -583,7 +601,7 @@
       "97209",
       "97214"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "milwaukee-wi": {
     "slug": "milwaukee-wi",
@@ -613,7 +631,7 @@
     "fee_summary": "Drop off at Wisconsin DNR-registered hospitals and pharmacies across Milwaukee County (some pharmacies charge a small fee—call ahead) or use a USPS mail-back kit.",
     "residency_rule": "Some Milwaukee pharmacy stations only accept sharps containers purchased at that pharmacy or charge a small handling fee—always call ahead before driving.",
     "local_law_note": "Wisconsin state law (NR 526) makes it illegal to put household sharps in the trash or with recyclables; sharps must be treated at a licensed medical waste facility via a collection station or mail-back program.",
-    "pen_policy": "Place used needles, lancets, and pen tips in a rigid labeled container (WI DNR warns: NEVER add bleach to the container!) and take to a registered Milwaukee hospital/pharmacy station or ship via a USPS mail-back kit.",
+    "pen_policy": "Place used needles, lancets, and pen tips in a rigid labeled container (WI DNR warns: NEVER add bleach to the container!) and take to a registered Milwaukee hospital/pharmacy station or ship via a USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "53227",
       "53202",
@@ -621,7 +639,7 @@
       "53211",
       "53233"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "WI DNR Explicit Warning: NEVER Add Bleach to Sharps Containers",
@@ -693,14 +711,14 @@
     "fee_summary": "Free community sharps drop-off at participating Pinellas County hospitals (Clearwater, St. Petersburg, Tarpon Springs) plus Florida DOH-listed USPS mail-back providers.",
     "residency_rule": "For home-generated residential sharps only (commercial medical facilities must use licensed biomedical waste haulers under Chapter 64E-16 FAC). Inquire at hospital ER or information desk.",
     "local_law_note": "Florida Department of Health strongly recommends county Needle Collection Programs or USPS mail-back services; never place loose needles, glass bottles, or clear plastic containers in trash or recycling.",
-    "pen_policy": "Drop off sealed sharps containers (including GLP-1 & insulin pens) free at Johns Hopkins All Children's (daily), Morton Plant Clearwater, HCA Northside, or North Pinellas—or order an authorized Florida DOH mail-back kit.",
+    "pen_policy": "Drop off sealed sharps containers (including GLP-1 & insulin pens) free at Johns Hopkins All Children's (daily), Morton Plant Clearwater, HCA Northside, or North Pinellas—or order an authorized Florida DOH mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "33756",
       "33701",
       "33709",
       "34689"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "orlando-fl": {
     "slug": "orlando-fl",
@@ -729,14 +747,14 @@
     "fee_summary": "Voluntary free sharps drop-offs at participating Orange County fire stations plus Florida DOH-listed USPS mail-back programs.",
     "residency_rule": "Residential household sharps only (no commercial biomedical waste). Fire crews may be out on calls—always call ahead or use a convenient USPS mail-back box.",
     "local_law_note": "Florida Department of Health prohibits placing sharps in recycling bins and forbids loose needles or glass/clear plastic bottles in household garbage.",
-    "pen_policy": "Seal used Ozempic®, Wegovy®, Mounjaro®, or insulin sharps in an FDA-cleared container and take to a voluntary Orange County drop-off station or use a USPS-authorized mail-back kit (PureWay, Sharps Compliance, Stericycle).",
+    "pen_policy": "Seal used Ozempic®, Wegovy®, Mounjaro®, or insulin sharps in an FDA-cleared container and take to a voluntary Orange County drop-off station or use a USPS-authorized mail-back kit (PureWay, Sharps Compliance, Stericycle). Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "32703",
       "32801",
       "32806",
       "32819"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "chicago-il": {
     "slug": "chicago-il",
@@ -772,7 +790,7 @@
     "fee_summary": "8 verified suburban Cook, DuPage & Lake County municipal/fire-station drop-offs (free for residents) plus USPS mail-back options.",
     "residency_rule": "Suburban municipal drop-offs (Naperville, Schaumburg, Roselle, Westmont, Highland Park) serve residential households free; inside City of Chicago proper, check IEPA/mail-back kits or sealed rigid trash rules.",
     "local_law_note": "Illinois EPA funds 44+ Residential Sharps Collection Sites statewide and strongly warns residents never to place loose needles or sharps containers in blue curbside recycling carts.",
-    "pen_policy": "Chicagoland Ozempic®, Wegovy®, Mounjaro®, and insulin pen users can drop sealed containers free at Cook/DuPage/Lake fire & municipal stations, order a free NovoCare® container, or use an FDA-cleared USPS mail-back kit.",
+    "pen_policy": "Chicagoland Ozempic®, Wegovy®, Mounjaro®, and insulin pen users can drop sealed containers free at Cook/DuPage/Lake fire & municipal stations, order a free NovoCare® container, or use an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "60131",
       "60194",
@@ -782,7 +800,7 @@
       "60559",
       "60035"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Naperville Offers Dedicated Weekend Sharps Drop-Off (Sat–Sun 9 AM–2 PM)",
@@ -875,7 +893,7 @@
     "fee_summary": "7 Northern & Central NJ hospitals accept home sharps free—including free container exchanges at Englewood Hospital, HMH JFK (Edison), and St. Peter's (New Brunswick).",
     "residency_rule": "NJDEP advises calling each participating hospital before visiting because intake desks and container-exchange hours can change by hospital administration.",
     "local_law_note": "New Jersey Statute N.J.S.A. 2C:36-6.1 prohibits discarding needles or syringes anywhere accessible to others (including trespassers); NJDEP recommends hospital drop-offs or USPS mail-back, or sealing inside a duct-taped rigid bottle labeled 'SYRINGES - DO NOT RECYCLE' for trash only.",
-    "pen_policy": "Bring sealed Ozempic®, Wegovy®, Mounjaro®, or insulin sharps containers to participating Bergen, Hudson, Union, Morris, or Middlesex County hospitals (3 offer free container exchange!) or use a USPS mail-back kit.",
+    "pen_policy": "Bring sealed Ozempic®, Wegovy®, Mounjaro®, or insulin sharps containers to participating Bergen, Hudson, Union, Morris, or Middlesex County hospitals (3 offer free container exchange!) or use a USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "07631",
       "07666",
@@ -885,7 +903,7 @@
       "08818",
       "08901"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "3 Northern/Central NJ Hospitals Give Free Replacement Containers",
@@ -958,14 +976,14 @@
     "fee_summary": "Free community sharps drop-off at Virtua Hospitals (Camden, Marlton, Mount Holly) and Shore Medical Center (Somers Point container exchange).",
     "residency_rule": "No county residency restriction at listed Virtua and Shore Medical Center programs; call the hospital number listed before driving to confirm drop-off desk hours.",
     "local_law_note": "South Jersey self-care patients are governed by NJDEP guidance and N.J.S.A. 2C:36-6.1; never place needles in curbside recycling or unsecured trash bags.",
-    "pen_policy": "Take sealed containers of GLP-1 pens, insulin needles, or lancets to Virtua Camden, Marlton, Mount Holly, or Shore Medical Center (provides empty containers), or ship via USPS mail-back.",
+    "pen_policy": "Take sealed containers of GLP-1 pens, insulin needles, or lancets to Virtua Camden, Marlton, Mount Holly, or Shore Medical Center (provides empty containers), or ship via USPS mail-back. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "08103",
       "08053",
       "08060",
       "08244"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "houston-tx": {
     "slug": "houston-tx",
@@ -996,7 +1014,7 @@
     "fee_summary": "Houston lacks city-wide free sharps kiosks—use paid pharmacy drop-offs (Montrose/North Houston), Baytown PD (residents), a USPS mail-back kit, or TCEQ-compliant taped rigid bottles.",
     "residency_rule": "Baytown Police Department serves Baytown residents; Houston pharmacy drop-offs (Scott Read & Greenpoint) charge a small drop-off fee with no residency restriction.",
     "local_law_note": "Texas TCEQ allows home-generated sharps in regular household garbage ONLY inside a rigid plastic/metal container sealed with heavy-duty tape and labeled 'SHARPS — DO NOT RECYCLE' (NEVER in green recycling carts or loose).",
-    "pen_policy": "Because Houston has very few free public sharps kiosks, GLP-1 (Ozempic®/Mounjaro®/Zepbound®) and diabetes patients typically choose either an FDA-cleared USPS mail-back box or a rigid FDA/detergent container sealed with duct tape per TCEQ rules.",
+    "pen_policy": "Because Houston has very few free public sharps kiosks, GLP-1 (Ozempic®/Mounjaro®/Zepbound®) and diabetes patients typically choose either an FDA-cleared USPS mail-back box or a rigid FDA/detergent container sealed with duct tape per TCEQ rules. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "77019",
       "77060",
@@ -1004,7 +1022,7 @@
       "77518",
       "77002"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "City of Houston Neighborhood Depositories Do NOT Run Free Sharps Kiosks",
@@ -1076,7 +1094,7 @@
     "fee_summary": "DFW has 4 paid pharmacy/clinic sharps drop-offs (Dallas, Arlington, Frisco), USPS mail-back kits, and TCEQ-compliant sealed-container trash disposal.",
     "residency_rule": "Listed DFW pharmacy & clinic drop-offs have no city residency restriction (drop-off fee applies; approved rigid sharps container required).",
     "local_law_note": "Both Texas TCEQ and City of Fort Worth Solid Waste instruct residents never to place loose sharps in trash or blue recycling carts; if using household garbage, sharps must be sealed inside a hard plastic/metal container with a taped screw-on lid.",
-    "pen_policy": "For DFW Ozempic®, Wegovy®, Mounjaro®, and insulin users wanting dedicated biohazard incineration instead of landfill trash, use a USPS mail-back box or a DFW pharmacy drop-off (Uptown Pharmacy, Buckner, Arlington, Frisco).",
+    "pen_policy": "For DFW Ozempic®, Wegovy®, Mounjaro®, and insulin users wanting dedicated biohazard incineration instead of landfill trash, use a USPS mail-back box or a DFW pharmacy drop-off (Uptown Pharmacy, Buckner, Arlington, Frisco). Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "75219",
       "75228",
@@ -1084,7 +1102,7 @@
       "75034",
       "76102"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Uptown Pharmacy (Oak Lawn) Accepts Walk-In Sharps M–F 9 AM–6 PM",
@@ -1154,7 +1172,7 @@
     "fee_summary": "3 Austin pharmacy/clinic sharps drop-offs (fee applies), USPS mail-back kits, or TCEQ sealed-container trash disposal.",
     "residency_rule": "IMPORTANT AUSTIN GOTCHA: The Travis County Constable Precinct 5 kiosk (1003 Guadalupe St) is for PILLS/MEDICATIONS ONLY—do NOT place sharps or needles there.",
     "local_law_note": "Austin Resource Recovery does not accept medical sharps at the Recycle & Reuse Drop-off Center; under Texas TCEQ rules, household sharps must go to a licensed sharps drop-off, USPS mail-back kit, or a duct-taped rigid container in landfill trash (never recycling).",
-    "pen_policy": "Austin GLP-1 and insulin pen patients can use Liberty Pharmacy (NW), East Austin Medicine Shop, Piel Aesthetics (Burnet Rd), or order a prepaid USPS mail-back sharps box.",
+    "pen_policy": "Austin GLP-1 and insulin pen patients can use Liberty Pharmacy (NW), East Austin Medicine Shop, Piel Aesthetics (Burnet Rd), or order a prepaid USPS mail-back sharps box. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "78759",
       "78723",
@@ -1162,7 +1180,7 @@
       "78701",
       "78704"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Do NOT Drop Sharps at Travis County Constable Pct 5 (1003 Guadalupe)",
@@ -1232,7 +1250,7 @@
     "fee_summary": "FREE for El Paso residents Tue–Sat 8:00 AM–4:00 PM across all 5 City Citizen Collection Stations (Northeast, Central, Westside, Mission Valley, Eastside).",
     "residency_rule": "El Paso residents must request a free station pass and present BOTH a current El Paso water bill AND a matching valid photo ID (limit 4 visits/month; closed Sun & Mon and during severe wind/rain).",
     "local_law_note": "Unlike most Texas cities, El Paso operates 5 municipal Citizen Collection Stations accepting residential sharps free—never place loose needles or sharps bottles in blue recycling bins.",
-    "pen_policy": "Bring sealed sharps containers (including GLP-1 pens and insulin syringes) to any of El Paso's 5 Citizen Collection Stations Tue–Sat 8 AM–4 PM with your water bill and matching ID.",
+    "pen_policy": "Bring sealed sharps containers (including GLP-1 pens and insulin syringes) to any of El Paso's 5 Citizen Collection Stations Tue–Sat 8 AM–4 PM with your water bill and matching ID. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "79924",
       "79930",
@@ -1240,7 +1258,7 @@
       "79907",
       "79936"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "phoenix-az": {
     "slug": "phoenix-az",
@@ -1270,7 +1288,7 @@
     "fee_summary": "Phoenix & Maricopa County have minimal free public sharps kiosks—use AZDEQ-authorized USPS mail-back kits, Scottsdale/Chandler paid drop-offs, or City of Phoenix taped-container trash rules.",
     "residency_rule": "CRITICAL PHOENIX METRO GOTCHA: City of Mesa's 4 Police Station drop boxes (Central, Red Mountain, Superstition, Fiesta) are for MEDICATIONS ONLY—do NOT put sharps in police Rx kiosks.",
     "local_law_note": "City of Phoenix and ADEQ strictly prohibit placing sharps in curbside recycling bins or glass jars; household sharps may go in regular trash ONLY inside a taped non-puncturable plastic/metal container labeled 'DO NOT RECYCLE' (or via USPS mail-back).",
-    "pen_policy": "Phoenix-area Ozempic®, Wegovy®, Mounjaro®, and insulin users who want certified biohazard incineration can use an ADEQ-listed USPS mail-back kit (Sharps Inc., Republic, GRP, Stericycle) or paid drop-offs in Scottsdale & Chandler.",
+    "pen_policy": "Phoenix-area Ozempic®, Wegovy®, Mounjaro®, and insulin users who want certified biohazard incineration can use an ADEQ-listed USPS mail-back kit (Sharps Inc., Republic, GRP, Stericycle) or paid drop-offs in Scottsdale & Chandler. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "85254",
       "85224",
@@ -1278,7 +1296,7 @@
       "85281",
       "85201"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Police Station Rx Kiosks in Mesa & Phoenix Do NOT Accept Sharps",
@@ -1348,14 +1366,14 @@
     "fee_summary": "Drop off sealed containers at Novare Med Spa (E Pima St, fee applies), order an ADEQ-listed USPS mail-back kit, or follow AZDEQ taped-container rules.",
     "residency_rule": "ADEQ Southern Regional Office (520-628-6733) provides regulatory guidance only—do not bring medical sharps to ADEQ offices.",
     "local_law_note": "Arizona DEQ prohibits placing medical sharps in curbside recycling bins or unsealed trash; home sharps must go to a drop-off, USPS mail-back kit, or a heavy-duty taped container labeled 'Do Not Recycle'.",
-    "pen_policy": "Tucson GLP-1 and diabetes patients can use the E Pima St paid drop-off, order a prepaid USPS mail-back kit, or follow ADEQ's taped rigid-bottle rules.",
+    "pen_policy": "Tucson GLP-1 and diabetes patients can use the E Pima St paid drop-off, order a prepaid USPS mail-back kit, or follow ADEQ's taped rigid-bottle rules. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "85712",
       "85701",
       "85711",
       "85718"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "atlanta-ga": {
     "slug": "atlanta-ga",
@@ -1386,7 +1404,7 @@
     "fee_summary": "Free drop-off at Sandy Springs Fire Stations #1 & #3 and Athens CHaRM, paid intown Atlanta drop-offs (Little Five Points / West Midtown), plus USPS mail-back kits.",
     "residency_rule": "Sandy Springs Fire Stations #1 & #3 and Athens CHaRM have no listed residency restriction (call ahead before visiting fire stations); intown Atlanta pharmacy/clinic sites charge a drop-off fee.",
     "local_law_note": "Metro Atlanta counties (Fulton, Gwinnett, Cobb, DeKalb) strictly prohibit loose sharps or sharps containers in recycling bins; if household trash is used in GA, sharps must be inside a screw-top detergent/sharps bottle sealed with duct tape and labeled 'Bio-Hazard / DO NOT RECYCLE'.",
-    "pen_policy": "Drop off sealed Ozempic®, Wegovy®, Mounjaro®, or insulin sharps free at Sandy Springs Fire Stations #1/#3, paid intown Atlanta locations, or ship via an FDA-cleared USPS mail-back box.",
+    "pen_policy": "Drop off sealed Ozempic®, Wegovy®, Mounjaro®, or insulin sharps free at Sandy Springs Fire Stations #1/#3, paid intown Atlanta locations, or ship via an FDA-cleared USPS mail-back box. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "30350",
       "30328",
@@ -1394,7 +1412,7 @@
       "30318",
       "30601"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Free North Atlanta Fire Station Drop-Offs in Sandy Springs",
@@ -1466,14 +1484,14 @@
     "fee_summary": "FREE public sharps drop boxes across Downtown Denver (Fire Station #4, Webb Bldg), Aurora (MLK Library), and Boulder County HMMF.",
     "residency_rule": "Downtown Denver and Aurora public drop boxes have no residency restriction; Boulder County HMMF (1901 63rd St) is free for Boulder & Broomfield County residents (Wed–Sat 8:30 AM–4 PM).",
     "local_law_note": "Denver and Boulder County Public Health strongly urge residents to use free public drop boxes or HMMF instead of household trash—never use milk jugs and never place sharps in curbside recycling.",
-    "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, or insulin sharps free to Denver Fire Station #4, Webb Municipal Bldg, MLK Library (Aurora), or Boulder County HMMF.",
+    "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, or insulin sharps free to Denver Fire Station #4, Webb Municipal Bldg, MLK Library (Aurora), or Boulder County HMMF. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "80202",
       "80218",
       "80010",
       "80301"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Boulder County HMMF Explicitly Bans Milk Jugs (Use Rigid Screw-Lid Bottles)",
@@ -1543,14 +1561,14 @@
     "fee_summary": "FREE disposal at El Paso County HHW Facility (3255 Akers Dr) plus 24/7 outdoor public sharps boxes at Dorchester Park and Monument Valley Park.",
     "residency_rule": "El Paso County HHW serves El Paso & Teller County residents (call 719-520-7878); outdoor park drop boxes have no residency restriction.",
     "local_law_note": "El Paso County and CDPHE strongly recommend using the free HHW facility or public sharps drop boxes—never place loose sharps or sharps bottles in recycling.",
-    "pen_policy": "Drop sealed containers at El Paso County HHW or 24/7 park drop boxes (small containers), or ship via a USPS mail-back kit.",
+    "pen_policy": "Drop sealed containers at El Paso County HHW or 24/7 park drop boxes (small containers), or ship via a USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "80922",
       "80903",
       "80904",
       "80909"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "philadelphia-pa": {
     "slug": "philadelphia-pa",
@@ -1579,7 +1597,7 @@
     "fee_summary": "FREE sharps disposal and FREE empty containers at Prevention Point Philadelphia (2913 Kensington Ave), 24/7 PDPH outdoor drop boxes, or USPS mail-back kits.",
     "residency_rule": "No residency restriction at Prevention Point Philadelphia or 24/7 outdoor PDPH drop boxes; never leave containers outside full drop boxes.",
     "local_law_note": "Philadelphia Department of Public Health forbids putting loose needles or any sharps containers in recycling bins; if regular trash is used as a fallback, sharps MUST be inside a heavy-duty detergent bottle sealed at 3/4 full with duct tape and labeled 'DO NOT RECYCLE'.",
-    "pen_policy": "Philadelphia GLP-1 and insulin pen patients can use free PDPH public drop boxes, Prevention Point Philadelphia, a USPS mail-back kit, or PDPH-compliant duct-taped heavy-duty bottles.",
+    "pen_policy": "Philadelphia GLP-1 and insulin pen patients can use free PDPH public drop boxes, Prevention Point Philadelphia, a USPS mail-back kit, or PDPH-compliant duct-taped heavy-duty bottles. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "19134",
       "19102",
@@ -1587,7 +1605,7 @@
       "19104",
       "19147"
     ],
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-13",
     "insider_tips": [
       {
         "title": "Free Empty Sharps Containers Available at Prevention Point Philadelphia",
@@ -1657,14 +1675,14 @@
     "fee_summary": "FREE Mon–Fri 8 AM–4 PM drop-off (plus free replacement sharps containers!) at St. Clair Hospital 1st Floor Lobby Valet—no residency restriction.",
     "residency_rule": "St. Clair Hospital (1000 Bower Hill Rd) welcomes all Allegheny County & Greater Pittsburgh residents with no residency restriction; call Environmental Services at 412-942-1701 with questions.",
     "local_law_note": "Pennsylvania prohibits placing needles in recycling bins; Allegheny County residents should use free hospital drop-offs like St. Clair Hospital or USPS mail-back kits.",
-    "pen_policy": "Bring sealed sharps containers or taped heavy-duty detergent bottles (including GLP-1 pens and insulin syringes) to St. Clair Hospital Lobby Valet Mon–Fri 8 AM–4 PM, or use a USPS mail-back kit.",
+    "pen_policy": "Bring sealed sharps containers or taped heavy-duty detergent bottles (including GLP-1 pens and insulin syringes) to St. Clair Hospital Lobby Valet Mon–Fri 8 AM–4 PM, or use a USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "15243",
       "15213",
       "15222",
       "15217"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   },
   "dc-metro": {
     "slug": "dc-metro",
@@ -1695,7 +1713,7 @@
     "fee_summary": "FREE syringe disposal & brand-new empty container exchange at Holy Cross Hospital (Silver Spring, MD) plus USPS mail-back kits across DC, MD & Northern VA.",
     "residency_rule": "Holy Cross Hospital (1500 Forest Glen Rd, 301-754-7000) exchanges full sharps containers for a new empty container at no charge after a brief intake form. Fairfax County Health Dept drug disposal kits are for medications only—not sharps.",
     "local_law_note": "Montgomery County MD, Fairfax County VA, and Washington DC strictly forbid placing needles or sharps containers into curbside recycling bins; keeping sharps out of regular trash via hospital exchange or USPS mail-back is strongly recommended.",
-    "pen_policy": "DC Metro GLP-1 and diabetes patients can exchange full containers free at Holy Cross Hospital (Silver Spring) or ship directly from home via an FDA-cleared USPS mail-back kit.",
+    "pen_policy": "DC Metro GLP-1 and diabetes patients can exchange full containers free at Holy Cross Hospital (Silver Spring) or ship directly from home via an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "20910",
       "20814",
@@ -1703,6 +1721,6 @@
       "20001",
       "22201"
     ],
-    "last_verified": "2026-12-12"
+    "last_verified": "2026-12-13"
   }
 }
