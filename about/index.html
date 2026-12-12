@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About &amp; Developer | US Sharps &amp; GLP-1 Pen Disposal Map</title>
+  <meta name="description" content="About US Sharps &amp; GLP-1 Pen Disposal Map: independent developer credit (webmaster-kazu), primary-source data verification methodology, refusal-tracking policy, FTC affiliate disclosure, and sister project Battery Disposal Map." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/about/" />
+
+  <meta property="og:title" content="About &amp; Developer | US Sharps &amp; GLP-1 Pen Disposal Map" />
+  <meta property="og:description" content="Learn who operates US Sharps &amp; GLP-1 Pen Disposal Map, how we verify 50-state laws and local drop-off fees, and our editorial independence policy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sharps-disposal-map.webmaster-kazu.com/about/" />
+  <meta property="og:site_name" content="US Sharps &amp; Injector Pen Disposal Map" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- JSON-LD Structured Data: BreadcrumbList + AboutPage + Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/" },
+      { "@type": "ListItem", "position": 2, "name": "About & Developer", "item": "https://sharps-disposal-map.webmaster-kazu.com/about/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About US Sharps & Injector Pen Disposal Map",
+    "url": "https://sharps-disposal-map.webmaster-kazu.com/about/",
+    "inLanguage": "en-US",
+    "description": "Operator profile, primary-source data verification workflow, editorial independence, and safety disclaimer for US Sharps & Injector Pen Disposal Map.",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Kazutaka Kobayashi",
+      "alternateName": "webmaster-kazu",
+      "jobTitle": "Independent Web Developer & Public-Data Curator",
+      "url": "https://www.webmaster-kazu.com/",
+      "sameAs": [
+        "https://www.webmaster-kazu.com/",
+        "https://www.battery-disposal-map.com/en/"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--navy); color: #fff;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1020px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none;
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+
+    .container {
+      max-width: 1020px; width: 100%; margin: 0 auto;
+      padding: 24px 16px 52px; display: flex; flex-direction: column; gap: 20px;
+    }
+    .breadcrumb { font-size: 13px; color: var(--light); }
+    .breadcrumb a { color: var(--teal); font-weight: 600; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 3px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+
+    .sec-bar { width: 5px; height: 20px; border-radius: 999px; background: var(--teal); flex-shrink: 0; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .kpi-box {
+      background: var(--teal-bg); border: 1px solid #99f6e4; border-radius: 12px;
+      padding: 12px 14px; text-align: center;
+    }
+    .kpi-box strong { display: block; font-size: 18px; color: var(--teal); font-weight: 800; }
+    .kpi-box span { font-size: 12px; color: var(--muted); }
+
+    .profile-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 760px) { .profile-grid { grid-template-columns: 1.25fr 0.75fr; } }
+
+    .profile-dl {
+      margin: 0; display: grid; gap: 10px; font-size: 13.5px;
+    }
+    .profile-dl div {
+      padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
+    }
+    .profile-dl div:last-child { padding-bottom: 0; border-bottom: 0; }
+    .profile-dl dt {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--light); font-weight: 700;
+    }
+    .profile-dl dd { margin: 2px 0 0; color: var(--text); font-weight: 500; }
+
+    .sister-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .sister-links {
+      list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 13px;
+    }
+    .sister-links a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 11px; border-radius: 9px; background: #fff; border: 1px solid var(--border);
+      color: var(--navy); font-weight: 600;
+    }
+    .sister-links a:hover { border-color: var(--teal); color: var(--teal); text-decoration: none; }
+
+    .method-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+    }
+    @media (min-width: 720px) { .method-grid { grid-template-columns: 1fr 1fr; } }
+    .method-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+    }
+    .method-card p { font-size: 13px; margin: 0; }
+
+    .bullet-list {
+      margin: 0; padding-left: 18px; font-size: 13.5px; color: #334155;
+    }
+    .bullet-list li { margin-bottom: 7px; }
+    .bullet-list li:last-child { margin-bottom: 0; }
+
+    .notice-box {
+      background: var(--amber-bg); border: 1px solid #fcd34d; border-left: 4px solid #d97706;
+      border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #78350f;
+    }
+    .disclosure-box {
+      background: var(--emerald-bg); border: 1px solid #a7f3d0; border-left: 4px solid var(--emerald);
+      border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #065f46;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; background: var(--teal); color: #fff;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .btn-primary:hover { background: #115e59; text-decoration: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; background: #fff; color: var(--navy);
+      border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .btn-outline:hover { background: #f1f5f9; text-decoration: none; }
+
+    .site-footer {
+      background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px;
+    }
+    .footer-inner {
+      max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .footer-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .footer-links a { color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">💉</div>
+        <div>
+          <div class="brand-title">US Sharps &amp; Pen Disposal Map</div>
+          <div class="brand-sub">About, Operator Credit &amp; Verification Methodology</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/" class="btn-nav">← Residential Map</a>
+        <a href="/business/" class="btn-nav">🏥 Clinics &amp; B2B</a>
+        <a href="https://www.battery-disposal-map.com/en/" class="btn-nav" target="_blank" rel="noopener noreferrer">🔋 Battery Map ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <span>About &amp; Developer</span>
+    </nav>
+
+    <!-- Hero / Mission -->
+    <section class="card">
+      <span class="eyebrow">Independent Public-Interest Utility</span>
+      <h1>About US Sharps &amp; GLP-1 Pen Disposal Map</h1>
+      <p>
+        <strong>US Sharps &amp; Injector Pen Disposal Map</strong> is a free, independent locator built to give home self-injection patients—including Ozempic®, Wegovy®, Mounjaro®, Zepbound®, insulin, and EpiPen® users—a clear, verified answer for their state and city without getting sent in circles by outdated directories, pharmacy refusals, or surprise drop-off fees.
+      </p>
+      <p>
+        Home sharps rules in the United States are fragmented across <strong>three separate layers</strong> (state law, county/city ordinances, and individual facility policies). This project consolidates primary government sources into one fast, zero-bloat web utility.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>50 States + DC</strong><span>Instant Trash-Ban Law Checker</span></div>
+        <div class="kpi-box"><strong>95 Sites / 25 Metros</strong><span>Verified Fees &amp; Container Limits</span></div>
+        <div class="kpi-box"><strong>30–90 Day Cycle</strong><span>Automated Link &amp; Freshness Audits</span></div>
+        <div class="kpi-box"><strong>100% Independent</strong><span>Free Listings Never Pay-to-Play</span></div>
+      </div>
+    </section>
+
+    <!-- Operator / Developer Credit -->
+    <section class="card" id="developer">
+      <h2><span class="sec-bar"></span>Operator &amp; Developer Credit</h2>
+      <div class="profile-grid">
+        <div>
+          <p>
+            This site is designed, coded, and maintained by an independent web developer specializing in ultra-lightweight public safety utilities, hazardous waste directories, and automated data-integrity pipelines.
+          </p>
+          <dl class="profile-dl">
+            <div>
+              <dt>Developer / Site Operator</dt>
+              <dd>Kazutaka Kobayashi (<strong>webmaster-kazu</strong>)</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>Independent Web Developer &amp; Public-Data Curator</dd>
+            </div>
+            <div>
+              <dt>Personal Site &amp; Technical Lab</dt>
+              <dd><a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">https://www.webmaster-kazu.com/ ↗</a></dd>
+            </div>
+            <div>
+              <dt>Architecture &amp; Performance</dt>
+              <dd>Static-first HTML/CSS/JS + Cloudflare Pages Edge SSR (<code>HTMLRewriter</code>) with zero third-party UI frameworks or intrusive tracking scripts.</dd>
+            </div>
+            <div>
+              <dt>Last Full Data &amp; Policy Audit</dt>
+              <dd>December 13, 2026</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="sister-box" aria-label="Sister Environmental & Safety Projects">
+          <h3>Sister Project: Battery Disposal Map</h3>
+          <p style="font-size:12.5px;">
+            Built on the same primary-source verification framework as our international lithium-ion &amp; swollen power bank disposal directory:
+          </p>
+          <ul class="sister-links">
+            <li><a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer"><span>🇺🇸 US Swollen Battery &amp; HHW Map</span><span>↗</span></a></li>
+            <li><a href="https://www.battery-disposal-map.com/au/" target="_blank" rel="noopener noreferrer"><span>🇦🇺 Australia Council CRC Map</span><span>↗</span></a></li>
+            <li><a href="https://www.battery-disposal-map.com/uk/" target="_blank" rel="noopener noreferrer"><span>🇬🇧 UK Council Tip (HWRC) Map</span><span>↗</span></a></li>
+            <li><a href="https://www.battery-disposal-map.com/" target="_blank" rel="noopener noreferrer"><span>🇯🇵 Japan Edition (日本語版)</span><span>↗</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Data Verification & Freshness Methodology -->
+    <section class="card" id="methodology">
+      <h2><span class="sec-bar"></span>Data Verification &amp; Quality Standards</h2>
+      <p>
+        Because an outdated drop-off address or a pharmacy refusal wastes time and increases unsafe disposal, every page on this site is governed by automated quality gates and transparent verification rules:
+      </p>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>1. Primary Official Sources First</h3>
+          <p>
+            State laws and drop-off policies are curated directly from official government and health agencies—including the FDA, CA SB 212 / MED-Project, NYS DOH, MassDEP, WI DNR, TX TCEQ, AZ DEQ, IL EPA, FL DOH, OR DEQ/OHA, NJDEP, and municipal HHW / hospital directories.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>2. Fee, Size &amp; Refusal Transparency</h3>
+          <p>
+            Every facility carries an explicit fee label (<code>$0 Free</code> vs. paid <code>~$5–$15/container</code>), container size limit (e.g., 2-quart or 1-gallon chute cap), and a <strong>Call Before Going</strong> indicator where policies vary by desk or store.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>3. Honest "Last Checked" &amp; Link Audits</h3>
+          <p>
+            Every listing displays its real <code>Last Checked</code> date (flagging records older than 90 days with a call-ahead notice). Automated scripts check official agency URLs for broken links and schedule hash-staggered 30–90 day re-checks.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>4. Program Lifecycle &amp; Community Reports</h3>
+          <p>
+            Free manufacturer and specialty pharmacy mail-back programs sometimes shut down quietly. We track active $0 programs alongside a <strong>Discontinued Watchlist</strong> and provide a <em>Verify / Report Refusal</em> form on every site card.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Editorial Independence & Monetization Disclosure -->
+    <section class="card" id="disclosure">
+      <h2><span class="sec-bar"></span>Editorial Independence &amp; Affiliate / Sponsorship Disclosure</h2>
+      <div class="disclosure-box" style="margin-bottom:14px;">
+        <strong>Free Public &amp; $0 Manufacturer Options Always Come First:</strong> Municipal HHW facilities, police/public kiosks, mandated hospital drop-offs, and free state/manufacturer programs (such as MED-Project CA, NovoCare®, and Eli Lilly container registration) are listed independently and are never pay-to-play.
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Mail-Back Kit Affiliate / Referral Links:</strong> To help fund server hosting and ongoing data maintenance, some outbound links to paid USPS-authorized sharps mail-back kits or commercial providers may be affiliate or sponsored links. These are always visibly labeled <strong>Affiliate</strong> or <strong>Sponsored</strong> and marked with <code>rel="sponsored noopener noreferrer"</code> in accordance with FTC disclosure guidelines and Google Search spam policies.</li>
+        <li><strong>Commercial Medical Waste (RMW) Inquiries:</strong> Clinics, GLP-1 med-spas, pharmacies, dental/veterinary practices, and licensed haulers can submit commercial inquiries via our dedicated <a href="/business/">Commercial RMW &amp; Partners page</a>, kept strictly separate from free residential listings.</li>
+      </ul>
+    </section>
+
+    <!-- Medical & Legal Disclaimer -->
+    <section class="card" id="disclaimer">
+      <h2><span class="sec-bar"></span>Important Medical &amp; Legal Disclaimer</h2>
+      <div class="notice-box">
+        <strong>Not Medical or Legal Advice:</strong> The operator of this site is an independent software developer and public-data curator—<strong>not</strong> a physician, pharmacist, healthcare provider, or attorney. All disposal guidance is provided for general informational purposes only. Municipal kiosk hours, fees, container limits, and state or county waste regulations can change without notice. Always confirm current rules directly with your local authority, facility, pharmacist, or medication Instructions for Use (IFU). <strong>If you experience an accidental needlestick injury, wash the area immediately with soap and water and seek prompt medical evaluation.</strong>
+      </div>
+    </section>
+
+    <!-- Contact & Corrections -->
+    <section class="card" id="contact">
+      <h2><span class="sec-bar"></span>Report a Correction, Refusal, or Partnership Inquiry</h2>
+      <p>
+        Spotted a closed drop-off box, an unannounced fee, a pharmacy refusal, or a discontinued mail-back program? Help keep this directory accurate for other patients:
+      </p>
+      <div class="cta-row">
+        <a href="/" class="btn-primary">📍 Find a Site &amp; Click "Verify / Refusal"</a>
+        <a href="/business/" class="btn-outline">🏥 Commercial RMW / Partner Inquiry</a>
+        <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer" class="btn-outline">🌐 Visit webmaster-kazu.com ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/">🇺🇸 US Sharps Map Home</a>
+        <span>|</span>
+        <a href="/business/">🏥 Commercial RMW &amp; Partners</a>
+        <span>|</span>
+        <a href="/about/">About &amp; Developer</a>
+        <span>|</span>
+        <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
+        <span>|</span>
+        <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">Blog / Lab</a>
+      </div>
+      <div>© 2026 webmaster-kazu All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

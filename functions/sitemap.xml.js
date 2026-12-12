@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Function: /sitemap.xml
- * Includes /, /business/, and every city in /data/cities.json that passes the Quality Gate.
+ * Includes /, /business/, /about/, and every city in /data/cities.json that passes the Quality Gate.
  */
 
 import {
@@ -26,6 +26,7 @@ export async function onRequestGet({ request, env }) {
   const urls = [
     { loc: `${SITE_ORIGIN}/`, lastmod: today, priority: "1.0" },
     { loc: `${SITE_ORIGIN}/business/`, lastmod: today, priority: "0.7" },
+    { loc: `${SITE_ORIGIN}/about/`, lastmod: today, priority: "0.6" },
   ];
 
   for (const cityMeta of Object.values(allCities)) {

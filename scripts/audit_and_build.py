@@ -167,7 +167,7 @@ def main():
     if not args.audit_only and args.out_dir:
         os.makedirs(args.out_dir, exist_ok=True)
         today = ref_date.isoformat()
-        entries = [(f"{SITE_ORIGIN}/", today, "1.0"), (f"{SITE_ORIGIN}/business/", today, "0.7")]
+        entries = [(f"{SITE_ORIGIN}/", today, "1.0"), (f"{SITE_ORIGIN}/business/", today, "0.7"), (f"{SITE_ORIGIN}/about/", today, "0.6")]
         for c, valid in passed:
             lm = max([s.get("updatedAt", today) for s in valid] + [c.get("last_verified", today)])
             entries.append((f"{SITE_ORIGIN}/{c['slug']}/", lm, "0.9"))
