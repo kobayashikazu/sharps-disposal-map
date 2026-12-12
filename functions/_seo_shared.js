@@ -4,7 +4,7 @@
  * IMPORTANT: Update SITE_ORIGIN to your registered custom domain before deploying!
  */
 
-export const SITE_ORIGIN = "https://sharps-disposal-map.com";
+export const SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com";
 export const CURRENT_YEAR = "2026";
 export const STALE_THRESHOLD_DAYS = 90;
 

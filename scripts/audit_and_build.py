@@ -17,7 +17,7 @@ import re
 from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
-SITE_ORIGIN = "https://sharps-disposal-map.com"
+SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com"
 CURRENT_YEAR = "2026"
 
 
