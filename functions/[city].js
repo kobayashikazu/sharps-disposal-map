@@ -1,0 +1,130 @@
+/**
+ * Cloudflare Pages Function: /:city (and /:city/)
+ * Edge SSR via HTMLRewriter using /spots.json + /data/cities.json + /data/mailback_partners.json.
+ */
+
+import {
+  SITE_ORIGIN,
+  normalizeSpotsList,
+  matchCitySpots,
+  evaluateCityQuality,
+  buildSeoTitle,
+  buildMetaDescription,
+  renderLocalContentHtml,
+  renderJsonLdScripts,
+} from "./_seo_shared.js";
+
+const RESERVED_PATHS = new Set([
+  "about",
+  "business",
+  "data",
+  "api",
+  "spots.json",
+  "index.html",
+  "robots.txt",
+  "sitemap.xml",
+  "favicon.ico",
+]);
+
+export async function onRequestGet(context) {
+  const { request, params, env, next } = context;
+  const rawSlug = String(params.city || "").trim().toLowerCase();
+
+  if (!rawSlug || RESERVED_PATHS.has(rawSlug) || rawSlug.includes(".")) {
+    return next();
+  }
+
+  const url = new URL(request.url);
+  if (!url.pathname.endsWith("/")) {
+    return Response.redirect(`${SITE_ORIGIN}/${rawSlug}/`, 301);
+  }
+
+  const [citiesRes, spotsRes, baseHtmlRes, mailbackRes] = await Promise.all([
+    env.ASSETS.fetch(new Request(`${url.origin}/data/cities.json`)),
+    env.ASSETS.fetch(new Request(`${url.origin}/spots.json`)),
+    env.ASSETS.fetch(new Request(`${url.origin}/index.html`)),
+    env.ASSETS.fetch(new Request(`${url.origin}/data/mailback_partners.json`)).catch(() => null),
+  ]);
+
+  if (!citiesRes.ok || !baseHtmlRes.ok) {
+    return next();
+  }
+
+  const allCities = await citiesRes.json();
+  const cityMeta = allCities[rawSlug];
+
+  if (!cityMeta) {
+    return new Response("City sharps disposal page not found.", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
+  }
+
+  const rawSpots = spotsRes.ok ? await spotsRes.json() : [];
+  const allSpots = normalizeSpotsList(rawSpots);
+  const citySpots = matchCitySpots(cityMeta, allSpots);
+
+  const quality = evaluateCityQuality(cityMeta, citySpots);
+  if (quality.validSpotCount === 0) {
+    return new Response("No verified drop-off locations available for this city yet.", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
+  }
+
+  let mailbackData = {};
+  if (mailbackRes && mailbackRes.ok) {
+    try { mailbackData = await mailbackRes.json(); } catch (_) {}
+  }
+
+  const seoTitle = buildSeoTitle(cityMeta);
+  const seoDesc = buildMetaDescription(cityMeta, citySpots);
+  const canonicalUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
+  const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
+  const h1Text = `Sharps, Needle & GLP-1 Pen Disposal in ${titleLoc} (${citySpots.length} Sites)`;
+  const leadText = `${cityMeta.trash_label}. ${cityMeta.fee_summary}`;
+  const robotsMeta = quality.isIndexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow";
+  const jsonLdHtml = renderJsonLdScripts(cityMeta, citySpots);
+  const localContentHtml = renderLocalContentHtml(cityMeta, citySpots, allCities, Date.now(), mailbackData);
+
+  const cityContextScript = `<script>window.__CITY_CONTEXT__=${JSON.stringify({
+    slug: cityMeta.slug,
+    city: cityMeta.city,
+    state: cityMeta.state,
+    match_states: cityMeta.match_states || [cityMeta.state],
+    match_cities: cityMeta.match_cities || [cityMeta.city],
+    match_metros: cityMeta.match_metros || [],
+    lat: cityMeta.lat,
+    lng: cityMeta.lng,
+    zoom: cityMeta.zoom || 10,
+  })};</script>`;
+
+  const rewriter = new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(seoTitle); } })
+    .on('meta[name="description"]', { element(el) { el.setAttribute("content", seoDesc); } })
+    .on('meta[name="robots"]', { element(el) { el.setAttribute("content", robotsMeta); } })
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", canonicalUrl); } })
+    .on('meta[property="og:title"]', { element(el) { el.setAttribute("content", seoTitle); } })
+    .on('meta[property="og:description"]', { element(el) { el.setAttribute("content", seoDesc); } })
+    .on('meta[property="og:url"]', { element(el) { el.setAttribute("content", canonicalUrl); } })
+    .on('meta[name="twitter:title"]', { element(el) { el.setAttribute("content", seoTitle); } })
+    .on('meta[name="twitter:description"]', { element(el) { el.setAttribute("content", seoDesc); } })
+    .on("head", {
+      element(el) {
+        el.onEndTag((endTag) => {
+          endTag.before(`${jsonLdHtml}\n${cityContextScript}\n`, { html: true });
+        });
+      },
+    })
+    .on("#dynamicH1", { element(el) { el.setInnerContent(h1Text); } })
+    .on("#dynamicLead", { element(el) { el.setInnerContent(leadText); } })
+    .on("#ssr-city-content", { element(el) { el.setInnerContent(localContentHtml, { html: true }); } });
+
+  const rewritten = rewriter.transform(baseHtmlRes);
+  const headers = new Headers(rewritten.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("Cache-Control", "public, max-age=300, s-maxage=3600");
+  headers.set("X-City-Quality-Gate", quality.isIndexable ? "PASS" : `NOINDEX:${quality.reasons.join(",")}`);
+
+  return new Response(rewritten.body, { status: 200, headers });
+}

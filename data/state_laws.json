@@ -1,0 +1,461 @@
+{
+  "AL": {
+    "code": "AL",
+    "name": "Alabama",
+    "status": "conditional",
+    "summary": "Check county/city rules in Alabama before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/alabama/",
+    "official_label": "SafeNeedleDisposal.org (Alabama)",
+    "has_free_epr_mailback": false
+  },
+  "AK": {
+    "code": "AK",
+    "name": "Alaska",
+    "status": "conditional",
+    "summary": "Check county/city rules in Alaska before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/alaska/",
+    "official_label": "SafeNeedleDisposal.org (Alaska)",
+    "has_free_epr_mailback": false
+  },
+  "AZ": {
+    "code": "AZ",
+    "name": "Arizona",
+    "status": "conditional",
+    "summary": "Check county/city rules in Arizona before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/arizona/",
+    "official_label": "SafeNeedleDisposal.org (Arizona)",
+    "has_free_epr_mailback": false
+  },
+  "AR": {
+    "code": "AR",
+    "name": "Arkansas",
+    "status": "conditional",
+    "summary": "Check county/city rules in Arkansas before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/arkansas/",
+    "official_label": "SafeNeedleDisposal.org (Arkansas)",
+    "has_free_epr_mailback": false
+  },
+  "CA": {
+    "code": "CA",
+    "name": "California",
+    "status": "banned",
+    "summary": "ILLEGAL in household trash statewide (CA SB 1305 / SB 212). All CA residents qualify for FREE prepaid MED-Project mail-back packages (1-844-633-7765) or free local drop-offs.",
+    "official_url": "https://med-project.org/locations/california/sharps/",
+    "official_label": "MED-Project CA Free Mail-Back",
+    "has_free_epr_mailback": true
+  },
+  "CO": {
+    "code": "CO",
+    "name": "Colorado",
+    "status": "conditional",
+    "summary": "Check county/city rules in Colorado before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/colorado/",
+    "official_label": "SafeNeedleDisposal.org (Colorado)",
+    "has_free_epr_mailback": false
+  },
+  "CT": {
+    "code": "CT",
+    "name": "Connecticut",
+    "status": "conditional",
+    "summary": "Check county/city rules in Connecticut before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/connecticut/",
+    "official_label": "SafeNeedleDisposal.org (Connecticut)",
+    "has_free_epr_mailback": false
+  },
+  "DE": {
+    "code": "DE",
+    "name": "Delaware",
+    "status": "conditional",
+    "summary": "Check county/city rules in Delaware before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/delaware/",
+    "official_label": "SafeNeedleDisposal.org (Delaware)",
+    "has_free_epr_mailback": false
+  },
+  "DC": {
+    "code": "DC",
+    "name": "District of Columbia",
+    "status": "conditional",
+    "summary": "Check county/city rules in District of Columbia before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/district-of-columbia/",
+    "official_label": "SafeNeedleDisposal.org (District of Columbia)",
+    "has_free_epr_mailback": false
+  },
+  "FL": {
+    "code": "FL",
+    "name": "Florida",
+    "status": "conditional",
+    "summary": "Florida DOH recommends county Needle Collection Programs (many free at hospitals/health depts) or USPS-authorized mail-back providers. Never place sharps in recycling or clear/glass bottles.",
+    "official_url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
+    "official_label": "Florida DOH Residential Sharps",
+    "has_free_epr_mailback": false
+  },
+  "GA": {
+    "code": "GA",
+    "name": "Georgia",
+    "status": "conditional",
+    "summary": "Check county/city rules in Georgia before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/georgia/",
+    "official_label": "SafeNeedleDisposal.org (Georgia)",
+    "has_free_epr_mailback": false
+  },
+  "HI": {
+    "code": "HI",
+    "name": "Hawaii",
+    "status": "conditional",
+    "summary": "Check county/city rules in Hawaii before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/hawaii/",
+    "official_label": "SafeNeedleDisposal.org (Hawaii)",
+    "has_free_epr_mailback": false
+  },
+  "ID": {
+    "code": "ID",
+    "name": "Idaho",
+    "status": "conditional",
+    "summary": "Check county/city rules in Idaho before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/idaho/",
+    "official_label": "SafeNeedleDisposal.org (Idaho)",
+    "has_free_epr_mailback": false
+  },
+  "IL": {
+    "code": "IL",
+    "name": "Illinois",
+    "status": "conditional",
+    "summary": "Illinois EPA funds 44+ Residential Sharps Collection Sites statewide and strongly recommends drop-off sites or USPS mail-back kits. Never place sharps in recycling bins.",
+    "official_url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html",
+    "official_label": "Illinois EPA Sharps Directory",
+    "has_free_epr_mailback": false
+  },
+  "IN": {
+    "code": "IN",
+    "name": "Indiana",
+    "status": "conditional",
+    "summary": "Check county/city rules in Indiana before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/indiana/",
+    "official_label": "SafeNeedleDisposal.org (Indiana)",
+    "has_free_epr_mailback": false
+  },
+  "IA": {
+    "code": "IA",
+    "name": "Iowa",
+    "status": "conditional",
+    "summary": "Check county/city rules in Iowa before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/iowa/",
+    "official_label": "SafeNeedleDisposal.org (Iowa)",
+    "has_free_epr_mailback": false
+  },
+  "KS": {
+    "code": "KS",
+    "name": "Kansas",
+    "status": "conditional",
+    "summary": "Check county/city rules in Kansas before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/kansas/",
+    "official_label": "SafeNeedleDisposal.org (Kansas)",
+    "has_free_epr_mailback": false
+  },
+  "KY": {
+    "code": "KY",
+    "name": "Kentucky",
+    "status": "conditional",
+    "summary": "Check county/city rules in Kentucky before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/kentucky/",
+    "official_label": "SafeNeedleDisposal.org (Kentucky)",
+    "has_free_epr_mailback": false
+  },
+  "LA": {
+    "code": "LA",
+    "name": "Louisiana",
+    "status": "conditional",
+    "summary": "Check county/city rules in Louisiana before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/louisiana/",
+    "official_label": "SafeNeedleDisposal.org (Louisiana)",
+    "has_free_epr_mailback": false
+  },
+  "ME": {
+    "code": "ME",
+    "name": "Maine",
+    "status": "conditional",
+    "summary": "Check county/city rules in Maine before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/maine/",
+    "official_label": "SafeNeedleDisposal.org (Maine)",
+    "has_free_epr_mailback": false
+  },
+  "MD": {
+    "code": "MD",
+    "name": "Maryland",
+    "status": "conditional",
+    "summary": "Check county/city rules in Maryland before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/maryland/",
+    "official_label": "SafeNeedleDisposal.org (Maryland)",
+    "has_free_epr_mailback": false
+  },
+  "MA": {
+    "code": "MA",
+    "name": "Massachusetts",
+    "status": "banned",
+    "summary": "ILLEGAL in household trash statewide since July 1, 2012 (105 CMR 480.00). Must use municipal sharps kiosks, participating pharmacies, or an FDA-cleared USPS mail-back kit.",
+    "official_url": "https://www.mass.gov/advisory/statewide-ban-on-sharps-in-household-trash",
+    "official_label": "Mass.gov Statewide Ban Guide",
+    "has_free_epr_mailback": false
+  },
+  "MI": {
+    "code": "MI",
+    "name": "Michigan",
+    "status": "conditional",
+    "summary": "Check county/city rules in Michigan before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/michigan/",
+    "official_label": "SafeNeedleDisposal.org (Michigan)",
+    "has_free_epr_mailback": false
+  },
+  "MN": {
+    "code": "MN",
+    "name": "Minnesota",
+    "status": "banned",
+    "summary": "Minnesota prohibits household sharps in regular trash or recycling unless approved locally—use county HHW/drop-off sites or USPS mail-back kits.",
+    "official_url": "https://safeneedledisposal.org/states/minnesota/",
+    "official_label": "SafeNeedleDisposal MN",
+    "has_free_epr_mailback": false
+  },
+  "MS": {
+    "code": "MS",
+    "name": "Mississippi",
+    "status": "conditional",
+    "summary": "Check county/city rules in Mississippi before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/mississippi/",
+    "official_label": "SafeNeedleDisposal.org (Mississippi)",
+    "has_free_epr_mailback": false
+  },
+  "MO": {
+    "code": "MO",
+    "name": "Missouri",
+    "status": "conditional",
+    "summary": "Check county/city rules in Missouri before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/missouri/",
+    "official_label": "SafeNeedleDisposal.org (Missouri)",
+    "has_free_epr_mailback": false
+  },
+  "MT": {
+    "code": "MT",
+    "name": "Montana",
+    "status": "conditional",
+    "summary": "Check county/city rules in Montana before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/montana/",
+    "official_label": "SafeNeedleDisposal.org (Montana)",
+    "has_free_epr_mailback": false
+  },
+  "NE": {
+    "code": "NE",
+    "name": "Nebraska",
+    "status": "conditional",
+    "summary": "Check county/city rules in Nebraska before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/nebraska/",
+    "official_label": "SafeNeedleDisposal.org (Nebraska)",
+    "has_free_epr_mailback": false
+  },
+  "NV": {
+    "code": "NV",
+    "name": "Nevada",
+    "status": "conditional",
+    "summary": "Check county/city rules in Nevada before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/nevada/",
+    "official_label": "SafeNeedleDisposal.org (Nevada)",
+    "has_free_epr_mailback": false
+  },
+  "NH": {
+    "code": "NH",
+    "name": "New Hampshire",
+    "status": "local_ban",
+    "summary": "Check local municipal transfer station rules; New Hampshire recommends sealed rigid containers via community drop-off or USPS mail-back.",
+    "official_url": "https://safeneedledisposal.org/states/new-hampshire/",
+    "official_label": "SafeNeedleDisposal NH",
+    "has_free_epr_mailback": false
+  },
+  "NJ": {
+    "code": "NJ",
+    "name": "New Jersey",
+    "status": "conditional",
+    "summary": "Regulated under N.J.S.A. 2C:36-6.1 (prohibits discarding needles where accessible to others). Use hospital/mail-back programs, OR seal inside a duct-taped rigid detergent bottle labeled 'SYRINGES - DO NOT RECYCLE' (trash only, never recycling).",
+    "official_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/",
+    "official_label": "NJDEP Safe Syringe Guide",
+    "has_free_epr_mailback": false
+  },
+  "NM": {
+    "code": "NM",
+    "name": "New Mexico",
+    "status": "conditional",
+    "summary": "Check county/city rules in New Mexico before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/new-mexico/",
+    "official_label": "SafeNeedleDisposal.org (New Mexico)",
+    "has_free_epr_mailback": false
+  },
+  "NY": {
+    "code": "NY",
+    "name": "New York",
+    "status": "mandate_dropoff",
+    "summary": "FREE Hospital & Nursing Home Mandate! Every hospital and nursing home in NY State is required by law to accept household sharps for FREE with NO ID required.",
+    "official_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/",
+    "official_label": "NYS Safe Sharps Program",
+    "has_free_epr_mailback": false
+  },
+  "NC": {
+    "code": "NC",
+    "name": "North Carolina",
+    "status": "conditional",
+    "summary": "Check county/city rules in North Carolina before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/north-carolina/",
+    "official_label": "SafeNeedleDisposal.org (North Carolina)",
+    "has_free_epr_mailback": false
+  },
+  "ND": {
+    "code": "ND",
+    "name": "North Dakota",
+    "status": "conditional",
+    "summary": "Check county/city rules in North Dakota before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/north-dakota/",
+    "official_label": "SafeNeedleDisposal.org (North Dakota)",
+    "has_free_epr_mailback": false
+  },
+  "OH": {
+    "code": "OH",
+    "name": "Ohio",
+    "status": "conditional",
+    "summary": "Check county/city rules in Ohio before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/ohio/",
+    "official_label": "SafeNeedleDisposal.org (Ohio)",
+    "has_free_epr_mailback": false
+  },
+  "OK": {
+    "code": "OK",
+    "name": "Oklahoma",
+    "status": "conditional",
+    "summary": "Check county/city rules in Oklahoma before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/oklahoma/",
+    "official_label": "SafeNeedleDisposal.org (Oklahoma)",
+    "has_free_epr_mailback": false
+  },
+  "OR": {
+    "code": "OR",
+    "name": "Oregon",
+    "status": "banned",
+    "summary": "ILLEGAL in compacted household trash & recycling (ORS 459.386). Use Metro HHW transfer stations, fire stations, pharmacies, or a USPS mail-back kit.",
+    "official_url": "https://www.oregon.gov/deq/hazards-and-cleanup/hw/pages/infectious-waste.aspx",
+    "official_label": "Oregon DEQ Infectious Waste",
+    "has_free_epr_mailback": false
+  },
+  "PA": {
+    "code": "PA",
+    "name": "Pennsylvania",
+    "status": "conditional",
+    "summary": "Check county/city rules in Pennsylvania before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/pennsylvania/",
+    "official_label": "SafeNeedleDisposal.org (Pennsylvania)",
+    "has_free_epr_mailback": false
+  },
+  "RI": {
+    "code": "RI",
+    "name": "Rhode Island",
+    "status": "banned",
+    "summary": "Rhode Island prohibits household sharps in regular trash—use an FDA-cleared container via local collection sites or USPS mail-back service.",
+    "official_url": "https://safeneedledisposal.org/states/rhode-island/",
+    "official_label": "SafeNeedleDisposal RI",
+    "has_free_epr_mailback": false
+  },
+  "SC": {
+    "code": "SC",
+    "name": "South Carolina",
+    "status": "conditional",
+    "summary": "Check county/city rules in South Carolina before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/south-carolina/",
+    "official_label": "SafeNeedleDisposal.org (South Carolina)",
+    "has_free_epr_mailback": false
+  },
+  "SD": {
+    "code": "SD",
+    "name": "South Dakota",
+    "status": "conditional",
+    "summary": "Check county/city rules in South Dakota before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/south-dakota/",
+    "official_label": "SafeNeedleDisposal.org (South Dakota)",
+    "has_free_epr_mailback": false
+  },
+  "TN": {
+    "code": "TN",
+    "name": "Tennessee",
+    "status": "conditional",
+    "summary": "Check county/city rules in Tennessee before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/tennessee/",
+    "official_label": "SafeNeedleDisposal.org (Tennessee)",
+    "has_free_epr_mailback": false
+  },
+  "TX": {
+    "code": "TX",
+    "name": "Texas",
+    "status": "conditional",
+    "summary": "TCEQ allows household sharps in regular trash ONLY inside a rigid plastic/metal bottle sealed with heavy-duty tape and labeled 'SHARPS' (NEVER in recycling)—note many city HHW centers like Austin RRC refuse sharps; USPS mail-back kits are the cleanest alternative.",
+    "official_url": "https://www.tceq.texas.gov/permitting/waste_permits/msw_permits/medwaste/medwaste-disposal",
+    "official_label": "Texas TCEQ Medical Waste",
+    "has_free_epr_mailback": false
+  },
+  "UT": {
+    "code": "UT",
+    "name": "Utah",
+    "status": "conditional",
+    "summary": "Check county/city rules in Utah before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/utah/",
+    "official_label": "SafeNeedleDisposal.org (Utah)",
+    "has_free_epr_mailback": false
+  },
+  "VT": {
+    "code": "VT",
+    "name": "Vermont",
+    "status": "conditional",
+    "summary": "Check county/city rules in Vermont before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/vermont/",
+    "official_label": "SafeNeedleDisposal.org (Vermont)",
+    "has_free_epr_mailback": false
+  },
+  "VA": {
+    "code": "VA",
+    "name": "Virginia",
+    "status": "conditional",
+    "summary": "Check county/city rules in Virginia before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/virginia/",
+    "official_label": "SafeNeedleDisposal.org (Virginia)",
+    "has_free_epr_mailback": false
+  },
+  "WA": {
+    "code": "WA",
+    "name": "Washington",
+    "status": "local_ban",
+    "summary": "Many Washington counties (including King County / Seattle) ban sharps from household trash. Use free transfer station drop boxes or a USPS mail-back kit.",
+    "official_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal",
+    "official_label": "King County Sharps Disposal",
+    "has_free_epr_mailback": false
+  },
+  "WV": {
+    "code": "WV",
+    "name": "West Virginia",
+    "status": "conditional",
+    "summary": "Check county/city rules in West Virginia before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/west-virginia/",
+    "official_label": "SafeNeedleDisposal.org (West Virginia)",
+    "has_free_epr_mailback": false
+  },
+  "WI": {
+    "code": "WI",
+    "name": "Wisconsin",
+    "status": "banned",
+    "summary": "ILLEGAL in household trash or recycling statewide (Wis. Adm. Code NR 526). Must use a DNR-registered collection station or USPS mail-back kit. Never add bleach.",
+    "official_url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html",
+    "official_label": "Wisconsin DNR Sharps Guide",
+    "has_free_epr_mailback": false
+  },
+  "WY": {
+    "code": "WY",
+    "name": "Wyoming",
+    "status": "conditional",
+    "summary": "Check county/city rules in Wyoming before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
+    "official_url": "https://safeneedledisposal.org/states/wyoming/",
+    "official_label": "SafeNeedleDisposal.org (Wyoming)",
+    "has_free_epr_mailback": false
+  }
+}

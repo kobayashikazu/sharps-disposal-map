@@ -1,0 +1,741 @@
+{
+  "los-angeles-ca": {
+    "slug": "los-angeles-ca",
+    "city": "Los Angeles",
+    "state": "CA",
+    "state_name": "California",
+    "county": "Los Angeles County",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (CA Law)",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "zoom": 10,
+    "match_states": [
+      "CA"
+    ],
+    "match_cities": [
+      "Los Angeles",
+      "San Pedro",
+      "Playa Del Rey",
+      "Sun Valley",
+      "Palmdale",
+      "Signal Hill"
+    ],
+    "match_metros": [
+      "Los Angeles"
+    ],
+    "agency_name": "LA County CleanLA & MED-Project California",
+    "agency_url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/",
+    "free_mailback_url": "https://med-project.org/locations/california/sharps/",
+    "free_mailback_label": "MED-Project CA (FREE prepaid USPS mail-back for all CA residents)",
+    "fee_summary": "Free for all Los Angeles County residents at 6+ permanent S.A.F.E. / HHW centers, PLUS free prepaid mail-back via MED-Project California.",
+    "residency_rule": "LA County residents may drop off household sharps free without an appointment on weekends at City of LA S.A.F.E. Centers (commercial/clinic waste prohibited).",
+    "local_law_note": "California law strictly bans placing home-generated needles, syringes, lancets, or GLP-1/insulin pen needles in household trash, recycling, or green waste bins.",
+    "pen_policy": "Ozempic®, Wegovy®, Mounjaro®, Zepbound®, and insulin pen users in Los Angeles can order a FREE prepaid MED-Project mail-back container (1-844-633-7765) or drop off sealed containers at any weekend S.A.F.E. Center.",
+    "zip_codes": [
+      "90021",
+      "90731",
+      "90293",
+      "91352",
+      "93551",
+      "90755"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "All California Residents Get FREE Prepaid Mail-Back Boxes",
+        "detail": "Under California's SB 212 pharmaceutical stewardship law, MED-Project ships free prepaid, pre-addressed USPS sharps mail-back containers directly to your LA home (call 1-844-633-7765).",
+        "source_type": "official",
+        "source_url": "https://med-project.org/locations/california/sharps/safe-disposal-information/"
+      },
+      {
+        "title": "S.A.F.E. Centers Are Weekend-Only & Close in Rain",
+        "detail": "City of LA S.A.F.E. Centers operate Sat–Sun 9 AM–3 PM and shut down during heavy rain—if you need weekday disposal, use free MED-Project mail-back instead.",
+        "source_type": "official",
+        "source_url": "https://cleanla.lacounty.gov/hhw/collection-centers/"
+      },
+      {
+        "title": "Pick Up Free Empty Sharps Containers at LA County Sites",
+        "detail": "LA County Public Works (Alhambra), Norwalk Senior Center, and select city halls distribute free empty sharps containers (limit 1 per person while supplies last)—note these are distribution-only, not drop-off sites.",
+        "source_type": "official",
+        "source_url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "MED-Project CA Free Mail-Back",
+        "cost": "Free (CA EPR law)",
+        "pens_ok": "Yes (All sharps & pens)",
+        "local_rule": "Ships free prepaid USPS return container to any California address; order online or call 1-844-633-7765."
+      },
+      {
+        "option": "LA S.A.F.E. / County HHW Centers",
+        "cost": "Free (LA County residents)",
+        "pens_ok": "Yes (Sealed container)",
+        "local_rule": "No appointment needed Sat–Sun 9 AM–3 PM; sealed rigid container <= 3/4 full."
+      },
+      {
+        "option": "NovoCare Free Container (Ozempic/Wegovy)",
+        "cost": "Free (Novo patients)",
+        "pens_ok": "Yes (Novo pens)",
+        "local_rule": "Free FDA-cleared container shipped by Novo Nordisk; pair with MED-Project or S.A.F.E. drop-off."
+      },
+      {
+        "option": "Regular Trash / Blue Recycling Bin",
+        "cost": "ILLEGAL in CA",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Strictly prohibited under California law even if sealed inside a detergent bottle."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I throw an Ozempic or Mounjaro pen in the trash in Los Angeles?",
+        "a": "No—California law strictly prohibits placing any used sharps, pen needles, or auto-injector pens in household trash or recycling bins, even inside a detergent bottle. Use MED-Project's free CA mail-back service or a weekend LA S.A.F.E. Center.",
+        "source_url": "https://med-project.org/locations/california/sharps/safe-disposal-information/"
+      },
+      {
+        "q": "Can I drop off full sharps containers at Norwalk City Hall or LA County Public Works?",
+        "a": "No—those LA County distribution sites hand out free empty containers only. Bring full, sealed sharps containers to a S.A.F.E. Center, HHW event, or return via MED-Project mail-back.",
+        "source_url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/"
+      }
+    ]
+  },
+  "san-diego-ca": {
+    "slug": "san-diego-ca",
+    "city": "San Diego",
+    "state": "CA",
+    "state_name": "California",
+    "county": "San Diego County",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (CA Law)",
+    "lat": 32.78,
+    "lng": -117.15,
+    "zoom": 10,
+    "match_states": [
+      "CA"
+    ],
+    "match_cities": [
+      "San Diego",
+      "Spring Valley"
+    ],
+    "match_metros": [
+      "San Diego"
+    ],
+    "agency_name": "City & County of San Diego Sharps Disposal + MED-Project CA",
+    "agency_url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf",
+    "free_mailback_url": "https://med-project.org/locations/california/sharps/",
+    "free_mailback_label": "MED-Project CA (FREE prepaid USPS mail-back)",
+    "fee_summary": "Free weekday drop-off at San Diego Police Station kiosks (1-gal max), County Sheriff drop boxes (2L max), plus free MED-Project CA mail-back.",
+    "residency_rule": "City of San Diego Police Station kiosks require containers <= 1 gallon (< 14\"H x 8\"W x 8\"D); unincorporated County Sheriff boxes cap container size at 2 Liters (1/2 gallon).",
+    "local_law_note": "California law strictly bans placing home-generated needles, lancets, syringes, and injector pens in household garbage, recycling, or green waste bins.",
+    "pen_policy": "Order a free prepaid MED-Project mail-back package (1-844-633-7765) or drop a sealed container (<= 1 gallon) into any San Diego Police Division lobby kiosk.",
+    "zip_codes": [
+      "92101",
+      "92110",
+      "92123",
+      "92037",
+      "92105",
+      "91978"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "Strict Container Size Limits at Police & Sheriff Kiosks",
+        "detail": "San Diego Police kiosks only fit containers 1 gallon or smaller (< 14\"H x 8\"W x 8\"D), and unincorporated County Sheriff boxes cap size at 2 Liters (1/2 gallon). Oversized containers require a Saturday HHW appointment (858-694-7000).",
+        "source_type": "official",
+        "source_url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf"
+      },
+      {
+        "title": "Call the Division Lobby Before Driving",
+        "detail": "San Diego Police station lobbies occasionally close for staffing or holidays—call the division phone number listed above before driving over.",
+        "source_type": "official",
+        "source_url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf"
+      },
+      {
+        "title": "Free Home Mail-Back Available Across San Diego County",
+        "detail": "If you use weekly GLP-1 pens or daily insulin, MED-Project mails free prepaid return containers straight to any San Diego ZIP code.",
+        "source_type": "official",
+        "source_url": "https://med-project.org/locations/california/sharps/"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "San Diego Police / Sheriff Kiosks",
+        "cost": "Free",
+        "pens_ok": "Yes (Size limit applies)",
+        "local_rule": "1-gallon max at City Police kiosks; 2-Liter max at unincorporated County Sheriff drop boxes."
+      },
+      {
+        "option": "MED-Project CA Free Mail-Back",
+        "cost": "Free (CA residents)",
+        "pens_ok": "Yes",
+        "local_rule": "Prepaid USPS mail-back package shipped to your home; call 1-844-633-7765."
+      },
+      {
+        "option": "City HHW Transfer Facility (Miramar)",
+        "cost": "Free (Sat appt)",
+        "pens_ok": "Yes (Larger loads)",
+        "local_rule": "Call 858-694-7000 for a free Saturday appointment if your container exceeds kiosk size."
+      },
+      {
+        "option": "Curbside Trash / Recycling",
+        "cost": "ILLEGAL in CA",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Prohibited statewide in California—never put sharps in black, blue, or green carts."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "What size sharps container fits in San Diego Police Station kiosks?",
+        "a": "City of San Diego Police Station kiosks accept rigid, tight-lidded containers 1 gallon or smaller (under 14\" high x 8\" wide x 8\" deep). No milk jugs, glass jars, or plastic bags.",
+        "source_url": "https://www.sandiego.gov/sites/default/files/sharps_drop_off_locations.pdf"
+      },
+      {
+        "q": "Where do unincorporated San Diego County residents drop off sharps?",
+        "a": "Unincorporated County residents can use Sheriff drop boxes in Spring Valley, Lakeside, Alpine, Fallbrook, Imperial Beach, and Valley Center (max 2-Liter container) or free MED-Project mail-back.",
+        "source_url": "https://www.sandiegocounty.gov/content/sdc/dpw/recycling/hhw/chd_hhw_sharps.html"
+      }
+    ]
+  },
+  "san-francisco-ca": {
+    "slug": "san-francisco-ca",
+    "city": "San Francisco",
+    "state": "CA",
+    "state_name": "California",
+    "county": "San Francisco County",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (CA Law)",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "zoom": 12,
+    "match_states": [
+      "CA"
+    ],
+    "match_cities": [
+      "San Francisco"
+    ],
+    "match_metros": [
+      "San Francisco"
+    ],
+    "agency_name": "San Francisco Environment Department (SFE) & MED-Project",
+    "agency_url": "https://www.sfenvironment.org/safe-medicine-disposal",
+    "free_mailback_url": "https://med-project.org/locations/california/sharps/",
+    "free_mailback_label": "MED-Project / SF Safe Disposal (FREE mail-back: 833-633-7765)",
+    "fee_summary": "Free residential drop-off at participating SF Walgreens pharmacies and ZSFG Outpatient Pharmacy, PLUS free prepaid mail-back packages (833-633-7765).",
+    "residency_rule": "Residential household sharps only (no clinics, hospitals, or businesses—commercial medical waste must contact SFDPH at 415-252-3800).",
+    "local_law_note": "Both California state law and San Francisco's Safe Drug & Sharps Stewardship ordinances prohibit placing needles, syringes, or injector pens in black landfill, blue recycling, or green compost bins.",
+    "pen_policy": "CRITICAL SF RULE: Medicine drop-off kiosks do NOT accept pre-filled injectors (like EpiPens®, Ozempic®, or Wegovy®). Request a free prepaid injector/sharps mail-back package at 833-633-7765 or use a participating Walgreens Sharps Program.",
+    "zip_codes": [
+      "94110",
+      "94114",
+      "94103",
+      "94102",
+      "94107"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "Medicine Kiosks Reject Pre-Filled Injectors (EpiPen / GLP-1 Pens)",
+        "detail": "SF Environment explicitly states that standard pharmacy medicine kiosks do NOT accept pre-filled injectors—request a free prepaid injector/sharps mail-back package by calling 833-633-7765.",
+        "source_type": "official",
+        "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
+      },
+      {
+        "title": "Ask for the Free Sharps Disposal Program at SF Walgreens",
+        "detail": "San Francisco Walgreens pharmacies participate in the city's free residential Sharps Disposal Program; bring sealed rigid containers to the pharmacy counter.",
+        "source_type": "official",
+        "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Free Prepaid Mail-Back (833-633-7765)",
+        "cost": "Free (SF / CA residents)",
+        "pens_ok": "Yes (Includes injectors)",
+        "local_rule": "Best option in SF for EpiPens, Ozempic/Wegovy pens, and syringes—shipped prepaid to your door."
+      },
+      {
+        "option": "SF Walgreens / ZSFG Outpatient Pharmacy",
+        "cost": "Free (Residential)",
+        "pens_ok": "Yes (Sealed container)",
+        "local_rule": "Ask at pharmacy counter for SF's free Sharps Disposal Program; free empty replacement containers available."
+      },
+      {
+        "option": "Standard Medicine Drop-Off Kiosks",
+        "cost": "Free",
+        "pens_ok": "No (Pills/liquids only)",
+        "local_rule": "SF medicine kiosks explicitly refuse needles and pre-filled auto-injectors."
+      },
+      {
+        "option": "Recology Black / Blue / Green Bins",
+        "cost": "ILLEGAL in CA",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Strictly banned under California law—never place sharps in household bins."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I put used EpiPens or Wegovy pens in a San Francisco pharmacy medicine kiosk?",
+        "a": "No—SF Environment specifies that medicine kiosks only take pills, liquids, creams, and inhalers. Pre-filled injectors and needles require a free prepaid mail-back package (call 833-633-7765) or a participating sharps drop-off site.",
+        "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
+      }
+    ]
+  },
+  "new-york-ny": {
+    "slug": "new-york-ny",
+    "city": "New York City",
+    "state": "NY",
+    "state_name": "New York",
+    "county": "Five Boroughs (NYC)",
+    "trash_status": "mandate_dropoff",
+    "trash_label": "FREE Hospital Mandate (NYS Law)",
+    "lat": 40.7549,
+    "lng": -73.984,
+    "zoom": 11,
+    "match_states": [
+      "NY"
+    ],
+    "match_cities": [
+      "New York"
+    ],
+    "match_metros": [
+      "New York City"
+    ],
+    "agency_name": "NYS Safe Sharps Collection Program & NYC DSNY",
+    "agency_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
+    "fee_summary": "ALL New York State hospitals and nursing homes are legally required to accept home-generated sharps for FREE with NO ID required.",
+    "residency_rule": "Call the hospital or nursing home's main desk first and ask for the 'Sharps Coordinator' to confirm drop-off lobby entrance and hours. No ID or patient relationship is required by law.",
+    "local_law_note": "New York State Public Health Law mandates that every hospital and nursing home operate a free community sharps drop-off program; DSNY strongly recommends using mandated drop-offs (if trash is used as a last resort in NYC, sharps MUST be sealed in a puncture-resistant container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling).",
+    "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, insulin pen needles, or lancets to any NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) or nursing home for free disposal—or use an FDA-cleared USPS mail-back kit.",
+    "zip_codes": [
+      "10016",
+      "10075",
+      "10029",
+      "10001",
+      "11201"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "NYS Law Mandates FREE Drop-Off at EVERY Hospital & Nursing Home (No ID!)",
+        "detail": "You do not have to be a patient and you do not have to show ID. Call the main hospital switchboard and ask for the 'Sharps Coordinator' for the exact intake desk.",
+        "source_type": "official",
+        "source_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+      },
+      {
+        "title": "Know the NYS DOH Hotline If a Hospital Refuses Your Sharps",
+        "detail": "NYC311 publishes dedicated state enforcement lines if a facility illegally refuses household sharps: Hospitals 800-804-5447 / Nursing Homes 888-201-4563.",
+        "source_type": "official",
+        "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      },
+      {
+        "title": "NYC Community Syringe Redemption Pays $0.20/Syringe (Min 5)",
+        "detail": "NYC Health Department operates a Community Syringe Redemption Program returning 20 cents per used syringe (5 to 50 syringes, up to $10/day) at participating sites.",
+        "source_type": "official",
+        "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Any NY Hospital or Nursing Home",
+        "cost": "Free (Mandated by law)",
+        "pens_ok": "Yes (No ID required)",
+        "local_rule": "Every hospital & nursing home in NYC must accept home sharps free; call ahead for Sharps Coordinator desk."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit (Paid)",
+        "cost": "$30–$75 per box",
+        "pens_ok": "Yes (Ships from home)",
+        "local_rule": "Convenient discrete option for NYC apartment residents who prefer not to carry sharps on the subway."
+      },
+      {
+        "option": "NYC Regular Trash (Last Resort Only)",
+        "cost": "Free",
+        "pens_ok": "Sealed rigid box ONLY",
+        "local_rule": "Must be taped in puncture-resistant container labeled 'HOME SHARPS - NOT FOR RECYCLING' (never recycling!)."
+      },
+      {
+        "option": "Blue / Green Recycling Bins",
+        "cost": "Prohibited",
+        "pens_ok": "Never",
+        "local_rule": "Strictly banned from NYC recycling streams to protect sanitation workers."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "What if a New York City hospital or nursing home refuses my household sharps container?",
+        "a": "All NYS hospitals and nursing homes are required by state law to accept home-generated sharps free with no ID. You can report refusals directly to the NYS Department of Health at 800-804-5447 (hospitals) or 888-201-4563 (nursing homes).",
+        "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      }
+    ]
+  },
+  "boston-ma": {
+    "slug": "boston-ma",
+    "city": "Boston",
+    "state": "MA",
+    "state_name": "Massachusetts",
+    "county": "Suffolk County",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (MA Law)",
+    "lat": 42.33,
+    "lng": -71.07,
+    "zoom": 12,
+    "match_states": [
+      "MA"
+    ],
+    "match_cities": [
+      "Boston",
+      "Roxbury",
+      "South Boston",
+      "Dorchester"
+    ],
+    "match_metros": [
+      "Boston"
+    ],
+    "agency_name": "Boston Public Health Commission (BPHC) & MassDEP",
+    "agency_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Pair with BPHC Kiosk)",
+    "fee_summary": "Free 24/7 disposal at 11 outdoor Boston Public Health Commission (BPHC) kiosks PLUS free pharmacy drop-off under the Boston Pharmacy Syringe Ordinance.",
+    "residency_rule": "BPHC kiosks are free, anonymous, and open 24/7. Under the Boston Pharmacy Syringe Ordinance, any person may dispose of sharps at participating Boston pharmacies at no charge regardless of where purchased.",
+    "local_law_note": "Massachusetts enforces a strict statewide ban on placing needles, syringes, and lancets in household trash (105 CMR 480.00, effective July 1, 2012).",
+    "pen_policy": "Place used Ozempic®, Wegovy®, Mounjaro®, or insulin needles inside a rigid puncture-resistant container and deposit into any of Boston's 11 outdoor 24/7 BPHC kiosks, a participating Boston pharmacy, or an FDA-cleared USPS mail-back kit.",
+    "zip_codes": [
+      "02119",
+      "02127",
+      "02122",
+      "02118",
+      "02125"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "11 Outdoor BPHC Sharps Kiosks Are Open 24/7",
+        "detail": "Boston Public Health Commission operates 11 outdoor kiosks (including Dimock Center, Joe Moakley Park, Neponset Health Center, and 774 Albany St) available day and night.",
+        "source_type": "official",
+        "source_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal"
+      },
+      {
+        "title": "Boston Pharmacy Syringe Ordinance = Free Pharmacy Drop-Off",
+        "detail": "Under Boston's ordinance, anyone can drop off containerized sharps at participating Boston pharmacies at no charge—even if you bought the medication elsewhere.",
+        "source_type": "official",
+        "source_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal"
+      },
+      {
+        "title": "Do NOT Put Sharps in Boston Police Medication Kiosks",
+        "detail": "Boston Police District Station kiosks (A1, D4, D14, etc.) collect pills, liquids, and inhalers ONLY—use BPHC syringe kiosks or pharmacies for needles and injector pens.",
+        "source_type": "official",
+        "source_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-disposal"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "BPHC 24/7 Outdoor Kiosks (11 Sites)",
+        "cost": "Free",
+        "pens_ok": "Yes (Fits chute)",
+        "local_rule": "Available 24/7 across Roxbury, South End, South Boston, and Dorchester; never leave boxes outside kiosk."
+      },
+      {
+        "option": "Participating Boston Pharmacies",
+        "cost": "Free (City ordinance)",
+        "pens_ok": "Yes (Sealed container)",
+        "local_rule": "Boston Pharmacy Syringe Ordinance requires free sharps acceptance regardless of where purchased."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$30–$75 per box",
+        "pens_ok": "Yes",
+        "local_rule": "Legal MA statewide option if you cannot reach a municipal kiosk or live outside Boston."
+      },
+      {
+        "option": "Household Trash / Recycling",
+        "cost": "ILLEGAL in MA",
+        "pens_ok": "No (Banned since 2012)",
+        "local_rule": "Strictly illegal statewide in Massachusetts under 105 CMR 480.00."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I drop used needles in the 24-hour kiosk at a Boston Police Station?",
+        "a": "No—Boston Police District Station kiosks are for unused medications (pills, liquids, patches, inhalers) only. Use one of the 11 BPHC outdoor syringe kiosks, a participating Boston pharmacy, or a mail-back kit.",
+        "source_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-disposal"
+      }
+    ]
+  },
+  "seattle-wa": {
+    "slug": "seattle-wa",
+    "city": "Seattle",
+    "state": "WA",
+    "state_name": "Washington",
+    "county": "King County",
+    "trash_status": "local_ban",
+    "trash_label": "BANNED in King County Trash",
+    "lat": 47.6062,
+    "lng": -122.3321,
+    "zoom": 10,
+    "match_states": [
+      "WA"
+    ],
+    "match_cities": [
+      "Seattle",
+      "Bellevue",
+      "Tukwila",
+      "Shoreline",
+      "Vashon"
+    ],
+    "match_metros": [
+      "Seattle"
+    ],
+    "agency_name": "Public Health — Seattle & King County",
+    "agency_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
+    "fee_summary": "Free personal sharps drop-off at 6 King County & Seattle Transfer Stations (limit 2 containers per visit, max 2 Liters/2 quarts each).",
+    "residency_rule": "Free for Seattle and King County residents (personal/household use only; commercial healthcare or clinic sharps are prohibited). Loose sharps are never accepted.",
+    "local_law_note": "King County prohibits placing needles, syringes, and lancets into household garbage or recycling bins to protect solid waste workers from needlestick injuries.",
+    "pen_policy": "Seal used GLP-1 pens, insulin needles, or lancets in a rigid container (max 2 quarts / 2 liters) and deposit free at Seattle North/South, Factoria, Bow Lake, Shoreline, or Vashon Transfer Stations—or use an FDA-cleared mail-back kit.",
+    "zip_codes": [
+      "98103",
+      "98108",
+      "98005",
+      "98188",
+      "98133",
+      "98070"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "King County Drop Box Limit: 2 Containers Max, 2 Quarts (2L) Each",
+        "detail": "King County transfer station boxes (Factoria, Bow Lake, Shoreline, Vashon) enforce a strict limit of 2 containers per visit and 2 Liters (2 quarts) max per container—containers are not returned.",
+        "source_type": "official",
+        "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      },
+      {
+        "title": "Public Health 24/7 Outdoor Drop Box Overflow Rule",
+        "detail": "Never leave a sharps box on the ground outside a drop box—if your container is too large for an outdoor kiosk chute, bring it inside the Public Health reception desk Mon–Fri 8 AM–5 PM.",
+        "source_type": "official",
+        "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Seattle & King County Transfer Stations (6 Sites)",
+        "cost": "Free (Personal use)",
+        "pens_ok": "Yes (Max 2 qt / 2L)",
+        "local_rule": "North, South, Factoria, Bow Lake, Shoreline, and Vashon accept up to 2 sealed containers per visit."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$30–$75 per box",
+        "pens_ok": "Yes (Any size)",
+        "local_rule": "Best option if you use 1-gallon+ containers or cannot drive to a transfer station."
+      },
+      {
+        "option": "Household Garbage / Recycling",
+        "cost": "Prohibited in King Co.",
+        "pens_ok": "No",
+        "local_rule": "King County bans sharps in garbage, recycling, and toilets."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I drop off a 1-gallon sharps container at Factoria or Shoreline Transfer Station?",
+        "a": "King County specifies a maximum container size of 2 Liters (2 quarts) and a limit of 2 containers per visit at County transfer station drop boxes. For larger 1-gallon+ boxes, use a USPS mail-back kit or call King County Environmental Health at 206-263-9566.",
+        "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      }
+    ]
+  },
+  "portland-or": {
+    "slug": "portland-or",
+    "city": "Portland",
+    "state": "OR",
+    "state_name": "Oregon",
+    "county": "Portland Metro (Multnomah / Clackamas / Washington)",
+    "trash_status": "banned",
+    "trash_label": "BANNED in Compacted Trash (OR Law)",
+    "lat": 45.5152,
+    "lng": -122.6784,
+    "zoom": 10,
+    "match_states": [
+      "OR"
+    ],
+    "match_cities": [
+      "Portland",
+      "Oregon City"
+    ],
+    "match_metros": [
+      "Portland"
+    ],
+    "agency_name": "Oregon Health Authority, DEQ & Oregon Metro HHW",
+    "agency_url": "https://www.oregon.gov/oha/ph/diseasesconditions/communicabledisease/pages/infectiouswastefaq.aspx",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
+    "fee_summary": "Drop off sealed household sharps containers 7 days a week at Metro Central (NW Portland) and Metro South (Oregon City)—empty replacement containers provided.",
+    "residency_rule": "Serves Clackamas, Multnomah, and Washington County residents; call Oregon Metro at 503-234-3000 to verify any load fee or container exchange rules.",
+    "local_law_note": "Oregon infectious waste rules (ORS 459.386 / OAR 333-056) prohibit placing needles, syringes, and sharps in regular compacted household garbage or curbside recycling.",
+    "pen_policy": "Bring sealed sharps containers (including GLP-1 pens and insulin syringes) to Metro Central or Metro South HHW (where staff exchange filled containers for empties), a local fire station drop box, or use a USPS mail-back kit.",
+    "zip_codes": [
+      "97210",
+      "97045",
+      "97201",
+      "97209",
+      "97214"
+    ],
+    "last_verified": "2026-12-12"
+  },
+  "milwaukee-wi": {
+    "slug": "milwaukee-wi",
+    "city": "Milwaukee",
+    "state": "WI",
+    "state_name": "Wisconsin",
+    "county": "Milwaukee County",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (WI Law)",
+    "lat": 43.0389,
+    "lng": -87.9065,
+    "zoom": 11,
+    "match_states": [
+      "WI"
+    ],
+    "match_cities": [
+      "Milwaukee",
+      "West Allis"
+    ],
+    "match_metros": [
+      "Milwaukee"
+    ],
+    "agency_name": "Wisconsin DNR & City of Milwaukee Health Department",
+    "agency_url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Pair with WI Station)",
+    "fee_summary": "Drop off at Wisconsin DNR-registered hospitals and pharmacies across Milwaukee County (some pharmacies charge a small fee—call ahead) or use a USPS mail-back kit.",
+    "residency_rule": "Some Milwaukee pharmacy stations only accept sharps containers purchased at that pharmacy or charge a small handling fee—always call ahead before driving.",
+    "local_law_note": "Wisconsin state law (NR 526) makes it illegal to put household sharps in the trash or with recyclables; sharps must be treated at a licensed medical waste facility via a collection station or mail-back program.",
+    "pen_policy": "Place used needles, lancets, and pen tips in a rigid labeled container (WI DNR warns: NEVER add bleach to the container!) and take to a registered Milwaukee hospital/pharmacy station or ship via a USPS mail-back kit.",
+    "zip_codes": [
+      "53227",
+      "53202",
+      "53215",
+      "53211",
+      "53233"
+    ],
+    "last_verified": "2026-12-12",
+    "insider_tips": [
+      {
+        "title": "WI DNR Explicit Warning: NEVER Add Bleach to Sharps Containers",
+        "detail": "Wisconsin DNR warns that adding bleach does NOT fully disinfect needles and creates a dangerous spill hazard for you and waste handlers.",
+        "source_type": "official",
+        "source_url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+      },
+      {
+        "title": "Confirm Pharmacy Fees & Container Policies by Phone",
+        "detail": "City of Milwaukee Health Department notes that some pharmacy collection stations charge a small fee or only accept containers originally bought at that store.",
+        "source_type": "official",
+        "source_url": "https://city.milwaukee.gov/Health/Information/SharpsDisposal"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "WI Registered Hospital / Pharmacy Stations",
+        "cost": "Free or small fee",
+        "pens_ok": "Yes (Call ahead)",
+        "local_rule": "Must be sealed in a rigid container labeled BIOHAZARD or SHARPS (no bleach added)."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$30–$75 per box",
+        "pens_ok": "Yes (Legal statewide)",
+        "local_rule": "Prepaid mail-back boxes meet USPS & Wisconsin DNR treatment requirements."
+      },
+      {
+        "option": "Household Trash / Recycling",
+        "cost": "ILLEGAL in WI",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Strictly illegal in Wisconsin—even inside a taped detergent bottle or solidified."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I pour bleach into a detergent bottle of needles and throw it in the trash in Wisconsin?",
+        "a": "No—both are explicitly warned against by Wisconsin DNR. Putting sharps in household trash is illegal statewide in Wisconsin, and adding bleach is unsafe and ineffective.",
+        "source_url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+      }
+    ]
+  },
+  "tampa-bay-fl": {
+    "slug": "tampa-bay-fl",
+    "city": "Tampa Bay (Pinellas)",
+    "state": "FL",
+    "state_name": "Florida",
+    "county": "Pinellas County",
+    "trash_status": "conditional",
+    "trash_label": "County Drop-Off Recommended (FL)",
+    "lat": 27.85,
+    "lng": -82.72,
+    "zoom": 10,
+    "match_states": [
+      "FL"
+    ],
+    "match_cities": [
+      "Clearwater",
+      "St. Petersburg",
+      "Tarpon Springs"
+    ],
+    "match_metros": [
+      "Tampa Bay"
+    ],
+    "agency_name": "Florida Department of Health (Pinellas Sharps Disposal Program)",
+    "agency_url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
+    "fee_summary": "Free community sharps drop-off at participating Pinellas County hospitals (Clearwater, St. Petersburg, Tarpon Springs) plus Florida DOH-listed USPS mail-back providers.",
+    "residency_rule": "For home-generated residential sharps only (commercial medical facilities must use licensed biomedical waste haulers under Chapter 64E-16 FAC). Inquire at hospital ER or information desk.",
+    "local_law_note": "Florida Department of Health strongly recommends county Needle Collection Programs or USPS mail-back services; never place loose needles, glass bottles, or clear plastic containers in trash or recycling.",
+    "pen_policy": "Drop off sealed sharps containers (including GLP-1 & insulin pens) free at Johns Hopkins All Children's (daily), Morton Plant Clearwater, HCA Northside, or North Pinellas—or order an authorized Florida DOH mail-back kit.",
+    "zip_codes": [
+      "33756",
+      "33701",
+      "33709",
+      "34689"
+    ],
+    "last_verified": "2026-12-12"
+  },
+  "orlando-fl": {
+    "slug": "orlando-fl",
+    "city": "Orlando (Orange County)",
+    "state": "FL",
+    "state_name": "Florida",
+    "county": "Orange County",
+    "trash_status": "conditional",
+    "trash_label": "Drop-Off / Mail-Back Recommended (FL)",
+    "lat": 28.62,
+    "lng": -81.46,
+    "zoom": 10,
+    "match_states": [
+      "FL"
+    ],
+    "match_cities": [
+      "Apopka"
+    ],
+    "match_metros": [
+      "Orlando"
+    ],
+    "agency_name": "Florida Department of Health in Orange County",
+    "agency_url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+    "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
+    "fee_summary": "Voluntary free sharps drop-offs at participating Orange County fire stations plus Florida DOH-listed USPS mail-back programs.",
+    "residency_rule": "Residential household sharps only (no commercial biomedical waste). Fire crews may be out on calls—always call ahead or use a convenient USPS mail-back box.",
+    "local_law_note": "Florida Department of Health prohibits placing sharps in recycling bins and forbids loose needles or glass/clear plastic bottles in household garbage.",
+    "pen_policy": "Seal used Ozempic®, Wegovy®, Mounjaro®, or insulin sharps in an FDA-cleared container and take to a voluntary Orange County drop-off station or use a USPS-authorized mail-back kit (PureWay, Sharps Compliance, Stericycle).",
+    "zip_codes": [
+      "32703",
+      "32801",
+      "32806",
+      "32819"
+    ],
+    "last_verified": "2026-12-12"
+  }
+}

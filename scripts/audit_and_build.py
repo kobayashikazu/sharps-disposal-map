@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""
+US Sharps & Injector Pen Disposal Map — SEO Quality Gate & Hash-Staggered Freshness Auditor
+Zero third-party dependencies (Python 3 standard library only).
+
+Usage:
+  python scripts/audit_and_build.py --audit-only
+  python scripts/audit_and_build.py --as-of 2027-01-25 --audit-only
+"""
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+from datetime import date, timedelta
+from xml.etree import ElementTree as ET
+
+SITE_ORIGIN = "https://sharps-disposal-map.com"
+CURRENT_YEAR = "2026"
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+
+
+def parse_iso_date(val: str, fallback: date) -> date:
+    s = str(val or "").strip()[:10]
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
+        try:
+            y, m, d = map(int, s.split("-"))
+            return date(y, m, d)
+        except ValueError:
+            pass
+    return fallback
+
+
+def compute_staggered_due_date(spot_id: str, checked_date: date, min_days: int = 30, max_days: int = 90):
+    span = max(1, max_days - min_days + 1)
+    digest = hashlib.sha256(spot_id.encode("utf-8")).hexdigest()
+    offset = int(digest[:8], 16) % span
+    cadence_days = min_days + offset
+    return checked_date + timedelta(days=cadence_days), cadence_days
+
+
+def match_city_spots(city_meta: dict, spots: list) -> list:
+    states = {s.upper() for s in (city_meta.get("match_states") or [city_meta["state"]])}
+    cities = {c.lower() for c in (city_meta.get("match_cities") or [city_meta["city"]])}
+    metros = {m.lower() for m in (city_meta.get("match_metros") or [])}
+    out = []
+    for s in spots:
+        if str(s.get("state") or "").upper() not in states:
+            continue
+        if str(s.get("city") or "").lower() in cities or str(s.get("metro") or "").lower() in metros:
+            out.append(s)
+    return out
+
+
+def build_title(c: dict) -> str:
+    loc = f"{c['city']}, {c['state']}"
+    candidates = [
+        f"Sharps & Needle Disposal in {loc}: Free Drop-Off ({CURRENT_YEAR})",
+        f"Sharps Disposal in {loc} | Needles & GLP-1 Pens ({CURRENT_YEAR})",
+        f"{loc} Sharps & Syringe Disposal Map ({CURRENT_YEAR})",
+        f"{loc} Sharps & Needle Disposal Map",
+    ]
+    return next((t for t in candidates if len(t) <= 60), candidates[-1])
+
+
+def build_desc(c: dict, spots: list) -> str:
+    cnt = len(spots)
+    s_pl = "s" if cnt > 1 else ""
+    loc = f"{c['city']}, {c['state']}"
+    law_cue = " Trash disposal is illegal—use free drop-offs or mail-back." if c.get("trash_status") == "banned" else " Free drop-off addresses, hours & GLP-1 pen rules."
+    candidates = [
+        f"Find {cnt} verified sharps & syringe drop-off site{s_pl} in {loc}.{law_cue}",
+        f"Find {cnt} sharps, needle & Ozempic/Wegovy pen disposal site{s_pl} in {loc}. Hours & local rules.",
+        f"Find {cnt} sharps disposal drop-off site{s_pl} in {loc}. Addresses, hours & state rules.",
+    ]
+    return next((d for d in candidates if len(d) <= 158), candidates[-1])
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Audit US Sharps Disposal Map quality & freshness.")
+    parser.add_argument("--cities", default="data/cities.json")
+    parser.add_argument("--spots", default="spots.json")
+    parser.add_argument("--state-laws", default="data/state_laws.json")
+    parser.add_argument("--mailback", default="data/mailback_partners.json")
+    parser.add_argument("--audit-only", action="store_true")
+    parser.add_argument("--out-dir", default="")
+    parser.add_argument("--as-of", default="")
+    parser.add_argument("--min-days", type=int, default=30)
+    parser.add_argument("--max-days", type=int, default=90)
+    args = parser.parse_args()
+
+    ref_date = parse_iso_date(args.as_of, date.today()) if args.as_of else date.today()
+    with open(args.cities, encoding="utf-8") as f:
+        cities_map = json.load(f)
+    with open(args.spots, encoding="utf-8") as f:
+        all_spots = json.load(f)
+
+    print(f"=== US Sharps & Pen Disposal Map Quality Audit (as of {ref_date.isoformat()}) ===")
+    print(f"Loaded {len(all_spots)} drop-off sites across {len(cities_map)} cities.\n")
+
+    seen_laws = set()
+    passed, demoted = [], []
+    matched_ids = set()
+
+    for slug, c in cities_map.items():
+        c["slug"] = c.get("slug") or slug
+        matched = match_city_spots(c, all_spots)
+        for s in matched:
+            matched_ids.add(s["id"])
+        valid = [s for s in matched if s.get("name") and len(str(s.get("address") or "")) >= 8]
+        pens_ok = [s for s in valid if s.get("acceptsPens", True)]
+        hours_ok = sum(1 for s in valid if len(str(s.get("hours") or "")) >= 4)
+        law = str(c.get("local_law_note") or "").strip()
+        agency_ok = bool(c.get("agency_name") and c.get("agency_url"))
+        dup_law = law in seen_laws
+        if law:
+            seen_laws.add(law)
+
+        reasons = []
+        if len(valid) == 0: reasons.append("no_addressed_facilities")
+        if len(pens_ok) == 0: reasons.append("no_pen_sharps_sites")
+        if len(law) < 40: reasons.append("short_local_law_note")
+        if dup_law: reasons.append("duplicate_local_law_note")
+        if not agency_ok: reasons.append("missing_agency_source")
+        if len(valid) < 2 and hours_ok == 0: reasons.append("thin_single_facility")
+
+        title = build_title(c)
+        desc = build_desc(c, valid) if valid else ""
+        tag = "PASS" if not reasons else "NOINDEX/HOLD"
+        print(f"[{tag}] /{slug}/  (sites={len(valid)} | title {len(title)}c | desc {len(desc)}c)")
+        if reasons:
+            print(f"   -> issues: {', '.join(reasons)}")
+            demoted.append((slug, reasons))
+        else:
+            passed.append((c, valid))
+
+    orphans = [s["id"] for s in all_spots if s["id"] not in matched_ids]
+    print(f"\nCity Quality Gate: {len(passed)} / {len(cities_map)} cities PASS (demoted: {len(demoted)}, orphan sites: {len(orphans)}).")
+
+    if os.path.exists(args.state_laws):
+        sl = json.load(open(args.state_laws, encoding="utf-8"))
+        print(f"50-State + DC Law Checker: {len(sl)} jurisdictions loaded.")
+    if os.path.exists(args.mailback):
+        mb = json.load(open(args.mailback, encoding="utf-8"))
+        act = [k for k in mb.get("commercial_kits", []) if k.get("active")]
+        print(f"Mail-Back Partners: {len(mb.get('free_programs', []))} free official + {len(act)} active commercial kits.")
+
+    hard_stale, due_now, due_soon, all_dues = [], [], [], []
+    for s in all_spots:
+        chk = parse_iso_date(s.get("updatedAt"), date(2026, 12, 12))
+        age = (ref_date - chk).days
+        due, _ = compute_staggered_due_date(s["id"], chk, args.min_days, args.max_days)
+        all_dues.append(due)
+        if age > args.max_days: hard_stale.append((due, age, s))
+        elif ref_date >= due: due_now.append((due, age, s))
+        elif (due - ref_date).days <= 7: due_soon.append((due, age, s))
+    print(f"\nHash-Staggered Freshness ({args.min_days}-{args.max_days}d): hard_stale={len(hard_stale)} | due_now={len(due_now)} | due<=7d={len(due_soon)} | earliest_due={min(all_dues).isoformat()}")
+
+    if not args.audit_only and args.out_dir:
+        os.makedirs(args.out_dir, exist_ok=True)
+        today = ref_date.isoformat()
+        entries = [(f"{SITE_ORIGIN}/", today, "1.0"), (f"{SITE_ORIGIN}/business/", today, "0.7")]
+        for c, valid in passed:
+            lm = max([s.get("updatedAt", today) for s in valid] + [c.get("last_verified", today)])
+            entries.append((f"{SITE_ORIGIN}/{c['slug']}/", lm, "0.9"))
+        lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for loc, lm, pr in entries:
+            lines += ["  <url>", f"    <loc>{html.escape(loc)}</loc>", f"    <lastmod>{html.escape(lm)}</lastmod>", "    <changefreq>weekly</changefreq>", f"    <priority>{pr}</priority>", "  </url>"]
+        lines.append("</urlset>")
+        xml_txt = "\n".join(lines) + "\n"
+        ET.fromstring(xml_txt)
+        sm_path = os.path.join(args.out_dir, "sitemap.xml")
+        with open(sm_path, "w", encoding="utf-8") as f:
+            f.write(xml_txt)
+        print(f"Validated sitemap written to {sm_path} ({len(entries)} URLs)")
+
+
+if __name__ == "__main__":
+    main()

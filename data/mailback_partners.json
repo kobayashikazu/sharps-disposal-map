@@ -1,0 +1,51 @@
+{
+  "_notes": "Replace 'url' with your verified affiliate/partner tracking URL when approved (e.g. Amazon Associates, PureWay, Sharps Compliance, Stericycle). All commercial links automatically render with rel='sponsored noopener noreferrer' and clear disclosure.",
+  "free_programs": [
+    {
+      "id": "free_medproject_ca",
+      "name": "MED-Project California (Statewide Free Mail-Back)",
+      "eligibility": "All California Residents (Free under CA SB 212)",
+      "devices": "Syringes, pen needles, GLP-1 pens (Ozempic/Wegovy/Mounjaro/Zepbound), lancets",
+      "url": "https://med-project.org/locations/california/sharps/",
+      "cta": "Order Free CA Mail-Back Package",
+      "states": [
+        "CA"
+      ]
+    },
+    {
+      "id": "free_novocare",
+      "name": "NovoCare® Free Sharps Container Program",
+      "eligibility": "US patients prescribed Ozempic®, Wegovy®, Saxenda®, or Novo Nordisk insulins",
+      "devices": "Novo Nordisk prefilled pens & pen needles (free container; follow local disposal rules)",
+      "url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
+      "cta": "Request Free NovoCare Container",
+      "states": [
+        "ALL"
+      ]
+    }
+  ],
+  "commercial_kits": [
+    {
+      "id": "kit_pureway_home",
+      "active": true,
+      "sponsored": true,
+      "name": "PureWay at Home — USPS-Authorized Sharps Mail-Back System",
+      "badge": "All 50 States • USPS Approved",
+      "typical_price": "~$35–$65 (includes prepaid return shipping)",
+      "best_for": "GLP-1 (Ozempic/Mounjaro/Zepbound) & daily insulin users wanting discrete 1-gal or 2-gal home mail-back with Certificate of Disposal.",
+      "url": "https://www.pureway.com/dealers",
+      "cta": "View PureWay Mail-Back Options"
+    },
+    {
+      "id": "kit_sharps_compliance",
+      "active": true,
+      "sponsored": true,
+      "name": "Sharps Medical Waste Services (TakeAway Recovery System)",
+      "badge": "FDA-Cleared • Prepaid USPS Return",
+      "typical_price": "~$35–$80 (1-qt to 3-gal sizes)",
+      "best_for": "Households in states without free drop-off kiosks (TX, FL, Midwest/South) needing compliant USPS return packaging.",
+      "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
+      "cta": "Check Authorized Mail-Back Providers"
+    }
+  ]
+}
