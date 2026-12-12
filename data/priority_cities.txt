@@ -1,11 +1,16 @@
-# Top 10 Search Console Priority Cities (US Sharps Disposal Map)
+# Top 15 Search Console Priority Cities (US Sharps Disposal Map — Wave 2)
 los-angeles-ca
 new-york-ny
+chicago-il
+houston-tx
+dallas-tx
+phoenix-az
+philadelphia-pa
+atlanta-ga
 boston-ma
-san-diego-ca
 seattle-wa
-san-francisco-ca
-portland-or
-milwaukee-wi
+newark-nj
+austin-tx
+denver-co
+san-diego-ca
 tampa-bay-fl
-orlando-fl

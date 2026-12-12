@@ -21,9 +21,9 @@
     "code": "AZ",
     "name": "Arizona",
     "status": "conditional",
-    "summary": "Check county/city rules in Arizona before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
-    "official_url": "https://safeneedledisposal.org/states/arizona/",
-    "official_label": "SafeNeedleDisposal.org (Arizona)",
+    "summary": "Arizona & City of Phoenix allow home sharps in regular garbage ONLY inside a taped non-puncturable plastic/metal bottle labeled 'DO NOT RECYCLE' (no glass, NEVER in recycling). ADEQ lists 5 USPS mail-back providers; police Rx kiosks do NOT take sharps.",
+    "official_url": "https://azdeq.gov/medical-sharps-disposal",
+    "official_label": "Arizona DEQ (ADEQ) Medical Sharps",
     "has_free_epr_mailback": false
   },
   "AR": {
@@ -48,9 +48,9 @@
     "code": "CO",
     "name": "Colorado",
     "status": "conditional",
-    "summary": "Check county/city rules in Colorado before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
-    "official_url": "https://safeneedledisposal.org/states/colorado/",
-    "official_label": "SafeNeedleDisposal.org (Colorado)",
+    "summary": "Colorado offers free municipal & county sharps drop boxes across Denver, Aurora, Boulder (HMMF), and Colorado Springs (24/7 park boxes). Never use milk jugs and never place sharps in curbside recycling.",
+    "official_url": "https://bouldercounty.gov/families/disease/safe-disposal-of-syringes/",
+    "official_label": "Boulder County / Colorado Syringe Disposal",
     "has_free_epr_mailback": false
   },
   "CT": {
@@ -183,9 +183,9 @@
     "code": "MD",
     "name": "Maryland",
     "status": "conditional",
-    "summary": "Check county/city rules in Maryland before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
-    "official_url": "https://safeneedledisposal.org/states/maryland/",
-    "official_label": "SafeNeedleDisposal.org (Maryland)",
+    "summary": "Maryland recommends hospital container-exchange programs (like Holy Cross Hospital in Silver Spring, free exchange) or USPS mail-back kits. Never place needles or sharps containers in curbside recycling.",
+    "official_url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26",
+    "official_label": "Montgomery County MD Sharps Guide",
     "has_free_epr_mailback": false
   },
   "MA": {
@@ -345,9 +345,9 @@
     "code": "PA",
     "name": "Pennsylvania",
     "status": "conditional",
-    "summary": "Check county/city rules in Pennsylvania before using household trash. FDA & EPA strongly recommend using a local drop-off kiosk or an FDA-cleared USPS mail-back kit. Never place sharps in curbside recycling bins or loose in the trash.",
-    "official_url": "https://safeneedledisposal.org/states/pennsylvania/",
-    "official_label": "SafeNeedleDisposal.org (Pennsylvania)",
+    "summary": "Pennsylvania offers free community drop-offs in Philadelphia (24/7 PDPH boxes & Prevention Point) and Pittsburgh (St. Clair Hospital free exchange). Never place sharps in recycling; taped heavy-duty bottles in regular trash are fallback-only.",
+    "official_url": "https://www.phila.gov/documents/safe-sharps-disposal/",
+    "official_label": "Philadelphia Dept. of Public Health / PA",
     "has_free_epr_mailback": false
   },
   "RI": {
