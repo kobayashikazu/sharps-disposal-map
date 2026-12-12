@@ -1,0 +1,12 @@
+# Optional: for local `npx wrangler pages dev .` testing
+# Production bindings & secrets can be configured directly in Cloudflare Pages Dashboard:
+#   Workers & Pages > (your project) > Settings > Bindings / Variables and Secrets
+
+name = "sharps-disposal-map"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sharps-map-db"
+database_id = "YOUR_D1_DATABASE_ID_HERE"

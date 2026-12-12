@@ -785,6 +785,7 @@
       </div>
       <form id="siteReportForm" class="modal-body">
         <input type="hidden" name="spotId" id="repSpotId" />
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true"><label>Leave blank<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
         <label>
           Location Name
           <input name="spotName" id="repSpotName" class="input" required />
@@ -1220,23 +1221,33 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              category: 'verification',
               reportType: `SHARPS VERIFICATION: ${fd.get('outcome')}`,
+              spotId: fd.get('spotId') || '',
+              spotName: fd.get('spotName') || '',
               name: `${fd.get('spotName')} [${fd.get('spotId')}]`,
-              hours: `Fee: ${fd.get('feePaid') || 'N/A'} | Container: ${fd.get('containerSize') || 'N/A'}`,
-              note: fd.get('details') || ''
+              outcome: fd.get('outcome') || '',
+              feePaid: fd.get('feePaid') || '',
+              containerSize: fd.get('containerSize') || '',
+              details: fd.get('details') || '',
+              sourceUrl: location.href,
+              website_hp: fd.get('website_hp') || '',
+              turnstileToken: fd.get('cf-turnstile-response') || ''
             })
           });
-          if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
             st.style.color = '#047857';
-            st.textContent = 'Thank you! Your verification report has been logged for review.';
+            st.textContent = data.message || 'Thank you! Your verification report has been logged for review.';
+            e.target.reset();
             setTimeout(closeReportModal, 1400);
           } else {
-            st.style.color = '#b45309';
-            st.textContent = 'Saved locally (connect /api/submit-spot to receive community refusal reports via email/GitHub).';
+            st.style.color = '#b91c1c';
+            st.textContent = data.error || 'Submission failed. Please try again.';
           }
         } catch (_) {
-          st.style.color = '#b45309';
-          st.textContent = 'Report endpoint not connected yet. Wire /api/submit-spot to store community reports.';
+          st.style.color = '#b91c1c';
+          st.textContent = 'Network error. Please try again.';
         } finally {
           btn.disabled = false;
           btn.textContent = 'Submit Community Verification';

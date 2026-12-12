@@ -86,6 +86,7 @@
 
         <form id="b2bForm" class="form-grid">
           <input type="hidden" name="inquiryMode" id="inquiryModeInput" value="clinic" />
+          <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true"><label>Leave blank<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
           <div class="form-row-2">
             <label class="field">Practice / Company Name *<input name="company" required maxlength="120" placeholder="e.g., Harbor Med-Spa / Family Dental" /></label>
             <label class="field">Contact Name *<input name="contactName" required maxlength="80" placeholder="Your full name" /></label>
@@ -180,25 +181,34 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+              category: 'b2b',
+              inquiryMode: fd.get('inquiryMode') || 'clinic',
               reportType: fd.get('inquiryMode') === 'partner' ? 'SHARPS - Partner / Sponsor' : 'SHARPS - Commercial RMW Inquiry',
+              company: fd.get('company') || '',
+              contactName: fd.get('contactName') || '',
               name: `[SHARPS B2B] ${fd.get('company')} (${fd.get('contactName')})`,
-              state: fd.get('state'),
-              city: fd.get('city'),
-              address: `Email: ${fd.get('email')}${fd.get('phone') ? ' | Tel: ' + fd.get('phone') : ''}`,
-              note: fd.get('notes'),
+              email: fd.get('email') || '',
+              phone: fd.get('phone') || '',
+              state: fd.get('state') || '',
+              city: fd.get('city') || '',
+              notes: fd.get('notes') || '',
+              sourceUrl: location.href,
+              website_hp: fd.get('website_hp') || '',
+              turnstileToken: fd.get('cf-turnstile-response') || '',
             }),
           });
-          if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
             statusEl.style.color = '#047857';
-            statusEl.textContent = 'Thank you—your commercial inquiry has been received.';
+            statusEl.textContent = data.message || 'Thank you—your commercial inquiry has been received.';
             form.reset();
           } else {
             statusEl.style.color = '#b91c1c';
-            statusEl.textContent = 'Form endpoint (/api/submit-spot) is not connected yet. Connect your Cloudflare Function or Formspree endpoint to receive submissions.';
+            statusEl.textContent = data.error || 'Submission failed. Please try again.';
           }
         } catch (_) {
           statusEl.style.color = '#b91c1c';
-          statusEl.textContent = 'Network error. Please verify your form submission endpoint.';
+          statusEl.textContent = 'Network error. Please try again.';
         } finally {
           btn.disabled = false;
           btn.textContent = 'Submit Inquiry';
