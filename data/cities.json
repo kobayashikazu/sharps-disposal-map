@@ -1754,5 +1754,656 @@
       "22201"
     ],
     "last_verified": "2026-12-14"
+  },
+  "minneapolis-st-paul-mn": {
+    "slug": "minneapolis-st-paul-mn",
+    "city": "Minneapolis & St. Paul",
+    "state": "MN",
+    "state_name": "Minnesota",
+    "county": "Hennepin, Ramsey & Dakota Counties",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (MN Law)",
+    "seo_title_override": "Sharps & Needle Drop-Off in Minneapolis & St. Paul, MN",
+    "lat": 44.9537,
+    "lng": -93.19,
+    "zoom": 10,
+    "match_states": [
+      "MN"
+    ],
+    "match_cities": [
+      "Bloomington",
+      "Brooklyn Park",
+      "St. Paul",
+      "Eagan"
+    ],
+    "match_metros": [
+      "Minneapolis-St. Paul"
+    ],
+    "agency_name": "Minnesota PCA, Hennepin, Ramsey & Dakota County HHW",
+    "agency_url": "https://www.hennepin.us/residents/recycling-hazardous-waste/drop-off-facilities",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE residential sharps drop-off at 4 year-round Twin Cities county HHW facilities (Bloomington, Brooklyn Park, St. Paul, and Eagan) with Saturday hours.",
+    "residency_rule": "Free for Hennepin, Ramsey, and Dakota County residents (bring county ID or utility bill; no commercial clinic waste).",
+    "local_law_note": "Minnesota law (Minn. Stat. § 116.76 / MPCA rules) strictly prohibits placing home-generated needles, syringes, lancets, or GLP-1 pens into household garbage or recycling bins.",
+    "pen_policy": "Twin Cities Ozempic®, Wegovy®, Mounjaro®, Zepbound®, and insulin users can drop sealed sharps containers free at Bloomington, Brooklyn Park, St. Paul, or Eagan county facilities—or use a USPS mail-back kit.",
+    "zip_codes": [
+      "55431",
+      "55445",
+      "55103",
+      "55121",
+      "55401",
+      "55101"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "All 4 Twin Cities County HHW Sites Are Open Saturdays",
+        "detail": "Bloomington & Brooklyn Park (Hennepin), 5 Empire Dr St. Paul (Ramsey), and The Recycling Zone Eagan (Dakota) all offer Saturday drop-off hours for working residents.",
+        "source_type": "official",
+        "source_url": "https://www.hennepin.us/residents/recycling-hazardous-waste/drop-off-facilities"
+      },
+      {
+        "title": "CVS / Walgreens Rx Boxes in Minnesota Do NOT Take Sharps",
+        "detail": "Retail pharmacy medication kiosks in Minneapolis and St. Paul take pills and liquids only—use county HHW facilities or an FDA-cleared USPS mail-back box.",
+        "source_type": "official",
+        "source_url": "https://www.ramseycounty.us/residents/recycling-waste/collection-sites/household-hazardous-waste"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Twin Cities County HHW Sites (4 Locations)",
+        "cost": "Free ($0)",
+        "pens_ok": "Yes (Sealed container)",
+        "local_rule": "Bloomington, Brooklyn Park, St. Paul, and Eagan accept residential sharps free with Saturday hours."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$27–$65 per box",
+        "pens_ok": "Yes (Legal statewide)",
+        "local_rule": "Prepaid USPS return box compliant with Minnesota MPCA rules if you live in an apartment without a car."
+      },
+      {
+        "option": "Curbside Trash / Blue Recycling Cart",
+        "cost": "ILLEGAL in MN",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Strictly prohibited statewide in Minnesota even inside a taped detergent bottle."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I throw a sealed sharps container in the trash in Minneapolis or St. Paul?",
+        "a": "No—Minnesota law prohibits placing used needles, syringes, lancets, or GLP-1 pens into household garbage or recycling bins. Use Hennepin, Ramsey, or Dakota County HHW facilities free or ship via USPS mail-back.",
+        "source_url": "https://www.hennepin.us/residents/recycling-hazardous-waste/drop-off-facilities"
+      }
+    ]
+  },
+  "providence-ri": {
+    "slug": "providence-ri",
+    "city": "Providence",
+    "state": "RI",
+    "state_name": "Rhode Island",
+    "county": "Providence County (Statewide RIRRC)",
+    "trash_status": "banned",
+    "trash_label": "ILLEGAL in Household Trash (RI Law)",
+    "lat": 41.824,
+    "lng": -71.4128,
+    "zoom": 11,
+    "match_states": [
+      "RI"
+    ],
+    "match_cities": [
+      "Providence",
+      "Johnston"
+    ],
+    "match_metros": [
+      "Providence"
+    ],
+    "agency_name": "Rhode Island Resource Recovery (RIRRC) Eco-Depot",
+    "agency_url": "https://www.rirrc.org/recycling-composting-disposal/hazardous-waste/eco-depot",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE Saturday residential drop-off by appointment at RIRRC Eco-Depot (65 Shun Pike, Johnston—10 mins west of Downtown Providence) plus USPS mail-back kits.",
+    "residency_rule": "Free for Rhode Island residents (appointment required via RIRRC Eco-Depot at 401-942-1430 ext. 3241; commercial/vet clinic waste excluded).",
+    "local_law_note": "Rhode Island strictly prohibits placing home-generated needles, syringes, lancets, or injector pens into regular household trash or recycling bins statewide.",
+    "pen_policy": "Providence and Rhode Island GLP-1 and insulin patients can schedule a free Saturday Eco-Depot appointment in Johnston or use an FDA-cleared USPS mail-back kit.",
+    "zip_codes": [
+      "02919",
+      "02903",
+      "02906",
+      "02908",
+      "02909"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "RIRRC Eco-Depot Requires a Free Saturday Appointment",
+        "detail": "Book an Eco-Depot slot online or call 401-942-1430 ext. 3241 before driving to 65 Shun Pike in Johnston—unscheduled visits may be turned away.",
+        "source_type": "official",
+        "source_url": "https://www.rirrc.org/recycling-composting-disposal/hazardous-waste/eco-depot"
+      },
+      {
+        "title": "CVS Headquarters Is in RI — But CVS Drug Kiosks Still Refuse Needles",
+        "detail": "Standard CVS and Walgreens medication drop boxes in Providence accept pills and liquids only; use RIRRC Eco-Depot or a USPS mail-back kit.",
+        "source_type": "official",
+        "source_url": "https://safeneedledisposal.org/states/rhode-island/"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "RIRRC Eco-Depot (Johnston, RI)",
+        "cost": "Free ($0)",
+        "pens_ok": "Yes (Sat appt req)",
+        "local_rule": "Statewide Saturday morning HHW drop-off 10 minutes from Providence."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$27–$65 per box",
+        "pens_ok": "Yes (Legal in RI)",
+        "local_rule": "Convenient doorstep USPS return if you cannot make Saturday morning Eco-Depot hours."
+      },
+      {
+        "option": "Household Trash / Recycling",
+        "cost": "ILLEGAL in RI",
+        "pens_ok": "No (Statewide Ban)",
+        "local_rule": "Strictly prohibited statewide in Rhode Island."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Can I throw used insulin or Ozempic needles in the trash in Rhode Island?",
+        "a": "No—Rhode Island bans home-generated needles, syringes, and lancets from regular trash and recycling statewide. Book a free Saturday Eco-Depot drop-off in Johnston or use a USPS mail-back kit.",
+        "source_url": "https://www.rirrc.org/recycling-composting-disposal/hazardous-waste/eco-depot"
+      }
+    ]
+  },
+  "miami-fl": {
+    "slug": "miami-fl",
+    "city": "Miami & Fort Lauderdale",
+    "state": "FL",
+    "state_name": "Florida",
+    "county": "Miami-Dade & Broward Counties",
+    "trash_status": "conditional",
+    "trash_label": "FREE County HHW Centers (Miami-Dade & Broward)",
+    "seo_title_override": "Sharps & Needle Drop-Off in Miami & Fort Lauderdale, FL",
+    "lat": 25.85,
+    "lng": -80.24,
+    "zoom": 9,
+    "match_states": [
+      "FL"
+    ],
+    "match_cities": [
+      "Doral",
+      "Homestead",
+      "Davie",
+      "Coconut Creek"
+    ],
+    "match_metros": [
+      "Miami"
+    ],
+    "agency_name": "Miami-Dade Solid Waste & Broward County HHW",
+    "agency_url": "https://www.miamidade.gov/global/service.page?Mduid_service=ser1464964266126611",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE residential drop-off at Miami-Dade Home Chemical Collection Centers (Wed–Sun 9 AM–5 PM) and Broward County Drop-Off Centers (Saturdays 9 AM–3 PM).",
+    "residency_rule": "Bring proof of county residency (driver's license or utility bill for Miami-Dade or Broward County; no commercial/clinic waste).",
+    "local_law_note": "Florida Department of Health strictly bans sharps in curbside recycling bins and forbids loose needles, glass jars, or clear plastic bottles in household garbage.",
+    "pen_policy": "South Florida GLP-1 and diabetes patients can drop sealed sharps containers free at Doral, Cutler Bay, Davie, or Coconut Creek HHW centers—or order an authorized Florida DOH USPS mail-back kit.",
+    "zip_codes": [
+      "33178",
+      "33032",
+      "33314",
+      "33073",
+      "33131",
+      "33301"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "Miami-Dade HHW Centers Are Closed Mondays & Tuesdays",
+        "detail": "Both Doral (8831 NW 58th St) and Cutler Bay (23707 SW 97th Ave) operate Wednesday–Sunday 9 AM–5 PM (including weekends), while Broward centers run Saturdays 9 AM–3 PM.",
+        "source_type": "official",
+        "source_url": "https://www.miamidade.gov/global/service.page?Mduid_service=ser1464964266126611"
+      },
+      {
+        "title": "Never Use Glass Jars or Clear Water Bottles in South Florida",
+        "detail": "Florida DOH prohibits glass and clear plastic containers—use an FDA-cleared red sharps box or opaque heavy-duty laundry detergent jug.",
+        "source_type": "official",
+        "source_url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Miami-Dade & Broward County HHW (4 Sites)",
+        "cost": "Free ($0)",
+        "pens_ok": "Yes (Residency proof)",
+        "local_rule": "Doral & Cutler Bay open Wed–Sun; Davie & Coconut Creek open Saturdays."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit (FL DOH Listed)",
+        "cost": "$27–$65 per box",
+        "pens_ok": "Yes (Condo/apartment friendly)",
+        "local_rule": "Prepaid USPS return box ideal for Miami Beach / Brickell high-rise residents."
+      },
+      {
+        "option": "Blue Curbside Recycling Cart",
+        "cost": "Prohibited",
+        "pens_ok": "Never",
+        "local_rule": "Strictly banned from South Florida recycling streams."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Where can I drop off used sharps on weekends in Miami or Fort Lauderdale?",
+        "a": "Miami-Dade Home Chemical Collection Centers in Doral (8831 NW 58th St) and Cutler Bay (23707 SW 97th Ave) are open Saturdays and Sundays 9:00 AM–5:00 PM, and Broward County centers in Davie and Coconut Creek are open Saturdays 9:00 AM–3:00 PM.",
+        "source_url": "https://www.broward.org/WasteAndRecycling/WasteDisposal/Pages/HouseholdHazardousWaste.aspx"
+      }
+    ]
+  },
+  "las-vegas-nv": {
+    "slug": "las-vegas-nv",
+    "city": "Las Vegas",
+    "state": "NV",
+    "state_name": "Nevada",
+    "county": "Clark County",
+    "trash_status": "conditional",
+    "trash_label": "FREE SNHD Kiosk & HHW Drop-Offs (Clark County)",
+    "lat": 36.1699,
+    "lng": -115.1398,
+    "zoom": 10,
+    "match_states": [
+      "NV"
+    ],
+    "match_cities": [
+      "Las Vegas",
+      "North Las Vegas",
+      "Henderson"
+    ],
+    "match_metros": [
+      "Las Vegas"
+    ],
+    "agency_name": "Southern Nevada Health District (SNHD)",
+    "agency_url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE weekday sharps kiosk at Southern Nevada Health District (280 S Decatur Blvd) plus residential HHW drop-offs in North Las Vegas and Henderson.",
+    "residency_rule": "Free for Clark County residential households (call SNHD at 702-759-1000 or Republic Services at 702-599-5900 to confirm current HHW intake hours).",
+    "local_law_note": "Southern Nevada Health District prohibits placing loose needles or sharps containers in recycling bins; residents can use SNHD/HHW drop-offs free, USPS mail-back kits, or tape a rigid container labeled 'SHARPS' for regular trash.",
+    "pen_policy": "Instead of paying $45–$88 when calling Republic Services about mail-back boxes, Las Vegas GLP-1 and diabetes patients can use SNHD's free kiosk at 280 S Decatur Blvd.",
+    "zip_codes": [
+      "89107",
+      "89030",
+      "89011",
+      "89101",
+      "89119",
+      "89145"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "Skip Expensive $45–$88 Hauler Mail-Back Quotes — Use SNHD's Free Kiosk",
+        "detail": "Las Vegas residents calling Republic Services are often quoted $45–$88 for mail-back boxes, but Southern Nevada Health District operates a FREE residential sharps kiosk at 280 S Decatur Blvd (Mon–Fri 8 AM–4:30 PM).",
+        "source_type": "official",
+        "source_url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/"
+      },
+      {
+        "title": "Never Put Sharps Containers in Clark County Recycling Carts",
+        "detail": "Even if using a heavy-duty detergent bottle, never place sharps in blue recycling carts—use SNHD, HHW, or a duct-taped container in regular garbage.",
+        "source_type": "official",
+        "source_url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "SNHD Decatur Kiosk & Transfer Station HHW",
+        "cost": "Free ($0)",
+        "pens_ok": "Yes (Sealed container)",
+        "local_rule": "280 S Decatur Blvd (Mon–Fri) plus Cheyenne & Henderson HHW drop-offs."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$27–$88 per box",
+        "pens_ok": "Yes",
+        "local_rule": "Walgreens (~$27) and PureWay (~$35–$65) beat $88 hauler quotes."
+      },
+      {
+        "option": "Duct-Taped Rigid Bottle in Garbage",
+        "cost": "Free",
+        "pens_ok": "Taped rigid bottle only",
+        "local_rule": "Must be sealed with duct tape and labeled 'SHARPS'—never in recycling."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Where can I dispose of sharps for free in Las Vegas without buying an expensive mail-back box?",
+        "a": "Southern Nevada Health District offers a free residential sharps disposal kiosk at 280 S Decatur Blvd (Mon–Fri 8:00 AM–4:30 PM; call 702-759-1000) and lists HHW drop-off options at the Cheyenne and Henderson transfer stations.",
+        "source_url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/"
+      }
+    ]
+  },
+  "detroit-mi": {
+    "slug": "detroit-mi",
+    "city": "Detroit & Ann Arbor",
+    "state": "MI",
+    "state_name": "Michigan",
+    "county": "Wayne, Oakland & Washtenaw Counties",
+    "trash_status": "conditional",
+    "trash_label": "County HHW & Michigan EGLE Rules (MI)",
+    "lat": 42.3314,
+    "lng": -83.25,
+    "zoom": 9,
+    "match_states": [
+      "MI"
+    ],
+    "match_cities": [
+      "Ann Arbor",
+      "Troy"
+    ],
+    "match_metros": [
+      "Detroit"
+    ],
+    "agency_name": "Michigan EGLE, Washtenaw Home Toxics & SOCRRA",
+    "agency_url": "https://www.michigan.gov/egle/about/organization/materials-management/medical-waste/household-sharps",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE residential sharps drop-off by appointment at Washtenaw County Home Toxics (Ann Arbor) and SOCRRA (Troy / Oakland County) plus USPS mail-back kits.",
+    "residency_rule": "County HHW centers require proof of residency and advance appointment (Washtenaw: 734-222-3950; SOCRRA member cities: 248-288-5150).",
+    "local_law_note": "Michigan EGLE strictly prohibits placing loose needles or sharps containers into curbside recycling bins and recommends county HHW drop-offs, mail-back kits, or tightly sealed puncture-resistant containers in landfill trash.",
+    "pen_policy": "Metro Detroit and Ann Arbor GLP-1 and diabetes patients can schedule a free HHW drop-off in Ann Arbor or Troy, or use an FDA-cleared USPS mail-back box.",
+    "zip_codes": [
+      "48103",
+      "48084",
+      "48201",
+      "48226",
+      "48067"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "Book an Appointment First at SOCRRA (Troy) & Washtenaw (Ann Arbor)",
+        "detail": "Both SOCRRA (995 Coolidge Hwy, Troy) and Washtenaw Home Toxics (705 N Zeeb Rd, Ann Arbor) require appointments—call ahead to confirm Saturday availability.",
+        "source_type": "official",
+        "source_url": "https://www.socrra.org/household-hazardous-waste"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Washtenaw Home Toxics & SOCRRA HHW",
+        "cost": "Free (Member residents)",
+        "pens_ok": "Yes (Appt required)",
+        "local_rule": "Ann Arbor (705 N Zeeb Rd) & Troy (995 Coolidge Hwy) accept residential sharps free."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$27–$65 per box",
+        "pens_ok": "Yes (All MI ZIPs)",
+        "local_rule": "Best option for City of Detroit & Wayne County residents between seasonal HHW events."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Where can Oakland or Washtenaw County residents drop off used needles?",
+        "a": "SOCRRA member residents can book a free drop-off at 995 Coolidge Hwy in Troy (248-288-5150), and Washtenaw County residents can book at 705 N Zeeb Rd in Ann Arbor (734-222-3950).",
+        "source_url": "https://www.washtenaw.org/287/Home-Toxics-Reduction-Program"
+      }
+    ]
+  },
+  "charlotte-nc": {
+    "slug": "charlotte-nc",
+    "city": "Charlotte",
+    "state": "NC",
+    "state_name": "North Carolina",
+    "county": "Mecklenburg County",
+    "trash_status": "conditional",
+    "trash_label": "4 FREE County Recycling Centers (Mecklenburg)",
+    "lat": 35.2271,
+    "lng": -80.8431,
+    "zoom": 10,
+    "match_states": [
+      "NC"
+    ],
+    "match_cities": [
+      "Charlotte",
+      "Huntersville"
+    ],
+    "match_metros": [
+      "Charlotte"
+    ],
+    "agency_name": "Mecklenburg County Solid Waste (Wipe Out Waste)",
+    "agency_url": "https://wipeoutwaste.mecknc.gov/household-hazardous-waste",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE Mon–Sat 7:00 AM–4:00 PM drop-off at all 4 Mecklenburg County Full-Service Recycling Centers (North, East, South & West Charlotte).",
+    "residency_rule": "Free for Mecklenburg County residents (bring NC driver's license or Mecklenburg utility bill; no commercial/clinic medical waste).",
+    "local_law_note": "Mecklenburg County strictly prohibits placing needles, syringes, or sharps containers into curbside recycling carts and provides 4 permanent county HHW centers to keep sharps out of trash.",
+    "pen_policy": "Charlotte GLP-1 and insulin users can drop sealed sharps containers free Monday through Saturday at Foxhole, Hickory Grove, North Mecklenburg, or West Mecklenburg Recycling Centers.",
+    "zip_codes": [
+      "28078",
+      "28215",
+      "28277",
+      "28217",
+      "28202",
+      "28203"
+    ],
+    "last_verified": "2026-12-15",
+    "insider_tips": [
+      {
+        "title": "All 4 Mecklenburg County Centers Are Open 6 Days a Week (7 AM–4 PM)",
+        "detail": "North Mecklenburg (Huntersville), Hickory Grove (East), Foxhole (South), and West Mecklenburg all accept residential sharps Monday–Saturday 7:00 AM–4:00 PM with no appointment needed.",
+        "source_type": "official",
+        "source_url": "https://wipeoutwaste.mecknc.gov/household-hazardous-waste"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "option": "Mecklenburg County Recycling Centers (4 Sites)",
+        "cost": "Free ($0)",
+        "pens_ok": "Yes (Mon–Sat 7–4)",
+        "local_rule": "No appointment required for Mecklenburg County residents; bring residency ID."
+      },
+      {
+        "option": "USPS Mail-Back Sharps Kit",
+        "cost": "$27–$65 per box",
+        "pens_ok": "Yes",
+        "local_rule": "Convenient for neighboring Union, Cabarrus, or York County SC commuters."
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Where can I drop off used sharps in Charlotte, NC on Saturdays?",
+        "a": "All four Mecklenburg County Full-Service Recycling Centers (Huntersville, Hickory Grove, Foxhole, and West Mecklenburg) accept residential sharps containers free Saturdays 7:00 AM–4:00 PM.",
+        "source_url": "https://wipeoutwaste.mecknc.gov/household-hazardous-waste"
+      }
+    ]
+  },
+  "raleigh-durham-nc": {
+    "slug": "raleigh-durham-nc",
+    "city": "Raleigh & Durham",
+    "state": "NC",
+    "state_name": "North Carolina",
+    "county": "Wake & Durham Counties",
+    "trash_status": "conditional",
+    "trash_label": "3 FREE County HHW Facilities (Wake & Durham)",
+    "lat": 35.88,
+    "lng": -78.75,
+    "zoom": 10,
+    "match_states": [
+      "NC"
+    ],
+    "match_cities": [
+      "Raleigh",
+      "Apex",
+      "Durham"
+    ],
+    "match_metros": [
+      "Raleigh-Durham"
+    ],
+    "agency_name": "Wake County Solid Waste & City of Durham HHW",
+    "agency_url": "https://www.wake.gov/departments-government/waste-recycling/facilities/household-hazardous-waste-facilities",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE drop-off 6 days a week at North Wake (Raleigh), South Wake (Apex), and Durham HHW (E Club Blvd).",
+    "residency_rule": "North & South Wake facilities serve Wake County residents free (Mon–Sat 8 AM–4 PM); Durham HHW serves Durham City/County residents free (Mon–Fri 8–4, Sat 8–12).",
+    "local_law_note": "Wake and Durham Counties forbid placing needles or sharps containers in curbside recycling bins and urge residents to use free county HHW drop-offs or USPS mail-back kits.",
+    "pen_policy": "Research Triangle GLP-1 and diabetes patients can drop sealed sharps containers free Monday–Saturday in Raleigh, Apex, or Durham.",
+    "zip_codes": [
+      "27614",
+      "27539",
+      "27704",
+      "27601",
+      "27511",
+      "27701"
+    ],
+    "last_verified": "2026-12-15"
+  },
+  "nashville-tn": {
+    "slug": "nashville-tn",
+    "city": "Nashville",
+    "state": "TN",
+    "state_name": "Tennessee",
+    "county": "Davidson County",
+    "trash_status": "conditional",
+    "trash_label": "3 FREE Metro Convenience Centers (Nashville)",
+    "lat": 36.1627,
+    "lng": -86.7816,
+    "zoom": 11,
+    "match_states": [
+      "TN"
+    ],
+    "match_cities": [
+      "Nashville"
+    ],
+    "match_metros": [
+      "Nashville"
+    ],
+    "agency_name": "Metro Nashville Public Works — Convenience Centers",
+    "agency_url": "https://www.nashville.gov/departments/water/waste-and-recycling/convenience-centers",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE Tue–Sat 7:30 AM–5:00 PM drop-off at 3 Metro Nashville Convenience Centers (Omohundro, East Nashville, and Ezell Pike).",
+    "residency_rule": "Free for Davidson County / Metro Nashville residents (closed Sundays & Mondays; commercial/clinic waste prohibited).",
+    "local_law_note": "Metro Nashville strictly prohibits placing needles, syringes, or sharps containers into curbside recycling bins and accepts sealed residential sharps free at Metro Convenience Centers.",
+    "pen_policy": "Nashville Ozempic®, Wegovy®, Mounjaro®, Zepbound®, and insulin users can drop sealed containers free Tue–Sat at Omohundro, East, or Ezell Pike Convenience Centers.",
+    "zip_codes": [
+      "37210",
+      "37207",
+      "37211",
+      "37203",
+      "37215"
+    ],
+    "last_verified": "2026-12-15"
+  },
+  "columbus-oh": {
+    "slug": "columbus-oh",
+    "city": "Columbus",
+    "state": "OH",
+    "state_name": "Ohio",
+    "county": "Franklin County",
+    "trash_status": "conditional",
+    "trash_label": "FREE SWACO HHW Drop-Off Facility (Columbus)",
+    "lat": 39.9612,
+    "lng": -82.9988,
+    "zoom": 11,
+    "match_states": [
+      "OH"
+    ],
+    "match_cities": [
+      "Columbus"
+    ],
+    "match_metros": [
+      "Columbus"
+    ],
+    "agency_name": "SWACO (Solid Waste Authority of Central Ohio)",
+    "agency_url": "https://www.swaco.org/195/Household-Hazardous-Waste",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE residential sharps drop-off Wed–Sat at SWACO's permanent HHW facility (645 E 8th Ave, Columbus) for Franklin County residents.",
+    "residency_rule": "Free for Franklin County residents (bring ID; closed Sun, Mon & Tue; commercial medical waste excluded).",
+    "local_law_note": "SWACO and Ohio EPA prohibit placing sharps in curbside recycling bins and provide free permanent HHW drop-off in Columbus to keep needles out of landfill garbage.",
+    "pen_policy": "Central Ohio GLP-1 and insulin patients can bring sealed sharps containers free to 645 E 8th Ave Wed–Sat or use an FDA-cleared USPS mail-back kit.",
+    "zip_codes": [
+      "43201",
+      "43215",
+      "43017",
+      "43081",
+      "43123"
+    ],
+    "last_verified": "2026-12-15"
+  },
+  "salt-lake-city-ut": {
+    "slug": "salt-lake-city-ut",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "state_name": "Utah",
+    "county": "Salt Lake County",
+    "trash_status": "conditional",
+    "trash_label": "2 FREE Salt Lake County HHW Facilities (UT)",
+    "lat": 40.7608,
+    "lng": -111.891,
+    "zoom": 10,
+    "match_states": [
+      "UT"
+    ],
+    "match_cities": [
+      "Salt Lake City",
+      "South Jordan"
+    ],
+    "match_metros": [
+      "Salt Lake City"
+    ],
+    "agency_name": "Salt Lake County Health Department — HHW Program",
+    "agency_url": "https://slco.org/health/hazardous-waste/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE Mon–Sat drop-off at both Salt Lake County HHW locations (6030 W California Ave in Salt Lake City and Trans-Jordan Landfill in South Jordan).",
+    "residency_rule": "Free for Salt Lake County residents Monday through Saturday (no commercial/clinic waste).",
+    "local_law_note": "Salt Lake County Health Department prohibits placing needles or sharps containers in recycling bins and offers two 6-day-a-week free county HHW drop-off facilities.",
+    "pen_policy": "Salt Lake Valley GLP-1 and diabetes patients can drop sealed sharps containers free Mon–Sat at California Ave (SLC) or South Jordan.",
+    "zip_codes": [
+      "84104",
+      "84009",
+      "84101",
+      "84070",
+      "84095"
+    ],
+    "last_verified": "2026-12-15"
+  },
+  "st-louis-mo": {
+    "slug": "st-louis-mo",
+    "city": "St. Louis",
+    "state": "MO",
+    "state_name": "Missouri",
+    "county": "St. Louis City & St. Louis County",
+    "trash_status": "conditional",
+    "trash_label": "2 FREE County HHW Facilities (St. Louis)",
+    "lat": 38.627,
+    "lng": -90.1994,
+    "zoom": 10,
+    "match_states": [
+      "MO"
+    ],
+    "match_cities": [
+      "St. Louis",
+      "Florissant"
+    ],
+    "match_metros": [
+      "St. Louis"
+    ],
+    "agency_name": "St. Louis County Department of Public Health — HHW",
+    "agency_url": "https://stlouiscountymo.gov/st-louis-county-departments/public-health/environmental-services/waste-and-recycling/household-hazardous-waste/",
+    "free_mailback_url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
+    "free_mailback_label": "NovoCare® & Eli Lilly Free Containers",
+    "fee_summary": "FREE residential sharps drop-off by appointment at South County (Lemay) and North County (Florissant) HHW facilities for St. Louis City, St. Louis County & Jefferson County residents.",
+    "residency_rule": "Advance appointment required (book online or call 314-615-8958; free for St. Louis City, St. Louis County, and Jefferson County residents).",
+    "local_law_note": "St. Louis County Department of Public Health prohibits placing needles or sharps containers in recycling bins and provides two free regional HHW drop-off sites.",
+    "pen_policy": "St. Louis GLP-1 and insulin patients can schedule a free HHW appointment at Lemay or Florissant—or use an FDA-cleared USPS mail-back kit.",
+    "zip_codes": [
+      "63125",
+      "63033",
+      "63101",
+      "63108",
+      "63119"
+    ],
+    "last_verified": "2026-12-15"
   }
 }

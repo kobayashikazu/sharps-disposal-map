@@ -11,8 +11,8 @@ export const SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com";
 export const CURRENT_YEAR = "2026";
 export const STALE_THRESHOLD_DAYS = 90;
 
-export const STATE_HUB_SLUGS = {"CA": "california", "TX": "texas", "NY": "new-york", "NJ": "new-jersey", "FL": "florida", "IL": "illinois", "PA": "pennsylvania", "MA": "massachusetts", "WA": "washington", "CO": "colorado", "GA": "georgia", "AZ": "arizona", "WI": "wisconsin", "OR": "oregon", "MD": "maryland"};
-export const STATE_HUB_NAMES = {"CA": "California", "TX": "Texas", "NY": "New York", "NJ": "New Jersey", "FL": "Florida", "IL": "Illinois", "PA": "Pennsylvania", "MA": "Massachusetts", "WA": "Washington", "CO": "Colorado", "GA": "Georgia", "AZ": "Arizona", "WI": "Wisconsin", "OR": "Oregon", "MD": "Maryland"};
+export const STATE_HUB_SLUGS = {"CA": "california", "TX": "texas", "NY": "new-york", "NJ": "new-jersey", "FL": "florida", "IL": "illinois", "PA": "pennsylvania", "MA": "massachusetts", "WA": "washington", "CO": "colorado", "GA": "georgia", "AZ": "arizona", "WI": "wisconsin", "OR": "oregon", "MD": "maryland", "MN": "minnesota", "RI": "rhode-island", "NV": "nevada", "MI": "michigan", "NC": "north-carolina", "TN": "tennessee", "OH": "ohio", "UT": "utah", "MO": "missouri"};
+export const STATE_HUB_NAMES = {"CA": "California", "TX": "Texas", "NY": "New York", "NJ": "New Jersey", "FL": "Florida", "IL": "Illinois", "PA": "Pennsylvania", "MA": "Massachusetts", "WA": "Washington", "CO": "Colorado", "GA": "Georgia", "AZ": "Arizona", "WI": "Wisconsin", "OR": "Oregon", "MD": "Maryland", "MN": "Minnesota", "RI": "Rhode Island", "NV": "Nevada", "MI": "Michigan", "NC": "North Carolina", "TN": "Tennessee", "OH": "Ohio", "UT": "Utah", "MO": "Missouri"};
 
 export function getStateHubInfo(cityMeta) {
   const code = String(cityMeta?.state || "").trim().toUpperCase();

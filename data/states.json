@@ -904,5 +904,491 @@
       "new-york"
     ],
     "updated_at": "2026-12-14"
+  },
+  {
+    "code": "MN",
+    "slug": "minnesota",
+    "name": "Minnesota",
+    "seo_title": "Minnesota Sharps Disposal Laws: Trash Ban & Twin Cities",
+    "meta_description": "Household sharps are ILLEGAL in Minnesota trash & recycling. Find 4 free Twin Cities county HHW sites (Bloomington, Brooklyn Park, St. Paul, Eagan).",
+    "trash_status": "banned",
+    "trash_badge": "❌ ILLEGAL in Household Trash Statewide (MN Law)",
+    "statute_citation": "Minn. Stat. § 116.76 & Minnesota PCA Household Sharps Rules",
+    "statute_summary": "Minnesota strictly prohibits placing home-generated needles, syringes, lancets, and GLP-1/insulin injector pens into regular household garbage or curbside recycling bins statewide.",
+    "contradiction_title": "The Minnesota Trap: Statewide Trash Ban vs. Retail Pharmacy Refusals (County HHW Is the Answer)",
+    "contradiction_detail": "New GLP-1 and diabetes patients in Minnesota often assume they can either tape a detergent bottle for trash or drop sharps at CVS/Walgreens—both fail in Minnesota (trash disposal is illegal statewide, and retail pharmacy drug kiosks take pills/liquids only). Instead, Twin Cities counties operate 4 permanent, year-round $0 drop-off facilities with Saturday hours in Bloomington, Brooklyn Park, St. Paul, and Eagan.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Hy-Vee medication drop boxes in Minnesota accept unused pills and liquids only—not needles or sharps containers. Use county HHW facilities or an FDA-cleared USPS mail-back box.",
+    "free_programs": [
+      {
+        "name": "Hennepin County Drop-Offs (Bloomington & Brooklyn Park)",
+        "detail": "Free Tue–Sat 9 AM–5 PM drop-off for Hennepin County residents (1400 W 96th St & 8100 Jefferson Hwy).",
+        "url": "https://www.hennepin.us/residents/recycling-hazardous-waste/drop-off-facilities"
+      },
+      {
+        "name": "Ramsey County HHW (St. Paul) & Dakota County Recycling Zone (Eagan)",
+        "detail": "Free year-round county HHW drop-offs with Saturday hours for Ramsey and Dakota County residents.",
+        "url": "https://www.ramseycounty.us/residents/recycling-waste/collection-sites/household-hazardous-waste"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Complimentary FDA-cleared containers for Ozempic/Wegovy and Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Hennepin County Hazardous Waste & Sharps Drop-Off",
+        "url": "https://www.hennepin.us/residents/recycling-hazardous-waste/drop-off-facilities"
+      },
+      {
+        "label": "Ramsey County Household Hazardous Waste",
+        "url": "https://www.ramseycounty.us/residents/recycling-waste/collection-sites/household-hazardous-waste"
+      },
+      {
+        "label": "Dakota County The Recycling Zone",
+        "url": "https://www.co.dakota.mn.us/Environment/RecyclingZone/Pages/default.aspx"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it illegal to put a sealed sharps container in the trash in Minnesota?",
+        "a": "Yes—Minnesota prohibits placing household sharps in regular garbage or recycling bins statewide. Drop sealed containers free at county HHW sites or use a USPS mail-back kit."
+      },
+      {
+        "q": "Do Minnesota CVS or Walgreens pharmacies accept used needles?",
+        "a": "No—their medication drop boxes accept pills and liquids only. Use Hennepin, Ramsey, or Dakota County HHW facilities instead."
+      }
+    ],
+    "related_states": [
+      "wisconsin",
+      "illinois",
+      "colorado"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "RI",
+    "slug": "rhode-island",
+    "name": "Rhode Island",
+    "seo_title": "Rhode Island Sharps Disposal Laws: Trash Ban & Eco-Depot",
+    "meta_description": "Household sharps are ILLEGAL in Rhode Island trash & recycling. Book a free Saturday drop-off at RIRRC Eco-Depot (Johnston) or use USPS mail-back.",
+    "trash_status": "banned",
+    "trash_badge": "❌ ILLEGAL in Household Trash Statewide (RI Law)",
+    "statute_citation": "Rhode Island DEM & RIRRC Medical Sharps Prohibition",
+    "statute_summary": "Rhode Island strictly prohibits placing home-generated needles, syringes, lancets, and auto-injector pens into regular household trash or recycling bins statewide.",
+    "contradiction_title": "The Rhode Island Reality: Strict Statewide Ban + Appointment-Only Saturday Eco-Depot",
+    "contradiction_detail": "Even though CVS Health is headquartered in Rhode Island, retail CVS and Walgreens drug take-back boxes in Providence and across RI accept pills and liquids ONLY—and canine/feline insulin owners on Reddit (r/RhodeIsland) report local vets also refusing home sharps due to waste contracts. Rhode Island residents have two clean, legal routes: book a free Saturday appointment at RIRRC Eco-Depot (65 Shun Pike, Johnston) or use an FDA-cleared USPS mail-back box.",
+    "pharmacy_policy": "Standard CVS and Walgreens drug kiosks in Rhode Island refuse needles, syringes, and sharps containers. Use RIRRC Eco-Depot (Johnston) or a USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "RIRRC Eco-Depot (Johnston, RI — Free for RI Residents)",
+        "detail": "Free Saturday 8 AM–12 PM drop-off at 65 Shun Pike (appointment required via 401-942-1430 ext. 3241).",
+        "url": "https://www.rirrc.org/recycling-composting-disposal/hazardous-waste/eco-depot"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free containers for brand-name Ozempic/Wegovy/Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "RIRRC Eco-Depot Hazardous Waste & Sharps Disposal",
+        "url": "https://www.rirrc.org/recycling-composting-disposal/hazardous-waste/eco-depot"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Rhode Island Guide",
+        "url": "https://safeneedledisposal.org/states/rhode-island/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I throw a taped detergent bottle of needles in the trash in Rhode Island?",
+        "a": "No—Rhode Island bans household sharps from regular garbage and recycling statewide. Book a free Saturday Eco-Depot appointment in Johnston or use a USPS mail-back kit."
+      },
+      {
+        "q": "Do Rhode Island CVS pharmacies take back used sharps containers?",
+        "a": "No—CVS medication kiosks in RI accept unused pills and liquids only."
+      }
+    ],
+    "related_states": [
+      "massachusetts",
+      "new-york",
+      "new-jersey"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "NV",
+    "slug": "nevada",
+    "name": "Nevada",
+    "seo_title": "Nevada Sharps Disposal Laws: Free Las Vegas SNHD Kiosk",
+    "meta_description": "Skip $45-$88 mail-back quotes in Las Vegas: Southern Nevada Health District (280 S Decatur Blvd) offers a FREE sharps kiosk. Check NV trash & HHW rules.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ FREE SNHD Kiosk (Las Vegas) & HHW Drop-Offs",
+    "statute_citation": "Southern Nevada Health District (SNHD) & Nevada DEP Guidelines",
+    "statute_summary": "Nevada strictly bans needles and sharps containers from curbside recycling bins; Clark County residents can drop off sealed sharps free at SNHD (280 S Decatur Blvd) and transfer station HHW sites, use USPS mail-back kits, or seal rigid containers in duct tape labeled 'SHARPS' for regular trash.",
+    "contradiction_title": "The Las Vegas Trap: $88 Hauler Quotes When Calling vs. Free SNHD Public Health Kiosk",
+    "contradiction_detail": "Las Vegas residents on Reddit (r/vegaslocals) report calling Republic Services and being told they must buy an expensive $45–$88 mail-back box—yet Southern Nevada Health District (SNHD) operates a FREE weekday sharps kiosk right at 280 S Decatur Blvd (Mon–Fri 8 AM–4:30 PM) alongside HHW drop-offs at the Cheyenne and Henderson transfer stations.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Smith's medication kiosks in Nevada accept pills and liquids only. Use SNHD's Decatur kiosk, transfer station HHW, or Walgreens' ~$27 mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Southern Nevada Health District (SNHD) Decatur Kiosk",
+        "detail": "Free Mon–Fri 8 AM–4:30 PM residential sharps drop-off at 280 S Decatur Blvd, Las Vegas (702-759-1000).",
+        "url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy/Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Southern Nevada Health District: Safe Syringe Disposal",
+        "url": "https://www.southernnevadahealthdistrict.org/community-health-center/safe-syringe-disposal/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I dispose of sharps for free in Las Vegas?",
+        "a": "Southern Nevada Health District operates a free residential sharps kiosk at 280 S Decatur Blvd (Mon–Fri 8:00 AM–4:30 PM) and lists HHW drop-offs at the Cheyenne and Henderson transfer stations."
+      },
+      {
+        "q": "Can I put a sealed sharps container in regular trash in Nevada?",
+        "a": "Yes—if sealed inside a rigid puncture-resistant container taped shut with duct tape and labeled 'SHARPS', never in blue recycling carts."
+      }
+    ],
+    "related_states": [
+      "california",
+      "arizona",
+      "utah"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "MI",
+    "slug": "michigan",
+    "name": "Michigan",
+    "seo_title": "Michigan Sharps Disposal Laws: Detroit, Ann Arbor & EGLE",
+    "meta_description": "Check Michigan EGLE household sharps rules, free county HHW drop-offs in Ann Arbor (Washtenaw) & Troy (SOCRRA), recycling bans & USPS mail-back.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ County HHW & EGLE Sealed Container Rules (MI)",
+    "statute_citation": "Michigan EGLE Household Medical Sharps Guidance (Part 138)",
+    "statute_summary": "Michigan EGLE prohibits placing needles, syringes, or sharps containers into curbside recycling bins and recommends county HHW drop-offs, USPS mail-back kits, or rigid puncture-resistant containers taped shut and labeled 'SHARPS' for landfill garbage.",
+    "contradiction_title": "The Metro Detroit Split: Appointment-Only Suburban HHW vs. City of Detroit Mail-Back",
+    "contradiction_detail": "Southeast Michigan's free county HHW facilities—Washtenaw Home Toxics (Ann Arbor) and SOCRRA (Troy)—are strictly restricted to county/member-city residents and require advance appointments. City of Detroit and Wayne County households between seasonal HHW collection days often find an FDA-cleared USPS mail-back box ($27–$65) or EGLE-compliant taped rigid container is far more reliable.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Meijer drug take-back boxes in Michigan accept pills and liquids only—not needles or sharps containers.",
+    "free_programs": [
+      {
+        "name": "Washtenaw County Home Toxics & SOCRRA HHW",
+        "detail": "Free residential sharps drop-off by appointment in Ann Arbor (705 N Zeeb Rd) and Troy (995 Coolidge Hwy).",
+        "url": "https://www.washtenaw.org/287/Home-Toxics-Reduction-Program"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy and Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Michigan EGLE: Household Sharps Disposal",
+        "url": "https://www.michigan.gov/egle/about/organization/materials-management/medical-waste/household-sharps"
+      },
+      {
+        "label": "Washtenaw County Home Toxics Program",
+        "url": "https://www.washtenaw.org/287/Home-Toxics-Reduction-Program"
+      },
+      {
+        "label": "SOCRRA Household Hazardous Waste",
+        "url": "https://www.socrra.org/household-hazardous-waste"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I put a sealed sharps container in the trash in Michigan?",
+        "a": "Michigan EGLE recommends county HHW drop-offs or mail-back kits first, but allows home sharps in landfill garbage inside a sealed rigid puncture-resistant container taped shut and labeled 'SHARPS' (never in recycling)."
+      },
+      {
+        "q": "Do Michigan CVS or Walgreens pharmacies take used needles?",
+        "a": "No—their medication kiosks accept pills and liquids only."
+      }
+    ],
+    "related_states": [
+      "ohio",
+      "illinois",
+      "wisconsin"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "NC",
+    "slug": "north-carolina",
+    "name": "North Carolina",
+    "seo_title": "North Carolina Sharps Disposal Laws: Charlotte & Triangle",
+    "meta_description": "Find 7 free county HHW sharps drop-offs across Charlotte (Mecklenburg) and Raleigh-Durham (Wake & Durham Counties), plus NC recycling & pharmacy rules.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 7 FREE County HHW Sites (Charlotte & Triangle)",
+    "statute_citation": "North Carolina DEQ & County Solid Waste Sharps Rules",
+    "statute_summary": "North Carolina counties strictly prohibit placing loose needles or sharps containers into curbside recycling bins and provide free permanent HHW drop-offs across Mecklenburg, Wake, and Durham Counties.",
+    "contradiction_title": "The North Carolina Advantage: 6-Day-a-Week Free County HHW Centers in Major Metros",
+    "contradiction_detail": "While retail pharmacies (CVS, Walgreens, Harris Teeter) in North Carolina refuse sharps in their medication drop boxes, Charlotte (4 Mecklenburg County centers) and the Research Triangle (2 Wake County centers + Durham HHW) operate permanent $0 residential drop-offs open Monday through Saturday with no appointment required.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Harris Teeter drug disposal boxes in North Carolina accept pills and liquids only—not needles or GLP-1 pens. Use free county HHW centers or USPS mail-back kits.",
+    "free_programs": [
+      {
+        "name": "4 Mecklenburg County Full-Service Recycling Centers (Charlotte)",
+        "detail": "Free Mon–Sat 7 AM–4 PM drop-off for Mecklenburg County residents (Huntersville, Hickory Grove, Foxhole, West Mecklenburg).",
+        "url": "https://wipeoutwaste.mecknc.gov/household-hazardous-waste"
+      },
+      {
+        "name": "Wake County (Raleigh/Apex) & Durham County HHW Facilities",
+        "detail": "Free Mon–Sat drop-off for Wake and Durham County residents.",
+        "url": "https://www.wake.gov/departments-government/waste-recycling/facilities/household-hazardous-waste-facilities"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared boxes for brand-name GLP-1 and insulin users.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Mecklenburg County Household Hazardous Waste",
+        "url": "https://wipeoutwaste.mecknc.gov/household-hazardous-waste"
+      },
+      {
+        "label": "Wake County Household Hazardous Waste Facilities",
+        "url": "https://www.wake.gov/departments-government/waste-recycling/facilities/household-hazardous-waste-facilities"
+      },
+      {
+        "label": "City of Durham Household Hazardous Waste",
+        "url": "https://www.durhamnc.gov/883/Household-Hazardous-Waste"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I drop off used needles for free in Charlotte, Raleigh, or Durham?",
+        "a": "Mecklenburg County (4 sites), Wake County (North Wake & South Wake), and Durham County HHW all accept sealed residential sharps containers free Monday through Saturday."
+      },
+      {
+        "q": "Do North Carolina CVS or Walgreens pharmacies accept sharps containers?",
+        "a": "No—their medication drop boxes accept unused pills and liquids only."
+      }
+    ],
+    "related_states": [
+      "georgia",
+      "tennessee",
+      "maryland"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "TN",
+    "slug": "tennessee",
+    "name": "Tennessee",
+    "seo_title": "Tennessee Sharps Disposal Laws: Free Nashville Centers",
+    "meta_description": "Find free residential sharps drop-off at 3 Metro Nashville Convenience Centers (Tue-Sat), Tennessee DEC rules & USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 3 FREE Metro Convenience Centers (Nashville)",
+    "statute_citation": "Tennessee DEC & Metro Nashville Solid Waste Rules",
+    "statute_summary": "Tennessee strictly prohibits placing needles, syringes, or sharps containers in curbside recycling bins; Metro Nashville accepts sealed residential sharps free at 3 Convenience Centers, while TDEC allows sealed rigid containers in landfill trash where drop-offs are unavailable.",
+    "contradiction_title": "The Tennessee Split: Free Metro Nashville Convenience Centers vs. Rural Mail-Back",
+    "contradiction_detail": "Davidson County residents can drop off sealed sharps containers free Tuesday–Saturday at Metro Nashville's Omohundro, East, and Ezell Pike Convenience Centers—whereas suburban/rural Tennessee counties without permanent HHW facilities rely on USPS mail-back kits or TDEC-compliant duct-taped rigid containers in landfill garbage.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Kroger drug kiosks in Tennessee accept pills and liquids only—not needles or sharps containers.",
+    "free_programs": [
+      {
+        "name": "Metro Nashville 3 Convenience Centers (Davidson County)",
+        "detail": "Omohundro, East Nashville, and Ezell Pike Convenience Centers accept residential sharps free Tue–Sat 7:30 AM–5:00 PM.",
+        "url": "https://www.nashville.gov/departments/water/waste-and-recycling/convenience-centers"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy and Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Metro Nashville Public Works: Convenience Centers",
+        "url": "https://www.nashville.gov/departments/water/waste-and-recycling/convenience-centers"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Tennessee Guide",
+        "url": "https://safeneedledisposal.org/states/tennessee/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I dispose of sharps for free in Nashville, Tennessee?",
+        "a": "Metro Nashville's Omohundro (1019 Omohundro Pl), East (943A Dr Richard G. Adams Dr), and Ezell Pike (3254 Ezell Pike) Convenience Centers accept sealed residential sharps free Tue–Sat 7:30 AM–5:00 PM."
+      },
+      {
+        "q": "Can I put a sharps container in a Tennessee recycling bin?",
+        "a": "No—needles and sharps containers are strictly prohibited in recycling bins statewide."
+      }
+    ],
+    "related_states": [
+      "georgia",
+      "north-carolina",
+      "missouri"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "OH",
+    "slug": "ohio",
+    "name": "Ohio",
+    "seo_title": "Ohio Sharps Disposal Laws: Free Columbus SWACO HHW",
+    "meta_description": "Check Ohio EPA household sharps rules, free Franklin County drop-off at SWACO (Columbus), recycling bans & USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ FREE SWACO HHW Drop-Off (Columbus) & Ohio EPA Rules",
+    "statute_citation": "Ohio EPA Infectious Waste & Household Sharps Guidelines",
+    "statute_summary": "Ohio EPA prohibits placing needles, syringes, or sharps containers in curbside recycling bins; Central Ohio residents can drop off sharps free at SWACO's permanent Columbus HHW facility, while Ohio EPA permits sealed rigid containers labeled 'SHARPS' in landfill trash where drop-offs aren't available.",
+    "contradiction_title": "The Ohio Landscape: Permanent Free Drop-Off in Columbus vs. County-by-County Variation",
+    "contradiction_detail": "Franklin County (Columbus) residents have a permanent $0 drop-off at SWACO (645 E 8th Ave, open Wed–Sat), while other Ohio counties rely on local health district take-back days, USPS mail-back boxes, or Ohio EPA's rigid-container landfill guidance. Retail CVS/Walgreens medication kiosks across Ohio take pills and liquids only.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Giant Eagle drug drop-off boxes in Ohio accept unused medications only—not needles or sharps.",
+    "free_programs": [
+      {
+        "name": "SWACO Household Hazardous Waste Facility (Columbus)",
+        "detail": "Free Wed–Sat drop-off at 645 E 8th Ave for Franklin County residents.",
+        "url": "https://www.swaco.org/195/Household-Hazardous-Waste"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy/Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "SWACO Household Hazardous Waste (Columbus, OH)",
+        "url": "https://www.swaco.org/195/Household-Hazardous-Waste"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Ohio Guide",
+        "url": "https://safeneedledisposal.org/states/ohio/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can Columbus, Ohio residents drop off used sharps for free?",
+        "a": "SWACO's permanent HHW facility at 645 E 8th Ave accepts sealed residential sharps free for Franklin County residents Wednesday through Saturday."
+      },
+      {
+        "q": "Can I put a sharps container in an Ohio recycling bin?",
+        "a": "No—needles and sharps containers must never go into curbside recycling bins."
+      }
+    ],
+    "related_states": [
+      "pennsylvania",
+      "michigan",
+      "illinois"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "UT",
+    "slug": "utah",
+    "name": "Utah",
+    "seo_title": "Utah Sharps Disposal Laws: Free Salt Lake County HHW",
+    "meta_description": "Find 2 free Salt Lake County HHW sharps drop-off sites open Mon-Sat (Salt Lake City & South Jordan), Utah DEQ rules & mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 2 FREE Salt Lake County HHW Sites (Mon–Sat)",
+    "statute_citation": "Utah DEQ & Salt Lake County Health Dept. Regulation #13",
+    "statute_summary": "Utah prohibits placing needles, syringes, or sharps containers in curbside recycling bins; Salt Lake County provides two free 6-day-a-week HHW drop-off facilities in Salt Lake City and South Jordan.",
+    "contradiction_title": "The Utah Advantage: Two 6-Day-a-Week County HHW Sites Across Salt Lake Valley",
+    "contradiction_detail": "While retail pharmacy drug boxes in Utah refuse needles, Salt Lake County Health Department operates two permanent, no-appointment $0 HHW drop-offs open Monday through Saturday—at 6030 W California Ave (Salt Lake City) and Trans-Jordan Landfill (South Jordan)—covering both the north and south ends of the valley.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Smith's medication kiosks in Utah accept pills and liquids only—not needles or sharps.",
+    "free_programs": [
+      {
+        "name": "Salt Lake County HHW (Salt Lake City & South Jordan)",
+        "detail": "Free Mon–Sat drop-off for Salt Lake County residents at 6030 W California Ave and 10473 S Bacchus Hwy.",
+        "url": "https://slco.org/health/hazardous-waste/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy/Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Salt Lake County Health Dept: Hazardous Waste & Sharps",
+        "url": "https://slco.org/health/hazardous-waste/"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Utah Guide",
+        "url": "https://safeneedledisposal.org/states/utah/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can Salt Lake County residents drop off used sharps for free?",
+        "a": "Both Salt Lake County HHW sites—6030 W California Ave (Salt Lake City, Mon–Sat 7 AM–5 PM) and 10473 S Bacchus Hwy (South Jordan, Mon–Sat 8 AM–4 PM)—accept sealed residential sharps free."
+      },
+      {
+        "q": "Can I put used needles in a Utah recycling bin?",
+        "a": "No—needles and sharps containers are strictly prohibited in recycling bins."
+      }
+    ],
+    "related_states": [
+      "colorado",
+      "nevada",
+      "arizona"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "code": "MO",
+    "slug": "missouri",
+    "name": "Missouri",
+    "seo_title": "Missouri Sharps Disposal Laws: Free St. Louis HHW Sites",
+    "meta_description": "Find free St. Louis City & County HHW sharps drop-offs (Lemay & Florissant), Missouri DNR household sharps rules & USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 2 FREE Regional HHW Sites (St. Louis City & County)",
+    "statute_citation": "Missouri DNR Household Sharps Guidance & St. Louis County DPH",
+    "statute_summary": "Missouri DNR prohibits placing loose needles or sharps containers in curbside recycling bins; St. Louis City, St. Louis County, and Jefferson County residents can drop off sealed sharps free by appointment at two regional HHW facilities.",
+    "contradiction_title": "The St. Louis Regional Setup: Appointment-Based Free HHW Covering Both City & County",
+    "contradiction_detail": "Unlike some metro areas where city and county programs exclude each other, St. Louis County's two permanent HHW facilities—Lemay (South County) and Florissant (North County)—serve St. Louis City, St. Louis County, and Jefferson County residents free of charge when you book an appointment online or at 314-615-8958.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Schnucks drug drop-off boxes in Missouri accept unused medications only—not needles or sharps containers.",
+    "free_programs": [
+      {
+        "name": "St. Louis County HHW Facilities (Lemay & Florissant)",
+        "detail": "Free drop-off by appointment for St. Louis City, St. Louis County & Jefferson County residents (314-615-8958).",
+        "url": "https://stlouiscountymo.gov/st-louis-county-departments/public-health/environmental-services/waste-and-recycling/household-hazardous-waste/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared boxes for Ozempic/Wegovy/Mounjaro/Zepbound users.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "St. Louis County Public Health: Household Hazardous Waste",
+        "url": "https://stlouiscountymo.gov/st-louis-county-departments/public-health/environmental-services/waste-and-recycling/household-hazardous-waste/"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Missouri Guide",
+        "url": "https://safeneedledisposal.org/states/missouri/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can St. Louis City residents use St. Louis County HHW drop-offs for sharps?",
+        "a": "Yes—both the Lemay (South County) and Florissant (North County) HHW facilities serve St. Louis City, St. Louis County, and Jefferson County residents free by appointment (314-615-8958)."
+      },
+      {
+        "q": "Can I put a sharps container in a Missouri recycling bin?",
+        "a": "No—needles and sharps containers must never be placed in curbside recycling."
+      }
+    ],
+    "related_states": [
+      "illinois",
+      "tennessee",
+      "colorado"
+    ],
+    "updated_at": "2026-12-15"
   }
 ]

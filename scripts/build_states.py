@@ -531,7 +531,7 @@ def render_state_page(st: dict, state_spots: list, state_cities: list, states_by
 def render_states_master_hub(states_list: list, state_laws: dict, spots: list, cities_map: dict, today: str) -> str:
     page_url = f"{SITE_ORIGIN}/states/"
     title = "50-State Sharps & Needle Disposal Laws (2026) | US Directory"
-    desc = "Check sharps trash-ban laws across all 50 US states + DC. Compare CA/MA/OR/WI/MN/RI bans, NY free hospital mandate, official citations & 15 state hubs."
+    desc = "Check sharps trash-ban laws across all 50 US states + DC. Compare CA/MA/OR/WI/MN/RI bans, NY free hospital mandate, official citations & 24 state hubs."
 
     states_by_code = {s["code"]: s for s in states_list}
     spots_by_state = {}
