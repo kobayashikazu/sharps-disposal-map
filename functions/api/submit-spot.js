@@ -77,8 +77,18 @@ async function sendResendEmail(env, record) {
   }
   const fromAddr = env.NOTIFY_FROM_EMAIL || "Sharps Disposal Map <onboarding@resend.dev>";
   const isB2B = record.category === "b2b";
-  const isRefusal = record.outcome.startsWith("refused_");
-  const prefix = isB2B ? "[B2B Lead]" : (isRefusal ? "[REFUSAL ALERT]" : "[Site Verification]");
+  const oc = String(record.outcome || "").toLowerCase();
+  const prefix = isB2B
+    ? "[B2B Lead]"
+    : oc === "accepted_fee"
+    ? "[FEE SURPRISE]"
+    : (oc === "refused_type_b" || oc === "refused_type_d")
+    ? "[REFUSAL HIGH]"
+    : oc === "refused_type_a"
+    ? "[REFUSAL SOFT]"
+    : oc === "refused_type_c"
+    ? "[CONTAINER RULE]"
+    : "[Site Verified]";
   const subject = `${prefix} ${record.name} (${record.state || record.outcome || "US"})`;
 
   const rows = [
@@ -143,8 +153,18 @@ async function sendResendEmail(env, record) {
 async function sendWebhook(env, record) {
   if (!env.NOTIFY_WEBHOOK_URL) return "webhook:skipped";
   const isB2B = record.category === "b2b";
-  const isRefusal = record.outcome.startsWith("refused_");
-  const icon = isB2B ? "🏥" : (isRefusal ? "🚨" : "✅");
+  const oc = String(record.outcome || "").toLowerCase();
+  const icon = isB2B
+    ? "🏥"
+    : oc === "accepted_fee"
+    ? "💵"
+    : (oc === "refused_type_b" || oc === "refused_type_d")
+    ? "🚨"
+    : oc === "refused_type_a"
+    ? "⚠️"
+    : oc === "refused_type_c"
+    ? "📦"
+    : "✅";
   const lines = [
     `${icon} **${record.report_type}**`,
     `**Target:** ${record.name}${record.spot_id ? ` (\`${record.spot_id}\`)` : ""}`,

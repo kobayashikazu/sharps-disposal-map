@@ -25,7 +25,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_la_2",
@@ -53,7 +58,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_la_3",
@@ -81,7 +91,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_la_4",
@@ -109,7 +124,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_la_5",
@@ -137,7 +157,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_la_6",
@@ -165,7 +190,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_1",
@@ -193,7 +223,12 @@
     "containerMaxSize": "Max 1 Gallon",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_2",
@@ -221,7 +256,12 @@
     "containerMaxSize": "Max 1 Gallon",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_3",
@@ -249,7 +289,12 @@
     "containerMaxSize": "Max 1 Gallon",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_4",
@@ -277,7 +322,12 @@
     "containerMaxSize": "Max 1 Gallon",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_5",
@@ -305,7 +355,12 @@
     "containerMaxSize": "Max 1 Gallon",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sd_6",
@@ -333,7 +388,12 @@
     "containerMaxSize": "Max 2 Qt (2L)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sf_1",
@@ -361,7 +421,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ca_sf_2",
@@ -389,7 +454,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ny_nyc_1",
@@ -417,7 +487,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ny_nyc_2",
@@ -445,7 +520,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ny_nyc_3",
@@ -473,7 +553,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Ask switchboard for the Sharps Coordinator. NYS law forbids refusal (no ID required); report refusals to NYS DOH 800-804-5447.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_1",
@@ -501,7 +586,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_2",
@@ -529,7 +619,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_3",
@@ -557,7 +652,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_4",
@@ -585,7 +685,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_5",
@@ -613,7 +718,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_ma_bos_6",
@@ -641,7 +751,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_1",
@@ -669,7 +784,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_2",
@@ -697,7 +817,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_3",
@@ -725,7 +850,12 @@
     "containerMaxSize": "Max 2 Qt (2L)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_4",
@@ -753,7 +883,12 @@
     "containerMaxSize": "Max 2 Qt (2L)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_5",
@@ -781,7 +916,12 @@
     "containerMaxSize": "Max 2 Qt (2L)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wa_sea_6",
@@ -809,7 +949,12 @@
     "containerMaxSize": "Max 2 Qt (2L)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_or_pdx_1",
@@ -837,7 +982,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_or_pdx_2",
@@ -865,7 +1015,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wi_mke_1",
@@ -893,7 +1048,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wi_mke_2",
@@ -921,7 +1081,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_wi_mke_3",
@@ -949,7 +1114,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_tpa_1",
@@ -977,7 +1147,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_tpa_2",
@@ -1005,7 +1180,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_tpa_3",
@@ -1033,7 +1213,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_tpa_4",
@@ -1061,7 +1246,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_orl_1",
@@ -1089,7 +1279,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_fl_orl_2",
@@ -1117,7 +1312,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_1",
@@ -1145,7 +1345,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_2",
@@ -1173,7 +1378,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_3",
@@ -1201,7 +1411,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_4",
@@ -1229,7 +1444,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_5",
@@ -1257,7 +1477,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_6",
@@ -1285,7 +1510,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_7",
@@ -1313,7 +1543,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_il_chi_8",
@@ -1341,7 +1576,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_1",
@@ -1369,7 +1609,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_2",
@@ -1397,7 +1642,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_3",
@@ -1425,7 +1675,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_4",
@@ -1453,7 +1708,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_5",
@@ -1481,7 +1741,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_6",
@@ -1509,7 +1774,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_nor_7",
@@ -1537,7 +1807,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_sth_1",
@@ -1565,7 +1840,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_sth_2",
@@ -1593,7 +1873,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_sth_3",
@@ -1621,7 +1906,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_nj_sth_4",
@@ -1649,7 +1939,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_hou_1",
@@ -1677,7 +1972,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_hou_2",
@@ -1705,7 +2005,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_hou_3",
@@ -1733,7 +2038,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_hou_4",
@@ -1761,7 +2071,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_1",
@@ -1789,7 +2104,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_2",
@@ -1817,7 +2137,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_3",
@@ -1845,7 +2170,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_dfw_4",
@@ -1873,7 +2203,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_aus_1",
@@ -1901,7 +2236,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_aus_2",
@@ -1929,7 +2269,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_aus_3",
@@ -1957,7 +2302,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_elp_1",
@@ -1985,7 +2335,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_elp_2",
@@ -2013,7 +2368,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_elp_3",
@@ -2041,7 +2401,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_elp_4",
@@ -2069,7 +2434,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_tx_elp_5",
@@ -2097,7 +2467,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_az_phx_1",
@@ -2125,7 +2500,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_az_phx_2",
@@ -2153,7 +2533,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_az_tuc_1",
@@ -2181,7 +2566,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_ga_atl_1",
@@ -2209,7 +2599,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_ga_atl_2",
@@ -2237,7 +2632,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_ga_atl_3",
@@ -2265,7 +2665,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Policies vary store-to-store even in the same city—confirm before driving. Never open a locked container to transfer needles into a store bin.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_ga_atl_4",
@@ -2293,7 +2698,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_ga_atl_5",
@@ -2321,7 +2731,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_den_1",
@@ -2349,7 +2764,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Crews may be out on emergency calls or enforce local resident limits—call ahead to confirm staffing and acceptance.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_den_2",
@@ -2377,7 +2797,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_den_3",
@@ -2405,7 +2830,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_den_4",
@@ -2433,7 +2863,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_den_5",
@@ -2461,7 +2896,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_cos_1",
@@ -2489,7 +2929,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_cos_2",
@@ -2517,7 +2962,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_co_cos_3",
@@ -2545,7 +2995,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_pa_phl_1",
@@ -2573,7 +3028,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Verify residency ID requirements, seasonal/weather closures, and accepted container sizes before driving.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_pa_phl_2",
@@ -2601,7 +3061,12 @@
     "containerMaxSize": "Small box (fits chute)",
     "refusalRiskNote": "Outdoor chute size is limited—never force an oversized detergent bottle or leave containers on the ground if the kiosk is full.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_pa_pit_1",
@@ -2629,7 +3094,12 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   },
   {
     "id": "sh_w2_md_dc_1",
@@ -2657,6 +3127,11 @@
     "containerMaxSize": "Standard rigid (<= 3/4 full)",
     "refusalRiskNote": "Hospital intake desks and container-exchange hours can change—call the listed number first to confirm the exact drop-off desk.",
     "verificationStatus": "agency_verified",
-    "refusalCount90d": 0
+    "refusalCount90d": 0,
+    "refusalSeverity": "none",
+    "refusalLastType": "",
+    "feeReported90d": 0,
+    "reportedFeeText": "",
+    "containerRuleReports90d": 0
   }
 ]

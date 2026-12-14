@@ -1,5 +1,5 @@
--- Cloudflare D1 Schema for sharps-disposal-map.webmaster-kazu.com
--- Apply locally or remotely with:
+-- Cloudflare D1 Schema for sharps-disposal-map.webmaster-kazu.com (v3.1)
+-- Apply remotely with:
 --   npx wrangler d1 execute sharps-map-db --remote --file=db/schema.sql
 
 CREATE TABLE IF NOT EXISTS submissions (
@@ -27,8 +27,16 @@ CREATE INDEX IF NOT EXISTS idx_submissions_cat_status ON submissions(category, s
 CREATE INDEX IF NOT EXISTS idx_submissions_spot_created ON submissions(spot_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_submissions_ip_created ON submissions(ip_hash, created_at DESC);
 
--- Useful maintenance queries (run in Cloudflare Dashboard > D1 > Console or via wrangler):
--- 1) View latest 20 unreviewed submissions:
---    SELECT id, created_at, category, outcome, name, fee_paid, contact_email, note FROM submissions WHERE status = 'new' ORDER BY created_at DESC LIMIT 20;
--- 2) Aggregate 90-day refusal counts by spot_id (to sync into spots.json refusalCount90d):
---    SELECT spot_id, COUNT(*) AS refusals_90d FROM submissions WHERE outcome LIKE 'refused_%' AND status != 'spam' AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-90 days') GROUP BY spot_id ORDER BY refusals_90d DESC;
+-- =============================================================================
+-- v3.1 Maintenance Queries (Run in Cloudflare D1 Console or via wrangler)
+-- =============================================================================
+-- 1) Latest 20 unreviewed submissions (B2B leads + Fee Surprises + Refusals):
+--    SELECT id, created_at, category, outcome, spot_id, name, fee_paid, container_size, contact_email, note
+--    FROM submissions WHERE status = 'new' ORDER BY created_at DESC LIMIT 20;
+--
+-- 2) Distinct-IP 90-day Signal Aggregation (see db/export_signals_90d.sql for full export):
+--    npx wrangler d1 execute sharps-map-db --remote --file=db/export_signals_90d.sql --json > work/d1_signals.json
+--
+-- 3) Type C Container-Rule Update Queue (sites where users reported chute/size/brand-bin limits):
+--    SELECT created_at, spot_id, name, container_size, note
+--    FROM submissions WHERE outcome = 'refused_type_c' AND status = 'new' ORDER BY created_at DESC;

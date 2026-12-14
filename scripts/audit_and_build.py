@@ -151,6 +151,11 @@ def main():
         disc = len(mb.get("discontinued_watchlist", []))
         missing_fee = sum(1 for s in all_spots if not str(s.get("feeLabel") or "").strip())
         print(f"Fee Transparency Coverage: {len(all_spots) - missing_fee} / {len(all_spots)} sites have explicit feeLabel.")
+        sig_high = sum(1 for s in all_spots if s.get("refusalSeverity") == "high" or int(s.get("refusalCount90d") or 0) >= 2)
+        sig_soft = sum(1 for s in all_spots if s.get("refusalSeverity") == "soft" or (int(s.get("refusalCount90d") or 0) == 1 and s.get("refusalSeverity") != "high"))
+        sig_fee = sum(1 for s in all_spots if s.get("freeDropOff") and int(s.get("feeReported90d") or 0) >= 1)
+        sig_c = sum(1 for s in all_spots if int(s.get("containerRuleReports90d") or 0) >= 1)
+        print(f"Community Signal Alerts (90d): high_refusal={sig_high} | soft_refusal={sig_soft} | fee_surprise={sig_fee} | type_c_rule_queue={sig_c}")
         print(f"Mail-Back & Lifecycle Monitor: {len(mb.get('free_programs', []))} active free + {len(act)} mail-back benchmarks + {disc} discontinued tracked.")
 
     hard_stale, due_now, due_soon, all_dues = [], [], [], []

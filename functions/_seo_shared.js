@@ -57,6 +57,11 @@ export function normalizeSpot(raw) {
   const refusalRiskNote = String(raw.refusalRiskNote || "").trim();
   const verificationStatus = String(raw.verificationStatus || "agency_verified").trim();
   const refusalCount90d = Number(raw.refusalCount90d ?? 0);
+  const refusalSeverity = String(raw.refusalSeverity || "none").trim().toLowerCase();
+  const refusalLastType = String(raw.refusalLastType || "").trim().toLowerCase();
+  const feeReported90d = Number(raw.feeReported90d ?? 0);
+  const reportedFeeText = String(raw.reportedFeeText || "").trim();
+  const containerRuleReports90d = Number(raw.containerRuleReports90d ?? 0);
 
   let phone = String(raw.phone || raw.tel || "").trim();
   if (!phone) {
@@ -86,6 +91,11 @@ export function normalizeSpot(raw) {
     refusal_risk_note: refusalRiskNote,
     verification_status: verificationStatus,
     refusal_count_90d: refusalCount90d,
+    refusal_severity: refusalSeverity,
+    refusal_last_type: refusalLastType,
+    fee_reported_90d: feeReported90d,
+    reported_fee_text: reportedFeeText,
+    container_rule_reports_90d: containerRuleReports90d,
     kiosk_24h: kiosk24h,
     appointment_required: appointmentRequired,
     weekend_ok: weekendOk,
@@ -280,9 +290,45 @@ export function renderMailBackSectionHtml(cityMeta, mailbackData = {}) {
     </section>`;
 }
 
+
+/**
+ * v3.1 Two-Tier Refusal & Fee-Surprise Evaluator
+ *  - Fee Surprise moves FASTER than a Type-A refusal: 1 credible fee report on a "$0 Free"
+ *    site immediately softens the badge to amber ("Fee Reported — confirm").
+ *  - Type A (1 report): Amber soft warning (could be a single untrained shift).
+ *  - Type B/D or >= 2 distinct-IP reports: Red high-severity warning.
+ *  - Type C (size/store-bin constraint): Tracked separately as a container-rule note, NOT a refusal penalty.
+ */
+export function evaluateSpotSignals(s) {
+  const refusalCount = Number(s.refusal_count_90d || 0);
+  const lastType = String(s.refusal_last_type || "").toLowerCase();
+  let severity = String(s.refusal_severity || "none").toLowerCase();
+  if (severity === "none" || !["soft", "high"].includes(severity)) {
+    if (refusalCount >= 2 || lastType === "refused_type_b" || lastType === "refused_type_d") {
+      severity = "high";
+    } else if (refusalCount === 1) {
+      severity = "soft";
+    } else {
+      severity = "none";
+    }
+  }
+  const feeSurprise = Boolean(s.free_drop_off && Number(s.fee_reported_90d || 0) >= 1);
+  const feeDisplayText = feeSurprise
+    ? `Fee Reported (${s.reported_fee_text || "~$5–$15"} — confirm by phone; previously listed free)`
+    : s.fee_label;
+
+  return {
+    refusalSeverity: severity,
+    refusalCount,
+    feeSurprise,
+    feeDisplayText,
+    containerRuleReports: Number(s.container_rule_reports_90d || 0),
+  };
+}
+
 export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.now(), mailbackData = {}) {
   const faqs = buildCityFaqs(cityMeta, spots);
-  const freeCount = spots.filter((s) => s.free_drop_off).length;
+  const freeCount = spots.filter((s) => s.free_drop_off && Number(s.fee_reported_90d || 0) === 0).length;
   const k24Count = spots.filter((s) => s.kiosk_24h).length;
   const latestChecked = getLatestCheckDate(cityMeta, spots);
   const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
@@ -314,17 +360,32 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         ? `${escapeHtml(s.updatedAt)} <span class="bdm-stale-note">(90+ days ago — call ahead)</span>`
         : escapeHtml(s.updatedAt);
 
+      const sig = evaluateSpotSignals(s);
+      const feeBadge = sig.feeSurprise
+        ? `<span class="bdm-tag bdm-tag-warn">⚠️ Fee Reported (${escapeHtml(s.reported_fee_text || "~$5–$15")} — confirm)</span>`
+        : s.free_drop_off
+        ? `<span class="bdm-tag bdm-tag-ok">Free ($0)</span>`
+        : `<span class="bdm-tag bdm-tag-warn">Fee Applies (~$5–$15)</span>`;
+
+      const refusalBadge =
+        sig.refusalSeverity === "high"
+          ? `<span class="bdm-tag bdm-tag-no">🚨 Refusals Reported (${sig.refusalCount || 1}) — Use Backup</span>`
+          : sig.refusalSeverity === "soft"
+          ? `<span class="bdm-tag bdm-tag-warn">⚠️ 1 Recent Counter Refusal — Call First</span>`
+          : "";
+
       const badges = [
-        s.free_drop_off
-          ? `<span class="bdm-tag bdm-tag-ok">Free ($0)</span>`
-          : `<span class="bdm-tag bdm-tag-warn">Fee Applies (~$5–$15)</span>`,
+        feeBadge,
         s.kiosk_24h
           ? `<span class="bdm-tag bdm-tag-comm">24/7 Kiosk</span>`
           : (s.call_before_going ? `<span class="bdm-tag bdm-tag-soft">📞 Call Before Going</span>` : ""),
-        s.refusal_count_90d > 0
-          ? `<span class="bdm-tag bdm-tag-no">⚠️ Refusal Reported (${s.refusal_count_90d})</span>`
-          : "",
+        refusalBadge,
       ].filter(Boolean).join(" ");
+
+      const containerExtra =
+        sig.containerRuleReports > 0
+          ? ` <span class="bdm-stale-note">(${sig.containerRuleReports} recent size/bin rule report${sig.containerRuleReports > 1 ? "s" : ""})</span>`
+          : "";
 
       return `<article class="bdm-spot-card" data-spot-id="${escapeHtml(s.id)}">
         <div class="bdm-spot-head">
@@ -333,8 +394,8 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         </div>
         <dl class="bdm-spot-meta">
           <div><dt>Address</dt><dd>${escapeHtml(s.address)}</dd></div>
-          <div><dt>Fee Transparency</dt><dd><strong>${escapeHtml(s.fee_label)}</strong></dd></div>
-          <div><dt>Container Limit</dt><dd>${escapeHtml(s.container_max_size)} — ${escapeHtml(s.container_rule)}</dd></div>
+          <div><dt>Fee Transparency</dt><dd><strong>${escapeHtml(sig.feeDisplayText)}</strong></dd></div>
+          <div><dt>Container Limit</dt><dd>${escapeHtml(s.container_max_size)} — ${escapeHtml(s.container_rule)}${containerExtra}</dd></div>
           ${s.hours ? `<div><dt>Hours</dt><dd>${escapeHtml(s.hours)}</dd></div>` : ""}
           ${s.phone ? `<div><dt>Phone (Verify First)</dt><dd><a href="tel:${escapeHtml(s.phone.replace(/[^0-9+]/g, ""))}">${escapeHtml(s.phone)}</a></dd></div>` : ""}
           <div><dt>Last Checked</dt><dd>${lastCheckedHtml}</dd></div>

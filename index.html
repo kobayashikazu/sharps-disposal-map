@@ -539,9 +539,10 @@
         <div id="map"></div>
         <div class="map-legend">
           <strong>Map Legend</strong><br />
-          <span class="dot" style="background:#059669"></span>$0 Free Drop-Off
-          <span class="dot" style="background:#2563eb;margin-left:8px"></span>24/7 Kiosk
-          <span class="dot" style="background:#d97706;margin-left:8px"></span>Fee Applies (~$5–$15)
+          <span class="dot" style="background:#059669"></span>$0 Free
+          <span class="dot" style="background:#2563eb;margin-left:6px"></span>24/7 Kiosk
+          <span class="dot" style="background:#d97706;margin-left:6px"></span>Fee / Soft Alert
+          <span class="dot" style="background:#dc2626;margin-left:6px"></span>High Refusal
         </div>
       </div>
     </div>
@@ -975,8 +976,36 @@
       renderMarkers(getFiltered());
     }
 
+    function getSpotSignals(s) {
+      const refusalCount = Number(s.refusalCount90d || 0);
+      const lastType = String(s.refusalLastType || '').toLowerCase();
+      let severity = String(s.refusalSeverity || 'none').toLowerCase();
+      if (severity === 'none' || (severity !== 'soft' && severity !== 'high')) {
+        if (refusalCount >= 2 || lastType === 'refused_type_b' || lastType === 'refused_type_d') severity = 'high';
+        else if (refusalCount === 1) severity = 'soft';
+        else severity = 'none';
+      }
+      const feeSurprise = Boolean(s.freeDropOff && Number(s.feeReported90d || 0) >= 1);
+      const feeDisplay = feeSurprise
+        ? `Fee Reported (${s.reportedFeeText || '~$5–$15'} — confirm; was listed free)`
+        : (s.feeLabel || (s.freeDropOff ? 'Free ($0)' : 'Fee applies'));
+      const feeTagHtml = feeSurprise
+        ? `<span class="tag tag-warn">⚠️ Fee Reported (${esc(s.reportedFeeText || '~$5–$15')})</span>`
+        : `<span class="tag ${s.freeDropOff ? 'tag-ok' : 'tag-warn'}">${s.freeDropOff ? '$0 Free' : 'Fee Applies'}</span>`;
+      const refusalTagHtml = severity === 'high'
+        ? `<span class="tag tag-no">🚨 Refusals (${refusalCount || 1})</span>`
+        : (severity === 'soft' ? `<span class="tag tag-warn">⚠️ 1 Refusal — Call First</span>` : '');
+      const containerRuleReports = Number(s.containerRuleReports90d || 0);
+      return { severity, refusalCount, feeSurprise, feeDisplay, feeTagHtml, refusalTagHtml, containerRuleReports };
+    }
+
     function createPin(s) {
-      const color = s.kiosk24h ? '#2563eb' : (s.freeDropOff ? '#059669' : '#d97706');
+      const sig = getSpotSignals(s);
+      const color = sig.severity === 'high'
+        ? '#dc2626'
+        : (sig.feeSurprise || sig.severity === 'soft' || !s.freeDropOff)
+          ? '#d97706'
+          : (s.kiosk24h ? '#2563eb' : '#059669');
       return L.divIcon({
         html: `<svg width="26" height="26" viewBox="0 0 32 32"><path fill="${color}" stroke="#fff" stroke-width="2" d="M16 2C9.9 2 5 6.9 5 13c0 7.5 11 17 11 17s11-9.5 11-17c0-6.1-4.9-11-11-11z"/><circle cx="16" cy="13" r="4.5" fill="#fff"/></svg>`,
         className: 'sh-pin', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -22]
@@ -984,17 +1013,19 @@
     }
 
     function createPopup(s) {
+      const sig = getSpotSignals(s);
       const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
       return `
-        <div style="padding:10px;font-size:12px;width:280px">
+        <div style="padding:10px;font-size:12px;width:285px">
           <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px">
             <span class="tag tag-state">${esc(s.state)}</span>
-            <span class="tag ${s.freeDropOff ? 'tag-ok' : 'tag-warn'}">${s.freeDropOff ? '$0 Free' : 'Fee Applies'}</span>
+            ${sig.feeTagHtml}
             ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">📞 Call First</span>'}
+            ${sig.refusalTagHtml}
           </div>
           <strong style="font-size:13px;display:block;margin-bottom:4px">${esc(s.name)}</strong>
           <div style="color:#475569;margin-bottom:3px">📍 ${esc(s.address)}</div>
-          <div style="color:#0f766e;font-weight:700;font-size:11px;margin-bottom:3px">💵 ${esc(s.feeLabel || (s.freeDropOff ? 'Free ($0)' : 'Fee applies'))}</div>
+          <div style="color:${sig.feeSurprise ? '#92400e' : '#0f766e'};font-weight:700;font-size:11px;margin-bottom:3px">💵 ${esc(sig.feeDisplay)}</div>
           <div style="color:#64748b;font-size:11px;margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} — ${esc(s.containerRule || '')}</div>
           <div style="color:#64748b;font-size:11px;margin-bottom:3px">🕒 ${esc(s.hours)}</div>
           <div style="color:#64748b;font-size:11px;margin-bottom:8px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
@@ -1032,7 +1063,7 @@
           if (state.stateCode !== 'all' && s.state !== state.stateCode) return false;
           if (state.metro !== 'all' && s.metro.toLowerCase() !== state.metro.toLowerCase() && s.city.toLowerCase() !== state.metro.toLowerCase()) return false;
         }
-        if (state.freeOnly && !s.freeDropOff) return false;
+        if (state.freeOnly && (!s.freeDropOff || Number(s.feeReported90d || 0) >= 1)) return false;
         if (state.kiosk24Only && !s.kiosk24h) return false;
         if (state.weekendOnly && !s.weekendOk) return false;
         if (q && !`${s.name} ${s.city} ${s.metro} ${s.state} ${s.zip} ${s.address} ${s.note || ''} ${s.feeLabel || ''}`.toLowerCase().includes(q)) return false;
@@ -1063,6 +1094,7 @@
         return;
       }
       el('spotList').innerHTML = filtered.map((s) => {
+        const sig = getSpotSignals(s);
         const dist = s.miles !== undefined ? `<span class="tag tag-dist">${s.miles.toFixed(1)} mi</span>` : '';
         const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
         return `
@@ -1070,15 +1102,15 @@
             <div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:5px">
               <div class="row" style="gap:4px;flex-wrap:wrap">
                 <span class="tag tag-state">${esc(s.state)}</span>
-                <span class="tag ${s.freeDropOff ? 'tag-ok' : 'tag-warn'}">${s.freeDropOff ? '$0 Free' : 'Fee Applies'}</span>
+                ${sig.feeTagHtml}
                 ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">📞 Call First</span>'}
-                ${(s.refusalCount90d || 0) > 0 ? `<span class="tag tag-no">⚠️ Refusal (${s.refusalCount90d})</span>` : ''}
+                ${sig.refusalTagHtml}
               </div>
               ${dist}
             </div>
             <div style="font-size:13px;font-weight:700;margin-bottom:3px">${esc(s.name)}</div>
             <div style="font-size:11px;color:var(--muted);margin-bottom:3px">📍 ${esc(s.address)}</div>
-            <div style="font-size:11px;color:var(--teal);font-weight:700;margin-bottom:3px">💵 ${esc(s.feeLabel || (s.freeDropOff ? 'Free ($0)' : 'Fee applies'))}</div>
+            <div style="font-size:11px;color:${sig.feeSurprise ? 'var(--amber)' : 'var(--teal)'};font-weight:700;margin-bottom:3px">💵 ${esc(sig.feeDisplay)}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} &middot; 🕒 ${esc(s.hours)}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:5px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
             <div class="row" style="gap:6px;margin-top:6px">
