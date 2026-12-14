@@ -34,6 +34,16 @@ export function daysSinceDate(dateStr, nowMs = Date.now()) {
   return Math.floor((nowMs - parsed) / 86400000);
 }
 
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function formatShortDate(dateStr) {
+  const s = String(dateStr || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return "";
+  const m = parseInt(s.slice(5, 7), 10) - 1;
+  const d = parseInt(s.slice(8, 10), 10);
+  if (m < 0 || m > 11 || Number.isNaN(d)) return "";
+  return `${SHORT_MONTHS[m]} ${d}`;
+}
+
 export function normalizeSpot(raw) {
   const hours = String(raw.hours || "").trim();
   const city = String(raw.city || "").trim();
@@ -59,9 +69,14 @@ export function normalizeSpot(raw) {
   const refusalCount90d = Number(raw.refusalCount90d ?? 0);
   const refusalSeverity = String(raw.refusalSeverity || "none").trim().toLowerCase();
   const refusalLastType = String(raw.refusalLastType || "").trim().toLowerCase();
+  const lastRefusalAt = String(raw.lastRefusalAt || "").trim().slice(0, 10);
   const feeReported90d = Number(raw.feeReported90d ?? 0);
+  const feeStatus = String(raw.feeStatus || (feeReported90d >= 1 ? "reported" : "none")).trim().toLowerCase();
   const reportedFeeText = String(raw.reportedFeeText || "").trim();
+  const lastFeeReportAt = String(raw.lastFeeReportAt || "").trim().slice(0, 10);
+  const lastVerifiedFreeAt = String(raw.lastVerifiedFreeAt || "").trim().slice(0, 10);
   const containerRuleReports90d = Number(raw.containerRuleReports90d ?? 0);
+  const lastContainerReportAt = String(raw.lastContainerReportAt || "").trim().slice(0, 10);
 
   let phone = String(raw.phone || raw.tel || "").trim();
   if (!phone) {
@@ -93,9 +108,14 @@ export function normalizeSpot(raw) {
     refusal_count_90d: refusalCount90d,
     refusal_severity: refusalSeverity,
     refusal_last_type: refusalLastType,
+    last_refusal_at: lastRefusalAt,
     fee_reported_90d: feeReported90d,
+    fee_status: feeStatus,
     reported_fee_text: reportedFeeText,
+    last_fee_report_at: lastFeeReportAt,
+    last_verified_free_at: lastVerifiedFreeAt,
     container_rule_reports_90d: containerRuleReports90d,
+    last_container_report_at: lastContainerReportAt,
     kiosk_24h: kiosk24h,
     appointment_required: appointmentRequired,
     weekend_ok: weekendOk,
@@ -312,17 +332,36 @@ export function evaluateSpotSignals(s) {
       severity = "none";
     }
   }
-  const feeSurprise = Boolean(s.free_drop_off && Number(s.fee_reported_90d || 0) >= 1);
-  const feeDisplayText = feeSurprise
-    ? `Fee Reported (${s.reported_fee_text || "~$5–$15"} — confirm by phone; previously listed free)`
-    : s.fee_label;
+
+  let feeStatus = String(s.fee_status || "none").toLowerCase();
+  if (!["reported", "conflicting"].includes(feeStatus)) {
+    feeStatus = Number(s.fee_reported_90d || 0) >= 1 ? "reported" : "none";
+  }
+  const feeSurprise = Boolean(s.free_drop_off && (feeStatus === "reported" || feeStatus === "conflicting"));
+  const feeDateShort = formatShortDate(s.last_fee_report_at);
+  const refDateShort = formatShortDate(s.last_refusal_at);
+  const freeDateShort = formatShortDate(s.last_verified_free_at);
+  const containerDateShort = formatShortDate(s.last_container_report_at);
+
+  const feeDisplayText =
+    feeSurprise && feeStatus === "conflicting"
+      ? `Conflicting Fee Reports (${s.reported_fee_text || "~$5–$15"} vs $0${feeDateShort ? ` · ${feeDateShort}` : ""}) — call ahead to confirm`
+      : feeSurprise
+      ? `Fee Reported (${s.reported_fee_text || "~$5–$15"}${feeDateShort ? ` · ${feeDateShort}` : ""}) — confirm by phone; previously listed free`
+      : s.fee_label;
 
   return {
     refusalSeverity: severity,
     refusalCount,
+    refusalLastType: lastType,
+    refDateShort,
+    feeStatus: feeSurprise ? feeStatus : "none",
     feeSurprise,
+    feeDateShort,
+    freeDateShort,
     feeDisplayText,
     containerRuleReports: Number(s.container_rule_reports_90d || 0),
+    containerDateShort,
   };
 }
 
@@ -361,17 +400,30 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         : escapeHtml(s.updatedAt);
 
       const sig = evaluateSpotSignals(s);
-      const feeBadge = sig.feeSurprise
-        ? `<span class="bdm-tag bdm-tag-warn">⚠️ Fee Reported (${escapeHtml(s.reported_fee_text || "~$5–$15")} — confirm)</span>`
-        : s.free_drop_off
-        ? `<span class="bdm-tag bdm-tag-ok">Free ($0)</span>`
-        : `<span class="bdm-tag bdm-tag-warn">Fee Applies (~$5–$15)</span>`;
+      const feeDateTag = sig.feeDateShort ? ` · ${escapeHtml(sig.feeDateShort)}` : "";
+      const refDateTag = sig.refDateShort ? ` · ${escapeHtml(sig.refDateShort)}` : "";
+      const freeDateTag = sig.freeDateShort ? ` · Verified ${escapeHtml(sig.freeDateShort)}` : "";
+
+      const feeBadge =
+        sig.feeStatus === "conflicting"
+          ? `<span class="bdm-tag bdm-tag-warn">⚠️ Conflicting Fee (${escapeHtml(s.reported_fee_text || "~$5–$15")} vs $0${feeDateTag})</span>`
+          : sig.feeSurprise
+          ? `<span class="bdm-tag bdm-tag-warn">⚠️ Fee Reported (${escapeHtml(s.reported_fee_text || "~$5–$15")}${feeDateTag})</span>`
+          : s.free_drop_off
+          ? `<span class="bdm-tag bdm-tag-ok">Free ($0${freeDateTag})</span>`
+          : `<span class="bdm-tag bdm-tag-warn">Fee Applies (~$5–$15)</span>`;
 
       const refusalBadge =
         sig.refusalSeverity === "high"
-          ? `<span class="bdm-tag bdm-tag-no">🚨 Refusals Reported (${sig.refusalCount || 1}) — Use Backup</span>`
+          ? `<span class="bdm-tag bdm-tag-no">🚨 ${
+              sig.refusalLastType === "refused_type_d"
+                ? `Closed / Removed (${sig.refusalCount || 1}${refDateTag})`
+                : sig.refusalLastType === "refused_type_b"
+                ? `No-Sharps Policy (${sig.refusalCount || 1}${refDateTag})`
+                : `Refusals Reported (${sig.refusalCount || 2}${refDateTag})`
+            }</span>`
           : sig.refusalSeverity === "soft"
-          ? `<span class="bdm-tag bdm-tag-warn">⚠️ 1 Recent Counter Refusal — Call First</span>`
+          ? `<span class="bdm-tag bdm-tag-warn">⚠️ 1 Counter Refusal${refDateTag} — Call First</span>`
           : "";
 
       const badges = [
@@ -384,7 +436,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
 
       const containerExtra =
         sig.containerRuleReports > 0
-          ? ` <span class="bdm-stale-note">(${sig.containerRuleReports} recent size/bin rule report${sig.containerRuleReports > 1 ? "s" : ""})</span>`
+          ? ` <span class="bdm-stale-note">(${sig.containerRuleReports} size/bin rule report${sig.containerRuleReports > 1 ? "s" : ""}${sig.containerDateShort ? ` · ${escapeHtml(sig.containerDateShort)}` : ""})</span>`
           : "";
 
       return `<article class="bdm-spot-card" data-spot-id="${escapeHtml(s.id)}">

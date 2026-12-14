@@ -700,7 +700,7 @@
         </table>
       </div>
       <p style="margin:10px 0 0;font-size:11.5px;color:var(--light)">
-        <strong>Disclosure:</strong> Free municipal, hospital, and manufacturer programs are tracked independently (last checked 2026-12-13). Commercial mail-back links marked <em>Affiliate / Sponsored</em> use <code>rel="sponsored"</code> and may earn a referral fee at no additional cost to you.
+        <strong>Disclosure:</strong> Free municipal, hospital, and manufacturer programs are tracked independently (last checked 2026-12-14). Commercial mail-back links marked <em>Affiliate / Sponsored</em> use <code>rel="sponsored"</code> and may earn a referral fee at no additional cost to you.
       </p>
     </section>
 
@@ -887,7 +887,7 @@
         : (code === 'NY' ? '$0 Route: FREE at ANY NY hospital/nursing home (no ID required by law).' : '$0 Route: Check free local sites on map + NovoCare® / Eli Lilly free container registration.');
       box.className = `law-result ${cls}`;
       box.innerHTML = `
-        <div style="font-weight:800;margin-bottom:4px">${icon} — ${esc(info.name)} <span style="font-weight:500;font-size:11px">(Verified ${esc(info.last_verified || '2026-12-13')})</span></div>
+        <div style="font-weight:800;margin-bottom:4px">${icon} — ${esc(info.name)} <span style="font-weight:500;font-size:11px">(Verified ${esc(info.last_verified || '2026-12-14')})</span></div>
         <div style="margin-bottom:5px">${esc(info.summary)}</div>
         <div style="margin-bottom:6px;font-weight:600">${zeroRoute}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -976,6 +976,15 @@
       renderMarkers(getFiltered());
     }
 
+    const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fmtShortDate(dateStr) {
+      const s = String(dateStr || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+      const m = parseInt(s.slice(5, 7), 10) - 1;
+      const d = parseInt(s.slice(8, 10), 10);
+      return (m >= 0 && m <= 11 && !Number.isNaN(d)) ? `${SHORT_MONTHS[m]} ${d}` : '';
+    }
+
     function getSpotSignals(s) {
       const refusalCount = Number(s.refusalCount90d || 0);
       const lastType = String(s.refusalLastType || '').toLowerCase();
@@ -985,18 +994,38 @@
         else if (refusalCount === 1) severity = 'soft';
         else severity = 'none';
       }
-      const feeSurprise = Boolean(s.freeDropOff && Number(s.feeReported90d || 0) >= 1);
-      const feeDisplay = feeSurprise
-        ? `Fee Reported (${s.reportedFeeText || '~$5–$15'} — confirm; was listed free)`
-        : (s.feeLabel || (s.freeDropOff ? 'Free ($0)' : 'Fee applies'));
-      const feeTagHtml = feeSurprise
-        ? `<span class="tag tag-warn">⚠️ Fee Reported (${esc(s.reportedFeeText || '~$5–$15')})</span>`
-        : `<span class="tag ${s.freeDropOff ? 'tag-ok' : 'tag-warn'}">${s.freeDropOff ? '$0 Free' : 'Fee Applies'}</span>`;
+      let feeStatus = String(s.feeStatus || 'none').toLowerCase();
+      if (feeStatus !== 'reported' && feeStatus !== 'conflicting') {
+        feeStatus = Number(s.feeReported90d || 0) >= 1 ? 'reported' : 'none';
+      }
+      const feeSurprise = Boolean(s.freeDropOff && (feeStatus === 'reported' || feeStatus === 'conflicting'));
+      const feeDt = fmtShortDate(s.lastFeeReportAt);
+      const refDt = fmtShortDate(s.lastRefusalAt);
+      const freeDt = fmtShortDate(s.lastVerifiedFreeAt);
+
+      const feeDisplay = feeSurprise && feeStatus === 'conflicting'
+        ? `Conflicting Fee (${s.reportedFeeText || '~$5–$15'} vs $0${feeDt ? ' · ' + feeDt : ''}) — call ahead`
+        : feeSurprise
+          ? `Fee Reported (${s.reportedFeeText || '~$5–$15'}${feeDt ? ' · ' + feeDt : ''}) — confirm; was listed free`
+          : (s.feeLabel || (s.freeDropOff ? 'Free ($0)' : 'Fee applies'));
+
+      const feeTagHtml = feeSurprise && feeStatus === 'conflicting'
+        ? `<span class="tag tag-warn">⚠️ Conflicting Fee (${esc(s.reportedFeeText || '~$5–$15')}${feeDt ? ' · ' + esc(feeDt) : ''})</span>`
+        : feeSurprise
+          ? `<span class="tag tag-warn">⚠️ Fee Reported (${esc(s.reportedFeeText || '~$5–$15')}${feeDt ? ' · ' + esc(feeDt) : ''})</span>`
+          : `<span class="tag ${s.freeDropOff ? 'tag-ok' : 'tag-warn'}">${s.freeDropOff ? ('$0 Free' + (freeDt ? ' · ' + esc(freeDt) : '')) : 'Fee Applies'}</span>`;
+
+      const highLbl = lastType === 'refused_type_d'
+        ? `Closed/Removed (${refusalCount || 1}${refDt ? ' · ' + esc(refDt) : ''})`
+        : lastType === 'refused_type_b'
+          ? `No-Sharps Policy (${refusalCount || 1}${refDt ? ' · ' + esc(refDt) : ''})`
+          : `Refusals (${refusalCount || 2}${refDt ? ' · ' + esc(refDt) : ''})`;
       const refusalTagHtml = severity === 'high'
-        ? `<span class="tag tag-no">🚨 Refusals (${refusalCount || 1})</span>`
-        : (severity === 'soft' ? `<span class="tag tag-warn">⚠️ 1 Refusal — Call First</span>` : '');
+        ? `<span class="tag tag-no">🚨 ${highLbl}</span>`
+        : (severity === 'soft' ? `<span class="tag tag-warn">⚠️ 1 Counter Refusal${refDt ? ' · ' + esc(refDt) : ''}</span>` : '');
+
       const containerRuleReports = Number(s.containerRuleReports90d || 0);
-      return { severity, refusalCount, feeSurprise, feeDisplay, feeTagHtml, refusalTagHtml, containerRuleReports };
+      return { severity, refusalCount, feeStatus: feeSurprise ? feeStatus : 'none', feeSurprise, feeDisplay, feeTagHtml, refusalTagHtml, containerRuleReports };
     }
 
     function createPin(s) {
