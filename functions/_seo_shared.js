@@ -550,15 +550,28 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
     .sort((a, b) => (a.state === cityMeta.state ? -1 : b.state === cityMeta.state ? 1 : a.city.localeCompare(b.city)))
     .slice(0, 8);
 
+  const qaGuidesHtml = `<section class="bdm-section" aria-labelledby="qa-guides-heading">
+      <h2 id="qa-guides-heading">Popular Sharps Disposal Q&amp;A Guides</h2>
+      <ul class="bdm-city-links">
+        <li><a href="/guides/ozempic-wegovy-mounjaro-pen-disposal/">Ozempic / Wegovy / Mounjaro Pens</a></li>
+        <li><a href="/guides/does-cvs-walgreens-accept-used-needles/">Does CVS / Walgreens Take Needles?</a></li>
+        <li><a href="/guides/dispose-needles-without-sharps-container/">Detergent Bottle Legal Rules</a></li>
+        <li><a href="/guides/full-sharps-container-what-now/">Full Sharps Container — What Now?</a></li>
+        <li><a href="/guides/do-vets-take-pet-insulin-needles/">Pet Insulin Needles (Dogs &amp; Cats)</a></li>
+        <li><a href="/guides/">All 8 Q&amp;A Guides &rarr;</a></li>
+      </ul>
+    </section>`;
+
   const nearbyHtml = otherCities.length
-    ? `<section class="bdm-section" aria-labelledby="nearby-heading">
-        <h2 id="nearby-heading">Other US Sharps Disposal Guides</h2>
+    ? `${qaGuidesHtml}
+      <section class="bdm-section" aria-labelledby="nearby-heading">
+        <h2 id="nearby-heading">Other US City Sharps Guides</h2>
         <ul class="bdm-city-links">
           ${otherCities.map((c) => `<li><a href="/${escapeHtml(c.slug)}/">${escapeHtml(c.city)}, ${escapeHtml(c.state)}</a></li>`).join("")}
           <li><a href="/">All 50 States Law Checker &amp; Map →</a></li>
         </ul>
       </section>`
-    : "";
+    : qaGuidesHtml;
 
   return `
     <nav class="bdm-breadcrumb" aria-label="Breadcrumb">

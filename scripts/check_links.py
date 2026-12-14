@@ -20,7 +20,7 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 BOT_BLOCK_CODES = {401, 403, 406, 429, 503}
 
 
-def collect_urls(spots_path, cities_path, laws_path, mailback_path):
+def collect_urls(spots_path, cities_path, laws_path, mailback_path, guides_path="data/guides.json"):
     refs = defaultdict(list)
     if os.path.exists(spots_path):
         for s in json.load(open(spots_path, encoding="utf-8")):
@@ -40,6 +40,11 @@ def collect_urls(spots_path, cities_path, laws_path, mailback_path):
         mb = json.load(open(mailback_path, encoding="utf-8"))
         for p in mb.get("free_programs", []) + mb.get("commercial_kits", []):
             if p.get("url"): refs[p["url"].strip()].append(p.get("id", "mailback"))
+    if guides_path and os.path.exists(guides_path):
+        for g in json.load(open(guides_path, encoding="utf-8")):
+            for src in (g.get("why_section") or {}).get("sources", []):
+                if src.get("url"):
+                    refs[src["url"].strip()].append(f"guide:{g.get('slug')}")
     return dict(refs)
 
 
@@ -81,11 +86,12 @@ def main():
     p.add_argument("--cities", default="data/cities.json")
     p.add_argument("--state-laws", default="data/state_laws.json")
     p.add_argument("--mailback", default="data/mailback_partners.json")
+    p.add_argument("--guides", default="data/guides.json")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--workers", type=int, default=6)
     args = p.parse_args()
 
-    refs = collect_urls(args.spots, args.cities, args.state_laws, args.mailback)
+    refs = collect_urls(args.spots, args.cities, args.state_laws, args.mailback, args.guides)
     urls = sorted(refs.keys())
     print(f"Collected {len(urls)} unique official URLs across spots, cities, state_laws & mailback.")
     if args.dry_run:

@@ -104,6 +104,7 @@ def main():
     parser.add_argument("--spots", default="spots.json")
     parser.add_argument("--state-laws", default="data/state_laws.json")
     parser.add_argument("--mailback", default="data/mailback_partners.json")
+    parser.add_argument("--guides", default="data/guides.json")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--as-of", default="")
@@ -159,6 +160,21 @@ def main():
     orphans = [s["id"] for s in all_spots if s["id"] not in matched_ids]
     print(f"\nCity Quality Gate: {len(passed)} / {len(cities_map)} cities PASS (demoted: {len(demoted)}, orphan sites: {len(orphans)}).")
 
+    guides_list = []
+    if os.path.exists(args.guides):
+        guides_list = json.load(open(args.guides, encoding="utf-8"))
+        g_fail = []
+        for g in guides_list:
+            t_len = len(str(g.get("seo_title") or ""))
+            d_len = len(str(g.get("meta_description") or ""))
+            has_src = len((g.get("why_section") or {}).get("sources") or []) >= 1
+            has_steps = len(g.get("steps") or []) >= 3
+            has_faqs = len(g.get("faqs") or []) >= 2
+            if t_len > 60 or d_len > 158 or not (has_src and has_steps and has_faqs):
+                g_fail.append(g.get("slug"))
+        print(f"Question-Based Guides Audit: {len(guides_list) - len(g_fail)} / {len(guides_list)} guides PASS (title<=60c, desc<=158c, official sources & FAQs).")
+        if g_fail:
+            print(f"   -> guide issues: {g_fail}")
     if os.path.exists(args.state_laws):
         sl = json.load(open(args.state_laws, encoding="utf-8"))
         print(f"50-State + DC Law Checker: {len(sl)} jurisdictions loaded.")
@@ -190,7 +206,15 @@ def main():
     if not args.audit_only and args.out_dir:
         os.makedirs(args.out_dir, exist_ok=True)
         today = ref_date.isoformat()
-        entries = [(f"{SITE_ORIGIN}/", today, "1.0"), (f"{SITE_ORIGIN}/business/", today, "0.7"), (f"{SITE_ORIGIN}/about/", today, "0.6")]
+        entries = [
+            (f"{SITE_ORIGIN}/", today, "1.0"),
+            (f"{SITE_ORIGIN}/guides/", today, "0.8"),
+            (f"{SITE_ORIGIN}/business/", today, "0.7"),
+            (f"{SITE_ORIGIN}/about/", today, "0.6"),
+        ]
+        for g in guides_list:
+            if g.get("slug"):
+                entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", g.get("updated_at", today), "0.8"))
         for c, valid in passed:
             lm = max([s.get("updatedAt", today) for s in valid] + [c.get("last_verified", today)])
             entries.append((f"{SITE_ORIGIN}/{c['slug']}/", lm, "0.9"))
