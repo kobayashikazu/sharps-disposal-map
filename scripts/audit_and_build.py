@@ -57,13 +57,26 @@ def match_city_spots(city_meta: dict, spots: list) -> list:
     return out
 
 
+def format_city_location(c: dict) -> str:
+    city = str(c.get("city") or "").strip()
+    st = str(c.get("state") or "").strip().upper()
+    if not st:
+        return city
+    if city.upper().endswith(f" {st}") or f"({st})" in city or f"/{st}" in city:
+        return city
+    return f"{city}, {st}"
+
+
 def build_title(c: dict) -> str:
-    loc = f"{c['city']}, {c['state']}"
+    override = str(c.get("seo_title_override") or "").strip()
+    if override and len(override) <= 60:
+        return override
+    loc = format_city_location(c)
     candidates = [
-        f"Sharps & Needle Disposal in {loc}: Free Drop-Off ({CURRENT_YEAR})",
-        f"Sharps Disposal in {loc} | Needles & GLP-1 Pens ({CURRENT_YEAR})",
-        f"{loc} Sharps & Syringe Disposal Map ({CURRENT_YEAR})",
-        f"{loc} Sharps & Needle Disposal Map",
+        f"Sharps & Needle Drop-Off in {loc}: Free Map ({CURRENT_YEAR})",
+        f"Sharps & Needle Disposal in {loc} | Drop-Off ({CURRENT_YEAR})",
+        f"{loc} Sharps & Syringe Drop-Off Map ({CURRENT_YEAR})",
+        f"{loc} Sharps & Needle Drop-Off Map",
     ]
     return next((t for t in candidates if len(t) <= 60), candidates[-1])
 
@@ -71,12 +84,16 @@ def build_title(c: dict) -> str:
 def build_desc(c: dict, spots: list) -> str:
     cnt = len(spots)
     s_pl = "s" if cnt > 1 else ""
-    loc = f"{c['city']}, {c['state']}"
-    law_cue = " Trash disposal is illegal—use free drop-offs or mail-back." if c.get("trash_status") == "banned" else " Free drop-off addresses, hours & GLP-1 pen rules."
+    loc = format_city_location(c)
+    law_cue = (
+        " Trash disposal is illegal—check free containers, verified drop-offs & mail-back."
+        if c.get("trash_status") == "banned"
+        else " Check free sharps containers, verified fees, CVS/pharmacy rules & local laws."
+    )
     candidates = [
-        f"Find {cnt} verified sharps & syringe drop-off site{s_pl} in {loc}.{law_cue}",
-        f"Find {cnt} sharps, needle & Ozempic/Wegovy pen disposal site{s_pl} in {loc}. Hours & local rules.",
-        f"Find {cnt} sharps disposal drop-off site{s_pl} in {loc}. Addresses, hours & state rules.",
+        f"Find {cnt} verified sharps, needle & syringe drop-off site{s_pl} in {loc}.{law_cue}",
+        f"Find {cnt} sharps & needle drop-off site{s_pl} in {loc}. Verified fees, free containers & local rules.",
+        f"Find {cnt} sharps drop-off site{s_pl} in {loc}. Verified fees, hours & state rules.",
     ]
     return next((d for d in candidates if len(d) <= 158), candidates[-1])
 

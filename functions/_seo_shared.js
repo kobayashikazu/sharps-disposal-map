@@ -195,13 +195,25 @@ export function evaluateCityQuality(cityMeta, spots) {
   };
 }
 
+export function formatCityLocation(cityMeta) {
+  const city = String(cityMeta?.city || "").trim();
+  const st = String(cityMeta?.state || "").trim().toUpperCase();
+  if (!st) return city;
+  if (city.toUpperCase().endsWith(` ${st}`) || city.includes(`(${st})`) || city.includes(`/${st}`)) {
+    return city;
+  }
+  return `${city}, ${st}`;
+}
+
 export function buildSeoTitle(cityMeta) {
-  const loc = `${cityMeta.city}, ${cityMeta.state}`;
+  const override = String(cityMeta?.seo_title_override || "").trim();
+  if (override && override.length <= 60) return override;
+  const loc = formatCityLocation(cityMeta);
   const candidates = [
-    `Sharps & Needle Disposal in ${loc}: Free Drop-Off (${CURRENT_YEAR})`,
-    `Sharps Disposal in ${loc} | Needles & GLP-1 Pens (${CURRENT_YEAR})`,
-    `${loc} Sharps & Syringe Disposal Map (${CURRENT_YEAR})`,
-    `${loc} Sharps & Needle Disposal Map`,
+    `Sharps & Needle Drop-Off in ${loc}: Free Map (${CURRENT_YEAR})`,
+    `Sharps & Needle Disposal in ${loc} | Drop-Off (${CURRENT_YEAR})`,
+    `${loc} Sharps & Syringe Drop-Off Map (${CURRENT_YEAR})`,
+    `${loc} Sharps & Needle Drop-Off Map`,
   ];
   return candidates.find((t) => t.length <= 60) || candidates[candidates.length - 1];
 }
@@ -209,21 +221,21 @@ export function buildSeoTitle(cityMeta) {
 export function buildMetaDescription(cityMeta, spots) {
   const count = spots.length;
   const sPl = count > 1 ? "s" : "";
-  const loc = `${cityMeta.city}, ${cityMeta.state}`;
+  const loc = formatCityLocation(cityMeta);
   const lawCue = cityMeta.trash_status === "banned"
-    ? " Trash disposal is illegal—use verified drop-offs or mail-back."
-    : " Verified drop-off fees, size rules & GLP-1 pen laws.";
+    ? " Trash disposal is illegal—check free containers, verified drop-offs & mail-back."
+    : " Check free sharps containers, verified fees, CVS/pharmacy rules & local laws.";
 
   const candidates = [
-    `Find ${count} verified sharps & syringe drop-off site${sPl} in ${loc}.${lawCue}`,
-    `Find ${count} sharps, needle & Ozempic/Wegovy pen disposal site${sPl} in ${loc}. Fees, size limits & laws.`,
-    `Find ${count} sharps disposal drop-off site${sPl} in ${loc}. Fees, hours & state rules.`,
+    `Find ${count} verified sharps, needle & syringe drop-off site${sPl} in ${loc}.${lawCue}`,
+    `Find ${count} sharps & needle drop-off site${sPl} in ${loc}. Verified fees, free containers & local rules.`,
+    `Find ${count} sharps drop-off site${sPl} in ${loc}. Verified fees, hours & state rules.`,
   ];
   return candidates.find((d) => d.length <= 158) || candidates[candidates.length - 1];
 }
 
 export function buildCityFaqs(cityMeta, spots) {
-  const loc = `${cityMeta.city}, ${cityMeta.state}`;
+  const loc = formatCityLocation(cityMeta);
   const first = spots[0];
 
   const baseFaqs = [
@@ -232,15 +244,15 @@ export function buildCityFaqs(cityMeta, spots) {
       a: `Residents can take sealed sharps containers to ${spots.length} listed drop-off location${spots.length > 1 ? "s" : ""} in ${loc}, including ${first.name} (${first.address} — ${first.fee_label}). ${cityMeta.fee_summary}`,
     },
     {
-      q: `Is it legal to put a sealed sharps container in household trash in ${loc}?`,
-      a: `${cityMeta.local_law_note} Never place loose needles, capped pens, or any sharps container into curbside recycling bins.`,
+      q: `Can I recycle used needles or put a sealed sharps container in household trash in ${loc}?`,
+      a: `Never place used needles, syringes, or sharps containers in curbside recycling bins anywhere in ${cityMeta.state_name || cityMeta.state}. ${cityMeta.local_law_note}`,
     },
     {
       q: `My doctor or pharmacist said putting the cap back on a Zepbound/Wegovy pen is enough—is that true?`,
       a: `No. Pen caps frequently pop off in garbage bags and compaction crushes plastic housings, exposing hidden needles. FDA guidance and manufacturer Instructions for Use (IFU) require placing used auto-injector pens and pen needles into a rigid, puncture-resistant sharps container—never loose in the trash.`,
     },
     {
-      q: `Can I get a $0 free sharps container or mail-back box in ${cityMeta.state_name || cityMeta.state}?`,
+      q: `Where can I get a free sharps container or $0 mail-back box in ${cityMeta.state_name || cityMeta.state}?`,
       a: `${cityMeta.pen_policy}`,
     },
   ];
@@ -370,7 +382,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const freeCount = spots.filter((s) => s.free_drop_off && Number(s.fee_reported_90d || 0) === 0).length;
   const k24Count = spots.filter((s) => s.kiosk_24h).length;
   const latestChecked = getLatestCheckDate(cityMeta, spots);
-  const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
+  const titleLoc = formatCityLocation(cityMeta);
 
   const trashIcon = cityMeta.trash_status === "banned" ? "❌" : (cityMeta.trash_status === "mandate_dropoff" ? "✅" : "⚠️");
   const trashClass =
@@ -616,7 +628,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
 export function renderJsonLdScripts(cityMeta, spots) {
   const pageUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
   const faqs = buildCityFaqs(cityMeta, spots);
-  const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
+  const titleLoc = formatCityLocation(cityMeta);
 
   const breadcrumb = {
     "@context": "https://schema.org",

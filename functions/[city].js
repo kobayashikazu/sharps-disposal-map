@@ -8,6 +8,7 @@ import {
   normalizeSpotsList,
   matchCitySpots,
   evaluateCityQuality,
+  formatCityLocation,
   buildSeoTitle,
   buildMetaDescription,
   renderLocalContentHtml,
@@ -80,8 +81,10 @@ export async function onRequestGet(context) {
   const seoTitle = buildSeoTitle(cityMeta);
   const seoDesc = buildMetaDescription(cityMeta, citySpots);
   const canonicalUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
-  const titleLoc = `${cityMeta.city}, ${cityMeta.state}`;
-  const h1Text = `Sharps, Needle & GLP-1 Pen Disposal in ${titleLoc} (${citySpots.length} Sites)`;
+  const titleLoc = formatCityLocation(cityMeta);
+  const h1Text = cityMeta.h1_override
+    ? `${cityMeta.h1_override} (${citySpots.length} Site${citySpots.length > 1 ? "s" : ""})`
+    : `Sharps, Needle & Syringe Drop-Off in ${titleLoc} (${citySpots.length} Site${citySpots.length > 1 ? "s" : ""})`;
   const leadText = `${cityMeta.trash_label}. ${cityMeta.fee_summary}`;
   const robotsMeta = quality.isIndexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow";
   const jsonLdHtml = renderJsonLdScripts(cityMeta, citySpots);

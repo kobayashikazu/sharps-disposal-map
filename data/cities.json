@@ -40,7 +40,7 @@
       "93551",
       "90755"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "All California Residents Get FREE Prepaid Mail-Back Boxes",
@@ -137,7 +137,7 @@
       "92105",
       "91978"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Strict Container Size Limits at Police & Sheriff Kiosks",
@@ -232,7 +232,7 @@
       "94102",
       "94107"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Medicine Kiosks Reject Pre-Filled Injectors (EpiPen / GLP-1 Pens)",
@@ -322,7 +322,7 @@
       "10001",
       "11201"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "NYS Law Mandates FREE Drop-Off at EVERY Hospital & Nursing Home (No ID!)",
@@ -377,11 +377,23 @@
     ],
     "custom_faqs": [
       {
+        "q": "Does CVS or Walgreens accept used sharps or needle containers in NYC or NY?",
+        "a": "Most CVS and Walgreens medication drop boxes in New York accept pills and liquids only—not loose needles, syringes, or sharps containers. Instead, NY State Public Health Law requires EVERY NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) and nursing home to accept home-generated sharps for FREE with no ID required.",
+        "source_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+      },
+      {
+        "q": "Where can I get a free sharps container in NYC or New York State?",
+        "a": "Ozempic®/Wegovy® patients can order a free container via NovoCare®, Mounjaro®/Zepbound® patients can register via Eli Lilly, and many NYC hospitals and community syringe programs provide sharps disposal containers free of charge. Call a hospital's Sharps Coordinator before visiting.",
+        "source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/pharmaceutical-sharps-drop-off.page"
+      },
+      {
         "q": "What if a New York City hospital or nursing home refuses my household sharps container?",
         "a": "All NYS hospitals and nursing homes are required by state law to accept home-generated sharps free with no ID. You can report refusals directly to the NYS Department of Health at 800-804-5447 (hospitals) or 888-201-4563 (nursing homes).",
         "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
       }
-    ]
+    ],
+    "seo_title_override": "Sharps & Needle Drop-Off in NYC: Free NY Hospitals (2026)",
+    "h1_override": "Sharps, Needle & Syringe Drop-Off in NYC (New York City, NY)"
   },
   "boston-ma": {
     "slug": "boston-ma",
@@ -421,7 +433,7 @@
       "02118",
       "02125"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "11 Outdoor BPHC Sharps Kiosks Are Open 24/7",
@@ -516,7 +528,7 @@
       "98133",
       "98070"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "King County Drop Box Limit: 2 Containers Max, 2 Quarts (2L) Each",
@@ -601,7 +613,7 @@
       "97209",
       "97214"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "milwaukee-wi": {
     "slug": "milwaukee-wi",
@@ -639,7 +651,7 @@
       "53211",
       "53233"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "WI DNR Explicit Warning: NEVER Add Bleach to Sharps Containers",
@@ -718,7 +730,7 @@
       "33709",
       "34689"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "orlando-fl": {
     "slug": "orlando-fl",
@@ -754,7 +766,7 @@
       "32806",
       "32819"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "chicago-il": {
     "slug": "chicago-il",
@@ -788,7 +800,7 @@
     "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
     "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
     "fee_summary": "8 verified suburban Cook, DuPage & Lake County municipal/fire-station drop-offs (free for residents) plus USPS mail-back options.",
-    "residency_rule": "Suburban municipal drop-offs (Naperville, Schaumburg, Roselle, Westmont, Highland Park) serve residential households free; inside City of Chicago proper, check IEPA/mail-back kits or sealed rigid trash rules.",
+    "residency_rule": "Suburban Cook, DuPage & Lake County municipal/fire-station drop-offs (Naperville weekends; Schaumburg, Franklin Park, Roselle, Westmont, Highland Park weekdays) serve local residents free. For City of Chicago apartment/condo residents without a car, an FDA-cleared USPS mail-back kit is the fastest legal option (CVS/Walgreens Rx kiosks take pills only, not needles).",
     "local_law_note": "Illinois EPA funds 44+ Residential Sharps Collection Sites statewide and strongly warns residents never to place loose needles or sharps containers in blue curbside recycling carts.",
     "pen_policy": "Chicagoland Ozempic®, Wegovy®, Mounjaro®, and insulin pen users can drop sealed containers free at Cook/DuPage/Lake fire & municipal stations, order a free NovoCare® container, or use an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
@@ -800,7 +812,7 @@
       "60559",
       "60035"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Naperville Offers Dedicated Weekend Sharps Drop-Off (Sat–Sun 9 AM–2 PM)",
@@ -903,7 +915,7 @@
       "08818",
       "08901"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "3 Northern/Central NJ Hospitals Give Free Replacement Containers",
@@ -940,11 +952,23 @@
     ],
     "custom_faqs": [
       {
+        "q": "Does CVS or Walgreens have sharps disposal locations in New Jersey?",
+        "a": "Standard CVS and Walgreens drug take-back kiosks in New Jersey accept unused pills and liquids only—they do NOT accept used needles, syringes, or sharps containers. For free disposal in Northern & Central NJ, use one of the 7 participating hospital programs listed above (3 also give free replacement sharps containers: Englewood Hospital, HMH JFK Edison, and St. Peter's New Brunswick) or an FDA-cleared USPS mail-back kit.",
+        "source_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
+      },
+      {
+        "q": "Where can I get a free sharps container in New Jersey?",
+        "a": "Englewood Hospital (Bergen County), HMH JFK University Medical Center (Edison), and Saint Peter's University Hospital (New Brunswick) offer free sharps container exchange programs for self-care patients (call ahead to verify desk hours). Ozempic/Wegovy and Mounjaro/Zepbound patients can also request free containers via NovoCare® or Eli Lilly.",
+        "source_url": "https://safeneedledisposal.org/states/new-jersey/"
+      },
+      {
         "q": "Is it illegal to put used needles in the trash in New Jersey?",
         "a": "NJ Statute N.J.S.A. 2C:36-6.1 prohibits discarding needles where accessible to others. NJDEP strongly recommends hospital drop-off programs or USPS mail-back; if using trash for self-care sharps, they must be sealed in a puncture-resistant duct-taped bottle and never placed in recycling.",
         "source_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
       }
-    ]
+    ],
+    "seo_title_override": "Sharps & Needle Drop-Off in NJ: Free Hospitals & Rules",
+    "h1_override": "Sharps, Needle & Syringe Drop-Off in Northern & Central NJ"
   },
   "camden-nj": {
     "slug": "camden-nj",
@@ -983,7 +1007,15 @@
       "08060",
       "08244"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14",
+    "seo_title_override": "Sharps & Needle Drop-Off in South Jersey, NJ (Free Sites)",
+    "custom_faqs": [
+      {
+        "q": "Does CVS or Walgreens accept used sharps in South Jersey (NJ)?",
+        "a": "No—retail pharmacy medication drop-off kiosks at NJ CVS and Walgreens locations are for pills and liquids only, not needles or syringes. South Jersey residents can drop off sealed sharps containers free at Virtua Hospitals (Camden, Marlton, Mount Holly) or Shore Medical Center in Somers Point (which also provides free empty replacement containers).",
+        "source_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
+      }
+    ]
   },
   "houston-tx": {
     "slug": "houston-tx",
@@ -1022,7 +1054,7 @@
       "77518",
       "77002"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "City of Houston Neighborhood Depositories Do NOT Run Free Sharps Kiosks",
@@ -1102,7 +1134,7 @@
       "75034",
       "76102"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Uptown Pharmacy (Oak Lawn) Accepts Walk-In Sharps M–F 9 AM–6 PM",
@@ -1180,7 +1212,7 @@
       "78701",
       "78704"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Do NOT Drop Sharps at Travis County Constable Pct 5 (1003 Guadalupe)",
@@ -1258,7 +1290,7 @@
       "79907",
       "79936"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "phoenix-az": {
     "slug": "phoenix-az",
@@ -1296,7 +1328,7 @@
       "85281",
       "85201"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Police Station Rx Kiosks in Mesa & Phoenix Do NOT Accept Sharps",
@@ -1373,7 +1405,7 @@
       "85711",
       "85718"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "atlanta-ga": {
     "slug": "atlanta-ga",
@@ -1412,7 +1444,7 @@
       "30318",
       "30601"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Free North Atlanta Fire Station Drop-Offs in Sandy Springs",
@@ -1491,7 +1523,7 @@
       "80010",
       "80301"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Boulder County HMMF Explicitly Bans Milk Jugs (Use Rigid Screw-Lid Bottles)",
@@ -1568,7 +1600,7 @@
       "80904",
       "80909"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "philadelphia-pa": {
     "slug": "philadelphia-pa",
@@ -1605,7 +1637,7 @@
       "19104",
       "19147"
     ],
-    "last_verified": "2026-12-13",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Free Empty Sharps Containers Available at Prevention Point Philadelphia",
@@ -1682,7 +1714,7 @@
       "15222",
       "15217"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   },
   "dc-metro": {
     "slug": "dc-metro",
@@ -1721,6 +1753,6 @@
       "20001",
       "22201"
     ],
-    "last_verified": "2026-12-13"
+    "last_verified": "2026-12-14"
   }
 }
