@@ -1,0 +1,908 @@
+[
+  {
+    "code": "CA",
+    "slug": "california",
+    "name": "California",
+    "seo_title": "California Sharps & Needle Disposal Laws: Free Drop-Off",
+    "meta_description": "Household sharps are ILLEGAL in California trash (SB 1305/SB 212). Order FREE MED-Project prepaid USPS mail-back boxes or find 14 free CA drop-off sites.",
+    "trash_status": "banned",
+    "trash_badge": "❌ ILLEGAL in Household Trash (CA SB 1305)",
+    "statute_citation": "CA Health & Safety Code § 118286 (SB 1305) & SB 212",
+    "statute_summary": "California strictly prohibits placing home-generated hypodermic needles, syringes, lancets, and GLP-1/insulin injector pens into regular household garbage, blue recycling, or green compost bins—even when sealed inside a heavy-duty detergent bottle.",
+    "contradiction_title": "The California Catch-22: Strict Trash Ban vs. Apartment Hauler Exclusions & Free SB 212 Mail-Back",
+    "contradiction_detail": "Many California apartment tenants discover that single-family waste haulers (like EDCO) exclude renters who don't pay a direct trash bill, while local police kiosks cap container size at 1 gallon (San Diego) or 2 Liters (County Sheriff) and LA S.A.F.E. Centers close in rain. The workaround most residents miss: California's SB 212 law entitles EVERY California residential address—including apartments—to FREE prepaid USPS mail-back packages via MED-Project (1-844-633-7765).",
+    "pharmacy_policy": "Most California CVS/Walgreens medication kiosks accept pills and liquids ONLY—do not drop needles or pre-filled injectors (EpiPen/Wegovy) into Rx boxes. San Francisco is a key exception where participating Walgreens pharmacies accept residential sharps free under city contract.",
+    "free_programs": [
+      {
+        "name": "MED-Project California (Statewide Free USPS Mail-Back)",
+        "detail": "100% free prepaid USPS return containers shipped to any California residential address under SB 212 (1-844-633-7765).",
+        "url": "https://med-project.org/locations/california/sharps/"
+      },
+      {
+        "name": "Local Permanent S.A.F.E. Centers & Police Kiosks",
+        "detail": "Free residential drop-off across LA County S.A.F.E. Centers (weekends), San Diego Police Stations (<= 1 gal), and SF participating pharmacies.",
+        "url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Brand-name Ozempic/Wegovy and Mounjaro/Zepbound patients can request $0 FDA-cleared containers (pair with MED-Project return or local drop-off).",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "MED-Project California Free Sharps Mail-Back",
+        "url": "https://med-project.org/locations/california/sharps/"
+      },
+      {
+        "label": "LA County CleanLA Sharps Disposal",
+        "url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/"
+      },
+      {
+        "label": "San Francisco Environment Safe Disposal",
+        "url": "https://www.sfenvironment.org/safe-medicine-disposal"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it illegal to throw a taped detergent bottle of needles in the trash in California?",
+        "a": "Yes—California Health & Safety Code § 118286 bans all home-generated sharps from household trash, recycling, and green waste statewide, even inside a duct-taped detergent bottle or FDA sharps container."
+      },
+      {
+        "q": "How do California apartment residents dispose of sharps for free?",
+        "a": "Order a FREE prepaid USPS sharps mail-back package through MED-Project California (online or 1-844-633-7765), which serves all California residents regardless of whether you live in an apartment or single-family home."
+      },
+      {
+        "q": "Do California pharmacy medicine kiosks take used EpiPens or Ozempic pens?",
+        "a": "No—standard drug take-back boxes reject needles and pre-filled injectors. Request a free MED-Project injector/sharps mail-back package or use a verified sharps drop-off site on our map."
+      }
+    ],
+    "related_states": [
+      "oregon",
+      "washington",
+      "arizona"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "TX",
+    "slug": "texas",
+    "name": "Texas",
+    "seo_title": "Texas Sharps & Needle Disposal Laws: Drop-Offs & Rules",
+    "meta_description": "Check Texas TCEQ sharps rules, why Austin RRC refuses needles, El Paso's 5 free city stations, paid Houston/DFW pharmacy fees & USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ Sealed Rigid Bottle in Trash or Mail-Back (TX TCEQ)",
+    "statute_citation": "Texas TCEQ Medical Waste Rules (30 TAC Chapter 326)",
+    "statute_summary": "Texas TCEQ allows home-generated sharps in regular landfill trash ONLY when sealed inside a rigid, puncture-resistant plastic or metal container taped shut with heavy-duty tape and clearly labeled 'SHARPS — DO NOT RECYCLE'. Sharps are strictly banned from curbside recycling bins statewide.",
+    "contradiction_title": "The Texas Gap: Legal Sealed Trash vs. Almost Zero Free Municipal Drop-Offs (Except El Paso)",
+    "contradiction_detail": "Texas has one of the sharpest municipal divides in the country: Houston, Dallas–Fort Worth, and Austin have virtually NO free city-run sharps kiosks (Austin's Recycle & Reuse Drop-Off Center explicitly refuses sharps, and Travis County's 1003 Guadalupe St kiosk is pills-only). Meanwhile, El Paso operates 5 FREE Citizen Collection Stations Tue–Sat (with water bill + ID). In Houston, DFW, and Austin, dedicated local drop-offs are mostly paid pharmacy/clinic kiosks ($5–$15/container), making USPS mail-back boxes ($27–$65) the top choice for residents who don't want needles in landfill trash.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and H-E-B pharmacy drug take-back kiosks in Texas do NOT accept used needles or sharps containers. Select independent pharmacies and med-spas in Houston, Dallas, Arlington, Frisco, and Austin accept approved sharps containers for a ~$5–$15 counter fee.",
+    "free_programs": [
+      {
+        "name": "El Paso 5 Citizen Collection Stations (El Paso Residents)",
+        "detail": "Free Tue–Sat 8 AM–4 PM with current El Paso water bill + matching photo ID (limit 4 visits/month).",
+        "url": "https://www.elpasotexas.gov/environmental-services/collection-stations"
+      },
+      {
+        "name": "Baytown Police Department (Baytown Residents)",
+        "detail": "Free municipal sharps drop-off in East Harris County for Baytown residents.",
+        "url": "https://safeneedledisposal.org/states/texas/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers shipped to brand-name Ozempic/Wegovy/Mounjaro/Zepbound patients (follow TX TCEQ or mail-back rules once full).",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Texas TCEQ: Home-Generated Medical Waste Disposal",
+        "url": "https://www.tceq.texas.gov/permitting/waste_permits/msw_permits/medwaste/medwaste-disposal"
+      },
+      {
+        "label": "City of Austin Pharmaceutical & Sharps Disposal",
+        "url": "https://www.austintexas.gov/resource-recovery/drugs-medicines-and-pharmaceuticals-disposal"
+      },
+      {
+        "label": "City of El Paso Citizen Collection Stations",
+        "url": "https://www.elpasotexas.gov/environmental-services/collection-stations"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it legal to put a sealed sharps container in the trash in Texas?",
+        "a": "Yes under Texas TCEQ guidance, provided the sharps are inside a puncture-resistant FDA container or thick laundry detergent bottle sealed with heavy-duty duct tape and labeled 'SHARPS — DO NOT RECYCLE'. Never place sharps in curbside recycling bins."
+      },
+      {
+        "q": "Do CVS, Walgreens, or H-E-B pharmacies take used needles in Texas?",
+        "a": "No—their medication drop boxes accept pills and liquids only. In Houston, DFW, and Austin, dedicated local drop-offs are independent pharmacies/clinics charging ~$5–$15, or you can use a prepaid USPS mail-back kit."
+      },
+      {
+        "q": "Does Austin Recycle & Reuse Drop-Off Center accept sharps containers?",
+        "a": "No—Austin Resource Recovery excludes medical sharps, and the 1003 Guadalupe St kiosk is for medications only."
+      }
+    ],
+    "related_states": [
+      "arizona",
+      "colorado",
+      "florida"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "NY",
+    "slug": "new-york",
+    "name": "New York",
+    "seo_title": "New York Sharps Disposal Laws: Free Hospitals & NYC Fines",
+    "meta_description": "NY law requires EVERY hospital & nursing home to accept home sharps FREE (no ID). See NYC's Nov 2026 $250 trash fine, DOH refusal hotlines & free sites.",
+    "trash_status": "mandate_dropoff",
+    "trash_badge": "✅ FREE Hospital Mandate (NYS Law) • $250 NYC Fine",
+    "statute_citation": "NYS Public Health Law § 1389-dd & NYC DSNY 2026 Fine Update",
+    "statute_summary": "Under New York State Public Health Law, EVERY hospital and nursing home statewide is legally mandated to accept home-generated needles, syringes, and injector pens for FREE with NO ID or patient relationship required.",
+    "contradiction_title": "The New York Paradox: Free Hospital Mandate vs. $250 NYC Fines & Counter Confusion",
+    "contradiction_detail": "New York has one of the strongest free disposal laws in America—yet in November 2026 NYC DSNY had to raise improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries doubled (37 to 73). Why? Because retail pharmacies (CVS/Walgreens) refuse needles, and hospital receptionists sometimes don't know where their own intake desk is. Always call the hospital switchboard first and ask specifically for the 'Sharps Coordinator'—and if a NY hospital illegally refuses your sealed container, report them directly to NYS DOH (800-804-5447).",
+    "pharmacy_policy": "Standard CVS and Walgreens drug take-back boxes in New York accept pills and liquids only—not needles, syringes, or GLP-1 pens. Skip retail pharmacies and use any NYS hospital or nursing home for $0 free drop-off.",
+    "free_programs": [
+      {
+        "name": "ALL New York State Hospitals & Nursing Homes (Mandated $0)",
+        "detail": "Bellevue, Lenox Hill, Mount Sinai, and every NYS hospital/nursing home must accept home sharps free with no ID required.",
+        "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+      },
+      {
+        "name": "NYC Community Syringe Redemption Program",
+        "detail": "NYC Health Department sites return $0.20 per used syringe (5–50 syringes, up to $10/day) at participating locations.",
+        "url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Order a $0 FDA-cleared container for Ozempic/Wegovy or Mounjaro/Zepbound, then drop the sealed container free at any NY hospital.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "NYS DOH Safe Sharps Collection Program",
+        "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+      },
+      {
+        "label": "NYC DSNY Pharmaceutical & Sharps Drop-Off",
+        "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/pharmaceutical-sharps-drop-off.page"
+      },
+      {
+        "label": "NYC 311 Syringe Disposal & Refusal Hotlines",
+        "url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What if a New York hospital refuses to take my sharps container?",
+        "a": "All NYS hospitals and nursing homes are legally required to accept home-generated sharps free with no ID. Ask for the Sharps Coordinator; if still refused, report the facility to NYS DOH at 800-804-5447 (hospitals) or 888-201-4563 (nursing homes)."
+      },
+      {
+        "q": "Can I throw a sealed sharps container in the trash in NYC?",
+        "a": "DSNY strongly urges using free mandated hospitals. In November 2026 NYC raised improper disposal fines from $100 to $250; if trash is used as a last resort, sharps must be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling."
+      },
+      {
+        "q": "Do Long Island or Upstate NY residents have the same free hospital right?",
+        "a": "Yes—NYS Public Health Law § 1389-dd applies statewide across all 62 New York counties, not just New York City."
+      }
+    ],
+    "related_states": [
+      "new-jersey",
+      "massachusetts",
+      "pennsylvania"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "NJ",
+    "slug": "new-jersey",
+    "name": "New Jersey",
+    "seo_title": "New Jersey Sharps Disposal Laws: 11 Free NJ Hospitals",
+    "meta_description": "CVS/Walgreens Rx boxes in NJ refuse needles—but 11+ NJ hospitals accept home sharps FREE (4 give free empty containers). Check N.J.S.A. 2C:36-6.1 rules.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ Regulated Under N.J.S.A. 2C:36-6.1 • 11 Free Hospitals",
+    "statute_citation": "N.J.S.A. 2C:36-6.1 & NJDEP Home-Generated Medical Waste Guide",
+    "statute_summary": "New Jersey law (N.J.S.A. 2C:36-6.1) prohibits discarding needles or syringes anywhere accessible to others (including trespassers). NJDEP recommends free participating hospital programs or USPS mail-back; self-care trash disposal requires a duct-taped rigid container labeled 'SYRINGES — DO NOT RECYCLE' (never recycling).",
+    "contradiction_title": "The New Jersey Trap: Pass-the-Buck Loops & CVS Refusals vs. 11 Free Hospital Programs",
+    "contradiction_detail": "New Jersey residents frequently report getting trapped in a 4-stop pass-the-buck loop (CVS → local police → hospital front desk → primary care doctor). Standard NJ CVS and Walgreens kiosks accept pills ONLY—and visiting home-health nurse waste is regulated as commercial RMW (N.J.A.C. 7:26-3A), not household trash. Skip retail pharmacies and call one of our 11 verified Northern, Central, and South Jersey hospital programs directly (4 of them—Englewood, HMH JFK Edison, St. Peter's New Brunswick, and Shore Medical—even hand out FREE replacement containers).",
+    "pharmacy_policy": "Standard CVS and Walgreens drug take-back kiosks in New Jersey do NOT accept used needles, syringes, or sharps containers. Use our verified NJ hospital drop-offs or an FDA-cleared USPS mail-back kit instead.",
+    "free_programs": [
+      {
+        "name": "4 NJ Hospitals Offering Free Container Exchange",
+        "detail": "Englewood Hospital (Bergen), HMH JFK University Medical Center (Edison), Saint Peter's (New Brunswick), and Shore Medical Center (Somers Point) provide free empty replacement containers—call ahead for desk hours.",
+        "url": "https://safeneedledisposal.org/states/new-jersey/"
+      },
+      {
+        "name": "7 Additional Participating NJ Hospitals ($0 Drop-Off)",
+        "detail": "Holy Name (Teaneck), Bayonne University, Trinitas (Elizabeth), Morristown Medical, and Virtua (Camden, Marlton, Mount Holly).",
+        "url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy and Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "NJDEP: Safe Syringe Disposal Guide (Home-Generated)",
+        "url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: New Jersey Directory",
+        "url": "https://safeneedledisposal.org/states/new-jersey/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does CVS or Walgreens have sharps disposal locations in New Jersey?",
+        "a": "No—CVS and Walgreens drug disposal kiosks in NJ accept unused pills and liquids only, not used needles or sharps containers. Use one of our 11 verified NJ hospital drop-off sites or a USPS mail-back box."
+      },
+      {
+        "q": "Which New Jersey hospitals give out free replacement sharps containers?",
+        "a": "Englewood Hospital, HMH JFK University Medical Center (Edison), Saint Peter's University Hospital (New Brunswick), and Shore Medical Center (Somers Point) offer container exchange—always call the listed desk number before driving."
+      },
+      {
+        "q": "Is it legal to put sealed needles in the trash in New Jersey?",
+        "a": "For self-care patients only, NJDEP allows a heavy-duty duct-taped detergent or sharps bottle labeled 'DO NOT RECYCLE' in regular trash (never recycling and never accessible to others under N.J.S.A. 2C:36-6.1), though hospital drop-offs and mail-back are strongly recommended."
+      }
+    ],
+    "related_states": [
+      "new-york",
+      "pennsylvania",
+      "maryland"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "FL",
+    "slug": "florida",
+    "name": "Florida",
+    "seo_title": "Florida Sharps & Needle Disposal Laws: County Drop-Offs",
+    "meta_description": "Check Florida DOH county needle collection programs (Pinellas hospitals & Orange County fire stations), recycling bans & authorized USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ County Drop-Off / Mail-Back Recommended (FL DOH)",
+    "statute_citation": "Florida DOH Residential Sharps Guidance & Chapter 64E-16 FAC",
+    "statute_summary": "Florida Department of Health prohibits placing sharps in curbside recycling bins or discarding loose needles, glass jars, or clear plastic bottles in household garbage. FL DOH recommends county Needle Collection Programs (many free at local hospitals and fire stations) or authorized USPS mail-back providers.",
+    "contradiction_title": "The Florida Divide: County-by-County Programs (Daily Hospitals in Pinellas vs. Voluntary Fire Stations)",
+    "contradiction_detail": "Florida runs sharps collection at the county health department level, which creates huge local differences: Pinellas County (Tampa Bay) partners with hospitals open up to 7 days a week (like Johns Hopkins All Children's and North Pinellas), whereas Orange County (Orlando) relies on voluntary fire stations where crews may be out on emergency calls. Commercial clinics and med-spas fall strictly under Chapter 64E-16 FAC biomedical waste rules and cannot use residential county sites.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Publix medication kiosks in Florida accept pills and liquids only—not needles or sharps. Use county DOH hospital/fire station drop-offs or FL DOH-listed USPS mail-back kits.",
+    "free_programs": [
+      {
+        "name": "Florida DOH Pinellas County Hospital Program (Tampa Bay)",
+        "detail": "Free drop-off at 4 participating hospitals in Clearwater, St. Petersburg (daily hours at Johns Hopkins All Children's), and Tarpon Springs.",
+        "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/"
+      },
+      {
+        "name": "Florida DOH Orange County Voluntary Fire Stations (Orlando)",
+        "detail": "Free voluntary residential drop-off at participating Apopka / Orange County fire stations (call ahead).",
+        "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared sharps containers for brand-name GLP-1 and Novo insulin patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Florida DOH: Home Management of Sharps & Mail-Back List",
+        "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/"
+      },
+      {
+        "label": "Florida DOH Pinellas Sharps Disposal Program",
+        "url": "https://pinellas.floridahealth.gov/programs-and-services/environmental-public-health/community-programs/sharps-disposal-program/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I drop off used sharps for free in Florida?",
+        "a": "Many Florida County Health Departments coordinate free hospital or fire station Needle Collection Programs—such as 4 hospitals in Pinellas County (Tampa Bay) and voluntary fire stations in Orange County (Orlando)."
+      },
+      {
+        "q": "Does Publix, CVS, or Walgreens accept sharps containers in Florida?",
+        "a": "No—pharmacy drug take-back boxes in Florida are for unused medications only, not needles or injector pens. Walgreens sells a ~$27 container + USPS mail-back kit."
+      },
+      {
+        "q": "Can I put a glass jar or clear plastic bottle of needles in Florida trash?",
+        "a": "No—Florida DOH explicitly warns against glass jars, clear plastic bottles, loose needles, or placing any sharps container in recycling bins."
+      }
+    ],
+    "related_states": [
+      "georgia",
+      "texas",
+      "arizona"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "IL",
+    "slug": "illinois",
+    "name": "Illinois",
+    "seo_title": "Illinois Sharps Disposal Laws: 44+ IEPA Free Drop-Offs",
+    "meta_description": "Illinois EPA funds 44+ free residential sharps sites across Cook, DuPage & Lake Counties (including Naperville weekends). Check Chicago condo & CVS rules.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 44+ IEPA Free Drop-Off Sites Statewide (IL)",
+    "statute_citation": "Illinois EPA Residential Sharps Program & PIMW Rules (35 IAC 1420)",
+    "statute_summary": "Illinois EPA funds 44+ free Residential Sharps Collection Sites statewide (municipal halls, police/fire stations) and strictly warns against placing loose needles or sharps containers into blue curbside recycling carts.",
+    "contradiction_title": "The Chicagoland Split: Rich Suburban Free Fire Stations vs. City of Chicago Condo Access",
+    "contradiction_detail": "Suburban Cook, DuPage, and Lake Counties have one of the best free fire-station and municipal networks in the Midwest (including rare weekend drop-off Sat–Sun 9 AM–2 PM at Naperville Fire Administration). Inside City of Chicago proper, however, car-free apartment and condo residents often lack a walkable municipal sharps kiosk—and standard MED-Project kiosks at Illinois CVS/Walgreens pharmacies take PILLS ONLY, making USPS mail-back kits the simplest legal route downtown.",
+    "pharmacy_policy": "Standard MED-Project medication drop boxes at Illinois CVS and Walgreens stores accept pills and liquids only—not needles or sharps. Use an IEPA-funded municipal/fire station or USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Illinois EPA 44+ Residential Sharps Collection Sites",
+        "detail": "8 verified Chicagoland stations mapped on our site across Franklin Park, Schaumburg, Streamwood, Naperville (weekends!), Roselle, Westmont, Glendale Heights, and Highland Park.",
+        "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html"
+      },
+      {
+        "name": "DuPage County & Lake County (SWALCO) Municipal Programs",
+        "detail": "Free weekday and weekend residential fire/police station drop-offs for local households.",
+        "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy and Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Illinois EPA: Residential Sharps Collection Directory",
+        "url": "https://epa.illinois.gov/topics/waste-management/waste-disposal/medication-disposal/sharps.html"
+      },
+      {
+        "label": "DuPage County Medical Waste & Sharps Disposal",
+        "url": "https://www.dupagecounty.gov/government/departments/environment_and_sustainability/medical_waste.php"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do Illinois CVS or Walgreens MED-Project kiosks accept used needles?",
+        "a": "No—MED-Project kiosks at Illinois retail pharmacies accept unused pills and liquids only. Use an IEPA residential sharps drop-off site or an FDA-cleared USPS mail-back kit."
+      },
+      {
+        "q": "Where can Chicago-area residents drop off sharps on weekends?",
+        "a": "Naperville Fire Administration (156 Fort Hill Dr) offers dedicated weekend residential sharps drop-off Saturdays and Sundays 9:00 AM–2:00 PM (call 630-420-6747 to confirm)."
+      },
+      {
+        "q": "Can Illinois clinics or med-spas use IEPA residential sharps drop-offs?",
+        "a": "No—commercial medical facilities are governed by Illinois EPA Potentially Infectious Medical Waste (PIMW) regulations and must use licensed commercial haulers."
+      }
+    ],
+    "related_states": [
+      "wisconsin",
+      "pennsylvania",
+      "new-york"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "PA",
+    "slug": "pennsylvania",
+    "name": "Pennsylvania",
+    "seo_title": "Pennsylvania Sharps Disposal Laws: Philly & Pittsburgh",
+    "meta_description": "Find free sharps disposal & free empty containers in Philadelphia (PDPH 24/7 boxes & Prevention Point) and Pittsburgh (St. Clair Hospital). Check PA rules.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ Free 24/7 Boxes (Philly) & Hospital Exchange (Pittsburgh)",
+    "statute_citation": "PA DEP Home Sharps Guidance & Philadelphia PDPH Safe Sharps Rules",
+    "statute_summary": "Pennsylvania prohibits placing loose needles or sharps containers in curbside recycling bins. Both Philadelphia and Pittsburgh offer verified $0 free drop-off and container distribution options, while heavy-duty duct-taped bottles in landfill trash remain a fallback where local drop-offs aren't nearby.",
+    "contradiction_title": "The Pennsylvania Advantage Most Residents Miss: Free Empty Containers on Both Ends of the State",
+    "contradiction_detail": "Many Pennsylvania residents buy expensive containers or pay commercial disposal fees without realizing that major free container programs exist on both sides of the state: Philadelphia's Prevention Point (highlighted by PDPH) distributes free FDA-cleared containers alongside 24/7 outdoor SUPHR needle drop boxes, while St. Clair Hospital in Pittsburgh (1000 Bower Hill Rd) welcomes ALL Greater Pittsburgh residents Mon–Fri 8 AM–4 PM with NO residency restriction and hands out free empty replacement containers.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Rite Aid medication kiosks in Pennsylvania accept pills and liquids only—not needles or sharps containers. Use PDPH drop boxes, St. Clair Hospital, or a USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Philadelphia PDPH 24/7 Needle Drop Boxes & Prevention Point",
+        "detail": "Free sharps disposal and free empty FDA containers at 2913 Kensington Ave plus 24/7 freestanding outdoor drop boxes.",
+        "url": "https://www.phila.gov/documents/safe-sharps-disposal/"
+      },
+      {
+        "name": "St. Clair Hospital Free Lobby Valet Drop-Off (Pittsburgh)",
+        "detail": "Mon–Fri 8 AM–4 PM, 1st Floor Lobby Valet—free drop-off AND free empty replacement sharps containers with NO residency restriction.",
+        "url": "https://safeneedledisposal.org/locations/snl0004391/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free containers for brand-name GLP-1 and insulin patients across Pennsylvania.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Philadelphia Dept. of Public Health: Safe Sharps Disposal",
+        "url": "https://www.phila.gov/documents/safe-sharps-disposal/"
+      },
+      {
+        "label": "Philadelphia SUPHR 24/7 Needle Drop-Box Network",
+        "url": "https://www.phila.gov/programs/substance-use-prevention-and-harm-reduction/our-work/environmental-team/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I get a free sharps container in Pennsylvania?",
+        "a": "Prevention Point Philadelphia (2913 Kensington Ave) and St. Clair Hospital in Pittsburgh (1000 Bower Hill Rd) both distribute free empty sharps containers; Ozempic/Wegovy and Mounjaro/Zepbound patients can also order free boxes from NovoCare or Eli Lilly."
+      },
+      {
+        "q": "Can I put a duct-taped detergent bottle of needles in the trash in Philadelphia?",
+        "a": "PDPH strongly recommends free drop boxes or mail-back; as a fallback only, fill a heavy-duty detergent bottle 3/4 full, tape the cap tightly with duct tape, write 'DO NOT RECYCLE', and place it in regular trash (never recycling)."
+      },
+      {
+        "q": "Do I need to live in a specific borough to use St. Clair Hospital's sharps drop-off?",
+        "a": "No—St. Clair Hospital's Lobby Valet sharps exchange (Mon–Fri 8 AM–4 PM) has no residency restriction."
+      }
+    ],
+    "related_states": [
+      "new-jersey",
+      "new-york",
+      "maryland"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "MA",
+    "slug": "massachusetts",
+    "name": "Massachusetts",
+    "seo_title": "Massachusetts Sharps Disposal Laws: Trash Ban & 24/7 Map",
+    "meta_description": "Household sharps are ILLEGAL in Massachusetts trash (105 CMR 480.00 since 2012). Find 24/7 free Boston BPHC kiosks, pharmacy ordinance rules & mail-back.",
+    "trash_status": "banned",
+    "trash_badge": "❌ ILLEGAL in Household Trash Statewide (105 CMR 480.00)",
+    "statute_citation": "Massachusetts 105 CMR 480.000 (Statewide Ban Effective July 1, 2012)",
+    "statute_summary": "Massachusetts strictly bans placing needles, syringes, lancets, and injector pens into household garbage or recycling statewide—even inside a sealed FDA container or duct-taped detergent bottle.",
+    "contradiction_title": "The Massachusetts Gotcha: Police Rx Kiosks Refuse Needles, While 24/7 BPHC Kiosks & Boston Pharmacies Take Them Free",
+    "contradiction_detail": "Many Greater Boston residents drive to a 24-hour Boston Police District Station kiosk only to see signs banning needles and syringes (police kiosks take pills, patches, and liquids ONLY). Instead, Boston operates 11 FREE 24/7 outdoor BPHC syringe kiosks AND enforces the Boston Pharmacy Syringe Ordinance requiring participating pharmacies to accept containerized sharps at $0 regardless of where you bought the medication.",
+    "pharmacy_policy": "Under the Boston Pharmacy Syringe Ordinance, participating Boston pharmacies must accept containerized sharps free regardless of purchase location—always ask at the counter rather than using medication-only drop boxes. Outside Boston, check your town Board of Health kiosk or use a USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Boston Public Health Commission (BPHC) 24/7 Outdoor Kiosks",
+        "detail": "11 free, anonymous 24/7 outdoor syringe disposal kiosks across Roxbury, South End, South Boston, and Dorchester (6 top locations mapped).",
+        "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal"
+      },
+      {
+        "name": "Boston Pharmacy Syringe Ordinance ($0 Pharmacy Drop-Off)",
+        "detail": "Participating Boston pharmacies accept containerized household sharps at no charge regardless of where purchased.",
+        "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal"
+      },
+      {
+        "name": "Municipal Board of Health Kiosks Statewide",
+        "detail": "Most Massachusetts cities and towns operate free sharps drop boxes at Town Hall, Fire, or Health Department offices.",
+        "url": "https://www.mass.gov/advisory/statewide-ban-on-sharps-in-household-trash"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Mass.gov: Statewide Ban on Sharps in Household Trash",
+        "url": "https://www.mass.gov/advisory/statewide-ban-on-sharps-in-household-trash"
+      },
+      {
+        "label": "Boston Public Health Commission: Medication & Syringe Disposal",
+        "url": "https://www.boston.gov/departments/boston-public-health-commission/medication-and-syringe-disposal"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it illegal to put a sealed sharps container in the trash in Massachusetts?",
+        "a": "Yes—since July 1, 2012 (105 CMR 480.000), household needles, syringes, and lancets are strictly banned from regular garbage and recycling statewide."
+      },
+      {
+        "q": "Can I put used needles in a Boston Police Station 24-hour drug kiosk?",
+        "a": "No—Boston Police District Station kiosks are for unused pills, liquids, patches, and inhalers only. Use one of the 11 BPHC 24/7 outdoor syringe kiosks or a participating Boston pharmacy instead."
+      },
+      {
+        "q": "What if I live in a Massachusetts suburb without a nearby kiosk?",
+        "a": "Contact your local town Board of Health for municipal drop-box hours, or use an FDA-cleared USPS mail-back sharps box (fully legal statewide)."
+      }
+    ],
+    "related_states": [
+      "new-york",
+      "new-jersey",
+      "pennsylvania"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "WA",
+    "slug": "washington",
+    "name": "Washington",
+    "seo_title": "Washington Sharps Disposal Laws: King Co. Ban & 2-Qt Cap",
+    "meta_description": "King & Snohomish Counties ban sharps in trash, and most WA pharmacies stopped taking needles. See 6 free Seattle/King Co. transfer stations (2-qt max).",
+    "trash_status": "local_ban",
+    "trash_badge": "⚠️ BANNED in King & Snohomish Counties (RCW 70A.228)",
+    "statute_citation": "Washington RCW 70A.228 & King / Snohomish County Solid Waste Bans",
+    "statute_summary": "Washington's sharps disposal framework varies by county depending on whether curbside/drop-off collection services exist: King County (Seattle, Bellevue, Shoreline, Tukwila) and Snohomish County ban household sharps from garbage and recycling bins.",
+    "contradiction_title": "The Washington Squeeze: Retail Pharmacies Pulled Out & Transfer Stations Enforce a Strict 2-Quart Cap",
+    "contradiction_detail": "Washington patients frequently hit two surprises: (1) retail pharmacies across Greater Seattle used to accept sharps containers, but most discontinued take-back due to disposal costs, and (2) King County's free transfer station drop boxes (Factoria, Bow Lake, Shoreline, Vashon) enforce a strict limit of 2 containers per visit and MAX 2 Liters (2 quarts) per container—meaning standard 1-gallon or 2-gallon boxes and large laundry detergent jugs will NOT fit.",
+    "pharmacy_policy": "Most retail pharmacies in Seattle and King County no longer accept used sharps containers (medication kiosks take pills/liquids only). Go directly to Seattle North/South or King County transfer stations, or use a USPS mail-back kit for 1-gallon+ containers.",
+    "free_programs": [
+      {
+        "name": "6 Seattle & King County Transfer Station Sharps Drop Boxes",
+        "detail": "Free personal drop-off at Seattle North, Seattle South, Factoria (Bellevue), Bow Lake (Tukwila), Shoreline, and Vashon (limit 2 boxes/visit, max 2 qt/2L each at County stations).",
+        "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Request a $0 container—just verify it is 2 quarts or smaller if you plan to drop it at a King County transfer station box.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Public Health — Seattle & King County Personal Sharps Disposal",
+        "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
+      },
+      {
+        "label": "King County Sharps Disposal Overview",
+        "url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I throw used needles in the trash in Seattle or Bellevue?",
+        "a": "No—King County prohibits placing needles, syringes, lancets, or GLP-1 pens into household garbage or recycling bins. Use one of the 6 free transfer station drop boxes or a USPS mail-back kit."
+      },
+      {
+        "q": "Why won't my 1-gallon sharps box fit at Factoria or Shoreline Transfer Station?",
+        "a": "King County transfer station drop boxes enforce a 2-Liter (2-quart) maximum container size and a 2-container-per-visit limit. For 1-gallon or 2-gallon boxes, use a prepaid USPS mail-back kit or call King County Environmental Health (206-263-9566)."
+      },
+      {
+        "q": "Do Washington pharmacies still take back sharps containers?",
+        "a": "Most retail pharmacies in Greater Seattle have stopped accepting sharps containers due to disposal costs—always verify before driving or go straight to a transfer station."
+      }
+    ],
+    "related_states": [
+      "oregon",
+      "california",
+      "colorado"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "CO",
+    "slug": "colorado",
+    "name": "Colorado",
+    "seo_title": "Colorado Sharps Disposal Laws: Free Denver & Boulder Map",
+    "meta_description": "Find 8 free Colorado sharps drop-offs across Denver, Aurora, Boulder HMMF & Colorado Springs (including 24/7 park boxes). Check Boulder's milk-jug ban.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ 8 Free Public & County Drop-Offs (Denver / Boulder / COS)",
+    "statute_citation": "CDPHE Household Sharps Guidance & Boulder / El Paso County HHW Rules",
+    "statute_summary": "Colorado public health authorities strongly urge residents to use free municipal/county sharps drop boxes (Denver, Aurora, Boulder HMMF, Colorado Springs) or USPS mail-back kits rather than landfill trash—and strictly prohibit sharps in curbside recycling.",
+    "contradiction_title": "The Colorado Edge: Free Public Drop Boxes Without Residency Barriers (Plus Boulder's Milk-Jug Ban)",
+    "contradiction_detail": "Unlike many states where every local search funnels into commercial Stericycle portals, Colorado operates accessible $0 public drop boxes across Downtown Denver (Fire Station #4, Webb Municipal Bldg), Aurora (MLK Library), and 24/7 park kiosks in Colorado Springs (Dorchester & Monument Valley Parks). Watch one strict rule at Boulder County HMMF (1901 63rd St): thin plastic milk jugs are explicitly banned—use an official sharps container or thick screw-lid bottle.",
+    "pharmacy_policy": "Standard retail pharmacy drug boxes in Colorado accept unused medications only, not needles. Use Denver/Aurora/Colorado Springs free public drop boxes, county HHW centers, or USPS mail-back kits (especially convenient in South Denver suburbs).",
+    "free_programs": [
+      {
+        "name": "Denver & Aurora Free Public Sharps Drop Boxes",
+        "detail": "Denver Fire Station #4 (24/7 box), Wellington Webb Municipal Bldg, Colorado Health Network, and MLK Jr. Library (Aurora)—no residency proof required.",
+        "url": "https://safeneedledisposal.org/states/colorado/"
+      },
+      {
+        "name": "Boulder County HMMF & El Paso County HHW",
+        "detail": "Free county hazardous materials drop-offs for Boulder/Broomfield (Wed–Sat) and El Paso/Teller County residents.",
+        "url": "https://bouldercounty.gov/families/disease/safe-disposal-of-syringes/"
+      },
+      {
+        "name": "Colorado Springs 24/7 Outdoor Park Drop Boxes",
+        "detail": "CDPHE-listed free 24/7 drop boxes at Dorchester Park and Monument Valley Park.",
+        "url": "https://safeneedledisposal.org/states/colorado/"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Boulder County Public Health: Safe Disposal of Syringes",
+        "url": "https://bouldercounty.gov/families/disease/safe-disposal-of-syringes/"
+      },
+      {
+        "label": "SafeNeedleDisposal.org: Colorado Directory",
+        "url": "https://safeneedledisposal.org/states/colorado/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I drop off sharps for free in Denver or Colorado Springs?",
+        "a": "Denver Fire Station #4 (1890 Lawrence St), Webb Municipal Bldg (201 W Colfax Ave), MLK Library (Aurora), El Paso County HHW (Colorado Springs), and 24/7 park drop boxes at Dorchester and Monument Valley Parks all accept home sharps free."
+      },
+      {
+        "q": "Can I bring a milk jug filled with needles to Boulder County HMMF?",
+        "a": "No—Boulder County Public Health explicitly bans milk jugs. Use an industry-standard sharps box or thick screw-lid plastic bottle labeled 'Sharps - Do Not Recycle'."
+      },
+      {
+        "q": "Are Colorado drop boxes open to pet diabetes insulin syringes?",
+        "a": "Yes—US municipal household sharps drop boxes accept home-generated residential sharps from both human and pet injections."
+      }
+    ],
+    "related_states": [
+      "arizona",
+      "texas",
+      "washington"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "GA",
+    "slug": "georgia",
+    "name": "Georgia",
+    "seo_title": "Georgia Sharps Disposal Laws: Free Atlanta Fire Stations",
+    "meta_description": "Find free sharps drop-offs in Metro Atlanta (Sandy Springs Fire Stations & Athens CHaRM), paid intown pharmacies, GA Bio-Hazard trash rules & mail-back.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ Free Fire Stations / Mail-Back / Sealed Trash (GA)",
+    "statute_citation": "Georgia EPD & Metro Atlanta County Solid Waste Sharps Rules",
+    "statute_summary": "Georgia counties strictly prohibit loose needles or any sharps containers in curbside recycling bins. Where sealed residential trash is allowed in Georgia, counties (including Gwinnett and Metro Atlanta) require a heavy-duty screw-top bottle duct-taped shut and labeled 'Bio-Hazard / DO NOT RECYCLE'.",
+    "contradiction_title": "The Georgia Reality: Free North Fulton Fire Stations vs. Paid Intown Atlanta Pharmacies",
+    "contradiction_detail": "Free drop-off access in Georgia depends heavily on which side of I-285 you live on: North Fulton residents have free community fire-station drop-offs in Sandy Springs (Stations #1 & #3) and Northeast Georgia has Athens-Clarke County CHaRM, whereas intown Atlanta locations (Little Five Points Pharmacy, West Midtown) charge a ~$5–$15 counter fee. Always call fire stations ahead to confirm crew staffing, or use a USPS mail-back kit for doorstep pickup.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Kroger drug boxes in Georgia do not accept needles or sharps. Select independent intown pharmacies/clinics accept sealed sharps containers for a ~$5–$15 drop-off fee.",
+    "free_programs": [
+      {
+        "name": "Sandy Springs Fire Stations #1 & #3 (North Atlanta)",
+        "detail": "Free residential sharps drop-off at 1425 Spalding Dr and 6025 Raider Dr (call 770-730-5600 first).",
+        "url": "https://safeneedledisposal.org/states/georgia/"
+      },
+      {
+        "name": "Athens-Clarke County CHaRM Center",
+        "detail": "Free hard-to-recycle facility accepting sealed residential sharps containers with no residency restriction.",
+        "url": "https://safeneedledisposal.org/states/georgia/"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers shipped to eligible GLP-1 and insulin patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "SafeNeedleDisposal.org: Georgia Sharps Disposal Guide",
+        "url": "https://safeneedledisposal.org/states/georgia/"
+      },
+      {
+        "label": "FDA: Safe Home Sharps Disposal Guidelines",
+        "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I dispose of needles for free in Metro Atlanta, Georgia?",
+        "a": "Sandy Springs Fire Department Stations #1 (1425 Spalding Dr) and #3 (6025 Raider Dr) accept sealed residential sharps free (call 770-730-5600 ahead), and Athens CHaRM accepts them free."
+      },
+      {
+        "q": "Is it legal to put a taped detergent bottle of sharps in the trash in Georgia?",
+        "a": "Many Georgia counties permit heavy-duty screw-cap bottles taped shut with duct tape and clearly labeled 'Bio-Hazard / DO NOT RECYCLE' in regular garbage (never recycling), though dedicated drop-offs or USPS mail-back are safer."
+      },
+      {
+        "q": "Do Atlanta CVS or Walgreens pharmacies take used Ozempic pens?",
+        "a": "No—retail pharmacy medication drop boxes take pills and liquids only. Use a Sandy Springs fire station, a paid intown drop-off, or a USPS mail-back kit."
+      }
+    ],
+    "related_states": [
+      "florida",
+      "texas",
+      "pennsylvania"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "AZ",
+    "slug": "arizona",
+    "name": "Arizona",
+    "seo_title": "Arizona Sharps Disposal Laws: Phoenix, Tucson & ADEQ",
+    "meta_description": "Police Rx boxes in Mesa/Phoenix refuse needles! Check Arizona ADEQ sealed-trash rules (no glass/recycling), paid drop-offs & authorized USPS mail-back.",
+    "trash_status": "conditional",
+    "trash_badge": "⚠️ ADEQ Sealed Trash or Mail-Back (No Glass / Recycling)",
+    "statute_citation": "Arizona DEQ (ADEQ) & City of Phoenix Medical Sharps Disposal Rules",
+    "statute_summary": "Arizona DEQ and City of Phoenix allow home-generated sharps in regular household trash ONLY inside a non-puncturable plastic or metal container (never glass), taped securely shut and labeled 'DO NOT RECYCLE'. Sharps are strictly banned from blue recycling bins statewide.",
+    "contradiction_title": "The Arizona Misdirection: Police Rx Kiosks Refuse Sharps & Zero Free Public Drop-Offs in Phoenix/Tucson",
+    "contradiction_detail": "Arizona patients in Phoenix, Mesa, and Tucson frequently report being misled by outdated Google results pointing to police substations or fire departments—City of Mesa's 4 Police Station drop boxes accept MEDICATIONS ONLY (no needles), and Tucson police substations do not take sharps either. Because free public sharps kiosks are virtually nonexistent across Maricopa and Pima Counties, residents seeking biohazard incineration rely on ADEQ-listed USPS mail-back kits ($27–$88) or paid med-spa drop-offs in Scottsdale, Chandler, and Tucson.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Fry's medication kiosks in Arizona accept pills and liquids only—not needles or sharps containers. Dedicated drop-offs in Scottsdale, Chandler, and Tucson are paid clinic locations (~$5–$15/container).",
+    "free_programs": [
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Request a $0 FDA-cleared container for Ozempic/Wegovy/Mounjaro/Zepbound, then seal and dispose per ADEQ/Phoenix rules or mail-back.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      },
+      {
+        "name": "ADEQ Authorized USPS Mail-Back Directory",
+        "detail": "ADEQ maintains an official list of USPS-approved mail-back providers serving all Arizona ZIP codes.",
+        "url": "https://azdeq.gov/medical-sharps-disposal"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Arizona DEQ (ADEQ): Medical Sharps Disposal",
+        "url": "https://azdeq.gov/medical-sharps-disposal"
+      },
+      {
+        "label": "City of Phoenix: Medical Sharps Disposal Guide",
+        "url": "https://www.phoenix.gov/administration/departments/health/community-resources/medical-sharps-disposal.html"
+      },
+      {
+        "label": "City of Mesa HHW & Medication Kiosk Rules",
+        "url": "https://www.mesaaz.gov/Utilities/Trash-Recycling/Resident-Programs/Household-Hazardous-Materials"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do police stations in Phoenix, Mesa, or Tucson accept used sharps containers?",
+        "a": "No—Mesa's 4 police station drop boxes are for unused medications only, and Tucson police substations do not accept sharps. Use an ADEQ-listed USPS mail-back kit, a paid clinic drop-off, or follow Phoenix's sealed-container trash rules."
+      },
+      {
+        "q": "Can I throw a sealed sharps container in regular trash in Phoenix, Arizona?",
+        "a": "Yes—City of Phoenix and ADEQ permit sealed non-puncturable plastic/metal containers (never glass) taped shut and labeled 'DO NOT RECYCLE' in landfill garbage, never in blue recycling carts."
+      },
+      {
+        "q": "Can I drop off sharps at Arizona DEQ offices in Phoenix or Tucson?",
+        "a": "No—ADEQ offices provide regulatory guidance only and do not accept physical medical waste."
+      }
+    ],
+    "related_states": [
+      "california",
+      "colorado",
+      "texas"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "WI",
+    "slug": "wisconsin",
+    "name": "Wisconsin",
+    "seo_title": "Wisconsin Sharps Disposal Laws: Trash Ban & DNR Sites",
+    "meta_description": "Household sharps are ILLEGAL in Wisconsin trash (NR 526)—and WI DNR warns NEVER add bleach. Find registered Milwaukee stations & legal USPS mail-back.",
+    "trash_status": "banned",
+    "trash_badge": "❌ ILLEGAL in Household Trash Statewide (Wis. Adm. Code NR 526)",
+    "statute_citation": "Wisconsin Administrative Code Chapter NR 526 (WI DNR)",
+    "statute_summary": "Wisconsin law makes it strictly illegal to place home-generated needles, syringes, lancets, or injector pens into household garbage or recycling statewide—even inside a taped detergent bottle or solidified container. Sharps must go to a DNR-registered collection station or a licensed USPS mail-back program.",
+    "contradiction_title": "The Wisconsin Warnings: Strict Statewide Ban, No Bleach Allowed & Pharmacy Counter Fees",
+    "contradiction_detail": "Two traps hit Wisconsin patients regularly: first, well-meaning relatives often suggest pouring bleach into a detergent bottle and throwing it away—both are explicitly prohibited/warned against by Wisconsin DNR (bleach doesn't sterilize needles and creates a spill hazard); second, City of Milwaukee Health Department warns that some registered pharmacy stations charge a small fee ($5–$15) or only accept containers bought at that pharmacy, so calling ahead saves wasted trips.",
+    "pharmacy_policy": "Wisconsin has a registered pharmacy collection network (including Aurora Pharmacy locations in Milwaukee), but policies vary store-by-store: some charge a small handling fee or restrict container brands. Always call the listed number first.",
+    "free_programs": [
+      {
+        "name": "Aurora West Allis Memorial Hospital & WI DNR Stations",
+        "detail": "Registered Wisconsin hospital and municipal stations (confirm by phone whether free or small container fee applies).",
+        "url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers (pair with a WI DNR registered drop-off station or legal USPS mail-back return).",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Wisconsin DNR: Household Sharps Disposal & NR 526",
+        "url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+      },
+      {
+        "label": "City of Milwaukee Health Dept: Sharps Disposal",
+        "url": "https://city.milwaukee.gov/Health/Information/SharpsDisposal"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it illegal to put a duct-taped detergent bottle of needles in the trash in Wisconsin?",
+        "a": "Yes—Wisconsin NR 526 bans all household sharps from trash and recycling statewide regardless of packaging. Use a DNR-registered collection station or a USPS mail-back kit."
+      },
+      {
+        "q": "Why does Wisconsin DNR warn against adding bleach to a sharps container?",
+        "a": "WI DNR states that bleach does not fully disinfect used needles and creates a dangerous chemical spill hazard for you and waste handlers."
+      },
+      {
+        "q": "Are USPS mail-back sharps kits legal in Wisconsin?",
+        "a": "Yes—FDA-cleared USPS-authorized mail-back boxes that ship to licensed medical waste treatment facilities are fully compliant with Wisconsin NR 526."
+      }
+    ],
+    "related_states": [
+      "illinois",
+      "massachusetts",
+      "oregon"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "OR",
+    "slug": "oregon",
+    "name": "Oregon",
+    "seo_title": "Oregon Sharps Disposal Laws: Trash Ban & Metro Exchange",
+    "meta_description": "Oregon bans loose/compacted sharps in regular garbage (ORS 459.386). Exchange full boxes for empty ones daily at Portland Metro Central & South HHW.",
+    "trash_status": "banned",
+    "trash_badge": "❌ BANNED in Compacted Trash Statewide (ORS 459.386)",
+    "statute_citation": "Oregon ORS 459.386 & OAR 333-056 (Infectious Waste Rules)",
+    "statute_summary": "Oregon infectious waste rules prohibit placing needles, syringes, lancets, and injector pens into regular compacted household garbage or curbside recycling bins. Residents must use an approved collection facility (such as Oregon Metro HHW stations) or an authorized USPS mail-back system.",
+    "contradiction_title": "The Oregon Trade-Off: Free Daily Container Exchange at Metro HHW vs. Long Drives & $5–$8 Pharmacy Fees",
+    "contradiction_detail": "Beaverton and suburban Portland residents frequently complain on Reddit about either driving an hour round-trip to NW Portland's Metro Central station or facing unannounced $5–$8 per-container fees at retail pharmacies. The upside of Metro Central (NW 61st Ave) and Metro South (Oregon City): both are open 7 days a week (9 AM–4 PM) and exchange your filled sharps container for a brand-new empty replacement container.",
+    "pharmacy_policy": "Most Oregon retail pharmacies refuse sharps containers, and the minority that do typically charge $5–$8+ per container (sometimes without mentioning the fee until arrival). Confirm fees by phone, use Metro HHW, or order a USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Oregon Metro Central & Metro South HHW (Container Exchange)",
+        "detail": "Open daily 9 AM–4 PM for Multnomah, Clackamas & Washington County residents; exchanges full sharps boxes for empty replacements (call 503-234-3000 to verify load policies).",
+        "url": "https://www.oregon.gov/oha/ph/diseasesconditions/communicabledisease/pages/infectiouswastefaq.aspx"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared containers for Ozempic/Wegovy/Mounjaro/Zepbound patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Oregon Health Authority: Infectious Waste & Sharps FAQ",
+        "url": "https://www.oregon.gov/oha/ph/diseasesconditions/communicabledisease/pages/infectiouswastefaq.aspx"
+      },
+      {
+        "label": "Oregon DEQ: Infectious Waste Management",
+        "url": "https://www.oregon.gov/deq/hazards-and-cleanup/hw/pages/infectious-waste.aspx"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I throw a sealed sharps container in the trash in Oregon?",
+        "a": "No—Oregon ORS 459.386 prohibits placing sharps into compacted regular household trash or curbside recycling. Use an Oregon Metro HHW facility, a registered drop-off, or a USPS mail-back kit."
+      },
+      {
+        "q": "Does Portland Metro Central give out empty replacement sharps containers?",
+        "a": "Yes—Metro Central (6161 NW 61st Ave) and Metro South (Oregon City) accept sealed residential sharps containers 7 days a week and exchange them for empty replacements."
+      },
+      {
+        "q": "Why do pharmacies in Beaverton or Portland charge $5–$8 per sharps container?",
+        "a": "Oregon pharmacies are not legally required to subsidize household sharps disposal, so participating stores pass commercial medical waste hauling fees directly to customers."
+      }
+    ],
+    "related_states": [
+      "washington",
+      "california",
+      "wisconsin"
+    ],
+    "updated_at": "2026-12-14"
+  },
+  {
+    "code": "MD",
+    "slug": "maryland",
+    "name": "Maryland",
+    "seo_title": "Maryland Sharps Disposal Laws: Free Hospital Exchange",
+    "meta_description": "Find Maryland & DC Metro sharps disposal rules, Holy Cross Hospital's FREE syringe container exchange in Silver Spring, and USPS mail-back options.",
+    "trash_status": "conditional",
+    "trash_badge": "✅ FREE Hospital Exchange (Holy Cross MD) • Recycling Banned",
+    "statute_citation": "Maryland Dept. of the Environment & Montgomery County DEP Rules",
+    "statute_summary": "Maryland counties (including Montgomery County) strictly ban needles, syringes, and sharps containers from curbside recycling bins and recommend free hospital container-exchange programs or FDA-cleared USPS mail-back kits.",
+    "contradiction_title": "The DC/Maryland Border Confusion: Free Hospital Exchange in Silver Spring vs. Pills-Only Kits Next Door",
+    "contradiction_detail": "DC Metro residents crossing between Maryland, Northern Virginia, and DC often confuse medication disposal programs with sharps programs: for example, Fairfax County VA health department drug disposal pouches are for pills/liquids ONLY, not needles. Meanwhile, Holy Cross Hospital in Silver Spring, MD (1500 Forest Glen Rd) operates an official Montgomery County DEP-recommended community program that accepts your full container and hands you a brand-new empty sharps container at $0 cost.",
+    "pharmacy_policy": "Standard CVS, Walgreens, and Giant Pharmacy drug drop-off boxes in Maryland take pills and liquids only—not needles or injector pens. Use Holy Cross Hospital's free exchange program or a USPS mail-back kit.",
+    "free_programs": [
+      {
+        "name": "Holy Cross Hospital Free Container Exchange (Silver Spring)",
+        "detail": "Bring a full sealed sharps container and receive a brand-new empty replacement at no charge (call Materials Management at 301-754-7000 ahead).",
+        "url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      },
+      {
+        "name": "NovoCare® & Eli Lilly Free Containers",
+        "detail": "Free FDA-cleared sharps containers for eligible GLP-1 and insulin patients.",
+        "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+      }
+    ],
+    "official_sources": [
+      {
+        "label": "Montgomery County DEP: Syringes & Sharps Disposal Guide",
+        "url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      },
+      {
+        "label": "FDA: Safe Home Sharps Disposal",
+        "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Where can I exchange a full sharps container for free in Maryland?",
+        "a": "Holy Cross Hospital in Silver Spring (1500 Forest Glen Rd) runs a free community syringe disposal and container exchange program recommended by Montgomery County DEP—call 301-754-7000 to verify current exchange hours."
+      },
+      {
+        "q": "Can I put used needles in a Maryland curbside recycling bin?",
+        "a": "No—needles, syringes, and sharps containers are strictly prohibited in recycling bins across Maryland, DC, and Virginia."
+      },
+      {
+        "q": "Do Maryland CVS or Walgreens pharmacies accept used sharps?",
+        "a": "No—their medication drop boxes accept pills and liquids only, not needles or pre-filled injector pens."
+      }
+    ],
+    "related_states": [
+      "pennsylvania",
+      "new-jersey",
+      "new-york"
+    ],
+    "updated_at": "2026-12-14"
+  }
+]

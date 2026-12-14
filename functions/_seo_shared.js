@@ -11,6 +11,17 @@ export const SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com";
 export const CURRENT_YEAR = "2026";
 export const STALE_THRESHOLD_DAYS = 90;
 
+export const STATE_HUB_SLUGS = {"CA": "california", "TX": "texas", "NY": "new-york", "NJ": "new-jersey", "FL": "florida", "IL": "illinois", "PA": "pennsylvania", "MA": "massachusetts", "WA": "washington", "CO": "colorado", "GA": "georgia", "AZ": "arizona", "WI": "wisconsin", "OR": "oregon", "MD": "maryland"};
+export const STATE_HUB_NAMES = {"CA": "California", "TX": "Texas", "NY": "New York", "NJ": "New Jersey", "FL": "Florida", "IL": "Illinois", "PA": "Pennsylvania", "MA": "Massachusetts", "WA": "Washington", "CO": "Colorado", "GA": "Georgia", "AZ": "Arizona", "WI": "Wisconsin", "OR": "Oregon", "MD": "Maryland"};
+
+export function getStateHubInfo(cityMeta) {
+  const code = String(cityMeta?.state || "").trim().toUpperCase();
+  const slug = STATE_HUB_SLUGS[code] || "";
+  const name = STATE_HUB_NAMES[code] || cityMeta?.state_name || code;
+  return { code, slug, name, url: slug ? `/states/${slug}/` : "/states/" };
+}
+
+
 export function slugify(text) {
   return String(text || "")
     .toLowerCase()
@@ -383,6 +394,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const k24Count = spots.filter((s) => s.kiosk_24h).length;
   const latestChecked = getLatestCheckDate(cityMeta, spots);
   const titleLoc = formatCityLocation(cityMeta);
+  const stateHub = getStateHubInfo(cityMeta);
 
   const trashIcon = cityMeta.trash_status === "banned" ? "❌" : (cityMeta.trash_status === "mandate_dropoff" ? "✅" : "⚠️");
   const trashClass =
@@ -568,7 +580,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         <h2 id="nearby-heading">Other US City Sharps Guides</h2>
         <ul class="bdm-city-links">
           ${otherCities.map((c) => `<li><a href="/${escapeHtml(c.slug)}/">${escapeHtml(c.city)}, ${escapeHtml(c.state)}</a></li>`).join("")}
-          <li><a href="/">All 50 States Law Checker &amp; Map →</a></li>
+          <li><a href="${escapeHtml(stateHub.url)}">${escapeHtml(stateHub.name)} State Laws Hub</a></li><li><a href="/states/">All 50 State Laws →</a></li>
         </ul>
       </section>`
     : qaGuidesHtml;
@@ -576,7 +588,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   return `
     <nav class="bdm-breadcrumb" aria-label="Breadcrumb">
       <a href="/">US Sharps Disposal Map</a> &rsaquo;
-      <span>${escapeHtml(cityMeta.state_name || cityMeta.state)}</span> &rsaquo;
+      <a href="${escapeHtml(stateHub.url)}">${escapeHtml(stateHub.name)} Laws</a> &rsaquo;
       <span>${escapeHtml(titleLoc)}</span>
     </nav>
 
@@ -642,13 +654,15 @@ export function renderJsonLdScripts(cityMeta, spots) {
   const pageUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
   const faqs = buildCityFaqs(cityMeta, spots);
   const titleLoc = formatCityLocation(cityMeta);
+  const stateHub = getStateHubInfo(cityMeta);
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "US Sharps Disposal Map", item: `${SITE_ORIGIN}/` },
-      { "@type": "ListItem", position: 2, name: titleLoc, item: pageUrl },
+      { "@type": "ListItem", position: 2, name: `${stateHub.name} Sharps Laws`, item: `${SITE_ORIGIN}${stateHub.url}` },
+      { "@type": "ListItem", position: 3, name: titleLoc, item: pageUrl },
     ],
   };
 

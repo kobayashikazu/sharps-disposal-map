@@ -19,6 +19,7 @@ const RESERVED_PATHS = new Set([
   "about",
   "business",
   "guides",
+  "states",
   "data",
   "api",
   "spots.json",

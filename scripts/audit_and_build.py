@@ -105,6 +105,7 @@ def main():
     parser.add_argument("--state-laws", default="data/state_laws.json")
     parser.add_argument("--mailback", default="data/mailback_partners.json")
     parser.add_argument("--guides", default="data/guides.json")
+    parser.add_argument("--states", default="data/states.json")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--as-of", default="")
@@ -160,6 +161,29 @@ def main():
     orphans = [s["id"] for s in all_spots if s["id"] not in matched_ids]
     print(f"\nCity Quality Gate: {len(passed)} / {len(cities_map)} cities PASS (demoted: {len(demoted)}, orphan sites: {len(orphans)}).")
 
+    states_list = []
+    if os.path.exists(args.states):
+        states_list = json.load(open(args.states, encoding="utf-8"))
+        st_fail = []
+        seen_contradictions = set()
+        for st in states_list:
+            t_len = len(str(st.get("seo_title") or ""))
+            d_len = len(str(st.get("meta_description") or ""))
+            has_statute = len(str(st.get("statute_citation") or "")) >= 8
+            contr = str(st.get("contradiction_detail") or "").strip()
+            dup_contr = contr in seen_contradictions
+            if contr:
+                seen_contradictions.add(contr)
+            has_src = len(st.get("official_sources") or []) >= 1
+            has_faqs = len(st.get("faqs") or []) >= 2
+            code = str(st.get("code") or "").upper()
+            has_sites = any(str(sp.get("state") or "").upper() == code for sp in all_spots)
+            if t_len > 60 or d_len > 158 or not (has_statute and len(contr) >= 40 and not dup_contr and has_src and has_faqs and has_sites):
+                st_fail.append(st.get("slug"))
+        print(f"State Hubs Audit: {len(states_list) - len(st_fail)} / {len(states_list)} state hubs PASS (title<=60c, desc<=158c, statute, unique contradiction & sites).")
+        if st_fail:
+            print(f"   -> state hub issues: {st_fail}")
+
     guides_list = []
     if os.path.exists(args.guides):
         guides_list = json.load(open(args.guides, encoding="utf-8"))
@@ -208,10 +232,14 @@ def main():
         today = ref_date.isoformat()
         entries = [
             (f"{SITE_ORIGIN}/", today, "1.0"),
+            (f"{SITE_ORIGIN}/states/", today, "0.9"),
             (f"{SITE_ORIGIN}/guides/", today, "0.8"),
             (f"{SITE_ORIGIN}/business/", today, "0.7"),
             (f"{SITE_ORIGIN}/about/", today, "0.6"),
         ]
+        for st in states_list:
+            if st.get("slug"):
+                entries.append((f"{SITE_ORIGIN}/states/{st['slug']}/", st.get("updated_at", today), "0.9"))
         for g in guides_list:
             if g.get("slug"):
                 entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", g.get("updated_at", today), "0.8"))
