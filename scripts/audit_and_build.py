@@ -233,6 +233,7 @@ def main():
         entries = [
             (f"{SITE_ORIGIN}/", today, "1.0"),
             (f"{SITE_ORIGIN}/states/", today, "0.9"),
+            (f"{SITE_ORIGIN}/free-sharps-containers/", today, "0.9"),
             (f"{SITE_ORIGIN}/guides/", today, "0.8"),
             (f"{SITE_ORIGIN}/business/", today, "0.7"),
             (f"{SITE_ORIGIN}/about/", today, "0.6"),

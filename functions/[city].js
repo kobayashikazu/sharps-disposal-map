@@ -18,6 +18,7 @@ import {
 const RESERVED_PATHS = new Set([
   "about",
   "business",
+  "free-sharps-containers",
   "guides",
   "states",
   "data",

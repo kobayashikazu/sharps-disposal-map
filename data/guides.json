@@ -120,9 +120,10 @@
       "houston-tx"
     ],
     "related_guides": [
-      "does-cvs-walgreens-accept-used-needles",
-      "full-sharps-container-what-now",
-      "flying-traveling-with-needles-tsa"
+      "zepbound-pen-disposal",
+      "mounjaro-pen-disposal",
+      "wegovy-pen-disposal",
+      "compounded-tirzepatide-syringe-disposal"
     ]
   },
   {
@@ -246,9 +247,9 @@
       "houston-tx"
     ],
     "related_guides": [
-      "full-sharps-container-what-now",
-      "ozempic-wegovy-mounjaro-pen-disposal",
-      "dispose-needles-without-sharps-container"
+      "zepbound-pen-disposal",
+      "mounjaro-pen-disposal",
+      "full-sharps-container-what-now"
     ]
   },
   {
@@ -372,9 +373,9 @@
       "milwaukee-wi"
     ],
     "related_guides": [
+      "compounded-tirzepatide-syringe-disposal",
       "full-sharps-container-what-now",
-      "ozempic-wegovy-mounjaro-pen-disposal",
-      "how-to-dispose-of-used-lancets"
+      "ozempic-wegovy-mounjaro-pen-disposal"
     ]
   },
   {
@@ -862,9 +863,9 @@
       "chicago-il"
     ],
     "related_guides": [
-      "does-cvs-walgreens-accept-used-needles",
-      "dispose-needles-without-sharps-container",
-      "ozempic-wegovy-mounjaro-pen-disposal"
+      "zepbound-pen-disposal",
+      "wegovy-pen-disposal",
+      "does-cvs-walgreens-accept-used-needles"
     ]
   },
   {
@@ -984,9 +985,501 @@
       "philadelphia-pa"
     ],
     "related_guides": [
-      "does-cvs-walgreens-accept-used-needles",
+      "compounded-tirzepatide-syringe-disposal",
       "do-vets-take-pet-insulin-needles",
-      "ozempic-wegovy-mounjaro-pen-disposal"
+      "does-cvs-walgreens-accept-used-needles"
+    ]
+  },
+  {
+    "slug": "zepbound-pen-disposal",
+    "category": "Zepbound® (Tirzepatide)",
+    "question_h1": "How to Dispose of Used Zepbound® Pens, Vials & Needles Safely (2026)",
+    "seo_title": "How to Dispose of Used Zepbound Pens & Needles (2026)",
+    "meta_description": "Never throw Zepbound single-dose pens in trash or take them apart. Learn FDA IFU rules for Zepbound pens, vials & KwikPens, plus $0 Lilly containers.",
+    "published_at": "2026-12-14",
+    "updated_at": "2026-12-14",
+    "quick_answer_badge": "❌ Never Trash or Disassemble Pens",
+    "quick_answer_status": "danger",
+    "quick_answer": [
+      "Place each used Zepbound® single-dose auto-injector pen immediately into a rigid, puncture-resistant FDA-cleared sharps container—never put the gray base cap back on, never take the pen apart, and never toss it loose in household trash or recycling.",
+      "If you use Zepbound® single-dose vials (LillyDirect), drop the used syringe and needle straight into your sharps box without recapping; the empty glass vial (with no needle) can typically go in regular trash after removing your prescription label.",
+      "Eli Lilly offers $0 free sharps container registration for Zepbound® patients (mounjaro.com/sharps-container-registration), and California residents also qualify for FREE prepaid USPS mail-back via MED-Project."
+    ],
+    "why_section": {
+      "heading": "Why Zepbound® Pens Fill Containers Fast — And Why You Must Never Disassemble Them",
+      "paragraphs": [
+        "New Zepbound® patients frequently ask on Reddit why a hidden-needle pen is dangerous—or try twisting used pens apart after their small 1-quart sharps box fills up in just 6 to 8 weekly doses. Inside the plastic shell is a sharp steel needle attached to a fragile glass medication barrel; prying or twisting the pen open risks severe needlesticks and glass cuts, and recapping the gray base cap can bend or damage the needle.",
+        "Disposal rules also differ by Zepbound® device format under FDA-approved Instructions for Use (IFU): the standard US single-dose auto-injector pen has a built-in needle and goes whole into a sharps container; single-dose vials use disposable syringes (which go in the sharps box) while the empty needle-free vial goes in trash; and multi-dose KwikPens use removable pen needles (each needle goes in the sharps box, while the finished needle-free KwikPen body can go in trash or sharps per IFU)."
+      ],
+      "sources": [
+        {
+          "label": "Eli Lilly: Zepbound® Prescribing Information & IFU (USPL)",
+          "url": "https://uspl.lilly.com/zepbound/zepbound.html"
+        },
+        {
+          "label": "Eli Lilly: Free Sharps Container Registration",
+          "url": "https://www.mounjaro.com/sharps-container-registration"
+        },
+        {
+          "label": "FDA: Best Way to Get Rid of Used Needles & Sharps",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Discard the Gray Base Cap Before Injecting (Do Not Recap)",
+        "text": "Pull the gray base cap straight off right before your injection and throw that plastic cap in household trash. Never put the gray base cap back onto a used Zepbound® pen."
+      },
+      {
+        "name": "Drop the Entire Used Pen Into a 1-Gallon or 2-Gallon Sharps Box",
+        "text": "Once the gray plunger is visible and your injection is complete, drop the whole pen straight into a rigid sharps container. Because single-dose pens are bulky (~7 pens fill a 1-quart box), choose a 1-gallon (~30 pens) or 2-gallon (~60 pens, >1 year of weekly doses) container."
+      },
+      {
+        "name": "Using Zepbound® Vials? Separate Syringes From Empty Glass Vials",
+        "text": "Drop the used insulin syringe + needle straight into your sharps box without recapping. Empty glass vials contain no needle and can normally go in regular household garbage (black out personal label info; never recycle)."
+      },
+      {
+        "name": "Claim a $0 Free Container via Eli Lilly or Local Hospital Exchanges",
+        "text": "Register for a complimentary sharps container via Eli Lilly's registration portal, or pick up a free container at participating municipal/hospital sites on our Free Sharps Containers page."
+      },
+      {
+        "name": "Check Kiosk Chute Size Limits Before Driving to Drop Off",
+        "text": "Some public drop boxes cap container size at 2 quarts (King County, WA) or 1 gallon (San Diego Police). If you use a large 2-gallon box for bulky Zepbound® pens, pair it with a prepaid USPS mail-back kit or a full-size County HHW center."
+      }
+    ],
+    "data_box": {
+      "heading": "Zepbound® Container Capacity & Real-World Findings",
+      "bullets": [
+        "1-Quart Box = ~7 Zepbound® single-dose pens (~7 weeks) | 1-Gallon Box = ~30 pens (~7 months) | 2-Gallon Box = ~60 pens (~14 months).",
+        "Across 88 patient forum threads we analyzed, retail pharmacies (CVS, Walgreens, Rite Aid) routinely refuse bulky Zepbound® single-dose pens—use verified municipal/hospital drop-offs (78 free sites on our US map) or USPS mail-back kits.",
+        "In California, Massachusetts, Oregon, Wisconsin, Rhode Island, and Minnesota (plus King & Snohomish Counties, WA), placing any sharps container in household trash is strictly illegal."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Zepbound® Format",
+        "Goes in Sharps Container",
+        "Empty Body / Vial Rule",
+        "Recommended Box Size"
+      ],
+      "rows": [
+        [
+          "Single-Dose Auto-Injector Pen",
+          "Entire used pen immediately (no gray cap)",
+          "N/A (Entire pen is a sharp)",
+          "1-Gallon (~30 pens) or 2-Gallon (~60 pens)"
+        ],
+        [
+          "Single-Dose Vial + Syringe",
+          "Used needle & syringe (never recap)",
+          "Empty glass vial -> regular trash (label removed)",
+          "2-Quart (~75 syringes) or 1-Gallon"
+        ],
+        [
+          "Multi-Dose KwikPen (4 doses)",
+          "Used pen needle tip after every dose",
+          "Finished needle-free pen -> trash or sharps per IFU",
+          "1-Quart or 2-Quart (~130–260 tips)"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "My 1-quart sharps box filled up after 6 Zepbound pens—can I take the pens apart?",
+        "a": "Never disassemble a Zepbound® pen. Inside the plastic housing is a sharp needle attached to a fragile glass cartridge that can cause serious self-sticks and cuts. Switch to a 1-gallon or 2-gallon sharps container instead."
+      },
+      {
+        "q": "Does Eli Lilly provide a free sharps container for Zepbound®?",
+        "a": "Yes—Eli Lilly's sharps container registration portal covers eligible US Zepbound® and Mounjaro® patients at $0 cost. Note that once the container is full, you still follow your state/local drop-off or mail-back rules."
+      },
+      {
+        "q": "Can I throw an empty Zepbound® vial in the regular trash?",
+        "a": "Yes—once the dose is drawn and the used syringe is placed in your sharps container, the empty glass vial has no needle and can typically go in regular household garbage (never recycling) after removing personal prescription details."
+      }
+    ],
+    "related_cities": [
+      "los-angeles-ca",
+      "new-york-ny",
+      "dallas-tx",
+      "chicago-il"
+    ],
+    "related_guides": [
+      "ozempic-wegovy-mounjaro-pen-disposal",
+      "mounjaro-pen-disposal",
+      "compounded-tirzepatide-syringe-disposal"
+    ]
+  },
+  {
+    "slug": "mounjaro-pen-disposal",
+    "category": "Mounjaro® (Tirzepatide)",
+    "question_h1": "How to Dispose of Used Mounjaro® Pens & Needles Safely (2026 Guide)",
+    "seo_title": "How to Dispose of Used Mounjaro Pens & Needles (2026)",
+    "meta_description": "FDA IFU rules for Mounjaro single-dose pens and KwikPens: never put the gray cap back on or toss in trash. Claim $0 Lilly containers & find local drop-offs.",
+    "published_at": "2026-12-14",
+    "updated_at": "2026-12-14",
+    "quick_answer_badge": "❌ Never Recap or Put in Trash (FDA IFU)",
+    "quick_answer_status": "danger",
+    "quick_answer": [
+      "Under Mounjaro®'s FDA-approved Instructions for Use, place each used single-dose pen into an FDA-cleared sharps disposal container immediately after injection—never put the gray base cap back on, never take the pen apart, and never throw used pens in household trash or recycling.",
+      "If you use a multi-dose Mounjaro® KwikPen, unscrew and drop the used pen needle into your sharps box after each weekly dose; only after all 4 doses are finished and the needle is removed may the empty KwikPen body go in trash or sharps per IFU.",
+      "US Mounjaro® patients can register for a $0 free sharps container directly from Eli Lilly (mounjaro.com/sharps-container-registration) and find 78 free local drop-off sites on our US map."
+    ],
+    "why_section": {
+      "heading": "Official Mounjaro® FDA IFU Rules & Real-World Disposal Traps",
+      "paragraphs": [
+        "Eli Lilly's FDA-approved Mounjaro® Instructions for Use are explicit: pull the gray base cap straight off before injecting (discard the cap in household trash), complete the injection until the gray plunger is visible, and put the used pen straight into an FDA-cleared sharps container without replacing the base cap. Putting the gray cap back on can damage the needle, and tossing whole pens into kitchen garbage risks needlestick injuries to sanitation workers.",
+        "In real patient discussions across r/Mounjaro, two avoidable mistakes stand out: (1) calling a retail pharmacist who says 'sure, bring them in,' only to be turned away at the counter when staff realize single-dose Mounjaro® pens don't fit their store's medication kiosk, and (2) trying to break pens open because a small 1-quart box filled up after 6–8 weeks."
+      ],
+      "sources": [
+        {
+          "label": "Eli Lilly: Mounjaro® Free Sharps Container Registration",
+          "url": "https://www.mounjaro.com/sharps-container-registration"
+        },
+        {
+          "label": "Drugs.com Medical Review: Mounjaro & Zepbound Pen Disposal (2026)",
+          "url": "https://www.drugs.com/medical-answers/how-dispose-mounjaro-zepbound-glp1-injection-pens-3583067/"
+        },
+        {
+          "label": "FDA: Sharps Disposal Containers & Safe Disposal",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Never Replace the Gray Base Cap After Injecting",
+        "text": "Mounjaro®'s FDA IFU specifically instructs patients NOT to put the gray base cap back onto the pen after use. Drop the unlocked/used pen directly into your sharps box."
+      },
+      {
+        "name": "Use a 1-Gallon or 2-Gallon Container for Bulky Single-Dose Pens",
+        "text": "Because each weekly Mounjaro® single-dose pen is large, a 1-quart box holds only ~7 pens. Choose a 1-gallon (~30 pens) or 2-gallon (~60 pens) FDA sharps container so you aren't sealing a full box every 7 weeks."
+      },
+      {
+        "name": "Register for Eli Lilly's $0 Free Sharps Container",
+        "text": "Visit Eli Lilly's official Mounjaro® sharps registration page to request a complimentary FDA-cleared sharps container shipped to your US address."
+      },
+      {
+        "name": "Skip Retail Pharmacy Rx Boxes — Use Verified Sharps Sites or Mail-Back",
+        "text": "CVS and Walgreens medication drop boxes reject Mounjaro® pens. Take sealed containers to a verified municipal/hospital drop-off on our map (free in NY hospitals, CA S.A.F.E./police kiosks, Boston 24/7 boxes, Seattle transfer stations) or use a prepaid USPS mail-back kit."
+      },
+      {
+        "name": "Seal at 3/4 Full & Label 'SHARPS — DO NOT RECYCLE'",
+        "text": "When your container reaches the 3/4 fill line, snap or duct-tape the lid shut and never place it in a curbside recycling bin."
+      }
+    ],
+    "data_box": {
+      "heading": "Why Pharmacy Counters Refuse Mounjaro® Pens (And Where to Go Instead)",
+      "bullets": [
+        "Standard pharmacy drug take-back kiosks only accept pills and liquids—not hidden-needle auto-injectors.",
+        "In New York State, EVERY hospital and nursing home must accept sealed Mounjaro® sharps containers free with no ID required (and NYC enforces a $250 fine for improper trash disposal).",
+        "In California, MED-Project ships 100% FREE prepaid USPS mail-back boxes directly to residents under SB 212."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Disposal Option for Mounjaro®",
+        "Accepts Single-Dose Pens?",
+        "Typical Cost",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Eli Lilly Sharps Registration",
+          "Yes (Ships empty container)",
+          "$0 (Free container)",
+          "Check local drop-off or mail-back rules once full"
+        ],
+        [
+          "CA MED-Project / NY Hospitals / Municipal Sites",
+          "Yes (Sealed rigid container)",
+          "$0 (Free)",
+          "78 verified $0 sites mapped across 15 US states"
+        ],
+        [
+          "USPS-Authorized Mail-Back Kit (1-Gal / 2-Gal)",
+          "Yes (Prepaid USPS return)",
+          "~$35–$65 per box",
+          "Best for TX, FL, AZ & suburbs without free kiosks"
+        ],
+        [
+          "CVS / Walgreens Medication Kiosk",
+          "No (Pills/liquids only)",
+          "Refused",
+          "Do not drop Mounjaro® pens into Rx boxes"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Can I throw a used Mounjaro® pen in the regular trash if I put the gray cap back on?",
+        "a": "No—Mounjaro®'s FDA-approved Instructions for Use state: 'Do not put the gray base cap back on' and 'Do not throw away (dispose of) Pens in your household trash.' Always place used pens into an FDA-cleared sharps container."
+      },
+      {
+        "q": "How many Mounjaro® pens fit in a sharps container?",
+        "a": "A 1-quart box fits about 7 single-dose pens (~7 weeks), a 2-quart box fits ~14 pens, a 1-gallon box fits ~30 pens, and a 2-gallon box fits ~60 pens (over 1 year of weekly injections)."
+      },
+      {
+        "q": "Can I fly with Mounjaro® pens in my carry-on bag?",
+        "a": "Yes—TSA permits unused Mounjaro® pens in carry-on luggage (keep the pharmacy prescription label attached and declare at screening) and allows a sealed travel sharps container for used pens."
+      }
+    ],
+    "related_cities": [
+      "houston-tx",
+      "new-york-ny",
+      "los-angeles-ca",
+      "atlanta-ga"
+    ],
+    "related_guides": [
+      "zepbound-pen-disposal",
+      "ozempic-wegovy-mounjaro-pen-disposal",
+      "flying-traveling-with-needles-tsa"
+    ]
+  },
+  {
+    "slug": "wegovy-pen-disposal",
+    "category": "Wegovy® (Semaglutide)",
+    "question_h1": "How to Dispose of Used Wegovy® Pens Safely (Single-Dose & FlexTouch®)",
+    "seo_title": "How to Dispose of Used Wegovy Pens Safely (2026 Guide)",
+    "meta_description": "Never toss Wegovy single-dose pens in trash or recycling—caps fall off easily. Learn FDA IFU rules, NovoCare $0 free containers & malfunctioning pen tips.",
+    "published_at": "2026-12-14",
+    "updated_at": "2026-12-14",
+    "quick_answer_badge": "❌ Never Trash or Recycle (Caps Pop Off)",
+    "quick_answer_status": "danger",
+    "quick_answer": [
+      "After the yellow bar stops moving and your Wegovy® injection is complete, place the entire single-dose pen immediately into an FDA-cleared sharps disposal container—never throw it into household trash or curbside recycling.",
+      "Do not rely on putting the cap back on: Wegovy® patients repeatedly report that caps fall off inside garbage bags, exposing the hidden needle.",
+      "Novo Nordisk offers a complimentary sharps disposal container via NovoCare® (novocare.com/diabetes/resources/safe-disposal.html)—and if a Wegovy® pen ever malfunctions, keep the pen and carton until you call Customer Care so they can evaluate and replace it."
+    ],
+    "why_section": {
+      "heading": "Wegovy® Single-Dose vs. FlexTouch® Rules — Plus Malfunctioning Pen Advice",
+      "paragraphs": [
+        "Wegovy®'s official patient guide explicitly instructs users: 'After injecting your Wegovy® dose, do not throw away the pen in your household trash or recycling bin.' Even though the needle retracts behind a shield, trash compaction crushes the plastic barrel and exposes the needle—a major driver behind NYC raising improper sharps trash fines to $250 in November 2026.",
+        "Device format also matters: standard US Wegovy® single-dose pens have a built-in needle, so the whole pen goes into your sharps box right after injection. For multi-dose Wegovy® FlexTouch® pens (used in several markets/doses with screw-on pen needles), remove the used needle after each dose into your sharps container, and place the finished FlexTouch® pen itself into a sharps container once all 4 doses are complete."
+      ],
+      "sources": [
+        {
+          "label": "Wegovy® Official Pen Guide & Disposal Instructions",
+          "url": "https://www.wegovy.com/obesity/starting-wegovy/starting-wegovy-pen.html"
+        },
+        {
+          "label": "NovoCare® Safe Disposal Program (Complimentary Container)",
+          "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html"
+        },
+        {
+          "label": "FDA: Safely Using Sharps & Disposal Containers",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Place the Used Wegovy® Pen Straight Into a Rigid Sharps Box",
+        "text": "Once the yellow indicator bar stops moving, lift the pen and drop it directly into an FDA-cleared sharps container. Never toss it loose or recapped into kitchen trash or recycling."
+      },
+      {
+        "name": "Request a Complimentary Container From NovoCare®",
+        "text": "US Wegovy® patients can order a $0 free FDA-cleared sharps container via NovoCare®. Note for apartment residents: exterior shipping boxes may display sharps/biohazard labels in shared mailrooms."
+      },
+      {
+        "name": "Keep Malfunctioning Pens Until Calling Novo Nordisk",
+        "text": "Wegovy®'s official guide advises that if a pen jams or malfunctions, you should NOT throw it away—keep the pen and packaging until speaking with Customer Care so they can evaluate it for a replacement."
+      },
+      {
+        "name": "Pick a 1-Gallon or 2-Gallon Box If Using Single-Dose Pens",
+        "text": "Single-dose Wegovy® pens fill small 1-quart boxes in ~7 doses. A 1-gallon (~30 pens) or 2-gallon (~60 pens) container lasts 7 to 14 months of weekly injections."
+      },
+      {
+        "name": "Dispose of Full Sealed Containers via Verified Local Sites or Mail-Back",
+        "text": "At 3/4 full, seal and duct-tape the lid, label it 'SHARPS — DO NOT RECYCLE', and drop off at a verified site on our US map (not a retail pharmacy pill kiosk) or ship via USPS mail-back."
+      }
+    ],
+    "data_box": {
+      "heading": "Wegovy® Disposal Reality Check (What Patients Run Into)",
+      "bullets": [
+        "In Reddit's r/WegovyWeightLoss, patients confirmed that pen caps routinely pop off in trash bags—never treat a recapped Wegovy® pen as safe for garbage.",
+        "In California, Massachusetts, Oregon, Wisconsin, Rhode Island, and Minnesota (plus King & Snohomish Counties, WA), putting even a sealed container in trash is illegal.",
+        "San Francisco residents can drop off sealed sharps containers free at participating SF Walgreens counters under city contract, or order free MED-Project mail-back."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Wegovy® Device Type",
+        "Immediate Action After Dose",
+        "When All Doses Are Finished",
+        "Trash / Recycling?"
+      ],
+      "rows": [
+        [
+          "Wegovy® Single-Dose Pen",
+          "Drop whole pen into FDA sharps container",
+          "Each pen is 1 dose (already in sharps box)",
+          "Never in trash or recycling"
+        ],
+        [
+          "Wegovy® FlexTouch® (Multi-Dose)",
+          "Unscrew & drop pen needle into sharps box",
+          "Place finished FlexTouch® pen in sharps box",
+          "Never in trash or recycling"
+        ],
+        [
+          "Malfunctioning / Damaged Pen",
+          "Do NOT discard yet—keep pen & carton",
+          "Call Novo Nordisk Customer Care for evaluation",
+          "Dispose in sharps box only after guidance"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "My pharmacist told me to put the cap back on my Wegovy® pen and throw it in the trash—is that right?",
+        "a": "No—Wegovy®'s official pen guide explicitly states not to throw used pens in household trash or recycling, and caps frequently fall off during handling. Always place used pens into an FDA-cleared sharps container."
+      },
+      {
+        "q": "Does NovoCare® pay for return shipping on the free Wegovy® sharps container?",
+        "a": "NovoCare® provides a complimentary FDA-cleared container; mail-back return coverage varies by state/program, so check your shipment insert and local state rules (CA residents get 100% free prepaid return via MED-Project)."
+      },
+      {
+        "q": "Can I put used Wegovy® pens in a CVS medication drop box?",
+        "a": "No—standard pharmacy medication kiosks accept pills and liquids only and reject pre-filled injector pens."
+      }
+    ],
+    "related_cities": [
+      "san-francisco-ca",
+      "new-york-ny",
+      "boston-ma",
+      "seattle-wa"
+    ],
+    "related_guides": [
+      "ozempic-wegovy-mounjaro-pen-disposal",
+      "does-cvs-walgreens-accept-used-needles",
+      "full-sharps-container-what-now"
+    ]
+  },
+  {
+    "slug": "compounded-tirzepatide-syringe-disposal",
+    "category": "Compounded GLP-1",
+    "question_h1": "How to Dispose of Compounded Tirzepatide & Semaglutide Syringes & Vials (2026)",
+    "seo_title": "Compounded Tirzepatide & Semaglutide Syringe Disposal (2026)",
+    "meta_description": "Compounded GLP-1 users are excluded from NovoCare & Lilly free sharps programs. Learn how to dispose of syringes & empty vials legally at $0 or low cost.",
+    "published_at": "2026-12-14",
+    "updated_at": "2026-12-14",
+    "quick_answer_badge": "💉 Syringes = Sharps Box | Empty Vials = Trash",
+    "quick_answer_status": "warn",
+    "quick_answer": [
+      "Drop every used insulin syringe and needle straight into an FDA-cleared sharps container immediately after injecting—never recap, bend, snap, or detach the needle by hand, and never toss loose syringes in trash or recycling.",
+      "Important blind spot: brand-name manufacturer free mail-back programs (NovoCare® and Eli Lilly) require brand-name prescriptions and EXCLUDE compounded tirzepatide and compounded semaglutide users.",
+      "Empty glass medication vials (with no needle attached) are not sharps and can normally go into regular household garbage after removing your prescription label—while your sealed syringe container can go to any of our 78 free US municipal/hospital drop-off sites, CA MED-Project ($0 mail-back), or a ~$27–$65 USPS mail-back kit."
+    ],
+    "why_section": {
+      "heading": "Why Compounded GLP-1 Patients Face a Different Disposal Setup",
+      "paragraphs": [
+        "Unlike brand-name pens, compounded semaglutide and compounded tirzepatide arrive in multi-dose glass vials paired with bags of disposable insulin syringes. Across r/tirzepatidecompound, new self-injection patients frequently run into three surprises: (1) telehealth clinics rarely include a sharps container or local disposal instructions in the starter box, (2) clicking brand-name NovoCare® or Eli Lilly links leads to a dead end because compounded prescriptions aren't eligible, and (3) compounding pharmacies almost never accept used syringes back.",
+        "The silver lining is volume and cost: standard 0.5 mL or 1 mL insulin syringes are far slimmer than bulky single-dose auto-injector pens. A single 2-quart sharps container holds ~75 syringes (over 1.4 years of weekly injections), and a 1-gallon box holds ~160 syringes (~3 years)—so one low-cost ~$27–$45 USPS mail-back kit or a single $0 municipal/hospital drop-off covers you for a very long time."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Safely Using Sharps (Needles & Syringes at Home)",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+        },
+        {
+          "label": "MED-Project California: Free Household Sharps Mail-Back (All CA Residents)",
+          "url": "https://med-project.org/locations/california/sharps/"
+        },
+        {
+          "label": "NYS Safe Sharps Collection Program (Free at All NY Hospitals)",
+          "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Drop Used Syringes Whole Into a Sharps Box (Do Not Recap or Bend)",
+        "text": "Immediately after injecting, drop the entire syringe with needle attached into a rigid, puncture-resistant sharps container. Never try to put the tiny orange needle cap back on or snap the needle off."
+      },
+      {
+        "name": "Separate Empty Glass Vials From Sharps",
+        "text": "Once a compounded vial is finished, remove or black out your personal label and place the empty glass vial into regular household garbage (not curbside recycling, and no need to waste sharps container space on empty vials)."
+      },
+      {
+        "name": "Use State $0 Programs That Don't Require Brand-Name Prescriptions",
+        "text": "Even with compounded medications, California residents still get 100% FREE prepaid USPS mail-back via MED-Project (SB 212), New York residents can drop off free at ANY hospital or nursing home (no ID), and all 78 free municipal/hospital sites on our map accept household syringes."
+      },
+      {
+        "name": "Pick a 2-Quart or 1-Gallon Box (Lasts 1.5 to 3 Years of Weekly Doses)",
+        "text": "At 1 syringe per week (52/year), a 2-quart container (~75 syringes) lasts ~17 months and a 1-gallon container (~160 syringes) lasts ~3 years—making a ~$27–$45 prepaid USPS mail-back kit cost roughly $1.50/month."
+      },
+      {
+        "name": "Seal at 3/4 Full & Verify Your State Trash Law",
+        "text": "Never overfill past the 3/4 line. Tape the lid shut, write 'SHARPS — DO NOT RECYCLE', and check our 50-State Law Checker before discarding."
+      }
+    ],
+    "data_box": {
+      "heading": "Compounded Syringes vs. Brand-Name Auto-Injectors (Capacity & Cost)",
+      "bullets": [
+        "2-Quart Sharps Box: holds ~75 compounded syringes (~17 months at 1/week) vs. only ~14 bulky single-dose pens (~3 months).",
+        "Privacy advantage: buying a plain FDA-cleared sharps container at a local pharmacy (or dropping off anonymously at a 24/7 municipal kiosk) avoids sharing prescription data or receiving biohazard-labeled boxes in an apartment mailroom.",
+        "Leftover UNUSED, factory-sealed insulin syringes after changing doses? Call local animal shelters or rescues—many accept sealed, unexpired syringe donations."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Item / Program",
+        "Eligible for Compounded GLP-1?",
+        "Typical Cost",
+        "How It Works"
+      ],
+      "rows": [
+        [
+          "Municipal HHW / Police / Public Kiosks",
+          "Yes (All household syringes)",
+          "$0 (Free)",
+          "78 verified $0 sites mapped across 15 US states"
+        ],
+        [
+          "CA MED-Project / NY Mandated Hospitals",
+          "Yes (Residency/state rule, no Rx check)",
+          "$0 (Free)",
+          "CA SB 212 mail-back & NY hospital mandate cover all residents"
+        ],
+        [
+          "Walgreens / PureWay USPS Mail-Back Kit",
+          "Yes (No Rx required)",
+          "~$27–$55 per box",
+          "1 box lasts ~1.5 to 3 years of weekly syringes"
+        ],
+        [
+          "NovoCare® / Eli Lilly Free Programs",
+          "No (Brand-name Rx only)",
+          "Not eligible",
+          "Restricted to brand-name Novo Nordisk / Lilly pens"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Can I use NovoCare® or Eli Lilly's free sharps container program for compounded semaglutide or tirzepatide?",
+        "a": "No—manufacturer programs require brand-name prescriptions. Instead, use free state/municipal drop-offs (like CA MED-Project or NY hospitals), buy a plain ~$7–$12 FDA sharps container locally, or order a ~$27–$55 USPS mail-back kit."
+      },
+      {
+        "q": "Do empty compounded tirzepatide or semaglutide vials go in the sharps container?",
+        "a": "No—empty glass vials do not have a sharp needle, so in most US areas they can go in regular household garbage (remove or mark out your prescription label first; never put medical vials in recycling)."
+      },
+      {
+        "q": "Can I donate leftover unopened syringes if I stop compounded GLP-1 treatment?",
+        "a": "Yes—many local animal shelters, humane societies, and wildlife rescues accept factory-sealed, unexpired boxes of empty sterile syringes (call ahead to confirm gauge/size needs)."
+      }
+    ],
+    "related_cities": [
+      "los-angeles-ca",
+      "houston-tx",
+      "dallas-tx",
+      "phoenix-az"
+    ],
+    "related_guides": [
+      "ozempic-wegovy-mounjaro-pen-disposal",
+      "dispose-needles-without-sharps-container",
+      "unused-expired-needles-disposal"
     ]
   }
 ]

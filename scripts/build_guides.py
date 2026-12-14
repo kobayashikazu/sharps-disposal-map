@@ -188,9 +188,10 @@ def render_header(subtitle: str) -> str:
         </div>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/" class="btn-nav">🗺️ US Map &amp; 50-State Laws</a>
+        <a href="/" class="btn-nav">🗺️ US Map</a>
+        <a href="/states/" class="btn-nav">🏛️ 50-State Laws</a>
+        <a href="/free-sharps-containers/" class="btn-nav">🎁 Free Boxes</a>
         <a href="/guides/" class="btn-nav">📚 Q&amp;A Guides</a>
-        <a href="/#container-calc" class="btn-nav">📏 Fit Calc</a>
         <a href="/business/" class="btn-nav">🏥 Clinics</a>
         <a href="/about/" class="btn-nav">ℹ️ About</a>
       </nav>
@@ -204,9 +205,11 @@ def render_footer() -> str:
       <div class="footer-links">
         <a href="/">🇺🇸 US Sharps Map Home</a>
         <span>|</span>
-        <a href="/guides/">📚 Disposal Q&amp;A Guides</a>
+        <a href="/states/">🏛️ All 50 State Laws</a>
         <span>|</span>
-        <a href="/#mailback-compare">📦 Mail-Back Kits</a>
+        <a href="/free-sharps-containers/">🎁 Free Containers</a>
+        <span>|</span>
+        <a href="/guides/">📚 Q&amp;A Guides</a>
         <span>|</span>
         <a href="/business/">🏥 Commercial RMW</a>
         <span>|</span>
@@ -430,7 +433,7 @@ def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_c
       <div class="cta-btns">
         <a href="/" class="btn-primary">🗺️ Open US Sharps Map</a>
         <a href="/#container-calc" class="btn-light">📏 Container Fit Calc</a>
-        <a href="/#mailback-compare" class="btn-light">📦 Free &amp; Mail-Back Kits</a>
+        <a href="/free-sharps-containers/" class="btn-light">🎁 Free Sharps Containers</a>
       </div>
     </section>
 

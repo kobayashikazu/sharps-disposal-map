@@ -565,12 +565,16 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const qaGuidesHtml = `<section class="bdm-section" aria-labelledby="qa-guides-heading">
       <h2 id="qa-guides-heading">Popular Sharps Disposal Q&amp;A Guides</h2>
       <ul class="bdm-city-links">
-        <li><a href="/guides/ozempic-wegovy-mounjaro-pen-disposal/">Ozempic / Wegovy / Mounjaro Pens</a></li>
+        <li><a href="/free-sharps-containers/">Free Sharps Containers ($0 Map)</a></li>
+        <li><a href="/guides/zepbound-pen-disposal/">Zepbound® Pen Disposal</a></li>
+        <li><a href="/guides/mounjaro-pen-disposal/">Mounjaro® Pen Disposal</a></li>
+        <li><a href="/guides/wegovy-pen-disposal/">Wegovy® Pen Disposal</a></li>
+        <li><a href="/guides/compounded-tirzepatide-syringe-disposal/">Compounded GLP-1 Syringes</a></li>
         <li><a href="/guides/does-cvs-walgreens-accept-used-needles/">Does CVS / Walgreens Take Needles?</a></li>
         <li><a href="/guides/dispose-needles-without-sharps-container/">Detergent Bottle Legal Rules</a></li>
         <li><a href="/guides/full-sharps-container-what-now/">Full Sharps Container — What Now?</a></li>
         <li><a href="/guides/do-vets-take-pet-insulin-needles/">Pet Insulin Needles (Dogs &amp; Cats)</a></li>
-        <li><a href="/guides/">All 8 Q&amp;A Guides &rarr;</a></li>
+        <li><a href="/guides/">All 12 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
 

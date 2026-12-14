@@ -31,6 +31,7 @@ export async function onRequestGet({ request, env }) {
   const urls = [
     { loc: `${SITE_ORIGIN}/`, lastmod: today, priority: "1.0" },
     { loc: `${SITE_ORIGIN}/states/`, lastmod: today, priority: "0.9" },
+    { loc: `${SITE_ORIGIN}/free-sharps-containers/`, lastmod: today, priority: "0.9" },
     { loc: `${SITE_ORIGIN}/guides/`, lastmod: today, priority: "0.8" },
     { loc: `${SITE_ORIGIN}/business/`, lastmod: today, priority: "0.7" },
     { loc: `${SITE_ORIGIN}/about/`, lastmod: today, priority: "0.6" },
