@@ -615,7 +615,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
       <h2 id="qa-guides-heading">Recommended Sharps Disposal Guides for ${escapeHtml(titleLoc)}</h2>
       <ul class="bdm-city-links">
         ${contextualGuides.map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.label)}</a></li>`).join("")}
-        <li><a href="/guides/">All 16 Q&amp;A Guides &rarr;</a></li>
+        <li><a href="/guides/">All 19 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
 

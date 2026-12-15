@@ -499,9 +499,9 @@
       "milwaukee-wi"
     ],
     "related_guides": [
-      "used-diabetic-test-strips-disposal",
-      "old-glucometer-cgm-disposal",
-      "expired-insulin-vials-pens-disposal"
+      "bd-safe-clip-alternatives",
+      "cgm-sensor-applicator-disposal",
+      "used-diabetic-test-strips-disposal"
     ]
   },
   {
@@ -1477,9 +1477,9 @@
       "phoenix-az"
     ],
     "related_guides": [
-      "ozempic-wegovy-mounjaro-pen-disposal",
-      "dispose-needles-without-sharps-container",
-      "unused-expired-needles-disposal"
+      "empty-insulin-vials-disposal",
+      "bd-safe-clip-alternatives",
+      "ozempic-wegovy-mounjaro-pen-disposal"
     ]
   },
   {
@@ -1730,9 +1730,9 @@
       "houston-tx"
     ],
     "related_guides": [
+      "empty-insulin-vials-disposal",
       "unused-expired-needles-disposal",
-      "does-cvs-walgreens-accept-used-needles",
-      "used-diabetic-test-strips-disposal"
+      "does-cvs-walgreens-accept-used-needles"
     ]
   },
   {
@@ -1852,9 +1852,9 @@
       "new-york-ny"
     ],
     "related_guides": [
+      "cgm-sensor-applicator-disposal",
       "used-diabetic-test-strips-disposal",
-      "how-to-dispose-of-used-lancets",
-      "unused-expired-needles-disposal"
+      "how-to-dispose-of-used-lancets"
     ]
   },
   {
@@ -1978,6 +1978,376 @@
       "dispose-needles-without-sharps-container",
       "full-sharps-container-what-now",
       "does-cvs-walgreens-accept-used-needles"
+    ]
+  },
+  {
+    "slug": "bd-safe-clip-alternatives",
+    "category": "Needle Clippers & Travel",
+    "question_h1": "Best BD Safe-Clip Alternatives & Needle Clippers (2026 Buyer & Disposal Guide)",
+    "seo_title": "Best BD Safe-Clip Alternatives & Needle Clippers (2026)",
+    "meta_description": "BD Safe-Clip was discontinued in Oct 2023—compare verified needle clipper alternatives (Medi-Clip, Clip-It, Medicool), capacity limits & state barrel rules.",
+    "published_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "quick_answer_badge": "✂️ Discontinued Oct 2023 • 3 Verified Alternatives",
+    "quick_answer_status": "warn",
+    "quick_answer": [
+      "Embecta (formerly BD Diabetes Care) permanently discontinued the BD Safe-Clip™ Needle Clipping & Storage Device (#328203) in October 2023—leaving thousands of insulin and GLP-1 pen users searching for replacements.",
+      "Three purpose-built needle clippers remain available through diabetes supply retailers and pharmacies: Medi-Clip®, Overt Clip-It®, and Medicool® Needle Clipper (holding ~1,000–1,500 clipped needle tips inside a sealed chamber).",
+      "Two critical rules: (1) needle clippers work ONLY on exposed pen needles and standard insulin syringes—NEVER attempt to clip hidden-needle auto-injectors (Wegovy®, Zepbound®, Mounjaro®, EpiPen®), and (2) check your state law before tossing the remaining clipped plastic syringe barrel into regular trash."
+    ],
+    "why_section": {
+      "heading": "Why BD Safe-Clip Disappeared — And Why You Must Never Use Pliers or Dremels",
+      "paragraphs": [
+        "In July 2023, embecta issued an official discontinuation notice ending manufacturing of the BD Safe-Clip™ and BD 1.4-quart mail-back container effective October 10, 2023. Across Diabetes Daily, Reddit (r/diabetes), and Diabetes UK forums through 2024–2026, longtime users reported empty shelves and inflated reseller prices—with some frustrated commenters even suggesting grinding needles down with a Dremel or snapping them with wire cutters.",
+        "Never use household pliers, wire cutters, or rotary tools to clip needles: unshielded metal tips can fly into eyes or skin, and aerosolized blood droplets pose infection risks. Purpose-built medical needle clippers enclose the needle inside an internal stainless-steel guillotine chamber that retains the severed tip permanently."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Sharps Disposal Containers & Safe Needle Handling",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/sharps-disposal-containers"
+        },
+        {
+          "label": "ADW Diabetes: Needle Clippers & Sharps Containers Catalog",
+          "url": "https://www.adwdiabetes.com/category/sharps-containers-needle-clippers"
+        },
+        {
+          "label": "Wisconsin DNR: Household Sharps & Clipped Syringe Rules",
+          "url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Confirm Your Device Has an Exposed Needle (Pen Tips or Syringes Only)",
+        "text": "Needle clippers are compatible ONLY with standard insulin syringes (28G–31G) and screw-on pen needles (Ozempic®, multi-dose insulin pens). Never insert single-dose auto-injectors (Zepbound®, Wegovy®, Mounjaro®, EpiPen®) into a clipper."
+      },
+      {
+        "name": "Choose an Enclosed Purpose-Built Clipper (~1,000–1,500 Tip Capacity)",
+        "text": "Select an enclosed medical clipper such as Medi-Clip® (~$10–$14), Overt Clip-It®, or Medicool® Needle Clipper—or pair a pocket travel sharps shuttle (~$5–$8) if you prefer dropping whole pen tips intact."
+      },
+      {
+        "name": "Check State Law Before Discarding Clipped Plastic Syringe Barrels",
+        "text": "In most US states, once the metal needle tip is completely severed inside the clipper, the needle-free plastic syringe barrel can go in regular household garbage (not recycling). However, strict trash-ban states (CA, MA, OR, WI, MN, RI) and several county programs still treat used syringe barrels as regulated medical waste."
+      },
+      {
+        "name": "Dispose of the Full Needle Clipper as a Sharps Container",
+        "text": "When the clipper's internal chamber is full, seal it in a rigid container or drop it directly at a verified sharps kiosk, hospital program, or USPS mail-back box—never put a full clipper in curbside recycling."
+      },
+      {
+        "name": "Compare Total Cost Against a 2-Quart Sharps Container",
+        "text": "A 2-quart sharps box holds ~260 intact pen needles (~5 years of weekly GLP-1 pen tips) and drops off free at 107 verified US sites on our map—often making an intact sharps box simpler than clipping."
+      }
+    ],
+    "data_box": {
+      "heading": "Quick Shopping & Compatibility Checklist",
+      "bullets": [
+        "Compatible: 4mm–12.7mm screw-on pen needles (Ozempic®, Lantus®, NovoLog®) and standard U-100 insulin syringes (compounded GLP-1 / pet insulin).",
+        "NOT Compatible: Single-dose hidden-needle auto-injectors (Wegovy®, Zepbound®, Mounjaro® single-dose, EpiPen®, Dupixent®).",
+        "UK Readers: Needle clippers were also delisted from NHS FP10 prescriptions in 2024—use a 1L or 5L yellow-lid Sharpsguard® bin via /uk/."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Product / Option",
+        "Approx. Capacity",
+        "Typical Price",
+        "Best For & Where to Check"
+      ],
+      "rows": [
+        [
+          "Medi-Clip® Needle Clipper",
+          "~1,500 needle tips",
+          "~$11–$15",
+          "Closest direct replacement to BD Safe-Clip (check ADW Diabetes / Amazon)"
+        ],
+        [
+          "Overt Clip-It® / Medicool® Clipper",
+          "~1,000–1,500 tips",
+          "~$10–$16",
+          "Compact pocket clipping for daily MDI insulin & pet syringes"
+        ],
+        [
+          "Compact Travel Sharps Shuttle",
+          "~15–25 pen tips",
+          "~$5–$9",
+          "No clipping required; carries intact tips home on flights/work"
+        ],
+        [
+          "2-Quart FDA Sharps Container",
+          "~260 intact pen tips",
+          "$0–$8",
+          "Best overall if you have a $0 local drop-off on our US map"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Why can't I find BD Safe-Clip in pharmacies or on Amazon anymore?",
+        "a": "Embecta (formerly BD's diabetes business) discontinued the BD Safe-Clip (#328203) in October 2023. Remaining listings are depleted third-party stock; Medi-Clip® and Medicool® are active replacements."
+      },
+      {
+        "q": "Can I throw the plastic syringe body in the regular trash after clipping the needle?",
+        "a": "In most US states, yes—once the needle is completely clipped off inside the chamber, the plastic barrel is non-sharp trash (never recycling). In strict trash-ban states (CA, MA, OR, WI, MN, RI), place used barrels into a sharps drop-off or mail-back box."
+      },
+      {
+        "q": "Can I clip the needle inside a Wegovy®, Zepbound®, or Mounjaro® pen?",
+        "a": "No—never attempt to clip or dismantle single-dose auto-injector pens. Drop the whole used pen intact into a 1-gallon or 2-gallon sharps container."
+      }
+    ],
+    "related_cities": [
+      "los-angeles-ca",
+      "new-york-ny",
+      "houston-tx",
+      "chicago-il"
+    ],
+    "related_guides": [
+      "flying-traveling-with-needles-tsa",
+      "how-to-dispose-of-used-lancets",
+      "do-vets-take-pet-insulin-needles"
+    ]
+  },
+  {
+    "slug": "cgm-sensor-applicator-disposal",
+    "category": "CGM & Wearables",
+    "question_h1": "How to Dispose of Dexcom G7 & FreeStyle Libre Sensors & Applicators (2026)",
+    "seo_title": "How to Dispose of Dexcom G7 & FreeStyle Libre CGMs (2026)",
+    "meta_description": "Libre's take-back program ended and Dexcom points to local rules—learn the 3-way split for CGM applicators (sharps), sensors/readers (batteries) & patches.",
+    "published_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "quick_answer_badge": "📍 Applicator = Sharps Box • Sensor = Battery/E-Waste",
+    "quick_answer_status": "warn",
+    "quick_answer": [
+      "Continuous Glucose Monitors (Dexcom G6/G7, FreeStyle Libre 2/3) split into THREE different waste streams—and with Abbott's FreeStyle Libre take-back program discontinued in late 2025, patients must separate the pieces at home.",
+      "1. Sensor Applicator / Inserter (Contains a retractable steel insertion needle): Goes straight into a wide-mouth 1-gallon or 2-gallon sharps container—never regular trash or recycling.",
+      "2. Worn Sensor & Receiver (Contains a silver-oxide/coin cell or lithium-ion battery + tiny flexible filament, no rigid needle): Treat as small battery/e-waste rather than putting batteries into a medical sharps incinerator."
+    ],
+    "why_section": {
+      "heading": "Why CGM Disposal Confuses Everyone (and What Changed After Libre Take-Back Ended)",
+      "paragraphs": [
+        "Product inserts for Dexcom G7 and FreeStyle Libre 3 simply tell users to 'dispose of components according to local regulations'—leaving thousands of patients on r/diabetes, r/dexcom, and r/Freestylelibre debating whether to stuff everything into a red sharps box or toss it in kitchen garbage. To make matters harder, Abbott quietly retired its FreeStyle Libre sensor take-back/recycle bag portal in late 2025.",
+        "Separating the three physical parts solves both safety and environmental rules: the bulky plastic applicator houses a sharp spring-loaded insertion needle (sharps waste), whereas the worn coin-sized sensor on your arm leaves behind only a soft flexible filament and a tiny button-cell battery (e-waste/battery recycling, never medical waste incineration)."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Safely Using Sharps (Needles, Syringes & Lancets)",
+          "url": "https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel"
+        },
+        {
+          "label": "US Battery Disposal Map (Button-Cell & Lithium-Ion Drop-Offs)",
+          "url": "https://www.battery-disposal-map.com/en/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Step 1 — Put the Used Applicator Into a Wide-Mouth Sharps Box",
+        "text": "Right after inserting a new Dexcom G7 or FreeStyle Libre sensor, place the plastic applicator into a wide-mouth 1-gallon or 2-gallon FDA sharps container (applicators are too wide for narrow laundry detergent bottle spouts)."
+      },
+      {
+        "name": "Step 2 — Keep Worn Sensors & Transmitters Out of Sharps Containers",
+        "text": "When you peel off an expired sensor after 10–15 days, the rigid insertion needle is NOT in the sensor—only a hair-thin flexible filament and an internal coin battery. Do not waste sharps container space or put batteries into biohazard incinerators."
+      },
+      {
+        "name": "Step 3 — Recycle Worn Sensors & Receivers as Battery / E-Waste",
+        "text": "Store worn sensors in a small zip-top bag (wipe with an alcohol swab if desired) and drop them at a county HHW / e-waste center or retail battery/electronics bin (check battery-disposal-map.com/en/ for local drop-offs)."
+      },
+      {
+        "name": "Step 4 — Discard Overpatches, Alcohol Wipes & Cardboard Boxes Separately",
+        "text": "Outer cardboard cartons go in blue curbside recycling; used adhesive overpatches and alcohol wipes go in regular household garbage."
+      },
+      {
+        "name": "Step 5 — Never Put CGM Applicators in Curbside Recycling",
+        "text": "Even though CGM applicators look like clean white plastic, they contain an internal needle and must never enter recycling carts."
+      }
+    ],
+    "data_box": {
+      "heading": "CGM Capacity & Container Sizing Tip",
+      "bullets": [
+        "Because Dexcom G7 and FreeStyle Libre applicators are wide, a 1-quart sharps box holds only ~4–6 applicators (~6–8 weeks).",
+        "Choose a wide-mouth 1-gallon (~18–22 applicators, ~8–10 months) or 2-gallon (~40+ applicators, ~1.5 years) FDA sharps container.",
+        "UK Note: In England, Scotland, Wales, and NI, many councils/NHS boards instruct placing CGM applicators in yellow-lid sharps bins—check /uk/ for local council rules."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "CGM Component",
+        "Has Rigid Needle?",
+        "Contains Battery?",
+        "Correct Disposal Stream"
+      ],
+      "rows": [
+        [
+          "Sensor Applicator / Plastic Inserter",
+          "Yes (Insertion needle)",
+          "No",
+          "Wide-mouth 1-gal or 2-gal sharps container"
+        ],
+        [
+          "Worn Sensor (After Removal)",
+          "No (Soft filament only)",
+          "Yes (Coin cell)",
+          "County HHW / e-waste / battery drop-off (not sharps box)"
+        ],
+        [
+          "Dexcom G6 Transmitter / Reader",
+          "No",
+          "Yes (Coin / Li-ion)",
+          "E-waste / battery recycling drop-off"
+        ],
+        [
+          "Overpatches & Prep Wipes",
+          "No",
+          "No",
+          "Regular household garbage (not recycling)"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Is the FreeStyle Libre sensor take-back / recycling mail-back program still active?",
+        "a": "No—Abbott discontinued its FreeStyle Libre take-back mail-back bag program in late 2025. Place sensor applicators in a wide-mouth sharps box and recycle worn sensors via local e-waste/battery drop-offs."
+      },
+      {
+        "q": "Does a worn Dexcom G7 or FreeStyle Libre sensor have a needle inside it?",
+        "a": "No—the metal insertion needle stays inside the plastic applicator when you apply the sensor. The worn sensor on your skin contains only a soft flexible filament and a small battery."
+      },
+      {
+        "q": "Why won't my Dexcom or Libre applicator fit in my sharps container?",
+        "a": "Narrow-neck bottles and small 1-quart boxes have slots designed for pen needles—switch to a wide-mouth 1-gallon or 2-gallon FDA sharps container with a flip or drop-in lid."
+      }
+    ],
+    "related_cities": [
+      "los-angeles-ca",
+      "seattle-wa",
+      "minneapolis-st-paul-mn",
+      "boston-ma"
+    ],
+    "related_guides": [
+      "old-glucometer-cgm-disposal",
+      "used-diabetic-test-strips-disposal",
+      "how-to-dispose-of-used-lancets"
+    ]
+  },
+  {
+    "slug": "empty-insulin-vials-disposal",
+    "category": "Diabetes & Insulin",
+    "question_h1": "How to Dispose of Empty & Partially Used Insulin Vials Safely (2026 Guide)",
+    "seo_title": "How to Dispose of Empty & Expired Insulin Vials (2026)",
+    "meta_description": "Most guides only cover needles—learn the exact rules for empty glass insulin vials (trash vs recycling) vs partially used expired vials (Rx drop boxes).",
+    "published_at": "2026-12-16",
+    "updated_at": "2026-12-16",
+    "quick_answer_badge": "🧪 Empty Vials = Regular Trash • Leftover Liquid = Rx Kiosk",
+    "quick_answer_status": "info",
+    "quick_answer": [
+      "Empty glass insulin or compounded GLP-1 vials (with 0 units left and NO needle attached) are NOT medical sharps—in the US, black out your personal prescription label and place empty vials in regular household trash (never in curbside glass recycling).",
+      "You do NOT need to put empty glass vials into your sharps container (doing so wastes expensive container space and adds breakable glass).",
+      "If a vial still contains leftover or expired liquid insulin, do NOT pour it down the sink or toilet—drop the intact vial into a pharmacy/police medication take-back kiosk (CVS, Walgreens, DEA Take Back) or seal it in a trash bag mixed with coffee grounds/cat litter per FDA guidance."
+    ],
+    "why_section": {
+      "heading": "Why Google Results Confuse Empty Vials With Sharps (And What to Do Instead)",
+      "paragraphs": [
+        "As patients on r/diabetes point out, searching 'how to dispose of empty insulin vials' almost always brings up generic articles about needles and red sharps containers. Because intact insulin vials have a rubber stopper and aluminum crimp cap—not an exposed hypodermic needle—federal FDA guidelines do not classify empty vials as sharps.",
+        "However, municipal recycling facilities exclude medical glass vials (borosilicate pharmaceutical glass melts at a different temperature than beverage bottles and can carry trace drug residue), so empty vials belong in bagged household garbage rather than blue recycling bins."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Disposal of Unused Medicines (What You Should Know)",
+          "url": "https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know"
+        },
+        {
+          "label": "NABP Safe.Pharmacy: Find a Drug Take-Back Kiosk (Pills & Liquid Vials)",
+          "url": "https://safe.pharmacy/drug-disposal/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Verify No Needle Is Attached & Black Out Your Prescription Label",
+        "text": "Use a permanent marker or peel off the pharmacy sticker showing your name and Rx number before discarding any vial."
+      },
+      {
+        "name": "If the Vial Is Empty (0 Units Remaining): Place in Regular Household Trash",
+        "text": "Wrap the empty glass vial in a paper towel or small bag (so it doesn't shatter inside a thin kitchen bag) and place it in regular household garbage—never in curbside glass recycling."
+      },
+      {
+        "name": "If Liquid Insulin Remains (28-Day Expired or Unused): Use a Medication Kiosk",
+        "text": "Take intact vials containing leftover insulin to a CVS, Walgreens, or police station drug take-back kiosk (these boxes accept non-controlled liquid medication vials, even though they reject needles)."
+      },
+      {
+        "name": "No Medication Kiosk Nearby? Follow FDA's Household Trash Mix Rule",
+        "text": "Per FDA guidance, place the sealed vial inside a zip-top plastic bag mixed with an unpalatable substance (used coffee grounds, dirt, or cat litter) and place in household trash—never flush insulin down the drain."
+      },
+      {
+        "name": "Keep All Used Syringes in Your Rigid Sharps Container",
+        "text": "Every insulin syringe or compounded GLP-1 syringe used to draw from the vial goes straight into your FDA-cleared sharps box."
+      }
+    ],
+    "data_box": {
+      "heading": "3-Way Triage for Vial Users (Insulin, Zepbound® Vials & Compounded GLP-1)",
+      "bullets": [
+        "Empty Glass Vial (0 units left): Regular household trash (label blacked out) — saves 100% of your sharps container capacity.",
+        "Partially Used / Expired Vial (Liquid inside): Pharmacy/police Rx drop box OR FDA coffee-grounds sealed trash bag.",
+        "Used Syringes & Needles: Rigid sharps container -> 107 free US drop-off sites on our map or USPS mail-back kit."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Vial / Supply State",
+        "Goes in Sharps Box?",
+        "Pharmacy Rx Drop Box?",
+        "Safe Disposal Method"
+      ],
+      "rows": [
+        [
+          "Empty Glass Vial (0 Units Left)",
+          "No (Not a sharp)",
+          "Not needed",
+          "Black out label -> wrap & put in regular trash (no recycling)"
+        ],
+        [
+          "Expired / Leftover Liquid Vial",
+          "No (Unless glass broken)",
+          "Yes (Accepted at most kiosks)",
+          "Rx medication kiosk or FDA sealed bag with coffee grounds"
+        ],
+        [
+          "Broken / Cracked Glass Vial",
+          "Yes (Puncture hazard)",
+          "No",
+          "Drop carefully into rigid sharps container"
+        ],
+        [
+          "Used Syringe / Needle",
+          "Yes (Required)",
+          "No (Sharps excluded)",
+          "Rigid sharps container -> Verified drop-off or mail-back"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Can I put empty glass insulin vials in my blue curbside recycling bin?",
+        "a": "No—pharmaceutical borosilicate glass and trace medication residue contaminate residential glass recycling streams. Black out your label and place empty vials in regular household garbage."
+      },
+      {
+        "q": "Should I put empty insulin vials inside my red sharps container?",
+        "a": "No—unless a vial is cracked or shattered, empty vials are not sharps and only eat up space needed for syringes and pen needles."
+      },
+      {
+        "q": "Do CVS or Walgreens drug take-back kiosks accept partially used insulin vials?",
+        "a": "Yes—standard pharmacy medication drop boxes accept non-controlled liquid vials (without needles), though calling ahead is smart because kiosks occasionally fill up."
+      }
+    ],
+    "related_cities": [
+      "new-york-ny",
+      "los-angeles-ca",
+      "chicago-il",
+      "dallas-tx"
+    ],
+    "related_guides": [
+      "expired-insulin-vials-pens-disposal",
+      "compounded-tirzepatide-syringe-disposal",
+      "used-diabetic-test-strips-disposal"
     ]
   }
 ]
