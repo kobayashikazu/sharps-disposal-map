@@ -230,6 +230,8 @@ export function buildSeoTitle(cityMeta) {
 }
 
 export function buildMetaDescription(cityMeta, spots) {
+  const override = String(cityMeta?.meta_description_override || "").trim();
+  if (override && override.length <= 158) return override;
   const count = spots.length;
   const sPl = count > 1 ? "s" : "";
   const loc = formatCityLocation(cityMeta);

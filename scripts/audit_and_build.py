@@ -82,6 +82,9 @@ def build_title(c: dict) -> str:
 
 
 def build_desc(c: dict, spots: list) -> str:
+    override = str(c.get("meta_description_override") or "").strip()
+    if override and len(override) <= 158:
+        return override
     cnt = len(spots)
     s_pl = "s" if cnt > 1 else ""
     loc = format_city_location(c)

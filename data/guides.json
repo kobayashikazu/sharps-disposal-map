@@ -4,20 +4,20 @@
     "category": "GLP-1 & Pens",
     "question_h1": "Can You Throw Away Ozempic®, Wegovy®, Mounjaro®, or Zepbound® Pens in the Trash?",
     "seo_title": "Can You Throw Away Ozempic, Wegovy or Mounjaro Pens? (2026)",
-    "meta_description": "Never toss loose or capped Ozempic, Wegovy, Mounjaro, Zepbound, or compounded GLP-1 pens in trash. Check state bans, $0 free containers & safe steps.",
+    "meta_description": "Never toss loose or capped Ozempic, Wegovy, Mounjaro, Zepbound, Saxenda, or compounded GLP-1 pens in trash. Check state bans, $0 containers & safe steps.",
     "published_at": "2026-12-14",
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "quick_answer_badge": "❌ Never Loose or Capped in Trash",
     "quick_answer_status": "danger",
     "quick_answer": [
-      "No—never toss loose or recapped Ozempic®, Wegovy®, Mounjaro®, or Zepbound® pens into household trash or curbside recycling, even if someone told you the hidden needle or cap makes it safe.",
+      "No—never toss loose or recapped Ozempic®, Wegovy®, Mounjaro®, Zepbound®, or Saxenda® (liraglutide) pens into household trash or curbside recycling, even if someone told you the hidden needle or cap makes it safe.",
       "Every FDA guideline and manufacturer Instructions for Use (IFU) requires placing used pen needles or whole single-dose auto-injector pens immediately into a rigid, puncture-resistant sharps container.",
       "In California, Massachusetts, Oregon, Wisconsin, Rhode Island, and Minnesota (plus King & Snohomish Counties, WA), even a sealed sharps container is illegal in household garbage—use a $0 free program, verified local drop-off, or USPS mail-back kit."
     ],
     "why_section": {
       "heading": "Why 'Just Put the Cap Back On' Fails (Official Rules & 2026 Enforcement)",
       "paragraphs": [
-        "A common piece of misinformation circulating among new GLP-1 patients is that because single-dose pens (Wegovy®, Zepbound®, Mounjaro®) retract or shield the needle—or because you can snap the cap back on—the pen can go straight into kitchen garbage. In practice, pen caps routinely pop off inside trash bags, and garbage truck compaction crushes plastic housings, exposing glass cartridges and steel needles.",
+        "A common piece of misinformation circulating among new GLP-1 patients is that because single-dose pens (Wegovy®, Zepbound®, Mounjaro®) retract or shield the needle—or because you can snap the cap back on multi-dose pens like Ozempic® and Saxenda®—the pen can go straight into kitchen garbage. In practice, pen caps routinely pop off inside trash bags, and garbage truck compaction crushes plastic housings, exposing glass cartridges and steel needles.",
         "Enforcement is tightening rapidly as GLP-1 adoption has surged to roughly 11% of US adults. In November 2026, New York City DSNY raised improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries nearly doubled from 37 (2024) to 73 (2026). Across all 50 states, placing any sharps container into blue curbside recycling is strictly prohibited."
       ],
       "sources": [
@@ -38,7 +38,7 @@
     "steps": [
       {
         "name": "Separate Multi-Dose Pen Needles vs. Whole Single-Dose Pens",
-        "text": "For multi-dose pens (like Ozempic®), remove the disposable pen needle after each injection and drop the needle into your sharps container; only discard the empty pen body once the last dose is finished and the needle is removed. For single-dose auto-injectors (Wegovy®, Mounjaro®, Zepbound®), place the entire used pen straight into the sharps container immediately."
+        "text": "For multi-dose pens (like Ozempic® or daily Saxenda®/liraglutide), remove the disposable pen needle after each injection and drop the needle into your sharps container; only discard the empty pen body once the last dose is finished and the needle is removed. For single-dose auto-injectors (Wegovy®, Mounjaro®, Zepbound®), place the entire used pen straight into the sharps container immediately."
       },
       {
         "name": "Never Disassemble Bulky Pens to Save Space",
@@ -74,8 +74,8 @@
       ],
       "rows": [
         [
-          "Ozempic® (Multi-dose pen)",
-          "Used pen needle tip each week (remove before storing pen)",
+          "Ozempic® / Saxenda® (Multi-dose pen)",
+          "Used pen needle tip after each dose (remove before storing pen)",
           "Yes — NovoCare® ($0 container)",
           "1-qt or 2-qt (holds ~130–260 tips)"
         ],
