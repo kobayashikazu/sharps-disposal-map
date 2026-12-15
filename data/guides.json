@@ -373,9 +373,9 @@
       "milwaukee-wi"
     ],
     "related_guides": [
-      "compounded-tirzepatide-syringe-disposal",
+      "states-with-no-sharps-disposal-laws",
       "full-sharps-container-what-now",
-      "ozempic-wegovy-mounjaro-pen-disposal"
+      "used-diabetic-test-strips-disposal"
     ]
   },
   {
@@ -499,9 +499,9 @@
       "milwaukee-wi"
     ],
     "related_guides": [
-      "dispose-needles-without-sharps-container",
-      "full-sharps-container-what-now",
-      "unused-expired-needles-disposal"
+      "used-diabetic-test-strips-disposal",
+      "old-glucometer-cgm-disposal",
+      "expired-insulin-vials-pens-disposal"
     ]
   },
   {
@@ -985,7 +985,7 @@
       "philadelphia-pa"
     ],
     "related_guides": [
-      "compounded-tirzepatide-syringe-disposal",
+      "expired-insulin-vials-pens-disposal",
       "do-vets-take-pet-insulin-needles",
       "does-cvs-walgreens-accept-used-needles"
     ]
@@ -1480,6 +1480,504 @@
       "ozempic-wegovy-mounjaro-pen-disposal",
       "dispose-needles-without-sharps-container",
       "unused-expired-needles-disposal"
+    ]
+  },
+  {
+    "slug": "used-diabetic-test-strips-disposal",
+    "category": "Diabetes & Lancets",
+    "question_h1": "How to Dispose of Used Diabetic Test Strips Safely (2026 Guide)",
+    "seo_title": "How to Dispose of Used Diabetic Test Strips Safely (2026)",
+    "meta_description": "Are used blood glucose test strips biohazard waste? Learn why forums conflict, when regular trash is legal, why recycling is banned & pet/kid safety.",
+    "published_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "quick_answer_badge": "🗑️ Trash OK in Most Areas • Never Recycle",
+    "quick_answer_status": "info",
+    "quick_answer": [
+      "Used blood-glucose test strips do NOT contain a needle or sharp point, so FDA and most US municipal waste authorities allow them in regular household garbage (never in curbside recycling bins).",
+      "By contrast, the fingerstick lancet used to draw blood IS a regulated medical sharp and must always go into a rigid, puncture-resistant sharps container.",
+      "Why forums give conflicting answers: a few municipalities or clinics prefer bio-stained strips bagged or placed inside your sharps box—especially if you live with young children or curious pets—but test strips do not trigger state sharps trash bans on their own."
+    ],
+    "why_section": {
+      "heading": "Why Diabetes Forums Split on Test Strips (and What Official Rules Actually Say)",
+      "paragraphs": [
+        "On diabetes boards like Diabetes Daily and Diabetes Forum, asking 'what do you do with used test strips?' reliably splits replies into two camps: people who toss strips into bathroom trash, and people who insist every drop of blood requires a red biohazard sharps container.",
+        "Under federal FDA consumer guidance and state residential waste rules (including strict trash-ban states like California, Massachusetts, Oregon, Wisconsin, Minnesota, and Rhode Island), household sharps bans specifically cover items that can puncture skin—hypodermic needles, syringes, pen needles, and lancets. Blood-glucose test strips have no sharp point; however, because they carry a tiny speck of blood and plastic/metal circuitry, they must NEVER go into curbside recycling carts."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Safely Using Sharps (Needles, Syringes & Lancets)",
+          "url": "https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel"
+        },
+        {
+          "label": "Massachusetts 105 CMR 480.00 (Defines Regulated Home Sharps)",
+          "url": "https://www.mass.gov/advisory/statewide-ban-on-sharps-in-household-trash"
+        },
+        {
+          "label": "Wisconsin DNR: Household Sharps & Non-Sharp Supplies",
+          "url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Separate Fingerstick Lancets From Test Strips Immediately",
+        "text": "Drop the used lancet straight into your rigid sharps container (never loose in a wastebasket). Keep the used glucose test strip separate so you don't waste expensive sharps-box volume if you use a paid mail-back kit."
+      },
+      {
+        "name": "Keep Test Strips Out of Curbside Recycling Bins",
+        "text": "Never drop used test strips into blue recycling bins—blood-stained strips contaminate paper and plastic recycling streams."
+      },
+      {
+        "name": "Bag or Contain Strips If You Have Kids, Pets, or Shared Trash",
+        "text": "If you live with toddlers, dogs, or cats (or use shared apartment trash chutes), drop used strips into a small zip-top pouch, empty prescription bottle, or your sharps box before placing in household garbage."
+      },
+      {
+        "name": "Check Local Municipal Exceptions If You Live in a Strict County",
+        "text": "A handful of local health departments suggest bagging blood-stained home care items securely in tied trash bags—check your city guide on our map if unsure."
+      },
+      {
+        "name": "Store Spare Unopened Strips Away From Bathroom Humidity",
+        "text": "Keep unused test strip vials tightly capped at room temperature—moisture ruins enzyme accuracy and creates avoidable waste."
+      }
+    ],
+    "data_box": {
+      "heading": "Quick Triage: Daily Diabetes Supplies at a Glance",
+      "bullets": [
+        "Fingerstick Lancets: Regulated SHARP -> Rigid sharps container (illegal in trash in CA, MA, OR, WI, RI, MN & King/Snohomish WA).",
+        "Blood-Glucose Test Strips: NON-SHARP -> Regular household garbage (tied bag recommended; NEVER curbside recycling).",
+        "Alcohol Prep Pads & Wrappers: NON-SHARP -> Regular household garbage.",
+        "CGM Sensor Applicators (Dexcom / Libre): SHARP (retractable needle inside) -> Wide-mouth sharps container."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Supply Item",
+        "Sharp Point?",
+        "Goes in Sharps Box?",
+        "Trash / Recycling Rule"
+      ],
+      "rows": [
+        [
+          "Blood-Glucose Test Strips",
+          "No",
+          "Optional (saves space in trash)",
+          "Regular trash OK; NEVER in recycling"
+        ],
+        [
+          "Fingerstick Lancets",
+          "Yes",
+          "Yes (Required)",
+          "Sharps drop-off or mail-back (trash-banned in 6+ states)"
+        ],
+        [
+          "Insulin Pen Needles / Syringes",
+          "Yes",
+          "Yes (Required)",
+          "Sharps drop-off or mail-back"
+        ],
+        [
+          "CGM Applicators / Pump Sets",
+          "Yes (Internal needle)",
+          "Yes (Wide-mouth 1–2 gal box)",
+          "Never in trash loose or in recycling"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Are used blood glucose test strips considered biohazard medical waste at home?",
+        "a": "At home, small amounts of blood on a non-sharp test strip are generally managed as regular municipal garbage (not biohazard sharps), though they must never be placed in recycling bins."
+      },
+      {
+        "q": "Can I put used test strips inside my sharps container anyway?",
+        "a": "Yes—if you drop off your sealed sharps container at a $0 free municipal or hospital site on our map, tossing test strips inside is completely fine; if you pay per mail-back box, keeping strips in tied household trash saves container space."
+      },
+      {
+        "q": "What about used ketone test strips or lancet drums (Accu-Chek FastClix)?",
+        "a": "Ketone test strips follow the same rule as glucose strips (regular trash, no recycling), while multi-lancet drums contain enclosed metal needles and should go into your sharps container."
+      }
+    ],
+    "related_cities": [
+      "new-york-ny",
+      "los-angeles-ca",
+      "chicago-il",
+      "minneapolis-st-paul-mn"
+    ],
+    "related_guides": [
+      "how-to-dispose-of-used-lancets",
+      "expired-insulin-vials-pens-disposal",
+      "old-glucometer-cgm-disposal"
+    ]
+  },
+  {
+    "slug": "expired-insulin-vials-pens-disposal",
+    "category": "Diabetes & Insulin",
+    "question_h1": "How to Dispose of Expired Insulin Vials & Pens Safely (2026)",
+    "seo_title": "How to Dispose of Expired Insulin Vials & Pens (2026)",
+    "meta_description": "Have 28-day expired insulin vials or pens? Learn why needle-free vials go in Rx boxes while insulin pens require sharps containers & avoid Rx refusals.",
+    "published_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "quick_answer_badge": "🧪 Vials = Rx Kiosk / Trash • Pens = Sharps Box",
+    "quick_answer_status": "warn",
+    "quick_answer": [
+      "Once an insulin vial or pen passes its 28-day room-temperature window (or expiration date), separate needle-free glass vials from insulin pens.",
+      "Needle-free insulin vials (with remaining liquid inside) can go into a pharmacy/police medication take-back kiosk (like CVS/Walgreens/DEA drug boxes) or follow FDA's household trash mix rule—never flush insulin down the toilet or sink.",
+      "Pre-filled insulin pens (NovoLog®, Humalog®, Lantus®, Tresiba®, Toujeo®)—even with the removable pen needle taken off—are treated as sharps/injector waste by most US drug kiosks and must go into a sharps container or injector mail-back program."
+    ],
+    "why_section": {
+      "heading": "Why Pharmacies Refuse Expired Insulin Pens (Even If You Bought Them Elsewhere)",
+      "paragraphs": [
+        "Patients switching insulin brands or clearing out a refrigerator often call a local pharmacy asking how to dispose of expired insulin pens—only to hear 'Are you a customer of our pharmacy? No? Then we cannot take them,' or get turned away at a drug take-back kiosk.",
+        "Two rules explain why: (1) retail medication drop boxes (MED-Project / DEA Take Back) accept non-controlled liquid vials and pills, but explicitly exclude pre-filled pens and sharps; and (2) retail pharmacies have no legal mandate to absorb commercial pharmaceutical/sharps disposal costs for non-patients. Knowing how to split vials from pens saves wasted trips."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Disposal of Unused Medicines (What You Should Know)",
+          "url": "https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know"
+        },
+        {
+          "label": "SF Environment: Medicine Kiosks vs. Pre-Filled Injector Rules",
+          "url": "https://www.sfenvironment.org/safe-medicine-disposal"
+        },
+        {
+          "label": "NYS Safe Sharps Collection Program (Free Hospital Mandate)",
+          "url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Never Flush Expired Insulin Down the Sink or Toilet",
+        "text": "FDA warns against flushing insulin or pouring it down drains, where pharmaceutical residues enter waterways."
+      },
+      {
+        "name": "For Unopened / Partially Used Insulin Vials (No Needle Attached)",
+        "text": "Black out your name and Rx number on the glass vial. Drop the intact vial into a pharmacy or police station medication take-back box—or, if no drug kiosk is nearby, seal it inside a plastic bag mixed with unpalatable coffee grounds or cat litter in household trash per FDA guidance."
+      },
+      {
+        "name": "For Expired Insulin Pens (SoloStar, KwikPen, FlexPen, FlexTouch)",
+        "text": "Unscrew and drop any attached pen needle into your sharps box first, then place the expired insulin pen body into a rigid sharps container (or CA MED-Project pre-filled injector mail-back package). Do NOT put insulin pens into a CVS/Walgreens pill drop box."
+      },
+      {
+        "name": "Use Free Municipal HHW or Hospital Drop-Offs for Sealed Containers",
+        "text": "Take your sealed sharps container to any of the 124 verified drop-off sites on our US map (including free NY hospitals, CA S.A.F.E. centers, and county HHW sites)."
+      },
+      {
+        "name": "Check Whether Unopened, Unexpired Vials Can Help Others Legally",
+        "text": "Never give prescription insulin directly to strangers online; if you have unopened, unexpired, properly refrigerated insulin, check whether your state operates a licensed Prescription Drug Repository (such as SIRUM partner clinics)."
+      }
+    ],
+    "data_box": {
+      "heading": "What Goes Where: Expired Diabetes Medications",
+      "bullets": [
+        "Glass Insulin Vial (No Needle): CVS/Walgreens/Police Medication Kiosk = YES | Household Trash (FDA sealed bag) = YES | Toilet/Recycling = NO.",
+        "Pre-Filled Insulin Pen (Expired/Unused): Medication Pill Kiosk = NO (Rejected) | Sharps Container / Injector Mail-Back = YES.",
+        "Glucagon / Baqsimi® Nasal Spray (No Needle): Medication Kiosk = YES."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Expired Insulin Item",
+        "Pharmacy Rx Drop Box?",
+        "Sharps Container?",
+        "Safe Disposal Route"
+      ],
+      "rows": [
+        [
+          "Partially Used / Expired Insulin Vial (Glass)",
+          "Yes (Remove Rx label)",
+          "No (Not needed unless broken)",
+          "Drug take-back kiosk or FDA coffee-grounds trash bag"
+        ],
+        [
+          "Empty Glass Insulin Vial (0 Units Left)",
+          "Not required",
+          "No",
+          "Regular household trash (label blacked out; no recycling)"
+        ],
+        [
+          "Expired Pre-Filled Insulin Pen",
+          "No (Pens excluded)",
+          "Yes (Required)",
+          "Rigid sharps box -> Municipal/hospital drop-off or mail-back"
+        ],
+        [
+          "Loose Pen Needles / Syringes",
+          "No (Sharps excluded)",
+          "Yes (Required)",
+          "Rigid sharps box -> Verified sharps drop-off"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Can I throw an expired insulin pen in the regular trash once the pen needle is unscrewed?",
+        "a": "Most municipal and state waste programs—and pharmacy drug kiosks—classify pre-filled injector pens as sharps/medical waste even after the needle tip is removed. Placing expired pens in a rigid sharps container is the safest compliant route."
+      },
+      {
+        "q": "Do CVS or Walgreens medication drop boxes accept expired insulin vials?",
+        "a": "Yes—standard pharmacy drug take-back kiosks generally accept non-controlled liquid medication vials (like insulin vials), provided there is no needle attached and personal label info is removed."
+      },
+      {
+        "q": "How do California residents dispose of expired pre-filled insulin or GLP-1 pens?",
+        "a": "California residents can request a FREE prepaid pre-filled injector mail-back package through MED-Project California (833-633-7765 / 844-633-7765)."
+      }
+    ],
+    "related_cities": [
+      "san-francisco-ca",
+      "new-york-ny",
+      "newark-nj",
+      "houston-tx"
+    ],
+    "related_guides": [
+      "unused-expired-needles-disposal",
+      "does-cvs-walgreens-accept-used-needles",
+      "used-diabetic-test-strips-disposal"
+    ]
+  },
+  {
+    "slug": "old-glucometer-cgm-disposal",
+    "category": "Meters & CGM Electronics",
+    "question_h1": "How to Dispose of Old Blood Glucose Meters & CGM Readers (2026)",
+    "seo_title": "How to Dispose of Old Blood Glucose Meters & CGMs (2026)",
+    "meta_description": "Manufacturers don't recycle old glucometers—learn how to remove coin-cell/lithium batteries safely, recycle electronics & wipe data before disposal.",
+    "published_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "quick_answer_badge": "🔋 Remove Battery -> E-Waste (Applicators = Sharps)",
+    "quick_answer_status": "info",
+    "quick_answer": [
+      "Device manufacturers (OneTouch®, Accu-Chek®, FreeStyle®, Contour®) do NOT run mail-back recycling programs for old blood-glucose meters—and old meters should NEVER go into a sharps container.",
+      "Instead, treat an old glucometer or CGM receiver (Dexcom / FreeStyle Libre reader) as small household electronics (e-waste): erase saved glucose logs if donating, remove replaceable coin-cell (CR2032) or AAA batteries for battery recycling, and drop the meter at a municipal e-waste or Best Buy / Staples electronics recycling kiosk.",
+      "Keep CGM sensor applicators (which contain a spring-loaded insertion needle) strictly separate: applicators go into a wide-mouth sharps container, while worn sensors (no needle) go in regular trash or manufacturer take-back."
+    ],
+    "why_section": {
+      "heading": "Why Old Glucometers Don't Belong in Sharps Boxes (and How to Handle Batteries)",
+      "paragraphs": [
+        "Because glucometers come in diabetes starter kits alongside lancing devices and lancets, many patients drop their old meter straight into a red sharps box when upgrading. That wastes valuable sharps container space and puts lithium or coin-cell batteries into medical waste incinerators.",
+        "Every blood-glucose meter and CGM receiver contains either replaceable coin-cell batteries (such as CR2032) or a built-in rechargeable lithium-ion battery—which are fire hazards if crushed in garbage trucks and are banned from regular trash in states like California and New York. Checking battery removal rules before e-waste drop-off keeps disposal safe and compliant."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Safely Using Sharps & Diabetes Devices",
+          "url": "https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel"
+        },
+        {
+          "label": "US Battery Disposal Map (Find CR2032 & Lithium Battery Drop-Offs)",
+          "url": "https://www.battery-disposal-map.com/en/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Separate Sharp Parts From Electronic Parts",
+        "text": "Remove any test strip from the meter slot, put the lancing device's used lancet into your sharps box, and keep the meter itself out of your sharps container."
+      },
+      {
+        "name": "Remove Replaceable Coin-Cell (CR2032) or AAA Batteries",
+        "text": "Open the battery door on the back of the glucometer. Tape the terminals of lithium coin cells (CR2032) with clear tape and drop them at a local retail battery box (check our sister site Battery Disposal Map for exact stores)."
+      },
+      {
+        "name": "Handle Built-In Lithium-Ion CGM Readers as E-Waste",
+        "text": "Rechargeable CGM receivers (Dexcom G6/G7 receiver, FreeStyle Libre reader) have sealed lithium-ion batteries—do NOT pry them open. Take the whole unit to a county HHW / e-waste center or retail electronics recycling bin."
+      },
+      {
+        "name": "Wipe Saved Readings If Donating a Working Meter",
+        "text": "If the meter still works and you plan to donate it to a local free clinic or animal rescue (many shelters monitor diabetic cats and dogs with human glucometers), clear stored memory and wipe the housing with an alcohol pad."
+      },
+      {
+        "name": "Put CGM Sensor Applicators in a Wide-Mouth Sharps Box",
+        "text": "Single-use CGM applicators contain a retractable needle and belong in a 1-gallon or 2-gallon wide-mouth sharps container—never in regular trash or recycling."
+      }
+    ],
+    "data_box": {
+      "heading": "3-Way Split for Diabetes Tech & Monitoring Gear",
+      "bullets": [
+        "Glucometer / CGM Receiver (Electronics + Battery): E-waste recycling (remove CR2032 coin cells first -> see battery-disposal-map.com/en/).",
+        "CGM Sensor Applicator (Insertion Needle Inside): Rigid sharps container -> Verified sharps drop-off or mail-back.",
+        "Worn CGM Sensor Patch / Transmitter (After Removal): Regular household trash (check manufacturer transmitter recycling if applicable)."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Diabetes Tech Component",
+        "Goes in Sharps Box?",
+        "Contains Battery?",
+        "Best Disposal Method"
+      ],
+      "rows": [
+        [
+          "Blood-Glucose Meter (OneTouch, Accu-Chek, Contour)",
+          "No",
+          "Yes (CR2032 coin cell or AAA)",
+          "Remove & recycle battery; drop meter at e-waste recycling"
+        ],
+        [
+          "CGM Receiver / Reader (Dexcom / Libre)",
+          "No",
+          "Yes (Sealed Li-ion)",
+          "Municipal e-waste or retail electronics drop-off (do not crush)"
+        ],
+        [
+          "CGM Sensor Applicator (Plastic Inserter)",
+          "Yes (Needle inside)",
+          "No",
+          "Wide-mouth 1-gal or 2-gal sharps container"
+        ],
+        [
+          "Used Lancing Device (Pen Holder)",
+          "No (Remove lancet first)",
+          "No",
+          "Drop lancet in sharps box; plastic lancing pen in regular trash"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Should I put an old blood glucose meter inside my sharps container?",
+        "a": "No—glucometers do not contain needles, and placing coin-cell or lithium batteries inside a sharps container creates an incineration fire hazard. Recycle the battery and meter as e-waste instead."
+      },
+      {
+        "q": "Where can I recycle the CR2032 coin battery from my glucometer?",
+        "a": "Tape both sides of the coin battery with clear tape and drop it at a participating Home Depot, Lowe's, Staples, Best Buy, or municipal HHW site (use battery-disposal-map.com/en/ to find nearby drop boxes)."
+      },
+      {
+        "q": "Do CGM sensor applicators (Dexcom G7 / FreeStyle Libre) count as sharps?",
+        "a": "Yes—the spring-loaded applicator houses a sharp insertion needle and must be placed into a puncture-resistant sharps container."
+      }
+    ],
+    "related_cities": [
+      "los-angeles-ca",
+      "seattle-wa",
+      "minneapolis-st-paul-mn",
+      "new-york-ny"
+    ],
+    "related_guides": [
+      "used-diabetic-test-strips-disposal",
+      "how-to-dispose-of-used-lancets",
+      "unused-expired-needles-disposal"
+    ]
+  },
+  {
+    "slug": "states-with-no-sharps-disposal-laws",
+    "category": "50-State Laws",
+    "question_h1": "How to Dispose of Needles in States With No Sharps Laws (2026 Guide)",
+    "seo_title": "Dispose of Needles in States With No Sharps Laws (2026)",
+    "meta_description": "Live in a state with no residential sharps law (like South Dakota)? Learn FDA container rules, why unlabeled bottle advice fails & safe mail-back routes.",
+    "published_at": "2026-12-15",
+    "updated_at": "2026-12-15",
+    "quick_answer_badge": "⚖️ Follow FDA 4-Step Standard + County Rules",
+    "quick_answer_status": "warn",
+    "quick_answer": [
+      "About two dozen US states (including states like South Dakota, Wyoming, Idaho, and Montana) have NO state-level statute specifically regulating home-generated medical sharps—meaning state law defaults to general solid-waste rules.",
+      "Even where state law is silent, three rules still apply: (1) local county/city landfill operators or private waste haulers can ban loose sharps or require specific packaging, (2) curbside recycling bins are off-limits nationwide, and (3) discarding needles where they injure others still carries civil liability.",
+      "Ignore well-meaning but dangerous local advice to 'leave the SHARPS label off so nobody steals your bottle'—FDA and solid-waste associations require clear 'SHARPS — DO NOT RECYCLE' labeling on a heavy-duty duct-taped container, or using a prepaid USPS mail-back kit."
+    ],
+    "why_section": {
+      "heading": "Why 'No State Law' Often Creates the Most Confusion (and Conflicting Advice)",
+      "paragraphs": [
+        "In states with strict bans (California, Massachusetts, Oregon, Wisconsin, Minnesota, Rhode Island) or a statewide hospital mandate (New York), the legal rule is clear. By contrast, in states with no dedicated home-sharps statute—documented in Diabetes Daily threads from South Dakota and rural Midwest/Mountain states—patients often encounter total silence on state websites, hospitals that refuse drop-offs due to insurance rules, and local clerks giving contradictory advice.",
+        "One dangerous myth documented in states without formal laws is 'put needles in a detergent bottle, but don't write SHARPS on it so drug users won't dig it out of your trash.' In reality, unlabeled bottles frequently get pulled onto manual recycling sorting lines where workers suffer needlestick injuries. Always label sealed containers clearly and keep them out of recycling."
+      ],
+      "sources": [
+        {
+          "label": "FDA: Best Way to Get Rid of Used Needles (Federal Baseline Guidance)",
+          "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps"
+        },
+        {
+          "label": "SafeNeedleDisposal.org: State-by-State Residential Rules",
+          "url": "https://safeneedledisposal.org/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Check County / City Solid Waste & Hauler Rules First",
+        "text": "Even when your state has no sharps law, your county transfer station or private trash hauler (Waste Management, Republic Services, etc.) often sets its own rules—check our 50-State Law Directory (/states/) first."
+      },
+      {
+        "name": "Look for Local Fire Station, Health Dept, or VA Hospital Drop-Offs",
+        "text": "Many communities without state mandates still run local drop boxes at county health departments, fire stations, or VA Medical Centers (for enrolled veterans)."
+      },
+      {
+        "name": "Use a USPS Mail-Back Kit If You Want Guaranteed Biohazard Incineration",
+        "text": "FDA-cleared USPS mail-back boxes ($27 Walgreens benchmark to $35–$65 PureWay 1-gal/2-gal) work in all 50 US states and keep sharps out of local landfills entirely."
+      },
+      {
+        "name": "If Using Household Trash, Follow All 4 FDA Packaging Rules",
+        "text": "Use an FDA-cleared sharps container or thick screw-cap laundry detergent bottle (never milk jugs, glass, or thin water bottles), stop at 3/4 full, reinforce the cap with heavy duct tape, and write 'SHARPS — DO NOT RECYCLE' boldly on all sides."
+      },
+      {
+        "name": "Never Place Sealed Sharps Containers in Curbside Recycling",
+        "text": "Even a plastic detergent bottle filled with needles is contaminated medical waste—never put it in a blue recycling cart."
+      }
+    ],
+    "data_box": {
+      "heading": "How US States Split Across the 50-State Spectrum",
+      "bullets": [
+        "6 Strict Trash-Ban States: California, Massachusetts, Oregon, Wisconsin, Minnesota, and Rhode Island (illegal in trash even inside a sealed bottle).",
+        "1 Mandated Free Hospital State: New York (every hospital & nursing home must accept home sharps free with no ID).",
+        "Local / County Bans: Washington (King & Snohomish Counties ban trash disposal) and New Hampshire (local municipal rules).",
+        "42 Conditional / Unregulated States: Follow FDA 4-step rigid-container guidance, local county HHW drop-offs, or USPS mail-back."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Disposal Option in Unregulated States",
+        "Cost",
+        "Safety & Compliance",
+        "Best For"
+      ],
+      "rows": [
+        [
+          "USPS-Authorized Mail-Back Kit",
+          "$27–$65 per box",
+          "Highest (Incinerated as medical waste)",
+          "GLP-1 & diabetes users wanting zero landfill risk"
+        ],
+        [
+          "County HHW / Fire Station / VA Drop-Off",
+          "$0 (Free where offered)",
+          "High (Municipal/hospital stream)",
+          "Residents near a county health dept or VA facility"
+        ],
+        [
+          "FDA-Sealed Rigid Bottle in Landfill Trash",
+          "$0 (DIY bottle)",
+          "Permitted where local hauler allows",
+          "Areas with zero drop-offs (must tape & label clearly)"
+        ],
+        [
+          "Unlabeled Bottle or Recycling Bin",
+          "Unsafe / Prohibited",
+          "Never acceptable",
+          "Avoid completely—endangers sorting workers"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Should I write 'SHARPS' on a detergent bottle if my state has no sharps disposal law?",
+        "a": "Yes—FDA guidance explicitly instructs labeling sealed home sharps containers 'SHARPS — DO NOT RECYCLE' so sanitation and recycling workers never open or sort them by hand."
+      },
+      {
+        "q": "Can I use NovoCare® or Eli Lilly's free sharps container if I live in a state with no sharps law?",
+        "a": "Yes—both manufacturer programs ship complimentary FDA-cleared containers to eligible brand-name patients across all 50 US states."
+      },
+      {
+        "q": "Where can I check the exact rule for my state?",
+        "a": "Browse our complete 50-State + DC Sharps Disposal Law Directory at /states/ or use the Step 2 State Law Checker on our homepage."
+      }
+    ],
+    "related_cities": [
+      "denver-co",
+      "salt-lake-city-ut",
+      "columbus-oh",
+      "st-louis-mo"
+    ],
+    "related_guides": [
+      "dispose-needles-without-sharps-container",
+      "full-sharps-container-what-now",
+      "does-cvs-walgreens-accept-used-needles"
     ]
   }
 ]

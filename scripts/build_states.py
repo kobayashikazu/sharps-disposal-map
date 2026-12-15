@@ -257,6 +257,18 @@ def status_short_label(st: str) -> str:
     return "⚠️ Conditional"
 
 
+def render_hospital_script_box(st: dict) -> str:
+    hs = st.get("hospital_desk_script")
+    if not hs or not isinstance(hs, dict):
+        return ""
+    return f'''
+    <section class="card" style="border-left:4px solid #0284c7;background:#f0f9ff;" aria-labelledby="hosp-script-heading">
+      <h2 id="hosp-script-heading" style="color:#0369a1;margin-bottom:6px;">📞 {esc(hs.get("title") or "Hospital Drop-Off Call & Desk Script")}</h2>
+      <p style="font-size:13.5px;color:#0f172a;margin-bottom:8px;"><strong>What to say when you call or arrive:</strong> {esc(hs.get("script") or "")}</p>
+      <div style="font-size:12px;font-weight:700;color:#0369a1;">{esc(hs.get("departments") or "")}</div>
+    </section>'''
+
+
 def render_state_page(st: dict, state_spots: list, state_cities: list, states_by_slug: dict) -> str:
     code = st["code"]
     slug = st["slug"]
@@ -444,6 +456,8 @@ def render_state_page(st: dict, state_spots: list, state_cities: list, states_by
       <p>{esc(st["contradiction_detail"])}</p>
     </section>
 
+{render_hospital_script_box(st)}
+
     <!-- Hub-and-Spoke: City Guides in This State -->
     <section class="card" aria-labelledby="cities-heading">
       <h2 id="cities-heading"><span class="sec-bar"></span>{esc(name)} City &amp; Metro Sharps Disposal Guides ({len(state_cities)})</h2>
@@ -510,6 +524,9 @@ def render_state_page(st: dict, state_spots: list, state_cities: list, states_by
         <li><a href="/guides/dispose-needles-without-sharps-container/">Detergent Bottle Rules</a></li>
         <li><a href="/guides/do-vets-take-pet-insulin-needles/">Pet Insulin Needles (Dogs &amp; Cats)</a></li>
         <li><a href="/guides/full-sharps-container-what-now/">Full Sharps Container — What Now?</a></li>
+        <li><a href="/guides/used-diabetic-test-strips-disposal/">Diabetic Test Strips Disposal</a></li>
+        <li><a href="/guides/expired-insulin-vials-pens-disposal/">Expired Insulin Vials &amp; Pens</a></li>
+        <li><a href="/guides/states-with-no-sharps-disposal-laws/">States With No Sharps Laws</a></li>
       </ul>
       <p style="font-size:13px;color:var(--muted);margin-bottom:8px"><strong>Other State Hubs:</strong></p>
       <ul class="link-pills">

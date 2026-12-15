@@ -574,7 +574,9 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
         <li><a href="/guides/dispose-needles-without-sharps-container/">Detergent Bottle Legal Rules</a></li>
         <li><a href="/guides/full-sharps-container-what-now/">Full Sharps Container — What Now?</a></li>
         <li><a href="/guides/do-vets-take-pet-insulin-needles/">Pet Insulin Needles (Dogs &amp; Cats)</a></li>
-        <li><a href="/guides/">All 12 Q&amp;A Guides &rarr;</a></li>
+        <li><a href="/guides/used-diabetic-test-strips-disposal/">Diabetic Test Strips Disposal</a></li>
+        <li><a href="/guides/expired-insulin-vials-pens-disposal/">Expired Insulin Vials &amp; Pens</a></li>
+        <li><a href="/guides/">All 16 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
 

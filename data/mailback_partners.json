@@ -1,102 +1,69 @@
 {
-  "last_checked": "2026-12-13",
-  "_notes": "Tracks active free manufacturer/state programs, realistic paid mail-back benchmarks (with rel='sponsored'), and a Discontinued Programs Watchlist so patients aren't sent in circles by outdated advice.",
+  "last_checked": "2026-12-15",
   "free_programs": [
     {
-      "id": "free_medproject_ca",
+      "name": "MED-Project California (Statewide SB 212)",
       "status": "active",
-      "status_label": "Active (Free Return)",
-      "name": "MED-Project California (Statewide Free Mail-Back)",
-      "eligibility": "All California Residents (Free under CA SB 212)",
-      "devices": "Syringes, pen needles, GLP-1 pens (Ozempic/Wegovy/Mounjaro/Zepbound), lancets",
-      "privacy_note": "Standard USPS mail-back package; check apartment mailroom handling if privacy is a concern.",
-      "url": "https://med-project.org/locations/california/sharps/",
-      "cta": "Order Free CA Mail-Back Package",
+      "status_label": "Active ($0 Prepaid)",
       "states": [
         "CA"
-      ]
+      ],
+      "eligibility": "All California residential households (including apartments, compounded GLP-1 & pet insulin)",
+      "devices": "Syringes, pen needles, lancets & pre-filled GLP-1 / insulin / EpiPen injectors",
+      "privacy_note": "Ships free prepaid USPS return container directly to any CA residential address.",
+      "url": "https://med-project.org/locations/california/sharps/",
+      "cta": "Order Free CA Kit"
     },
     {
-      "id": "free_novocare",
+      "name": "NovoCare® Safe Disposal Program",
       "status": "active",
-      "status_label": "Active (Free Container)",
-      "name": "NovoCare® Safe Disposal Program (Ozempic® / Wegovy®)",
-      "eligibility": "US patients prescribed Ozempic®, Wegovy®, Saxenda®, or Novo Nordisk insulins",
-      "devices": "Novo Nordisk prefilled pens & pen needles (free container; return shipping eligibility varies by program/state)",
-      "privacy_note": "Heads-up for apartment residents: exterior shipping box may display sharps/biohazard labels.",
+      "status_label": "Active ($0 Container)",
+      "states": [
+        "All 50 US States"
+      ],
+      "eligibility": "US patients prescribed Novo Nordisk products (Ozempic®, Wegovy®, NovoLog®, Tresiba®, etc.)",
+      "devices": "Pen needles & single-dose Wegovy® pens",
+      "privacy_note": "Apartment privacy note: outer shipping carton may display sharps/biohazard labels.",
       "url": "https://www.novocare.com/diabetes/resources/safe-disposal.html",
-      "cta": "Request Free NovoCare Container",
-      "states": [
-        "ALL"
-      ]
+      "cta": "Request Free Container"
     },
     {
-      "id": "free_lilly_mounjaro",
+      "name": "Eli Lilly Sharps Container Registration",
       "status": "active",
-      "status_label": "Active (Free Container)",
-      "name": "Eli Lilly Sharps Container Registration (Mounjaro® / Zepbound®)",
-      "eligibility": "US patients prescribed Eli Lilly injectable pens (Mounjaro® / Zepbound®)",
-      "devices": "Single-dose bulky auto-injector pens (note: bulky pens fill small 1-qt containers in ~6–8 doses—opt for larger containers)",
-      "privacy_note": "Verify current return-shipping vs. container-only terms during registration.",
+      "status_label": "Active ($0 Container)",
+      "states": [
+        "All 50 US States"
+      ],
+      "eligibility": "US patients prescribed Eli Lilly injectables (Mounjaro®, Zepbound®, Trulicity®, Emgality®, insulins)",
+      "devices": "Single-dose auto-injector pens, KwikPens & insulin syringes",
+      "privacy_note": "Confirm local drop-off or mail-back rules once the container reaches 3/4 full.",
       "url": "https://www.mounjaro.com/sharps-container-registration",
-      "cta": "Check Lilly Free Container",
+      "cta": "Register Free Box"
+    },
+    {
+      "name": "Emgality® (Eli Lilly Migraine / Cluster Headache)",
+      "status": "active",
+      "status_label": "Active ($0 Container)",
       "states": [
-        "ALL"
-      ]
-    }
-  ],
-  "commercial_kits": [
-    {
-      "id": "kit_walgreens_mailback",
-      "active": true,
-      "sponsored": false,
-      "status": "active",
-      "name": "Walgreens In-Store Container + Mail-Back System",
-      "badge": "Budget Benchmark • ~300 Pen Needles",
-      "typical_price": "~$7 container + ~$20 mail-back return (~$27 total)",
-      "best_for": "Ozempic® / insulin pen-needle users looking for one of the lowest-cost prepaid USPS return options.",
-      "url": "https://www.fda.gov/medical-devices/safely-using-sharps-needles-and-syringes-home-work-and-travel/best-way-get-rid-used-needles-and-other-sharps",
-      "cta": "See FDA Mail-Back Guidance"
-    },
-    {
-      "id": "kit_pureway_home",
-      "active": true,
-      "sponsored": true,
-      "status": "active",
-      "name": "PureWay at Home — USPS-Authorized Sharps Mail-Back System",
-      "badge": "All 50 States • 1-Gal & 2-Gal Sizes",
-      "typical_price": "~$35–$65 (includes prepaid USPS return + disposal certificate)",
-      "best_for": "Zepbound® / Mounjaro® / Wegovy® bulky single-dose pen users who quickly fill small 1-qt boxes and want doorstep USPS return.",
-      "url": "https://www.pureway.com/dealers",
-      "cta": "View PureWay Mail-Back Kits"
-    },
-    {
-      "id": "kit_sharps_compliance",
-      "active": true,
-      "sponsored": true,
-      "status": "active",
-      "name": "Sharps Medical Waste / Waste Management Mail-Back Systems",
-      "badge": "FDA-Cleared • All 50 States",
-      "typical_price": "~$45–$88 (1-qt to 3-gal prepaid USPS return)",
-      "best_for": "Households >25 miles from a drop-off kiosk or in states without free drop-off sites (TX, FL, Midwest/South).",
-      "url": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/home-management-of-sharps/",
-      "cta": "Check Authorized Mail-Back List"
+        "All 50 US States"
+      ],
+      "eligibility": "US patients prescribed Emgality® auto-injectors or pre-filled syringes",
+      "devices": "Emgality® single-dose auto-injectors & syringes",
+      "privacy_note": "Complimentary FDA-cleared sharps container shipped directly; check local disposal rules once 3/4 full.",
+      "url": "https://www.emgality.com/savings",
+      "cta": "Check Emgality Support"
     }
   ],
   "discontinued_watchlist": [
     {
-      "id": "disc_abbvie_humira",
-      "name": "AbbVie / Humira Complete Free Mail-Back Service",
-      "status": "discontinued",
-      "ended_note": "Discontinued free mail-back return service (2024); patients are redirected to state/local programs.",
-      "alternative": "Use your state's free drop-off kiosks above, CA MED-Project (if in CA), NY Hospital Mandate (if in NY), or a $27–$65 USPS mail-back kit."
+      "name": "AbbVie / Humira Complete Free Sharps Mail-Back",
+      "ended_note": "Discontinued free mail-back return service; patients are now referred to municipal/state programs.",
+      "alternative": "Use verified $0 municipal/hospital drop-offs on our US map or a $27–$65 USPS mail-back kit."
     },
     {
-      "id": "disc_accredo",
-      "name": "Accredo Specialty Pharmacy Free Mail-Back Program",
-      "status": "discontinued",
-      "ended_note": "Discontinued specialty mail-back service; refers patients to local drop-offs.",
-      "alternative": "Check our city map for free local municipal/hospital drop-offs or order a prepaid 1-gal/2-gal USPS mail-back system."
+      "name": "Accredo Specialty Pharmacy Free Mail-Back",
+      "ended_note": "Discontinued complimentary mail-back boxes and redirects callers to general directories.",
+      "alternative": "Check your state hub under /states/ or compare prepaid USPS mail-back options."
     }
   ]
 }

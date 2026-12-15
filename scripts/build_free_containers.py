@@ -289,7 +289,7 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
     .answer-box ul {{ margin: 8px 0 0; padding-left: 18px; font-size: 14px; }}
     .answer-box li {{ margin-bottom: 6px; }}
     .grid-3 {{ display: grid; grid-template-columns: 1fr; gap: 14px; }}
-    @media (min-width: 760px) {{ .grid-3 {{ grid-template-columns: repeat(3, 1fr); }} }}
+    @media (min-width: 760px) {{ .grid-3 {{ grid-template-columns: repeat(2, 1fr); }} }}
     .prog-card {{
       background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       display: flex; flex-direction: column; gap: 8px;
@@ -431,8 +431,36 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
       </div>
     </section>
 
+    <section class="card" aria-labelledby="hidden-routes-heading">
+      <h2 id="hidden-routes-heading"><span class="sec-bar"></span>3. Lesser-Known $0 Routes (Fire Dept. "Fill &amp; Return" &amp; VA Hospitals)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Program / Channel</th><th>How It Works</th><th>Who Qualifies &amp; Where</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fire Department "Fill &amp; Return" Programs</strong></td>
+              <td>Select local fire stations hand out a free empty sharps box and swap it for a fresh box when you return it full.</td>
+              <td>Local residents in participating cities (documented in Central Florida, Maine, and select Midwest towns—call your local fire station's non-emergency line).</td>
+            </tr>
+            <tr>
+              <td><strong>VA (Veterans Affairs) Medical Centers</strong></td>
+              <td>VA outpatient pharmacies and clinics provide complimentary sharps containers and accept filled containers from enrolled veterans.</td>
+              <td>Enrolled US military veterans receiving insulin, GLP-1, or biologic prescriptions through VA Healthcare.</td>
+            </tr>
+            <tr>
+              <td><strong>Biologic &amp; Migraine Patient Support Programs</strong></td>
+              <td>Beyond NovoCare® and Eli Lilly GLP-1/insulin programs, specialty injectable brands (such as Emgality®) offer free starter sharps containers.</td>
+              <td>US patients prescribed eligible brand-name biologics or migraine auto-injectors (note: AbbVie/Humira ended its free mail-back return service).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="fallback-heading">
-      <h2 id="fallback-heading"><span class="sec-bar"></span>3. Not Eligible for $0 Programs? (Compounded GLP-1, Pet Insulin &amp; Backup Options)</h2>
+      <h2 id="fallback-heading"><span class="sec-bar"></span>4. Not Eligible for $0 Programs? (Compounded GLP-1, Pet Insulin &amp; Backup Options)</h2>
       <div class="table-wrap">
         <table>
           <thead>

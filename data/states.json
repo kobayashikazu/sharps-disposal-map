@@ -192,7 +192,12 @@
       "massachusetts",
       "pennsylvania"
     ],
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-14",
+    "hospital_desk_script": {
+      "title": "Hospital Drop-Off Call & Front-Desk Script (Avoid Parking & Lobby Confusion)",
+      "script": "Before driving to any New York hospital: call the main switchboard and ask, 'Can you connect me to your Sharps Coordinator or Environmental Services / Outpatient Pharmacy desk for home-generated sharps drop-off?' When you arrive, tell security: 'I am dropping off a sealed home sharps container under NYS Public Health Law § 1389-dd—no ID is required.'",
+      "departments": "Ask for: Sharps Coordinator • Environmental Services (EVS) • Outpatient Pharmacy"
+    }
   },
   {
     "code": "NJ",
@@ -253,7 +258,12 @@
       "pennsylvania",
       "maryland"
     ],
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-14",
+    "hospital_desk_script": {
+      "title": "Hospital Drop-Off Call & Desk Script (Confirm Container Exchange Hours)",
+      "script": "Call the listed NJ hospital desk before parking and say: 'I'm a local resident with a sealed household sharps container—what are today's drop-off hours, and do you currently have empty replacement containers in stock?' Ask whether intake is at the Outpatient Pharmacy, Security/Information Desk, or Materials Management.",
+      "departments": "Ask for: Outpatient Pharmacy • Materials Management • Community Health / Security Desk"
+    }
   },
   {
     "code": "FL",
@@ -314,7 +324,12 @@
       "texas",
       "arizona"
     ],
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-14",
+    "hospital_desk_script": {
+      "title": "Florida Hospital & Fire Station Drop-Off Script",
+      "script": "For Pinellas County participating hospitals (Clearwater, St. Petersburg, Tarpon Springs), call the main number before walking in and ask: 'Where is your community Needle Collection Program drop-off desk located (ER desk vs. Outpatient Pharmacy), and can I pick up a replacement container?' For Orange County fire stations, always call first in case crews are out on an emergency call.",
+      "departments": "Ask for: ER Reception Desk • Outpatient Pharmacy • Fire Station Duty Officer"
+    }
   },
   {
     "code": "IL",
@@ -436,7 +451,12 @@
       "new-york",
       "maryland"
     ],
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-14",
+    "hospital_desk_script": {
+      "title": "Pittsburgh & Pennsylvania Hospital Drop-Off Script",
+      "script": "Before visiting St. Clair Hospital in Pittsburgh (1000 Bower Hill Rd, Mon–Fri 8 AM–4 PM), call ahead and say: 'I'm dropping off a sealed residential sharps container at the 1st Floor Lobby Valet desk and would like to confirm empty replacement container availability.' No borough residency ID is required.",
+      "departments": "Ask for: 1st Floor Lobby Valet • Environmental Services • Outpatient Pharmacy"
+    }
   },
   {
     "code": "MA",
@@ -903,7 +923,12 @@
       "new-jersey",
       "new-york"
     ],
-    "updated_at": "2026-12-14"
+    "updated_at": "2026-12-14",
+    "hospital_desk_script": {
+      "title": "Holy Cross Hospital & Maryland Hospital Exchange Script",
+      "script": "Call Holy Cross Hospital Materials Management (301-754-7000) before driving to 1500 Forest Glen Rd and say: 'I'd like to confirm today's hours for the free community syringe container exchange program and check if empty replacement boxes are available.' Keep a brief info form in mind at check-in.",
+      "departments": "Ask for: Materials Management • Outpatient Pharmacy"
+    }
   },
   {
     "code": "MN",
