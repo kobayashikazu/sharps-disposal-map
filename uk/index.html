@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>UK Sharps Bin Disposal Map &amp; Postcode Checker (2026)</title>
+  <meta name="description" content="Find free UK council sharps bin collections and NHS pharmacy rules by postcode across England, Scotland, Wales and Northern Ireland." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/uk/" />
+  <link rel="alternate" hreflang="en-GB" href="https://sharps-disposal-map.webmaster-kazu.com/uk/" />
+  <link rel="alternate" hreflang="en-US" href="https://sharps-disposal-map.webmaster-kazu.com/" />
+  <link rel="alternate" type="application/rss+xml" title="UK &amp; US Sharps Disposal Guides" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
+
+  <meta property="og:title" content="UK Sharps Bin Disposal Map &amp; Postcode Checker (2026)" />
+  <meta property="og:description" content="Find free UK council sharps bin collections and NHS pharmacy rules by postcode across England, Scotland, Wales and Northern Ireland." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sharps-disposal-map.webmaster-kazu.com/uk/" />
+  <meta property="og:site_name" content="UK Sharps Bin &amp; Pen Disposal Map" />
+  <meta property="og:locale" content="en_GB" />
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sharps Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/"}, {"@type": "ListItem", "position": 2, "name": "UK Sharps Bin Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/uk/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK Sharps Bin & GLP-1 Pen Disposal Map", "url": "https://sharps-disposal-map.webmaster-kazu.com/uk/", "inLanguage": "en-GB", "applicationCategory": "HealthApplication", "operatingSystem": "All", "description": "Find free UK council sharps bin collections and NHS pharmacy rules by postcode across England, Scotland, Wales and Northern Ireland.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why won't my GP surgery or high-street pharmacy take my full sharps bin anymore?", "acceptedAnswer": {"@type": "Answer", "text": "In England, most GP practices and pharmacies stopped accepting full household sharps bins after NHS England's 2018/2019 contract changes. Your GP prescribes empty bins on FP10, while your local council clinical waste team collects full locked boxes (free in most councils). In Scotland, participating community pharmacies and GP treatment rooms still accept bins."}}, {"@type": "Question", "name": "Can I put Mounjaro® KwikPens, Wegovy® FlexTouch®, or Lantus® pens in a 1L UK sharps box?", "acceptedAnswer": {"@type": "Answer", "text": "Unscrew and place ONLY the used pen needle into your 1L yellow-lid sharps bin after each injection. Whole pen bodies often jam in 1L apertures—check the leaflet for empty needle-free pen body disposal or ask your GP for a 5L wide-aperture yellow-lid bin."}}, {"@type": "Question", "name": "Do I need a yellow-lid or orange-lid sharps bin in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Use a YELLOW-lid sharps bin for any needle or pen contaminated with medicines (insulin, Mounjaro®, Wegovy®, Ozempic®, biologics) and you can put lancets in it too. Use an ORANGE-lid bin only for non-medicated fingerstick lancets."}}]}</script>
+
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a; --text: #0f172a;
+      --muted: #475569; --light: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --teal: #0f766e; --teal-bg: #f0fdfa; --emerald: #059669; --emerald-bg: #ecfdf5;
+      --blue: #1d4ed8; --blue-bg: #eff6ff; --amber: #92400e; --amber-bg: #fffbeb;
+      --red: #b91c1c; --red-bg: #fef2f2; --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .site-header {
+      position: sticky; top: 0; z-index: 40; background: var(--navy); color: #fff;
+      border-bottom: 1px solid #1e293b; box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 8px;
+      font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,0.1); color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.2); text-decoration: none;
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+    .container {
+      max-width: 1120px; width: 100%; margin: 0 auto; padding: 22px 16px 52px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .breadcrumb { font-size: 13px; color: var(--light); }
+    .breadcrumb a { color: var(--teal); font-weight: 600; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow-sm);
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4;
+    }
+    .pill-muted { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-danger { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .pill-ok { background: var(--emerald-bg); color: #065f46; border-color: #6ee7b7; }
+    .pill-info { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+    h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--navy); }
+    p { margin: 0 0 12px; font-size: 14px; color: #334155; }
+    p:last-child { margin-bottom: 0; }
+    .sec-bar { width: 5px; height: 20px; border-radius: 999px; background: var(--teal); flex-shrink: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 760px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .sub-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .sub-card:hover { border-color: var(--teal); }
+    .sub-card h3 a { color: var(--navy); }
+    .sub-card h3 a:hover { color: var(--teal); }
+    .verdict-box {
+      border-radius: 12px; padding: 14px 16px; margin-top: 8px;
+      border: 1px solid #99f6e4; border-left: 4px solid var(--teal); background: var(--teal-bg);
+    }
+    .verdict-box.free_collection, .verdict-box.ok { border-color: #6ee7b7; border-left-color: #059669; background: var(--emerald-bg); color: #065f46; }
+    .verdict-box.drop_off_pharmacy, .verdict-box.warn, .verdict-box.paid_collection { border-color: #fcd34d; border-left-color: #d97706; background: var(--amber-bg); color: #78350f; }
+    .verdict-box.danger { border-color: #fca5a5; border-left-color: #dc2626; background: var(--red-bg); color: #7f1d1d; }
+    .verdict-box.info { border-color: #93c5fd; border-left-color: #1d4ed8; background: var(--blue-bg); color: #1e3a8a; }
+    .verdict-box p, .verdict-box li { color: inherit; }
+    .contradiction-box {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706;
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .contradiction-box h2 { color: #92400e; margin-bottom: 8px; }
+    .contradiction-box p { color: #78350f; margin: 0; }
+    .source-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .source-chips a {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 8px;
+      background: #f8fafc; border: 1px solid var(--border-strong); color: var(--teal);
+      font-size: 12px; font-weight: 700;
+    }
+    .source-chips a:hover { background: var(--teal-bg); text-decoration: none; }
+    .step-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .step-item {
+      display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff;
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .step-item p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; color: #1e293b; }
+    tr:last-child td { border-bottom: 0; }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; background: #fff; }
+    .faq-item summary { font-weight: 700; cursor: pointer; font-size: 14px; color: var(--navy); }
+    .faq-item p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+    .link-pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .link-pills a {
+      display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--teal-bg);
+      border: 1px solid #99f6e4; color: var(--teal); font-weight: 700; font-size: 12.5px;
+    }
+    .link-pills a:hover { background: var(--teal); color: #fff; text-decoration: none; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+      background: var(--teal); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; border: 0;
+    }
+    .btn-primary:hover { background: #115e59; text-decoration: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 13px; border-radius: 10px;
+      background: #fff; color: var(--navy); border: 1px solid var(--border-strong); font-size: 12.5px; font-weight: 700; text-decoration: none;
+    }
+    .btn-outline:hover { background: #f1f5f9; text-decoration: none; }
+    .btn-light {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .btn-light:hover { background: rgba(255,255,255,0.22); text-decoration: none; }
+    .cta-bar {
+      background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .cta-bar p { margin: 0; color: #cbd5e1; font-size: 13.5px; }
+    .cta-bar strong { color: #fff; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .search-input, .select-input {
+      padding: 9px 12px; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: #f8fafc; font-size: 13px;
+    }
+    .search-input { flex: 1; min-width: 220px; }
+    .filter-btn {
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #fff; color: #334155; font-size: 12px; font-weight: 700;
+    }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .disclaimer-box {
+      background: #f1f5f9; border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 15px 18px; font-size: 12.5px; color: var(--muted);
+    }
+    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px; }
+    .footer-inner {
+      max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .footer-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .footer-links a { color: #fff; font-weight: 600; }
+
+    #ukMap { width: 100%; height: 390px; border-radius: 12px; border: 1px solid var(--border); z-index: 1; }
+    .map-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 840px) { .map-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .council-list { max-height: 390px; overflow-y: auto; display: grid; gap: 8px; padding-right: 4px; }
+    .c-item { border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; background: #fff; cursor: pointer; }
+    .c-item:hover { border-color: var(--teal); background: #f8fafc; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 90;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 22px;
+      box-shadow: 0 20px 35px rgba(15,23,42,0.22);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/uk/" class="brand">
+        <div class="brand-icon" aria-hidden="true">🇬🇧</div>
+        <div>
+          <div class="brand-title">UK Sharps Bin &amp; Pen Disposal Map</div>
+          <div class="brand-sub">NHS FP10 Prescriptions, Council Collections &amp; Postcode Lottery Guide</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="UK Primary Navigation">
+        <a href="/uk/" class="btn-nav">🗺️ UK Map &amp; Postcode</a>
+        <a href="/uk/councils/" class="btn-nav">🏛️ UK Councils</a>
+        <a href="/uk/posts/" class="btn-nav">📚 UK Q&amp;A Guides</a>
+        <a href="/uk/business/" class="btn-nav">🏥 UK Clinics</a>
+        <a href="/" class="btn-nav">🇺🇸 US Edition</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Sharps Disposal Map</a> &rsaquo;
+      <span>United Kingdom (/uk/)</span>
+    </nav>
+
+    <section class="card">
+      <div class="meta-row">
+        <span class="pill pill-info">🇬🇧 UK Edition (England • Scotland • Wales • NI)</span>
+        <span class="pill pill-muted">Last Verified: 2026-12-15</span>
+      </div>
+      <h1>UK Sharps Bin &amp; GLP-1 Pen Disposal Map &amp; Postcode Checker (2026)</h1>
+      <p>
+        Stop getting bounced between your <strong>GP surgery, local chemist, and local council</strong>. Since NHS England's 2018/2019 contract changes, UK sharps disposal has become a postcode lottery—where most GPs prescribe empty bins on FP10, while ~400 local councils set different collection fees (£0 vs. £3.24–£8.50), box minimums, and booking rules.
+      </p>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="sub-card" style="background:#fff">
+          <strong style="font-size:13.5px">📮 Step 1: Check Your UK Outward Postcode or Council</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="ukPostcodeInput" type="text" class="search-input" style="min-width:160px" placeholder="e.g. G1, SW7, LE1, WD3, SS1, M1, B1..." aria-label="Enter UK outward postcode or council" />
+            <button type="button" id="ukPostcodeBtn" class="btn-primary">Check Rules</button>
+          </div>
+          <div id="ukPostcodeResult" class="verdict-box info" style="margin-top:4px;font-size:13px">
+            Enter the first half of your postcode (e.g., <strong>G1</strong> Glasgow, <strong>SW7</strong> Kensington, <strong>LE1</strong> Leicester, <strong>WD3</strong> Three Rivers, <strong>SS1</strong> Southend) or browse all <a href="/uk/councils/">17 mapped UK councils &rarr;</a>
+          </div>
+        </div>
+
+        <div class="sub-card" style="background:#fff">
+          <strong style="font-size:13.5px">🏛️ Step 2: Check Your UK Nation's Official Rule</strong>
+          <select id="ukNationSelect" class="select-input" aria-label="Select UK Nation">
+            <option value="England">England (NHS England 2018/19 Split — Council Collects)</option>
+            <option value="Scotland">Scotland (NHS Board Pharmacy/GP Scheme — Check Counter)</option>
+            <option value="Wales">Wales (NHS Wales FP10 + Local Council Collection)</option>
+            <option value="Northern Ireland">Northern Ireland (HSC Prescription + Council Collection)</option>
+          </select>
+          <div id="ukNationResult" class="verdict-box warn" style="margin-top:4px;font-size:13px">
+            <strong>England:</strong> GP surgeries issue empty sharps bins on FP10 prescription, while your <strong>local council</strong> collects full locked boxes (free in most councils; a few charge £3.24–£8.50). Retail Boots/high-street pharmacies generally refuse full bins.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="uk-map-heading">
+      <div class="row" style="justify-content:space-between;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 id="uk-map-heading" style="margin:0"><span class="sec-bar"></span>Interactive UK Council Clinical Waste Map (17 Hubs)</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <a href="/uk/councils/" class="btn-outline">View All 17 UK Councils &rarr;</a>
+          <button type="button" class="btn-outline js-uk-report" data-id="uk_general" data-name="UK Council / Pharmacy Report">⚠️ Report Refusal / Fee</button>
+        </div>
+      </div>
+      <div class="map-grid">
+        <div>
+          <div id="ukMap" role="region" aria-label="Interactive UK sharps disposal council map"></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#059669;margin-right:4px"></span>Free Council Collection (£0)
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d97706;margin:0 4px 0 12px"></span>NHS Scotland Pharmacy/GP Network (Call First)
+          </div>
+        </div>
+        <div>
+          <div class="council-list" id="ukCouncilList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="matrix-heading">
+      <h2 id="matrix-heading"><span class="sec-bar"></span>UK Sharps Responsibility Matrix: Who Does What?</h2>
+      <div class="grid-3">
+        <article class="sub-card">
+          <span class="pill pill-info">1. Your GP Surgery</span>
+          <h3>Prescribes Empty Sharps Bins (FP10)</h3>
+          <p style="font-size:13px">Ask your GP or diabetes nurse to add a <strong>Sharpsguard® 5L Yellow-Lid</strong> bin to your repeat prescription. In England, GPs stopped taking full bins back after 2018/2019.</p>
+        </article>
+        <article class="sub-card">
+          <span class="pill pill-warn">2. High-Street Chemist (Boots / Well)</span>
+          <h3>Dispenses Empty Bins (Medicines Only for Returns)</h3>
+          <p style="font-size:13px">In England &amp; Wales, chemists dispense your FP10 empty bin and accept unused insulin vials, but <strong>refuse full sharps boxes</strong>. In Scotland, participating pharmacies accept sealed boxes.</p>
+        </article>
+        <article class="sub-card">
+          <span class="pill pill-ok">3. Local Council Clinical Waste</span>
+          <h3>Collects Full Locked Sharps Boxes</h3>
+          <p style="font-size:13px">Once 3/4 full and permanently locked, book a doorstep clinical waste collection via your council (free in Birmingham, Manchester, Leeds, Leicester, Cardiff, Belfast, etc.).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="uk-fit-calc" aria-labelledby="uk-calc-heading">
+      <h2 id="uk-calc-heading"><span class="sec-bar"></span>UK Sharps Bin Fit &amp; Lid-Colour Calculator (1L vs. 2.5L vs. 5L)</h2>
+      <p style="font-size:13px;color:var(--muted)">
+        Trying to push a whole Lantus®, Mounjaro®, or Wegovy® pen into a 1L UK sharps box jams the narrow slot—and using an orange-lid bin for insulin/GLP-1 pens can trigger council refusal. Check your exact UK box fit:
+      </p>
+      <div class="grid-3">
+        <label style="display:grid;gap:4px;font-size:12.5px;font-weight:700">
+          1. UK Medication / Device
+          <select id="ukCalcDev" class="select-input">
+            <option value="uk_pen_tips">Mounjaro® KwikPen / Wegovy® FlexTouch® / Lantus® (Screw-on Pen Needles Only — 1/wk)</option>
+            <option value="uk_whole_pen">Whole Injection Pens Placed Inside Bin (1/wk)</option>
+            <option value="uk_insulin_daily">Daily Insulin Pen Needles (2x/day)</option>
+            <option value="uk_lancets">Fingerstick Blood-Glucose Lancets Only (No Injections)</option>
+          </select>
+        </label>
+        <label style="display:grid;gap:4px;font-size:12.5px;font-weight:700">
+          2. UK Sharpsguard® Bin Size
+          <select id="ukCalcSize" class="select-input">
+            <option value="1L">1-Litre Small Box (Narrow aperture)</option>
+            <option value="2.5L">2.5-Litre Medium Box</option>
+            <option value="5L" selected>5-Litre Standard Box (Recommended for Pens)</option>
+            <option value="7L">7-Litre Large Box</option>
+          </select>
+        </label>
+        <label style="display:grid;gap:4px;font-size:12.5px;font-weight:700">
+          3. Already Inside Box
+          <input id="ukCalcUsed" type="number" min="0" max="500" value="0" class="search-input" style="min-width:0" />
+        </label>
+      </div>
+      <div id="ukCalcOut" class="verdict-box info" style="margin-top:12px;font-size:13.5px"></div>
+    </section>
+
+    <section class="card" aria-labelledby="uk-posts-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 id="uk-posts-heading" style="margin:0"><span class="sec-bar"></span>Essential UK Sharps &amp; GLP-1 Disposal Guides (4)</h2>
+        <a href="/uk/posts/" class="btn-outline">View All UK Guides &rarr;</a>
+      </div>
+      <div class="grid-2">
+        <article class="sub-card"><div class="meta-row" style="margin-bottom:2px"><span class="pill">NHS &amp; GP Policy</span></div><h3><a href="/uk/posts/wont-my-gp-take-sharps-bins-anymore/">Why Won&#x27;t My GP or Pharmacy Take My Sharps Bin Anymore? (2018 NHS England Change)</a></h3><p style="font-size:13px;margin:0">Most GPs and pharmacies in England stopped taking full sharps bins after the 2018/19 NHS contract change. Learn how to book free council collection in the UK.</p><div style="margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700"><a href="/uk/posts/wont-my-gp-take-sharps-bins-anymore/">Read UK Guide &rarr;</a></div></article>
+        <article class="sub-card"><div class="meta-row" style="margin-bottom:2px"><span class="pill">FP10 &amp; Council Guide</span></div><h3><a href="/uk/posts/sharps-bin-prescription-vs-council-collection/">UK Sharps Bin Prescription (FP10) vs. Council Clinical Waste Collection</a></h3><p style="font-size:13px;margin:0">How the two-part UK sharps system works: getting empty Sharpsguard bins on FP10 prescription vs booking local council clinical waste collection.</p><div style="margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700"><a href="/uk/posts/sharps-bin-prescription-vs-council-collection/">Read UK Guide &rarr;</a></div></article>
+        <article class="sub-card"><div class="meta-row" style="margin-bottom:2px"><span class="pill">UK Pen &amp; Box Sizing</span></div><h3><a href="/uk/posts/mounjaro-wegovy-lantus-pen-1l-sharps-box-fit/">Can You Put Mounjaro®, Wegovy® or Lantus® Pens in a 1L UK Sharps Box?</a></h3><p style="font-size:13px;margin:0">1L UK sharps boxes have a narrow opening that jams Lantus, Mounjaro KwikPens and Wegovy FlexTouch pens. Check UK pen needle vs whole-pen rules and 5L sizing.</p><div style="margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700"><a href="/uk/posts/mounjaro-wegovy-lantus-pen-1l-sharps-box-fit/">Read UK Guide &rarr;</a></div></article>
+        <article class="sub-card"><div class="meta-row" style="margin-bottom:2px"><span class="pill">UK Lid Colour Rules</span></div><h3><a href="/uk/posts/yellow-vs-orange-lid-sharps-bin-uk/">Yellow vs. Orange vs. Purple Lid Sharps Bins in the UK: Which Do You Need?</a></h3><p style="font-size:13px;margin:0">UK councils reject wrong-colour sharps bins. Learn the difference between yellow-lid (insulin/GLP-1), orange-lid (lancets) and purple-lid sharps containers.</p><div style="margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700"><a href="/uk/posts/yellow-vs-orange-lid-sharps-bin-uk/">Read UK Guide &rarr;</a></div></article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="uk-councils-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 id="uk-councils-heading" style="margin:0"><span class="sec-bar"></span>Browse Mapped UK Local Authorities (17 Councils)</h2>
+        <a href="/uk/councils/" class="btn-outline">Search &amp; Filter All Councils &rarr;</a>
+      </div>
+      <ul class="link-pills">
+        <li><a href="/uk/councils/birmingham/">Birmingham City Council (England)</a></li>
+          <li><a href="/uk/councils/bristol/">Bristol City Council (England)</a></li>
+          <li><a href="/uk/councils/westminster/">City of Westminster (England)</a></li>
+          <li><a href="/uk/councils/cornwall/">Cornwall Council (England)</a></li>
+          <li><a href="/uk/councils/leeds/">Leeds City Council (England)</a></li>
+          <li><a href="/uk/councils/leicester/">Leicester City Council (England)</a></li>
+          <li><a href="/uk/councils/liverpool/">Liverpool City Council (England)</a></li>
+          <li><a href="/uk/councils/tower-hamlets/">London Borough of Tower Hamlets (England)</a></li>
+          <li><a href="/uk/councils/manchester/">Manchester City Council (England)</a></li>
+          <li><a href="/uk/councils/kensington-and-chelsea/">Royal Borough of Kensington and Chelsea (RBKC) (England)</a></li>
+          <li><a href="/uk/councils/sheffield/">Sheffield City Council (England)</a></li>
+          <li><a href="/uk/councils/southend-on-sea/">Southend-on-Sea City Council (South Essex) (England)</a></li>
+          <li><a href="/uk/councils/three-rivers/">Three Rivers District Council (England)</a></li>
+          <li><a href="/uk/councils/belfast/">Belfast City Council (Northern Ireland)</a></li>
+          <li><a href="/uk/councils/edinburgh/">City of Edinburgh Council (Scotland)</a></li>
+          <li><a href="/uk/councils/glasgow/">Glasgow City Council (Scotland)</a></li>
+          <li><a href="/uk/councils/cardiff/">Cardiff Council (Wales)</a></li>
+      </ul>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <p><strong>UK Aesthetic Clinic, Private Weight-Loss Prescriber, Pharmacy, or Tattoo Studio?</strong></p>
+        <p>Domestic council collections prohibit commercial clinical waste. Request HTM 07-01 compliant clinical waste pickup with consignment notes.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="/uk/business/" class="btn-primary">🏥 UK Commercial Clinical Waste</a>
+        <a href="/uk/councils/" class="btn-light">🏛️ UK Council Directory</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="uk-faq-heading">
+      <h2 id="uk-faq-heading"><span class="sec-bar"></span>UK Sharps Disposal FAQs</h2>
+      <details class="faq-item" open><summary>Why won&#x27;t my GP surgery or high-street pharmacy take my full sharps bin anymore?</summary><p>In England, most GP practices and pharmacies stopped accepting full household sharps bins after NHS England&#x27;s 2018/2019 contract changes. Your GP prescribes empty bins on FP10, while your local council clinical waste team collects full locked boxes (free in most councils). In Scotland, participating community pharmacies and GP treatment rooms still accept bins.</p></details>
+      <details class="faq-item"><summary>Can I put Mounjaro® KwikPens, Wegovy® FlexTouch®, or Lantus® pens in a 1L UK sharps box?</summary><p>Unscrew and place ONLY the used pen needle into your 1L yellow-lid sharps bin after each injection. Whole pen bodies often jam in 1L apertures—check the leaflet for empty needle-free pen body disposal or ask your GP for a 5L wide-aperture yellow-lid bin.</p></details>
+      <details class="faq-item"><summary>Do I need a yellow-lid or orange-lid sharps bin in the UK?</summary><p>Use a YELLOW-lid sharps bin for any needle or pen contaminated with medicines (insulin, Mounjaro®, Wegovy®, Ozempic®, biologics) and you can put lancets in it too. Use an ORANGE-lid bin only for non-medicated fingerstick lancets.</p></details>
+    </section>
+
+    <section class="disclaimer-box">
+      <strong>⚠️ UK Information &amp; Safety Notice:</strong> Researched from GOV.UK, NHS, and UK local authority clinical waste guidance by <a href="/about/">webmaster-kazu</a> (last verified 2026-12-15). Council booking windows, fees, and pharmacy participation change periodically—always confirm before transporting sharps. Never place needles or locked sharps bins into household wheelie bins or recycling carts.
+    </section>
+  </main>
+
+  <div id="ukReportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ukRepTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong id="ukRepTitle" style="font-size:16px">Report UK Council / Pharmacy Experience</strong>
+        <button type="button" id="ukCloseModalBtn" class="btn-outline" style="padding:4px 9px">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted)">Help fellow UK patients avoid wasted trips by logging whether your council, GP, or pharmacy accepted your sharps box or charged a fee.</p>
+      <form id="ukReportForm" style="display:grid;gap:10px">
+        <input type="hidden" name="spotId" id="ukRepId" value="uk_general" />
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true"><label>Leave blank<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+        <label style="display:grid;gap:3px;font-size:12px;font-weight:700">Council / Pharmacy / GP Name *
+          <input name="spotName" id="ukRepName" required class="search-input" style="min-width:0" placeholder="e.g., Glasgow City Council / Boots Kensington" />
+        </label>
+        <label style="display:grid;gap:3px;font-size:12px;font-weight:700">What Happened? *
+          <select name="outcome" class="select-input">
+            <option value="accepted_free">✅ Collected / Accepted Free (£0)</option>
+            <option value="accepted_fee">💵 Accepted With Fee (e.g., £3.24–£8.50)</option>
+            <option value="refused_type_a">⚠️ Turned Away at Counter (Staff/Capacity Issue)</option>
+            <option value="refused_type_b">🚨 Blanket Refusal ("No Sharps Policy")</option>
+            <option value="refused_type_c">📦 Rejected Due to Bin Size / Lid Colour / Box Minimum</option>
+          </select>
+        </label>
+        <div class="grid-2" style="gap:8px">
+          <label style="display:grid;gap:3px;font-size:12px;font-weight:700">Fee Charged (if any)
+            <input name="feePaid" class="search-input" style="min-width:0" placeholder="e.g., £0 or £8.50" />
+          </label>
+          <label style="display:grid;gap:3px;font-size:12px;font-weight:700">Bin Size &amp; Lid Colour
+            <input name="containerSize" class="search-input" style="min-width:0" placeholder="e.g., 5L Yellow-Lid" />
+          </label>
+        </div>
+        <label style="display:grid;gap:3px;font-size:12px;font-weight:700">Notes (Booking wait, postcode area, etc.)
+          <textarea name="details" rows="3" class="search-input" style="min-width:0" placeholder="Share helpful details for local residents..."></textarea>
+        </label>
+        <button type="submit" id="ukRepSubmitBtn" class="btn-primary">Submit UK Verification Report</button>
+        <p id="ukRepStatus" role="status" style="margin:0;font-size:12.5px;font-weight:700"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/uk/">🇬🇧 UK Sharps Map</a>
+        <span>|</span>
+        <a href="/uk/councils/">🏛️ Council Directory</a>
+        <span>|</span>
+        <a href="/uk/posts/">📚 UK Q&amp;A Guides</a>
+        <span>|</span>
+        <a href="/uk/business/">🏥 UK Clinical Waste (HTM 07-01)</a>
+        <span>|</span>
+        <a href="/">🇺🇸 US Edition</a>
+        <span>|</span>
+        <a href="/about/">About &amp; Method</a>
+        <span>|</span>
+        <a href="/feed.xml">📡 RSS</a>
+        <span>|</span>
+        <a href="https://www.battery-disposal-map.com/uk/" target="_blank" rel="noopener noreferrer">🔋 UK Battery Map</a>
+      </div>
+      <div>© 2026 webmaster-kazu All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const UK_COUNCILS = [{"slug": "glasgow", "name": "Glasgow City Council", "nation": "Scotland", "region": "West Central Scotland", "lat": 55.8642, "lng": -4.2518, "prefixes": ["G1", "G2", "G3", "G4", "G5", "G11", "G12", "G13", "G14", "G15", "G20", "G21", "G22", "G31", "G32", "G40", "G41", "G42", "G43", "G44", "G45", "G46", "G51", "G52", "G53"], "status": "drop_off_pharmacy", "badge": "⚠️ NHS Scotland Pharmacy/GP Policy (Call Counter First)", "fee": "Free (£0) via NHS GGC / Council clinical assessment", "booking": "NHS Greater Glasgow & Clyde (NHS GGC) designates participating community pharmacies and treatment rooms for residential sharps bins; Glasgow City Council only arranges home clinical collection following an NHS healthcare referral.", "gp": "Scottish NHS boards commission participating community pharmacies and GP treatment rooms to accept sealed sharps bins, though Glasgow counters occasionally turn patients away if storage bins are full.", "url": "https://www.glasgow.gov.uk/article/3772/Clinical-Waste", "updated": "2026-12-15"}, {"slug": "edinburgh", "name": "City of Edinburgh Council", "nation": "Scotland", "region": "Lothian, Scotland", "lat": 55.9533, "lng": -3.1883, "prefixes": ["EH1", "EH2", "EH3", "EH4", "EH5", "EH6", "EH7", "EH8", "EH9", "EH10", "EH11", "EH12", "EH13", "EH14", "EH15", "EH16", "EH17"], "status": "drop_off_pharmacy", "badge": "⚠️ NHS Lothian Pharmacy / GP Return (£0)", "fee": "Free (£0) via NHS Lothian participating pharmacies / GP", "booking": "Return locked sharps boxes to participating NHS Lothian community pharmacies or your GP treatment room (never place in Edinburgh household wheelie bins).", "gp": "NHS Lothian operates a community pharmacy sharps return network across Edinburgh; call ahead to confirm storage bin capacity.", "url": "https://www.edinburgh.gov.uk/bins-recycling/clinical-waste", "updated": "2026-12-15"}, {"slug": "leicester", "name": "Leicester City Council", "nation": "England", "region": "East Midlands, England", "lat": 52.6369, "lng": -1.1398, "prefixes": ["LE1", "LE2", "LE3", "LE4", "LE5"], "status": "free_collection", "badge": "✅ Free Council Clinical Waste Collection (£0)", "fee": "Free (£0) — Pre-booked Leicester City Council collection", "booking": "Book online or by phone with Leicester City Council; collections typically run the following week, and the council recommends waiting until you have up to 5 sealed boxes where practical.", "gp": "Following NHS England's 2018/2019 contract changes, Leicester GP surgeries and high-street chemists generally no longer accept full sharps bins.", "url": "https://www.leicester.gov.uk/your-environment/recycling-and-waste/clinical-waste/", "updated": "2026-12-15"}, {"slug": "three-rivers", "name": "Three Rivers District Council", "nation": "England", "region": "Hertfordshire, England", "lat": 51.6413, "lng": -0.4682, "prefixes": ["WD3", "WD4", "WD5", "WD19", "HA6"], "status": "free_collection", "badge": "✅ Free Pre-Booked Tuesday Collection (6:00 AM)", "fee": "Free (£0) — Pre-booked Tuesday residential collection", "booking": "Pre-book online or by phone before the cutoff; collections run on Tuesdays, and sealed sharps boxes must be placed out clearly visible by 6:00 AM.", "gp": "Hertfordshire GP practices and retail pharmacies do not routinely accept full household sharps bins—book directly through Three Rivers District Council.", "url": "https://www.threerivers.gov.uk/services/environment-and-waste/clinical-waste", "updated": "2026-12-15"}, {"slug": "kensington-and-chelsea", "name": "Royal Borough of Kensington and Chelsea (RBKC)", "nation": "England", "region": "Central London, England", "lat": 51.5019, "lng": -0.1945, "prefixes": ["SW3", "SW5", "SW7", "SW10", "W8", "W10", "W11", "W14"], "status": "free_collection", "badge": "✅ Free RBKC Service (Phone Registration Required)", "fee": "Free (£0) — RBKC resident registration required", "booking": "Register by phone via RBKC Streetline (020 7361 3001) to arrange residential sharps collection or approved borough drop-off access.", "gp": "Central London retail pharmacies rarely accept sharps boxes over the counter; register with RBKC directly.", "url": "https://www.rbkc.gov.uk/bins-and-recycling/clinical-and-medical-waste", "updated": "2026-12-15"}, {"slug": "southend-on-sea", "name": "Southend-on-Sea City Council (South Essex)", "nation": "England", "region": "Essex, East of England", "lat": 51.5459, "lng": 0.7077, "prefixes": ["SS0", "SS1", "SS2", "SS3", "SS9"], "status": "free_collection", "badge": "✅ Free Council Booking (GPs Stopped in 2019)", "fee": "Free (£0) via Southend Council (Commercial Veolia ~£8.50/bin)", "booking": "Book a free household clinical waste collection directly with Southend-on-Sea City Council once your sharps box is 3/4 full.", "gp": "Since January 2019, South Essex GP surgeries and pharmacies ceased accepting household sharps boxes.", "url": "https://www.southend.gov.uk/bins-recycling/clinical-waste", "updated": "2026-12-15"}, {"slug": "cornwall", "name": "Cornwall Council", "nation": "England", "region": "South West England", "lat": 50.266, "lng": -5.0527, "prefixes": ["TR1", "TR2", "TR3", "TR4", "TR7", "TR8", "TR10", "TR11", "TR14", "TR15", "TR18", "TR20", "PL25", "PL26", "PL31"], "status": "free_collection", "badge": "✅ Free Cornwall Council Clinical Collection (£0)", "fee": "Free (£0) — Cornwall Council clinical waste request", "booking": "Request household clinical waste collection online or by phone (0300 1234 141) via Cornwall Council; boxes must be locked and placed out as instructed.", "gp": "Cornwall GP practices issue empty sharps bins on prescription, while full bins are collected by Cornwall Council rather than local chemists.", "url": "https://www.cornwall.gov.uk/rubbish-recycling-and-waste/clinical-waste/", "updated": "2026-12-15"}, {"slug": "birmingham", "name": "Birmingham City Council", "nation": "England", "region": "West Midlands, England", "lat": 52.4862, "lng": -1.8904, "prefixes": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20", "B21", "B23", "B24", "B25", "B26", "B27", "B28", "B29", "B30", "B31", "B32", "B33", "B34", "B35", "B36", "B37", "B38", "B42", "B43", "B44", "B45"], "status": "free_collection", "badge": "✅ Free Birmingham City Council Collection (£0)", "fee": "Free (£0) — Birmingham City Council clinical waste booking", "booking": "Book a free household clinical/sharps waste collection online through Birmingham City Council once your sharps box is 3/4 full and permanently locked.", "gp": "Birmingham GP surgeries and retail pharmacies do not accept full sharps containers—book directly through Birmingham City Council.", "url": "https://www.birmingham.gov.uk/info/20009/waste_and_recycling/88/clinical_waste_collections", "updated": "2026-12-15"}, {"slug": "manchester", "name": "Manchester City Council", "nation": "England", "region": "Greater Manchester, England", "lat": 53.4808, "lng": -2.2426, "prefixes": ["M1", "M2", "M3", "M4", "M8", "M9", "M11", "M12", "M13", "M14", "M15", "M16", "M18", "M19", "M20", "M21", "M22", "M23", "M40"], "status": "free_collection", "badge": "✅ Free Manchester City Council Collection (£0)", "fee": "Free (£0) — Manchester City Council clinical waste request", "booking": "Request a free household sharps collection online via Manchester City Council; ensure the lid is permanently locked before collection day.", "gp": "Greater Manchester GP surgeries and high-street pharmacies do not accept full residential sharps boxes.", "url": "https://www.manchester.gov.uk/info/200084/bins_rubbish_and_recycling/6364/clinical_waste", "updated": "2026-12-15"}, {"slug": "leeds", "name": "Leeds City Council", "nation": "England", "region": "West Yorkshire, England", "lat": 53.8008, "lng": -1.5491, "prefixes": ["LS1", "LS2", "LS3", "LS4", "LS5", "LS6", "LS7", "LS8", "LS9", "LS10", "LS11", "LS12", "LS13", "LS14", "LS15", "LS16", "LS17", "LS18", "LS19", "LS20", "LS25", "LS26", "LS27", "LS28"], "status": "free_collection", "badge": "✅ Free Leeds City Council Collection (£0)", "fee": "Free (£0) — Leeds City Council clinical waste collection", "booking": "Arrange a free household sharps collection online or by phone with Leeds City Council once your container is 3/4 full and locked.", "gp": "Leeds GP surgeries and retail pharmacies do not take back full sharps boxes; Leeds City Council provides residential collection.", "url": "https://www.leeds.gov.uk/residents/bins-and-recycling/clinical-waste", "updated": "2026-12-15"}, {"slug": "liverpool", "name": "Liverpool City Council", "nation": "England", "region": "Merseyside, England", "lat": 53.4084, "lng": -2.9916, "prefixes": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "L24", "L25"], "status": "free_collection", "badge": "✅ Free Liverpool City Council Collection (£0)", "fee": "Free (£0) — Liverpool City Council clinical waste collection", "booking": "Request a free household clinical/sharps waste collection online via Liverpool City Council once your sharps box is 3/4 full and permanently locked.", "gp": "Liverpool GP practices issue empty boxes on FP10 prescription, while full boxes are collected by Liverpool City Council rather than high-street chemists.", "url": "https://liverpool.gov.uk/bins-and-recycling/clinical-waste/", "updated": "2026-12-15"}, {"slug": "sheffield", "name": "Sheffield City Council", "nation": "England", "region": "South Yorkshire, England", "lat": 53.3811, "lng": -1.4701, "prefixes": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14", "S17", "S20", "S35"], "status": "free_collection", "badge": "✅ Free Sheffield City Council Collection (£0)", "fee": "Free (£0) — Sheffield City Council clinical waste booking", "booking": "Book a free household clinical/sharps waste collection online or via 0114 273 4567 with Sheffield City Council.", "gp": "Sheffield GP surgeries and retail chemists do not routinely accept full residential sharps boxes.", "url": "https://www.sheffield.gov.uk/bins-recycling-services/clinical-waste", "updated": "2026-12-15"}, {"slug": "bristol", "name": "Bristol City Council", "nation": "England", "region": "South West England", "lat": 51.4545, "lng": -2.5879, "prefixes": ["BS1", "BS2", "BS3", "BS4", "BS5", "BS6", "BS7", "BS8", "BS9", "BS10", "BS11", "BS13", "BS14", "BS15", "BS16"], "status": "free_collection", "badge": "✅ Free Bristol City Council Collection (£0)", "fee": "Free (£0) — Bristol City Council clinical waste request", "booking": "Request a free household clinical/sharps waste collection online through Bristol City Council once your sharps container is 3/4 full and locked.", "gp": "Bristol GP surgeries and retail pharmacies do not take back full household sharps containers; Bristol City Council handles collection.", "url": "https://www.bristol.gov.uk/residents/bins-and-recycling/clinical-waste", "updated": "2026-12-15"}, {"slug": "westminster", "name": "City of Westminster", "nation": "England", "region": "Central London, England", "lat": 51.4975, "lng": -0.1357, "prefixes": ["W1", "W2", "W9", "WC2", "SW1"], "status": "free_collection", "badge": "✅ Free Westminster Clinical Waste Collection (£0)", "fee": "Free (£0) — City of Westminster clinical waste booking", "booking": "Book a free residential clinical/sharps waste collection online or by phone with City of Westminster; follow flat/concierge access notes.", "gp": "Central London retail pharmacies refuse used sharps containers; City of Westminster collects sealed boxes from residential addresses.", "url": "https://www.westminster.gov.uk/recycling-and-rubbish/clinical-waste", "updated": "2026-12-15"}, {"slug": "tower-hamlets", "name": "London Borough of Tower Hamlets", "nation": "England", "region": "East London, England", "lat": 51.515, "lng": -0.0172, "prefixes": ["E1", "E2", "E3", "E14"], "status": "free_collection", "badge": "✅ Free Tower Hamlets Clinical Collection (£0)", "fee": "Free (£0) — Tower Hamlets clinical waste request", "booking": "Request a free household clinical/sharps waste collection online via London Borough of Tower Hamlets once your container is 3/4 full and locked.", "gp": "East London GP surgeries and pharmacies do not routinely take back full sharps boxes; book through Tower Hamlets Council.", "url": "https://www.towerhamlets.gov.uk/lgnl/environment_and_waste/recycling_and_waste/clinical_waste.aspx", "updated": "2026-12-15"}, {"slug": "cardiff", "name": "Cardiff Council", "nation": "Wales", "region": "South Wales", "lat": 51.4816, "lng": -3.1791, "prefixes": ["CF10", "CF11", "CF14", "CF15", "CF23", "CF24", "CF3", "CF5"], "status": "free_collection", "badge": "✅ Free Cardiff Council Clinical Collection (£0)", "fee": "Free (£0) — Cardiff Council clinical waste booking", "booking": "Request a free household clinical/sharps waste collection online or via 029 2087 2087 with Cardiff Council.", "gp": "NHS Wales GP surgeries issue empty sharps boxes on prescription, while Cardiff Council collects full sealed containers from residential addresses.", "url": "https://www.cardiff.gov.uk/ENG/resident/Rubbish-and-recycling/Clinical-waste/Pages/default.aspx", "updated": "2026-12-15"}, {"slug": "belfast", "name": "Belfast City Council", "nation": "Northern Ireland", "region": "Northern Ireland", "lat": 54.5973, "lng": -5.9301, "prefixes": ["BT1", "BT2", "BT3", "BT4", "BT5", "BT6", "BT7", "BT8", "BT9", "BT10", "BT11", "BT12", "BT13", "BT14", "BT15", "BT17"], "status": "free_collection", "badge": "✅ Free Belfast City Council Collection (£0)", "fee": "Free (£0) — Belfast City Council clinical waste booking", "booking": "Arrange a free household clinical/sharps waste collection by calling Belfast City Council on 028 9027 0230 or booking online.", "gp": "Northern Ireland GPs prescribe empty sharps bins via Health and Social Care (HSC), while Belfast City Council collects sealed full containers.", "url": "https://www.belfastcity.gov.uk/bins-and-recycling/clinical-waste", "updated": "2026-12-15"}];
+
+    const NATION_INFO = {
+      "England": {
+        cls: "warn",
+        html: "<strong>England:</strong> GP surgeries prescribe empty sharps bins on FP10, while your <strong>local council</strong> collects full locked boxes (free in most councils; a few districts charge £3.24–£8.50 or ask for 2–5 boxes). High-street chemists generally refuse full bins."
+      },
+      "Scotland": {
+        cls: "info",
+        html: "<strong>Scotland:</strong> Scottish NHS health boards commission participating community pharmacies and GP treatment rooms to accept sealed sharps bins for £0—however, individual counters (such as in Glasgow) occasionally turn patients away if storage drums are full. Always phone ahead."
+      },
+      "Wales": {
+        cls: "ok",
+        html: "<strong>Wales:</strong> NHS Wales GP surgeries prescribe empty yellow-lid sharps bins, and Welsh local authorities (such as Cardiff Council) provide free pre-booked household clinical waste collections."
+      },
+      "Northern Ireland": {
+        cls: "ok",
+        html: "<strong>Northern Ireland:</strong> Health and Social Care (HSC) GPs prescribe empty sharps containers, and local councils (such as Belfast City Council) collect sealed boxes free when pre-booked."
+      }
+    };
+
+    function lookupUkPostcode(raw) {
+      const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+      const box = document.getElementById('ukPostcodeResult');
+      if (!clean) return;
+      const outward = clean.length >= 5 ? clean.slice(0, clean.length - 3) : clean;
+      let match = UK_COUNCILS.find((c) => c.prefixes.includes(outward));
+      if (!match) {
+        const qLow = String(raw || '').trim().toLowerCase();
+        match = UK_COUNCILS.find((c) => c.name.toLowerCase().includes(qLow) || c.region.toLowerCase().includes(qLow));
+      }
+      if (match) {
+        box.className = 'verdict-box ' + (match.status === 'free_collection' ? 'ok' : 'warn');
+        box.innerHTML = `
+          <div style="font-weight:800;margin-bottom:4px">${match.badge} — ${match.name} (${match.nation})</div>
+          <div style="margin-bottom:4px"><strong>Cost:</strong> ${match.fee}</div>
+          <div style="margin-bottom:4px"><strong>Collection / Return Rule:</strong> ${match.booking}</div>
+          <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;font-weight:700">
+            <a href="/uk/councils/${match.slug}/">Open Full ${match.name} Guide &rarr;</a>
+            <a href="${match.url}" target="_blank" rel="noopener noreferrer">Official Council Page ↗</a>
+          </div>
+        `;
+      } else {
+        box.className = 'verdict-box info';
+        box.innerHTML = `
+          <strong>Postcode "${clean}" is outside our 17 featured council hubs:</strong>
+          Check our <a href="/uk/councils/" style="font-weight:700">UK Council Directory</a> or use <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer" style="font-weight:700">GOV.UK's official council clinical waste finder ↗</a> (England &amp; Wales).
+        `;
+      }
+    }
+
+    function updateUkCalc() {
+      const dev = document.getElementById('ukCalcDev').value;
+      const size = document.getElementById('ukCalcSize').value;
+      const used = Math.max(0, parseInt(document.getElementById('ukCalcUsed').value || '0', 10) || 0);
+      const caps = {
+        uk_pen_tips:      { '1L': 130, '2.5L': 300, '5L': 620, '7L': 900 },
+        uk_whole_pen:     { '1L': 5,   '2.5L': 14,  '5L': 32,  '7L': 48 },
+        uk_insulin_daily: { '1L': 130, '2.5L': 300, '5L': 620, '7L': 900 },
+        uk_lancets:       { '1L': 200, '2.5L': 450, '5L': 900, '7L': 1300 }
+      };
+      const perWk = { uk_pen_tips: 1, uk_whole_pen: 1, uk_insulin_daily: 14, uk_lancets: 14 }[dev];
+      const maxCap = caps[dev][size];
+      const rem = Math.max(0, maxCap - used);
+      const wks = rem / perWk;
+      const timeStr = wks <= 0 ? 'FULL NOW — Lock Lid & Book Collection' : (wks >= 12 ? `~${(wks / 4.33).toFixed(1)} months` : `~${Math.max(1, Math.round(wks))} weeks`);
+      const lidRule = dev === 'uk_lancets'
+        ? '🟠 Orange-Lid Sharps Bin (Non-medicated lancets only)'
+        : '🟡 Yellow-Lid Sharps Bin Required (Medicinal insulin / GLP-1 sharps)';
+      const note = (dev === 'uk_whole_pen' && size === '1L')
+        ? '⚠️ Whole Lantus®, Mounjaro®, or Wegovy® pens often jam in 1L UK apertures—either unscrew ONLY the pen needle into the 1L box or upgrade to a 5L wide-aperture yellow-lid bin.'
+        : 'Stop at the 3/4 fill line, press the lid into its permanent locked position, and book your local council clinical waste collection.';
+      const out = document.getElementById('ukCalcOut');
+      out.className = 'verdict-box ' + ((dev === 'uk_whole_pen' && size === '1L') ? 'warn' : 'info');
+      out.innerHTML = `
+        <div><strong>Safe 3/4 Capacity:</strong> ~${maxCap} items &middot; <strong>Est. Time Left:</strong> ${timeStr}</div>
+        <div style="margin-top:4px"><strong>HTM 07-01 Lid Colour:</strong> ${lidRule}</div>
+        <div style="margin-top:4px">${note}</div>
+      `;
+    }
+
+    function openUkModal(id, name) {
+      document.getElementById('ukRepId').value = id || 'uk_general';
+      document.getElementById('ukRepName').value = name || '';
+      document.getElementById('ukRepStatus').textContent = '';
+      document.getElementById('ukReportModal').classList.add('open');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('ukPostcodeBtn').addEventListener('click', () => lookupUkPostcode(document.getElementById('ukPostcodeInput').value));
+      document.getElementById('ukPostcodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') lookupUkPostcode(e.target.value); });
+
+      document.getElementById('ukNationSelect').addEventListener('change', (e) => {
+        const info = NATION_INFO[e.target.value];
+        const box = document.getElementById('ukNationResult');
+        box.className = 'verdict-box ' + info.cls;
+        box.innerHTML = info.html;
+      });
+
+      ['ukCalcDev', 'ukCalcSize', 'ukCalcUsed'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', updateUkCalc);
+        document.getElementById(id).addEventListener('input', updateUkCalc);
+      });
+      updateUkCalc();
+
+      const listEl = document.getElementById('ukCouncilList');
+      listEl.innerHTML = UK_COUNCILS.map((c) => `
+        <div class="c-item" data-slug="${c.slug}">
+          <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="pill ${c.status === 'free_collection' ? 'pill-ok' : 'pill-warn'}">${c.nation}</span>
+            <span style="font-size:11.5px;font-weight:700;color:#0f766e">${c.fee}</span>
+          </div>
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:3px"><a href="/uk/councils/${c.slug}/">${c.name}</a></div>
+          <div style="font-size:12px;color:#475569;margin-bottom:6px">${c.booking}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700">
+            <a href="/uk/councils/${c.slug}/">Council Guide &rarr;</a>
+            <button type="button" class="btn-outline js-uk-report" data-id="uk_${c.slug}" data-name="${c.name}" style="padding:2px 8px;font-size:11px">Verify / Report</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.js-uk-report');
+        if (btn) openUkModal(btn.getAttribute('data-id'), btn.getAttribute('data-name'));
+      });
+      document.getElementById('ukCloseModalBtn').addEventListener('click', () => document.getElementById('ukReportModal').classList.remove('open'));
+      document.getElementById('ukReportModal').addEventListener('click', (e) => { if (e.target.id === 'ukReportModal') e.target.classList.remove('open'); });
+
+      document.getElementById('ukReportForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const btn = document.getElementById('ukRepSubmitBtn');
+        const st = document.getElementById('ukRepStatus');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+        try {
+          const res = await fetch('/api/submit-spot', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              category: 'verification',
+              reportType: `UK SHARPS VERIFICATION: ${fd.get('outcome')}`,
+              spotId: fd.get('spotId') || 'uk_general',
+              spotName: `[UK] ${fd.get('spotName')}`,
+              name: `[UK] ${fd.get('spotName')} [${fd.get('spotId')}]`,
+              outcome: fd.get('outcome') || '',
+              feePaid: fd.get('feePaid') || '',
+              containerSize: fd.get('containerSize') || '',
+              details: fd.get('details') || '',
+              sourceUrl: location.href,
+              website_hp: fd.get('website_hp') || ''
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            st.style.color = '#047857';
+            st.textContent = data.message || 'Thank you! Your UK verification report has been logged.';
+            e.target.reset();
+            setTimeout(() => document.getElementById('ukReportModal').classList.remove('open'), 1400);
+          } else {
+            st.style.color = '#b91c1c';
+            st.textContent = data.error || 'Submission failed. Please try again.';
+          }
+        } catch (_) {
+          st.style.color = '#b91c1c';
+          st.textContent = 'Network error. Please try again.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Submit UK Verification Report';
+        }
+      });
+
+      if (window.L) {
+        const map = L.map('ukMap').setView([53.8, -2.4], 6);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        UK_COUNCILS.forEach((c) => {
+          const col = c.status === 'free_collection' ? '#059669' : '#d97706';
+          const icon = L.divIcon({
+            html: `<svg width="24" height="24" viewBox="0 0 32 32"><path fill="${col}" stroke="#fff" stroke-width="2" d="M16 2C9.9 2 5 6.9 5 13c0 7.5 11 17 11 17s11-9.5 11-17c0-6.1-4.9-11-11-11z"/><circle cx="16" cy="13" r="4.5" fill="#fff"/></svg>`,
+            className: 'uk-pin', iconSize: [24, 24], iconAnchor: [12, 24], popupAnchor: [0, -20]
+          });
+          L.marker([c.lat, c.lng], { icon }).addTo(map).bindPopup(`
+            <div style="font-size:12px;width:230px">
+              <strong>${c.name}</strong> (${c.nation})<br>
+              <span style="color:#0f766e;font-weight:700">${c.fee}</span><br>
+              <div style="margin:4px 0">${c.booking}</div>
+              <a href="/uk/councils/${c.slug}/" style="font-weight:700">Open Council Guide &rarr;</a>
+            </div>
+          `);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

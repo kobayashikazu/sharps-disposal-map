@@ -21,6 +21,7 @@ const RESERVED_PATHS = new Set([
   "free-sharps-containers",
   "guides",
   "states",
+  "uk",
   "data",
   "api",
   "spots.json",

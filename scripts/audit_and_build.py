@@ -106,6 +106,8 @@ def main():
     parser.add_argument("--mailback", default="data/mailback_partners.json")
     parser.add_argument("--guides", default="data/guides.json")
     parser.add_argument("--states", default="data/states.json")
+    parser.add_argument("--uk-councils", default="data/uk_councils.json")
+    parser.add_argument("--uk-posts", default="data/uk_posts.json")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--as-of", default="")
@@ -199,6 +201,34 @@ def main():
         print(f"Question-Based Guides Audit: {len(guides_list) - len(g_fail)} / {len(guides_list)} guides PASS (title<=60c, desc<=158c, official sources & FAQs).")
         if g_fail:
             print(f"   -> guide issues: {g_fail}")
+    uk_councils_list = []
+    if os.path.exists(args.uk_councils):
+        uk_councils_list = json.load(open(args.uk_councils, encoding="utf-8"))
+        ukc_fail = [
+            c.get("slug") for c in uk_councils_list
+            if len(str(c.get("seo_title") or "")) > 60
+            or len(str(c.get("meta_description") or "")) > 158
+            or not c.get("official_url")
+            or len(c.get("faqs") or []) < 2
+        ]
+        print(f"UK Councils Audit: {len(uk_councils_list) - len(ukc_fail)} / {len(uk_councils_list)} councils PASS (title<=60c, desc<=158c, official sources & FAQs).")
+        if ukc_fail:
+            print(f"   -> UK council issues: {ukc_fail}")
+
+    uk_posts_list = []
+    if os.path.exists(args.uk_posts):
+        uk_posts_list = json.load(open(args.uk_posts, encoding="utf-8"))
+        ukp_fail = [
+            p.get("slug") for p in uk_posts_list
+            if len(str(p.get("seo_title") or "")) > 60
+            or len(str(p.get("meta_description") or "")) > 158
+            or len((p.get("why_section") or {}).get("sources") or []) < 1
+            or len(p.get("steps") or []) < 3
+        ]
+        print(f"UK Guides Audit: {len(uk_posts_list) - len(ukp_fail)} / {len(uk_posts_list)} UK guides PASS (title<=60c, desc<=158c, NHS/GOV.UK sources & steps).")
+        if ukp_fail:
+            print(f"   -> UK guide issues: {ukp_fail}")
+
     if os.path.exists(args.state_laws):
         sl = json.load(open(args.state_laws, encoding="utf-8"))
         print(f"50-State + DC Law Checker: {len(sl)} jurisdictions loaded.")
@@ -261,6 +291,20 @@ def main():
         for g in guides_list:
             if g.get("slug"):
                 entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", max_iso([g.get("updated_at")]), "0.8"))
+        if uk_councils_list or uk_posts_list:
+            uk_lm = max_iso([c.get("updated_at") for c in uk_councils_list] + [p.get("updated_at") for p in uk_posts_list])
+            entries.extend([
+                (f"{SITE_ORIGIN}/uk/", uk_lm, "0.9"),
+                (f"{SITE_ORIGIN}/uk/councils/", uk_lm, "0.8"),
+                (f"{SITE_ORIGIN}/uk/posts/", uk_lm, "0.8"),
+                (f"{SITE_ORIGIN}/uk/business/", "2026-12-15", "0.7"),
+            ])
+        for c_uk in uk_councils_list:
+            if c_uk.get("slug"):
+                entries.append((f"{SITE_ORIGIN}/uk/councils/{c_uk['slug']}/", max_iso([c_uk.get("updated_at")]), "0.8"))
+        for p_uk in uk_posts_list:
+            if p_uk.get("slug"):
+                entries.append((f"{SITE_ORIGIN}/uk/posts/{p_uk['slug']}/", max_iso([p_uk.get("updated_at")]), "0.8"))
         for c, valid in passed:
             lm = max_iso([s.get("updatedAt") for s in valid] + [c.get("last_verified")])
             entries.append((f"{SITE_ORIGIN}/{c['slug']}/", lm, "0.9"))

@@ -17,13 +17,15 @@ function toRfc822(isoDateStr) {
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const [guidesRes, statesRes] = await Promise.all([
+  const [guidesRes, statesRes, ukPostsRes] = await Promise.all([
     env.ASSETS.fetch(new Request(`${url.origin}/data/guides.json`)).catch(() => null),
     env.ASSETS.fetch(new Request(`${url.origin}/data/states.json`)).catch(() => null),
+    env.ASSETS.fetch(new Request(`${url.origin}/data/uk_posts.json`)).catch(() => null),
   ]);
 
   const allGuides = guidesRes && guidesRes.ok ? await guidesRes.json() : [];
   const allStates = statesRes && statesRes.ok ? await statesRes.json() : [];
+  const ukPosts = ukPostsRes && ukPostsRes.ok ? await ukPostsRes.json() : [];
 
   const items = [];
 
@@ -68,6 +70,27 @@ export async function onRequestGet({ request, env }) {
         description: st.meta_description || st.statute_summary || "",
         category: `${st.name} Laws`,
         dateStr,
+      });
+    }
+  }
+
+  items.push({
+    title: "UK Sharps Bin & GLP-1 Pen Disposal Map & Postcode Checker (2026)",
+    link: `${SITE_ORIGIN}/uk/`,
+    description: "Check free UK council sharps bin collections, FP10 prescriptions, and NHS pharmacy rules across England, Scotland, Wales & Northern Ireland.",
+    category: "UK Edition",
+    dateStr: "2026-12-15",
+  });
+
+  if (Array.isArray(ukPosts)) {
+    for (const p of ukPosts) {
+      if (!p || !p.slug || !p.question_h1) continue;
+      items.push({
+        title: p.question_h1,
+        link: `${SITE_ORIGIN}/uk/posts/${p.slug}/`,
+        description: p.meta_description || "",
+        category: `UK • ${p.category || "Sharps Disposal"}`,
+        dateStr: String(p.updated_at || "2026-12-15").slice(0, 10),
       });
     }
   }

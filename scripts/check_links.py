@@ -50,6 +50,14 @@ def collect_urls(spots_path, cities_path, laws_path, mailback_path, guides_path=
             for src in (st.get("official_sources") or []) + (st.get("free_programs") or []):
                 if src.get("url"):
                     refs[src["url"].strip()].append(f"state_hub:{st.get('slug')}")
+    for uk_file, tag in [("data/uk_councils.json", "uk_council"), ("data/uk_posts.json", "uk_post")]:
+        if os.path.exists(uk_file):
+            for item in json.load(open(uk_file, encoding="utf-8")):
+                if item.get("official_url"):
+                    refs[item["official_url"].strip()].append(f"{tag}:{item.get('slug')}")
+                for src in (item.get("why_section") or {}).get("sources", []):
+                    if src.get("url"):
+                        refs[src["url"].strip()].append(f"{tag}:{item.get('slug')}")
     return dict(refs)
 
 

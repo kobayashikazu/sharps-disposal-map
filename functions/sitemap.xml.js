@@ -26,13 +26,15 @@ function maxIsoDate(dates, fallback = BASELINE_DATE) {
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const [citiesRes, spotsRes, guidesRes, statesRes, lawsRes, mailbackRes] = await Promise.all([
+  const [citiesRes, spotsRes, guidesRes, statesRes, lawsRes, mailbackRes, ukCouncilsRes, ukPostsRes] = await Promise.all([
     env.ASSETS.fetch(new Request(`${url.origin}/data/cities.json`)),
     env.ASSETS.fetch(new Request(`${url.origin}/spots.json`)),
     env.ASSETS.fetch(new Request(`${url.origin}/data/guides.json`)).catch(() => null),
     env.ASSETS.fetch(new Request(`${url.origin}/data/states.json`)).catch(() => null),
     env.ASSETS.fetch(new Request(`${url.origin}/data/state_laws.json`)).catch(() => null),
     env.ASSETS.fetch(new Request(`${url.origin}/data/mailback_partners.json`)).catch(() => null),
+    env.ASSETS.fetch(new Request(`${url.origin}/data/uk_councils.json`)).catch(() => null),
+    env.ASSETS.fetch(new Request(`${url.origin}/data/uk_posts.json`)).catch(() => null),
   ]);
 
   const allCities = citiesRes.ok ? await citiesRes.json() : {};
@@ -41,6 +43,8 @@ export async function onRequestGet({ request, env }) {
   const allStates = statesRes && statesRes.ok ? await statesRes.json() : [];
   const allLaws = lawsRes && lawsRes.ok ? await lawsRes.json() : {};
   const mailbackData = mailbackRes && mailbackRes.ok ? await mailbackRes.json() : {};
+  const ukCouncils = ukCouncilsRes && ukCouncilsRes.ok ? await ukCouncilsRes.json() : [];
+  const ukPosts = ukPostsRes && ukPostsRes.ok ? await ukPostsRes.json() : [];
   const allSpots = normalizeSpotsList(rawSpots);
 
   const latestSpotDate = maxIsoDate(allSpots.map((s) => s.updatedAt));
@@ -99,6 +103,42 @@ export async function onRequestGet({ request, env }) {
         urls.push({
           loc: `${SITE_ORIGIN}/guides/${g.slug}/`,
           lastmod: maxIsoDate([g.updated_at]),
+          priority: "0.8",
+        });
+      }
+    }
+  }
+
+  const latestUkDate = maxIsoDate([
+    ...(Array.isArray(ukCouncils) ? ukCouncils.map((c) => c.updated_at) : []),
+    ...(Array.isArray(ukPosts) ? ukPosts.map((p) => p.updated_at) : []),
+  ]);
+
+  if ((Array.isArray(ukCouncils) && ukCouncils.length > 0) || (Array.isArray(ukPosts) && ukPosts.length > 0)) {
+    urls.push(
+      { loc: `${SITE_ORIGIN}/uk/`, lastmod: latestUkDate, priority: "0.9" },
+      { loc: `${SITE_ORIGIN}/uk/councils/`, lastmod: latestUkDate, priority: "0.8" },
+      { loc: `${SITE_ORIGIN}/uk/posts/`, lastmod: latestUkDate, priority: "0.8" },
+      { loc: `${SITE_ORIGIN}/uk/business/`, lastmod: "2026-12-15", priority: "0.7" }
+    );
+  }
+  if (Array.isArray(ukCouncils)) {
+    for (const c of ukCouncils) {
+      if (c && c.slug && c.seo_title) {
+        urls.push({
+          loc: `${SITE_ORIGIN}/uk/councils/${c.slug}/`,
+          lastmod: maxIsoDate([c.updated_at]),
+          priority: "0.8",
+        });
+      }
+    }
+  }
+  if (Array.isArray(ukPosts)) {
+    for (const p of ukPosts) {
+      if (p && p.slug && p.seo_title) {
+        urls.push({
+          loc: `${SITE_ORIGIN}/uk/posts/${p.slug}/`,
+          lastmod: maxIsoDate([p.updated_at]),
           priority: "0.8",
         });
       }
