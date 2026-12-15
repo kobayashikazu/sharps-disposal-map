@@ -229,23 +229,40 @@ def main():
 
     if not args.audit_only and args.out_dir:
         os.makedirs(args.out_dir, exist_ok=True)
-        today = ref_date.isoformat()
+        fallback_dt = "2026-12-15"
+        def max_iso(vals, fb=fallback_dt):
+            clean = sorted(str(v or "")[:10] for v in vals if re.match(r"^\d{4}-\d{2}-\d{2}$", str(v or "")[:10]))
+            return clean[-1] if clean else fb
+
+        latest_spot_dt = max_iso([s.get("updatedAt") for s in all_spots])
+        latest_city_dt = max_iso([c.get("last_verified") for c in cities_map.values()], latest_spot_dt)
+        latest_state_dt = max_iso([st.get("updated_at") for st in states_list])
+        latest_law_dt = max_iso([v.get("last_verified") for v in (json.load(open(args.state_laws, encoding="utf-8")).values() if os.path.exists(args.state_laws) else [])], latest_state_dt)
+        latest_guide_dt = max_iso([g.get("updated_at") for g in guides_list])
+        latest_mb_dt = max_iso([json.load(open(args.mailback, encoding="utf-8")).get("last_checked")] if os.path.exists(args.mailback) else [])
+
+        home_lm = max_iso([latest_spot_dt, latest_city_dt, latest_state_dt, latest_guide_dt, latest_mb_dt])
+        states_hub_lm = max_iso([latest_state_dt, latest_law_dt])
+        fc_lm = max_iso([latest_spot_dt, latest_mb_dt])
+
         entries = [
-            (f"{SITE_ORIGIN}/", today, "1.0"),
-            (f"{SITE_ORIGIN}/states/", today, "0.9"),
-            (f"{SITE_ORIGIN}/free-sharps-containers/", today, "0.9"),
-            (f"{SITE_ORIGIN}/guides/", today, "0.8"),
-            (f"{SITE_ORIGIN}/business/", today, "0.7"),
-            (f"{SITE_ORIGIN}/about/", today, "0.6"),
+            (f"{SITE_ORIGIN}/", home_lm, "1.0"),
+            (f"{SITE_ORIGIN}/states/", states_hub_lm, "0.9"),
+            (f"{SITE_ORIGIN}/free-sharps-containers/", fc_lm, "0.9"),
+            (f"{SITE_ORIGIN}/guides/", latest_guide_dt, "0.8"),
+            (f"{SITE_ORIGIN}/business/", "2026-12-13", "0.7"),
+            (f"{SITE_ORIGIN}/about/", "2026-12-15", "0.6"),
         ]
         for st in states_list:
             if st.get("slug"):
-                entries.append((f"{SITE_ORIGIN}/states/{st['slug']}/", st.get("updated_at", today), "0.9"))
+                code = str(st.get("code") or "").upper()
+                st_spot_dts = [s.get("updatedAt") for s in all_spots if str(s.get("state") or "").upper() == code]
+                entries.append((f"{SITE_ORIGIN}/states/{st['slug']}/", max_iso([st.get("updated_at"), *st_spot_dts]), "0.9"))
         for g in guides_list:
             if g.get("slug"):
-                entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", g.get("updated_at", today), "0.8"))
+                entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", max_iso([g.get("updated_at")]), "0.8"))
         for c, valid in passed:
-            lm = max([s.get("updatedAt", today) for s in valid] + [c.get("last_verified", today)])
+            lm = max_iso([s.get("updatedAt") for s in valid] + [c.get("last_verified")])
             entries.append((f"{SITE_ORIGIN}/{c['slug']}/", lm, "0.9"))
         lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         for loc, lm, pr in entries:

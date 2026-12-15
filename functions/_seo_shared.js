@@ -388,6 +388,54 @@ export function evaluateSpotSignals(s) {
   };
 }
 
+
+export function buildContextualGuideLinks(cityMeta, spots) {
+  const trashStatus = String(cityMeta?.trash_status || "").toLowerCase();
+  const hasPaidSites = spots.some((s) => !s.free_drop_off || s.fee_status === "reported");
+  const links = [
+    { href: "/free-sharps-containers/", label: "Free Sharps Containers ($0 Map)" },
+  ];
+
+  if (trashStatus === "banned" || trashStatus === "local_ban") {
+    links.push(
+      { href: "/guides/dispose-needles-without-sharps-container/", label: "Detergent Bottle Ban Rules" },
+      { href: "/guides/full-sharps-container-what-now/", label: "Full Sharps Container — What Now?" }
+    );
+  } else if (trashStatus === "mandate_dropoff") {
+    links.push(
+      { href: "/guides/full-sharps-container-what-now/", label: "Hospital Drop-Off & Full Box Guide" },
+      { href: "/guides/does-cvs-walgreens-accept-used-needles/", label: "Why CVS / Walgreens Refuse Needles" }
+    );
+  } else if (hasPaidSites) {
+    links.push(
+      { href: "/guides/does-cvs-walgreens-accept-used-needles/", label: "CVS / Walgreens Rules & $5–$15 Fees" },
+      { href: "/guides/dispose-needles-without-sharps-container/", label: "Detergent Bottle Legal Rules" }
+    );
+  } else {
+    links.push(
+      { href: "/guides/does-cvs-walgreens-accept-used-needles/", label: "Does CVS / Walgreens Take Needles?" },
+      { href: "/guides/full-sharps-container-what-now/", label: "Full Sharps Container — What Now?" }
+    );
+  }
+
+  links.push(
+    { href: "/guides/ozempic-wegovy-mounjaro-pen-disposal/", label: "Ozempic / Wegovy / Mounjaro Pens" },
+    { href: "/guides/do-vets-take-pet-insulin-needles/", label: "Pet Insulin Needles (Dogs & Cats)" },
+    { href: "/guides/used-diabetic-test-strips-disposal/", label: "Diabetic Test Strips Disposal" }
+  );
+
+  // Deduplicate by href and keep top 6
+  const seen = new Set();
+  const deduped = [];
+  for (const item of links) {
+    if (!seen.has(item.href)) {
+      seen.add(item.href);
+      deduped.push(item);
+    }
+  }
+  return deduped.slice(0, 6);
+}
+
 export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.now(), mailbackData = {}) {
   const faqs = buildCityFaqs(cityMeta, spots);
   const freeCount = spots.filter((s) => s.free_drop_off && Number(s.fee_reported_90d || 0) === 0).length;
@@ -562,20 +610,11 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
     .sort((a, b) => (a.state === cityMeta.state ? -1 : b.state === cityMeta.state ? 1 : a.city.localeCompare(b.city)))
     .slice(0, 8);
 
+  const contextualGuides = buildContextualGuideLinks(cityMeta, spots);
   const qaGuidesHtml = `<section class="bdm-section" aria-labelledby="qa-guides-heading">
-      <h2 id="qa-guides-heading">Popular Sharps Disposal Q&amp;A Guides</h2>
+      <h2 id="qa-guides-heading">Recommended Sharps Disposal Guides for ${escapeHtml(titleLoc)}</h2>
       <ul class="bdm-city-links">
-        <li><a href="/free-sharps-containers/">Free Sharps Containers ($0 Map)</a></li>
-        <li><a href="/guides/zepbound-pen-disposal/">Zepbound® Pen Disposal</a></li>
-        <li><a href="/guides/mounjaro-pen-disposal/">Mounjaro® Pen Disposal</a></li>
-        <li><a href="/guides/wegovy-pen-disposal/">Wegovy® Pen Disposal</a></li>
-        <li><a href="/guides/compounded-tirzepatide-syringe-disposal/">Compounded GLP-1 Syringes</a></li>
-        <li><a href="/guides/does-cvs-walgreens-accept-used-needles/">Does CVS / Walgreens Take Needles?</a></li>
-        <li><a href="/guides/dispose-needles-without-sharps-container/">Detergent Bottle Legal Rules</a></li>
-        <li><a href="/guides/full-sharps-container-what-now/">Full Sharps Container — What Now?</a></li>
-        <li><a href="/guides/do-vets-take-pet-insulin-needles/">Pet Insulin Needles (Dogs &amp; Cats)</a></li>
-        <li><a href="/guides/used-diabetic-test-strips-disposal/">Diabetic Test Strips Disposal</a></li>
-        <li><a href="/guides/expired-insulin-vials-pens-disposal/">Expired Insulin Vials &amp; Pens</a></li>
+        ${contextualGuides.map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.label)}</a></li>`).join("")}
         <li><a href="/guides/">All 16 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
@@ -656,11 +695,85 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   `;
 }
 
+export function mapFacilitySchemaType(facilityType) {
+  const ft = String(facilityType || "").trim().toLowerCase();
+  if (ft === "hospital") return "Hospital";
+  if (ft === "pharmacy") return "Pharmacy";
+  if (ft === "clinic") return "MedicalClinic";
+  if (ft === "police_kiosk") return "PoliceStation";
+  if (ft === "fire_station") return "FireStation";
+  return "CivicStructure";
+}
+
+export function parseUsPostalAddress(rawAddress, fallbackCity = "", fallbackState = "", fallbackZip = "") {
+  const addr = String(rawAddress || "").trim();
+  const parts = addr.split(",").map((p) => p.trim()).filter(Boolean);
+  let streetAddress = addr;
+  let addressLocality = String(fallbackCity || "").trim();
+  let addressRegion = String(fallbackState || "").trim().toUpperCase();
+  let postalCode = String(fallbackZip || "").trim();
+
+  if (parts.length >= 2) {
+    streetAddress = parts.slice(0, parts.length - 2).join(", ") || parts[0];
+    if (parts.length >= 3) {
+      addressLocality = parts[parts.length - 2] || addressLocality;
+    }
+    const tail = parts[parts.length - 1];
+    const m = tail.match(/^([A-Z]{2})(?:\s+(\d{5}(?:-\d{4})?))?$/i);
+    if (m) {
+      addressRegion = m[1].toUpperCase();
+      if (m[2]) postalCode = m[2];
+    }
+  }
+
+  return {
+    "@type": "PostalAddress",
+    streetAddress,
+    ...(addressLocality ? { addressLocality } : {}),
+    ...(addressRegion ? { addressRegion } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    addressCountry: "US",
+  };
+}
+
 export function renderJsonLdScripts(cityMeta, spots) {
   const pageUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
   const faqs = buildCityFaqs(cityMeta, spots);
   const titleLoc = formatCityLocation(cityMeta);
   const stateHub = getStateHubInfo(cityMeta);
+  const latestModified = getLatestCheckDate(cityMeta, spots);
+
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: buildSeoTitle(cityMeta),
+    description: buildMetaDescription(cityMeta, spots),
+    dateModified: latestModified,
+    inLanguage: "en-US",
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      name: "US Sharps & Injector Pen Disposal Map",
+      url: `${SITE_ORIGIN}/`,
+    },
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_ORIGIN}/about/#author`,
+      name: "Kazutaka Kobayashi",
+      alternateName: "webmaster-kazu",
+      url: `${SITE_ORIGIN}/about/`,
+    },
+    about: {
+      "@type": "City",
+      name: cityMeta.city,
+      containedInPlace: {
+        "@type": "State",
+        name: cityMeta.state_name || cityMeta.state,
+      },
+    },
+  };
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -677,18 +790,36 @@ export function renderJsonLdScripts(cityMeta, spots) {
     "@type": "ItemList",
     name: `Home Medical Sharps & Injector Pen Drop-Off Sites in ${titleLoc}`,
     numberOfItems: spots.length,
-    itemListElement: spots.map((s, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "CivicStructure",
-        name: s.name,
-        address: s.address,
-        ...(s.phone ? { telephone: s.phone } : {}),
-        ...(s.url ? { url: s.url } : {}),
-        ...(s.lat && s.lng ? { geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } } : {}),
-      },
-    })),
+    itemListElement: spots.map((s, idx) => {
+      const isFree = Boolean(s.free_drop_off && s.fee_status !== "reported" && s.fee_status !== "conflicting");
+      const amenities = [
+        { "@type": "LocationFeatureSpecification", name: "Fee Transparency", value: s.fee_label || (isFree ? "Free ($0)" : "Fee applies") },
+        ...(s.container_max_size ? [{ "@type": "LocationFeatureSpecification", name: "Container Size Limit", value: s.container_max_size }] : []),
+        ...(s.kiosk_24h ? [{ "@type": "LocationFeatureSpecification", name: "24/7 Drop-Off Kiosk", value: true }] : []),
+      ];
+      const descParts = [
+        s.fee_label ? `Fee: ${s.fee_label}.` : "",
+        s.container_max_size ? `Container limit: ${s.container_max_size}.` : "",
+        s.hours ? `Hours: ${s.hours}.` : "",
+      ].filter(Boolean);
+
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": mapFacilitySchemaType(s.facility_type),
+          name: s.name,
+          description: descParts.join(" "),
+          address: parseUsPostalAddress(s.address, s.city, s.state, s.zip),
+          isAccessibleForFree: isFree,
+          publicAccess: true,
+          amenityFeature: amenities,
+          ...(s.phone ? { telephone: s.phone } : {}),
+          ...(s.url ? { url: s.url } : {}),
+          ...(s.lat && s.lng ? { geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } } : {}),
+        },
+      };
+    }),
   };
 
   const faqLd = {
@@ -701,7 +832,7 @@ export function renderJsonLdScripts(cityMeta, spots) {
     })),
   };
 
-  return [breadcrumb, itemList, faqLd]
+  return [webPage, breadcrumb, itemList, faqLd]
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join("\n");
 }

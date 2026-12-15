@@ -27,6 +27,7 @@ const RESERVED_PATHS = new Set([
   "index.html",
   "robots.txt",
   "sitemap.xml",
+  "feed.xml",
   "favicon.ico",
 ]);
 

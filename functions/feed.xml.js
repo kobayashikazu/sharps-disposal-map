@@ -1,0 +1,112 @@
+/**
+ * Cloudflare Pages Function: /feed.xml
+ * RSS 2.0 feed of verified Q&A Guides & State Law Hubs for search engine
+ * feed discovery and subscriber syndication.
+ */
+
+import { SITE_ORIGIN, escapeHtml } from "./_seo_shared.js";
+
+function toRfc822(isoDateStr) {
+  const s = String(isoDateStr || "").trim().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    return new Date("2026-12-15T12:00:00Z").toUTCString();
+  }
+  const d = new Date(`${s}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? new Date("2026-12-15T12:00:00Z").toUTCString() : d.toUTCString();
+}
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const [guidesRes, statesRes] = await Promise.all([
+    env.ASSETS.fetch(new Request(`${url.origin}/data/guides.json`)).catch(() => null),
+    env.ASSETS.fetch(new Request(`${url.origin}/data/states.json`)).catch(() => null),
+  ]);
+
+  const allGuides = guidesRes && guidesRes.ok ? await guidesRes.json() : [];
+  const allStates = statesRes && statesRes.ok ? await statesRes.json() : [];
+
+  const items = [];
+
+  if (Array.isArray(allGuides)) {
+    for (const g of allGuides) {
+      if (!g || !g.slug || !g.question_h1) continue;
+      const dateStr = String(g.updated_at || g.published_at || "2026-12-15").slice(0, 10);
+      items.push({
+        title: g.question_h1,
+        link: `${SITE_ORIGIN}/guides/${g.slug}/`,
+        description: g.meta_description || "",
+        category: g.category || "Sharps Disposal Q&A",
+        dateStr,
+      });
+    }
+  }
+
+  // Include core directories + state hubs
+  items.push({
+    title: "Free Sharps Container Near Me: $0 Manufacturer Programs & 12 Local Exchanges",
+    link: `${SITE_ORIGIN}/free-sharps-containers/`,
+    description: "Compare active $0 free sharps container programs (NovoCare, Eli Lilly, Emgality, CA MED-Project) and 12 verified hospital and county container exchanges.",
+    category: "Free Programs",
+    dateStr: "2026-12-15",
+  });
+
+  items.push({
+    title: "50-State US Sharps & Needle Disposal Laws Directory (All 50 States + DC)",
+    link: `${SITE_ORIGIN}/states/`,
+    description: "Compare household sharps trash-ban statutes across all 50 US states and DC, including CA/MA/OR/WI/MN/RI bans and NY's free hospital mandate.",
+    category: "State Laws",
+    dateStr: "2026-12-15",
+  });
+
+  if (Array.isArray(allStates)) {
+    for (const st of allStates) {
+      if (!st || !st.slug || !st.name) continue;
+      const dateStr = String(st.updated_at || "2026-12-15").slice(0, 10);
+      items.push({
+        title: `${st.name} (${st.code}) Sharps, Needle & GLP-1 Pen Disposal Laws`,
+        link: `${SITE_ORIGIN}/states/${st.slug}/`,
+        description: st.meta_description || st.statute_summary || "",
+        category: `${st.name} Laws`,
+        dateStr,
+      });
+    }
+  }
+
+  // Sort newest first, preserving insertion order on date ties
+  items.sort((a, b) => (a.dateStr < b.dateStr ? 1 : a.dateStr > b.dateStr ? -1 : 0));
+
+  const lastBuildDate = items.length > 0 ? toRfc822(items[0].dateStr) : toRfc822("2026-12-15");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>US Sharps &amp; GLP-1 Pen Disposal Map — Verified Guides &amp; State Laws</title>
+    <link>${SITE_ORIGIN}/</link>
+    <atom:link href="${SITE_ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Source-cited guides and state-by-state legal updates for home medical sharps, syringe, lancet, pet insulin, and GLP-1 pen disposal in the United States.</description>
+    <language>en-us</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+${items
+  .slice(0, 45)
+  .map(
+    (it) => `    <item>
+      <title>${escapeHtml(it.title)}</title>
+      <link>${escapeHtml(it.link)}</link>
+      <guid isPermaLink="true">${escapeHtml(it.link)}</guid>
+      <pubDate>${toRfc822(it.dateStr)}</pubDate>
+      <category>${escapeHtml(it.category)}</category>
+      <description>${escapeHtml(it.description)}</description>
+    </item>`
+  )
+  .join("\n")}
+  </channel>
+</rss>
+`;
+
+  return new Response(xml, {
+    headers: {
+      "Content-Type": "application/rss+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}

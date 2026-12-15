@@ -230,6 +230,8 @@ def render_footer() -> str:
         <span>|</span>
         <a href="/about/">About &amp; Developer</a>
         <span>|</span>
+        <a href="/feed.xml">📡 RSS</a>
+        <span>|</span>
         <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
         <span>|</span>
         <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">Blog / Lab</a>
@@ -402,6 +404,7 @@ def render_state_page(st: dict, state_spots: list, state_cities: list, states_by
   <meta name="description" content="{esc(st["meta_description"])}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US Sharps &amp; GLP-1 Pen Disposal Map — Guides &amp; State Law Updates" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <meta property="og:title" content="{esc(st["seo_title"])}" />
   <meta property="og:description" content="{esc(st["meta_description"])}" />
@@ -643,6 +646,7 @@ def render_states_master_hub(states_list: list, state_laws: dict, spots: list, c
   <meta name="description" content="{esc(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US Sharps &amp; GLP-1 Pen Disposal Map — Guides &amp; State Law Updates" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />

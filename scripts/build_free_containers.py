@@ -203,6 +203,7 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
   <meta name="description" content="{esc(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US Sharps &amp; GLP-1 Pen Disposal Map — Guides &amp; State Law Updates" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
@@ -531,6 +532,8 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
         <a href="/business/">🏥 Commercial RMW</a>
         <span>|</span>
         <a href="/about/">About &amp; Developer</a>
+        <span>|</span>
+        <a href="/feed.xml">📡 RSS</a>
         <span>|</span>
         <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
       </div>
