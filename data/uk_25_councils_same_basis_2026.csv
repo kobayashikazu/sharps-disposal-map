@@ -1,0 +1,26 @@
+slug,name,nation,region,collection_status,fee_label,access_friction,updated_at
+glasgow,Glasgow City Council,Scotland,West Central Scotland,drop_off_pharmacy,Free (£0) via NHS GGC / Council clinical assessment,GP / NHS Referral Required,2026-12-15
+edinburgh,City of Edinburgh Council,Scotland,"Lothian, Scotland",drop_off_pharmacy,Free (£0) via NHS Lothian participating pharmacies / GP,Pharmacy / GP Counter Return (Call Ahead),2026-12-15
+leicester,Leicester City Council,England,"East Midlands, England",free_collection,Free (£0) — Pre-booked Leicester City Council collection,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+three-rivers,Three Rivers District Council,England,"Hertfordshire, England",free_collection,Free (£0) — Pre-booked Tuesday residential collection,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+kensington-and-chelsea,Royal Borough of Kensington and Chelsea (RBKC),England,"Central London, England",free_collection,Free (£0) — RBKC resident registration required,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+southend-on-sea,Southend-on-Sea City Council (South Essex),England,"Essex, East of England",free_collection,Free (£0) via Southend Council (Commercial Veolia ~£8.50/bin),Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+cornwall,Cornwall Council,England,South West England,free_collection,Free (£0) — Cornwall Council clinical waste request,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+birmingham,Birmingham City Council,England,"West Midlands, England",free_collection,Free (£0) — Birmingham City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+manchester,Manchester City Council,England,"Greater Manchester, England",free_collection,Free (£0) — Manchester City Council clinical waste request,Direct Self-Book Online (£0),2026-12-15
+leeds,Leeds City Council,England,"West Yorkshire, England",free_collection,Free (£0) — Leeds City Council clinical waste collection,Direct Self-Book Online (£0),2026-12-15
+liverpool,Liverpool City Council,England,"Merseyside, England",free_collection,Free (£0) — Liverpool City Council clinical waste collection,Direct Self-Book Online (£0),2026-12-15
+sheffield,Sheffield City Council,England,"South Yorkshire, England",free_collection,Free (£0) — Sheffield City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+bristol,Bristol City Council,England,South West England,free_collection,Free (£0) — Bristol City Council clinical waste request,Direct Self-Book Online (£0),2026-12-15
+westminster,City of Westminster,England,"Central London, England",free_collection,Free (£0) — City of Westminster clinical waste booking,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+tower-hamlets,London Borough of Tower Hamlets,England,"East London, England",free_collection,Free (£0) — Tower Hamlets clinical waste request,Direct Self-Book Online (£0),2026-12-15
+cardiff,Cardiff Council,Wales,South Wales,free_collection,Free (£0) — Cardiff Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+belfast,Belfast City Council,Northern Ireland,Northern Ireland,free_collection,Free (£0) — Belfast City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+lambeth,London Borough of Lambeth,England,"South London, England",free_collection,Free (£0) — Lambeth resident with GP / NHS email referral,GP / NHS Referral Required,2026-12-15
+camden,London Borough of Camden,England,"North Central London, England",free_collection,Free (£0) — London Borough of Camden clinical waste request,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+islington,London Borough of Islington,England,"North London, England",free_collection,Free (£0) — Islington Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+nottingham,Nottingham City Council,England,"East Midlands, England",free_collection,Free (£0) — Nottingham City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+newcastle-upon-tyne,Newcastle City Council,England,North East England,free_collection,Free (£0) — Newcastle City Council clinical waste request,Direct Self-Book Online (£0),2026-12-15
+brighton-and-hove,Brighton & Hove City Council,England,South East England,free_collection,Free (£0) — Brighton & Hove City Council clinical collection,Extra Condition (Code / Phone / Batch / Cutoff),2026-12-15
+southampton,Southampton City Council,England,"Hampshire, South East England",free_collection,Free (£0) — Southampton City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
+coventry,Coventry City Council,England,"West Midlands, England",free_collection,Free (£0) — Coventry City Council clinical waste booking,Direct Self-Book Online (£0),2026-12-15
