@@ -22,6 +22,7 @@ const RESERVED_PATHS = new Set([
   "guides",
   "states",
   "uk",
+  "research",
   "data",
   "api",
   "spots.json",

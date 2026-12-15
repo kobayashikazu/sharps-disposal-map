@@ -224,6 +224,8 @@ def render_uk_footer() -> str:
         <span>|</span>
         <a href="/">🇺🇸 US Edition</a>
         <span>|</span>
+        <a href="/research/us-uk-sharps-disposal-data-2026/">📊 2026 Data Report</a>
+        <span>|</span>
         <a href="/about/">About &amp; Method</a>
         <span>|</span>
         <a href="/feed.xml">📡 RSS</a>
@@ -408,7 +410,7 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
             <button type="button" id="ukPostcodeBtn" class="btn-primary">Check Rules</button>
           </div>
           <div id="ukPostcodeResult" class="verdict-box info" style="margin-top:4px;font-size:13px">
-            Enter the first half of your postcode (e.g., <strong>G1</strong> Glasgow, <strong>SW7</strong> Kensington, <strong>LE1</strong> Leicester, <strong>WD3</strong> Three Rivers, <strong>SS1</strong> Southend) or browse all <a href="/uk/councils/">17 mapped UK councils &rarr;</a>
+            Enter the first half of your postcode (e.g., <strong>G1</strong> Glasgow, <strong>SW2</strong> Lambeth, <strong>SW7</strong> Kensington, <strong>LE1</strong> Leicester, <strong>WD3</strong> Three Rivers, <strong>SS1</strong> Southend) or browse all <a href="/uk/councils/">25 mapped UK councils &rarr;</a>
           </div>
         </div>
 
@@ -630,7 +632,7 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
       }} else {{
         box.className = 'verdict-box info';
         box.innerHTML = `
-          <strong>Postcode "${{clean}}" is outside our 17 featured council hubs:</strong>
+          <strong>Postcode "${{clean}}" is outside our 25 featured council hubs:</strong>
           Check our <a href="/uk/councils/" style="font-weight:700">UK Council Directory</a> or use <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer" style="font-weight:700">GOV.UK's official council clinical waste finder ↗</a> (England &amp; Wales).
         `;
       }}

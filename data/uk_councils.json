@@ -724,15 +724,15 @@
       "SW1"
     ],
     "seo_title": "Westminster Sharps Bin Collection: Free London Council",
-    "meta_description": "Book free household sharps bin collection with City of Westminster. Check London flat collection instructions and why high-street chemists refuse sharps.",
+    "meta_description": "Book free household sharps bin collection with City of Westminster. Check container code rules, flat collection notes and why chemists refuse sharps.",
     "collection_status": "free_collection",
     "collection_badge": "✅ Free Westminster Clinical Waste Collection (£0)",
     "fee_label": "Free (£0) — City of Westminster clinical waste booking",
-    "booking_rule": "Book a free residential clinical/sharps waste collection online or by phone with City of Westminster; follow flat/concierge access notes.",
+    "booking_rule": "Book a free residential clinical/sharps waste collection online or by phone with City of Westminster; quote the container/reference code on your bin/booking and follow flat/concierge access notes.",
     "gp_pharmacy_status": "Central London retail pharmacies refuse used sharps containers; City of Westminster collects sealed boxes from residential addresses.",
     "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
-    "contradiction_title": "Westminster Mansion-Block Tip: Specify Porter / Entry-Code Access When Booking",
-    "contradiction_detail": "In Westminster mansion blocks and controlled-entry flats, clinical waste crews cannot collect boxes locked inside internal lobbies unless concierge handover or entry instructions are noted on the booking.",
+    "contradiction_title": "Westminster Rules: Container Code Requirement & Mansion-Block Access",
+    "contradiction_detail": "City of Westminster requires the container/reference code during clinical waste booking, and in mansion blocks or controlled-entry flats, crews cannot collect boxes locked inside internal lobbies unless concierge handover or entry instructions are specified.",
     "official_url": "https://www.westminster.gov.uk/recycling-and-rubbish/clinical-waste",
     "official_label": "City of Westminster: Clinical Waste",
     "faqs": [
@@ -747,8 +747,8 @@
     ],
     "related_councils": [
       "kensington-and-chelsea",
-      "tower-hamlets",
-      "three-rivers"
+      "lambeth",
+      "camden"
     ],
     "updated_at": "2026-12-15"
   },
@@ -819,8 +819,8 @@
     "booking_rule": "Request a free household clinical/sharps waste collection online or via 029 2087 2087 with Cardiff Council.",
     "gp_pharmacy_status": "NHS Wales GP surgeries issue empty sharps boxes on prescription, while Cardiff Council collects full sealed containers from residential addresses.",
     "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
-    "contradiction_title": "Wales Setup: GP Prescribes Empty Boxes on NHS Wales, Council Collects Full Bins",
-    "contradiction_detail": "In Cardiff, do not place locked sharps boxes inside black wheelie bins or green recycling bags—book Cardiff Council's free clinical collection once your container is 3/4 full.",
+    "contradiction_title": "Wales Setup: NHS Wales Prescription Route vs. Unprescribed Self-Injection Workaround",
+    "contradiction_detail": "For NHS Wales prescribed insulin or GLP-1 pens, Cardiff Council collects locked yellow-lid boxes free when booked. However, residents self-injecting unprescribed B12 or private supplies have reported initial council refusal—in those cases, asking your GP surgery to submit a clinical waste referral/contractor form unlocks free doorstep pickup.",
     "official_url": "https://www.cardiff.gov.uk/ENG/resident/Rubbish-and-recycling/Clinical-waste/Pages/default.aspx",
     "official_label": "Cardiff Council: Clinical Waste",
     "faqs": [
@@ -891,6 +891,370 @@
       "glasgow",
       "liverpool",
       "manchester"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "lambeth",
+    "name": "London Borough of Lambeth",
+    "nation": "England",
+    "region": "South London, England",
+    "lat": 51.4607,
+    "lng": -0.1163,
+    "postcode_prefixes": [
+      "SE1",
+      "SE5",
+      "SE11",
+      "SE19",
+      "SE21",
+      "SE24",
+      "SE27",
+      "SW2",
+      "SW4",
+      "SW8",
+      "SW9",
+      "SW16"
+    ],
+    "seo_title": "Lambeth Sharps Bin Collection: GP Referral & Council Rules",
+    "meta_description": "London Borough of Lambeth requires a GP or NHS email referral for residential sharps bin collection. Check Lambeth clinical waste rules and pharmacy limits.",
+    "collection_status": "free_collection",
+    "collection_badge": "⚠️ Free Council Pickup (GP / NHS Referral Required)",
+    "fee_label": "Free (£0) — Lambeth resident with GP / NHS email referral",
+    "booking_rule": "Lambeth requires a referral email or letter from your GP surgery or NHS healthcare provider before scheduling residential clinical/sharps waste collection.",
+    "gp_pharmacy_status": "Lambeth high-street pharmacies do not accept full sharps boxes over the counter; ask your GP practice to send the clinical waste referral to Lambeth Council.",
+    "lid_color_rule": "Yellow-lid sharps bin required for insulin, Mounjaro®, and Wegovy® pens; orange-lid bin for non-medicated lancets only.",
+    "contradiction_title": "The Lambeth Referral Requirement: You Cannot Self-Book Without GP/NHS Confirmation",
+    "contradiction_detail": "Unlike neighbouring London boroughs that let residents self-book online immediately, Lambeth Council requires an official referral email from your GP or NHS clinic before adding your address to the clinical waste round—leaving private online weight-loss patients needing GP confirmation or a private clinical waste carrier.",
+    "official_url": "https://www.lambeth.gov.uk/rubbish-and-recycling/clinical-waste-collection",
+    "official_label": "Lambeth Council: Clinical Waste Collection",
+    "faqs": [
+      {
+        "q": "How do I arrange sharps bin collection in Lambeth (Brixton, Clapham, Streatham, Waterloo)?",
+        "a": "Ask your GP surgery or NHS nurse to email a clinical waste referral to London Borough of Lambeth, which arranges free residential collection once your yellow-lid box is locked."
+      },
+      {
+        "q": "Will a chemist in Brixton or Clapham take my used Mounjaro® sharps box?",
+        "a": "No—retail pharmacies in Lambeth accept unused medicines only, not used sharps boxes."
+      }
+    ],
+    "related_councils": [
+      "westminster",
+      "kensington-and-chelsea",
+      "tower-hamlets"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "camden",
+    "name": "London Borough of Camden",
+    "nation": "England",
+    "region": "North Central London, England",
+    "lat": 51.529,
+    "lng": -0.1255,
+    "postcode_prefixes": [
+      "NW1",
+      "NW3",
+      "NW5",
+      "NW6",
+      "WC1",
+      "N6",
+      "N19"
+    ],
+    "seo_title": "Camden Sharps Bin Collection: Free North London Rules",
+    "meta_description": "Book free residential sharps bin collection with London Borough of Camden. Check GP FP10 prescription steps, flat collection rules and pharmacy limits.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Camden Clinical Waste Collection (£0)",
+    "fee_label": "Free (£0) — London Borough of Camden clinical waste request",
+    "booking_rule": "Request a free household clinical/sharps waste collection online or via 020 7974 4444 with Camden Council once your sharps container is 3/4 full and permanently locked.",
+    "gp_pharmacy_status": "Camden GP surgeries prescribe empty Sharpsguard® bins on FP10, while Camden Council collects full locked boxes rather than retail chemists.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin, Wegovy®, and Mounjaro® pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Camden Flat & Estate Note: Confirm Doorstep vs. Caretaker Handover When Booking",
+    "contradiction_detail": "Across Camden mansion blocks and housing estates, clinical waste crews require clear access instructions so locked yellow boxes aren't left unattended in communal hallways.",
+    "official_url": "https://www.camden.gov.uk/clinical-waste",
+    "official_label": "Camden Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "Is sharps bin collection free in Camden?",
+        "a": "Yes—residential household clinical waste collections arranged through London Borough of Camden are free."
+      },
+      {
+        "q": "Can I take a sharps box to Regis Road Reuse and Recycling Centre?",
+        "a": "No—Camden recycling centres do not accept medical sharps bins; book a home collection instead."
+      }
+    ],
+    "related_councils": [
+      "islington",
+      "westminster",
+      "kensington-and-chelsea"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "islington",
+    "name": "London Borough of Islington",
+    "nation": "England",
+    "region": "North London, England",
+    "lat": 51.5416,
+    "lng": -0.1022,
+    "postcode_prefixes": [
+      "N1",
+      "N4",
+      "N5",
+      "N7",
+      "N19",
+      "EC1"
+    ],
+    "seo_title": "Islington Sharps Bin Collection: Free London Council Rules",
+    "meta_description": "Book free household sharps container collection with Islington Council. Check GP prescription steps, flat access rules and high-street pharmacy limits.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Islington Clinical Waste Collection (£0)",
+    "fee_label": "Free (£0) — Islington Council clinical waste booking",
+    "booking_rule": "Book a free residential clinical/sharps waste collection online or via 020 7527 2000 with Islington Council once your container is 3/4 full and locked.",
+    "gp_pharmacy_status": "Islington GP surgeries issue empty sharps bins on prescription, while Islington Council collects sealed full boxes.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Islington Reality: Don't Leave Locked Boxes by Communal Bin Stores Without Booking",
+    "contradiction_detail": "General refuse crews in Islington will not pick up yellow sharps boxes placed beside estate bin stores—always schedule a dedicated clinical waste collection.",
+    "official_url": "https://www.islington.gov.uk/recycling-and-rubbish/clinical-waste",
+    "official_label": "Islington Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "How do I dispose of a full sharps bin in Islington?",
+        "a": "Book a free household clinical waste collection online or by phone with Islington Council."
+      },
+      {
+        "q": "Do pharmacies on Upper Street or Holloway Road accept used sharps boxes?",
+        "a": "No—retail pharmacies accept unused medicines only, not full sharps bins."
+      }
+    ],
+    "related_councils": [
+      "camden",
+      "tower-hamlets",
+      "westminster"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "nottingham",
+    "name": "Nottingham City Council",
+    "nation": "England",
+    "region": "East Midlands, England",
+    "lat": 52.9548,
+    "lng": -1.1581,
+    "postcode_prefixes": [
+      "NG1",
+      "NG2",
+      "NG3",
+      "NG4",
+      "NG5",
+      "NG6",
+      "NG7",
+      "NG8",
+      "NG9",
+      "NG11"
+    ],
+    "seo_title": "Nottingham Sharps Bin Collection: Free Council Pickup",
+    "meta_description": "Book free household sharps container collection with Nottingham City Council. Check City vs. Nottinghamshire County borders and GP prescription rules.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Nottingham City Council Collection (£0)",
+    "fee_label": "Free (£0) — Nottingham City Council clinical waste booking",
+    "booking_rule": "Request a free household clinical/sharps waste collection online or via 0115 915 2000 with Nottingham City Council once your sharps box is 3/4 full and locked.",
+    "gp_pharmacy_status": "Nottingham GP surgeries issue empty bins on FP10 prescription, while full bins are collected by the local council rather than chemists.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Nottingham Border Check: Nottingham City Council vs. Gedling, Broxtowe & Rushcliffe",
+    "contradiction_detail": "NG postcodes span Nottingham City Council and surrounding Nottinghamshire borough councils (Gedling, Broxtowe, Rushcliffe)—verify your council tax authority before submitting your collection request.",
+    "official_url": "https://www.nottinghamcity.gov.uk/information-for-residents/bin-and-rubbish-collections/clinical-waste/",
+    "official_label": "Nottingham City Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "Is sharps bin collection free in Nottingham?",
+        "a": "Yes—Nottingham City Council collects sealed residential sharps containers free of charge when pre-booked."
+      },
+      {
+        "q": "Can I take a sharps bin to Lenton Lane Household Waste Recycling Centre?",
+        "a": "No—Nottingham recycling centres do not accept medical sharps bins; book a home collection instead."
+      }
+    ],
+    "related_councils": [
+      "leicester",
+      "sheffield",
+      "birmingham"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "newcastle-upon-tyne",
+    "name": "Newcastle City Council",
+    "nation": "England",
+    "region": "North East England",
+    "lat": 54.9783,
+    "lng": -1.6178,
+    "postcode_prefixes": [
+      "NE1",
+      "NE2",
+      "NE3",
+      "NE4",
+      "NE5",
+      "NE6",
+      "NE7",
+      "NE13",
+      "NE15"
+    ],
+    "seo_title": "Newcastle Sharps Bin Collection: Free Council Pickup Rules",
+    "meta_description": "Book free household sharps box collection with Newcastle City Council. Check North East GP prescription rules, pharmacy refusal reality and lid colours.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Newcastle City Council Collection (£0)",
+    "fee_label": "Free (£0) — Newcastle City Council clinical waste request",
+    "booking_rule": "Request a free residential clinical/sharps waste collection online through Newcastle City Council once your sharps container is 3/4 full and permanently locked.",
+    "gp_pharmacy_status": "Newcastle GP surgeries issue empty sharps bins on FP10 prescription, while Newcastle City Council collects full sealed containers.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin, Wegovy®, and Mounjaro® pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Newcastle & Tyneside Check: Confirm Newcastle vs. Gateshead or North Tyneside",
+    "contradiction_detail": "NE postcodes cover Newcastle, Gateshead, North Tyneside, and Northumberland—each council manages its own clinical waste bookings.",
+    "official_url": "https://www.newcastle.gov.uk/services/environment-and-waste/clinical-waste",
+    "official_label": "Newcastle City Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "How do I dispose of a full sharps box in Newcastle upon Tyne?",
+        "a": "Book a free residential clinical waste collection online with Newcastle City Council."
+      },
+      {
+        "q": "Can I take a sharps box to Byker or Brunswick Household Waste Recycling Centre?",
+        "a": "No—Newcastle recycling centres do not accept clinical or sharps waste."
+      }
+    ],
+    "related_councils": [
+      "edinburgh",
+      "leeds",
+      "manchester"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "brighton-and-hove",
+    "name": "Brighton & Hove City Council",
+    "nation": "England",
+    "region": "South East England",
+    "lat": 50.8225,
+    "lng": -0.1372,
+    "postcode_prefixes": [
+      "BN1",
+      "BN2",
+      "BN3",
+      "BN41"
+    ],
+    "seo_title": "Brighton & Hove Sharps Bin Collection: Free Council Rules",
+    "meta_description": "Book free household sharps container collection with Brighton and Hove City Council. Check Sussex GP prescription steps and high-street pharmacy rules.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Brighton & Hove Council Collection (£0)",
+    "fee_label": "Free (£0) — Brighton & Hove City Council clinical collection",
+    "booking_rule": "Book a free household clinical/sharps waste collection online or via 01273 292929 with Brighton & Hove City Council once your box is 3/4 full and locked.",
+    "gp_pharmacy_status": "Brighton & Hove GP surgeries issue empty bins on prescription, while full bins are collected by the council rather than retail pharmacies.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Brighton & Hove Basement/Flat Tip: Specify Street-Level Placement When Booking",
+    "contradiction_detail": "Many Brighton & Hove flats have basement steps or communal entrances—note exact street-level placement when booking so clinical waste crews don't miss your box.",
+    "official_url": "https://www.brighton-hove.gov.uk/rubbish-recycling-and-streets/rubbish/clinical-waste-collections",
+    "official_label": "Brighton & Hove City Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "Is sharps box collection free in Brighton and Hove?",
+        "a": "Yes—Brighton & Hove City Council collects sealed residential sharps containers free of charge when pre-booked."
+      },
+      {
+        "q": "Can I take a sharps box to Wilson Avenue or Old Shoreham Road tip?",
+        "a": "No—Brighton & Hove Household Waste Recycling Sites do not accept medical sharps bins."
+      }
+    ],
+    "related_councils": [
+      "lambeth",
+      "southampton",
+      "westminster"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "southampton",
+    "name": "Southampton City Council",
+    "nation": "England",
+    "region": "Hampshire, South East England",
+    "lat": 50.9097,
+    "lng": -1.4044,
+    "postcode_prefixes": [
+      "SO14",
+      "SO15",
+      "SO16",
+      "SO17",
+      "SO18",
+      "SO19"
+    ],
+    "seo_title": "Southampton Sharps Bin Collection: Free Council Pickup",
+    "meta_description": "Book free household sharps box collection with Southampton City Council. Check City vs. Hampshire County borders and GP FP10 prescription steps.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Southampton City Council Collection (£0)",
+    "fee_label": "Free (£0) — Southampton City Council clinical waste booking",
+    "booking_rule": "Request a free household clinical/sharps waste collection online through Southampton City Council once your sharps container is 3/4 full and locked.",
+    "gp_pharmacy_status": "Southampton GP practices prescribe empty bins on FP10, while full bins are collected by Southampton City Council rather than retail chemists.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Southampton Border Check: City Council (SO14–SO19) vs. Eastleigh & New Forest",
+    "contradiction_detail": "SO postcodes extend into Eastleigh, Test Valley, and New Forest district councils—check your council tax authority before booking.",
+    "official_url": "https://www.southampton.gov.uk/bins-recycling/clinical-waste/",
+    "official_label": "Southampton City Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "How do I dispose of a sharps box in Southampton?",
+        "a": "Book a free residential clinical waste collection online with Southampton City Council."
+      },
+      {
+        "q": "Can I take a sharps bin to Dock Gate 20 Household Waste Recycling Centre?",
+        "a": "No—Hampshire and Southampton HWRCs do not accept clinical or sharps waste."
+      }
+    ],
+    "related_councils": [
+      "brighton-and-hove",
+      "bristol",
+      "lambeth"
+    ],
+    "updated_at": "2026-12-15"
+  },
+  {
+    "slug": "coventry",
+    "name": "Coventry City Council",
+    "nation": "England",
+    "region": "West Midlands, England",
+    "lat": 52.4068,
+    "lng": -1.5197,
+    "postcode_prefixes": [
+      "CV1",
+      "CV2",
+      "CV3",
+      "CV4",
+      "CV5",
+      "CV6"
+    ],
+    "seo_title": "Coventry Sharps Bin Collection: Free Council Pickup Rules",
+    "meta_description": "Book free household sharps box collection with Coventry City Council. Check GP FP10 prescription steps, pharmacy rules and yellow-lid container guidance.",
+    "collection_status": "free_collection",
+    "collection_badge": "✅ Free Coventry City Council Collection (£0)",
+    "fee_label": "Free (£0) — Coventry City Council clinical waste booking",
+    "booking_rule": "Request a free household clinical/sharps waste collection online or via 08085 834333 with Coventry City Council once your box is 3/4 full and locked.",
+    "gp_pharmacy_status": "Coventry GP surgeries prescribe empty bins on FP10, while Coventry City Council collects sealed full boxes.",
+    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "contradiction_title": "Coventry Guidance: Never Place Locked Sharps Bins in Green-Lid or Brown-Lid Wheelie Bins",
+    "contradiction_detail": "Coventry City Council strictly prohibits medical sharps in domestic wheelie bins and London Road tip—use the council's free pre-booked clinical waste collection.",
+    "official_url": "https://www.coventry.gov.uk/bins-rubbish/clinical-waste",
+    "official_label": "Coventry City Council: Clinical Waste",
+    "faqs": [
+      {
+        "q": "Is sharps bin collection free in Coventry?",
+        "a": "Yes—Coventry City Council collects sealed residential sharps containers free of charge when pre-booked."
+      },
+      {
+        "q": "Can I take a sharps box to London Road Household Recycling Centre?",
+        "a": "No—Coventry's tip does not accept clinical or sharps waste; book a home collection instead."
+      }
+    ],
+    "related_councils": [
+      "birmingham",
+      "leicester",
+      "nottingham"
     ],
     "updated_at": "2026-12-15"
   }

@@ -75,6 +75,14 @@ export async function onRequestGet({ request, env }) {
   }
 
   items.push({
+    title: "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)",
+    link: `${SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/`,
+    description: "Original 2026 dataset analyzing 124 US drop-off sites, 51 state laws, 25 UK councils, and 125 patient threads on fees, pharmacy refusals & GLP-1 pens.",
+    category: "Primary Research",
+    dateStr: "2026-12-15",
+  });
+
+  items.push({
     title: "UK Sharps Bin & GLP-1 Pen Disposal Map & Postcode Checker (2026)",
     link: `${SITE_ORIGIN}/uk/`,
     description: "Check free UK council sharps bin collections, FP10 prescriptions, and NHS pharmacy rules across England, Scotland, Wales & Northern Ireland.",

@@ -281,6 +281,7 @@ def main():
             (f"{SITE_ORIGIN}/free-sharps-containers/", fc_lm, "0.9"),
             (f"{SITE_ORIGIN}/guides/", latest_guide_dt, "0.8"),
             (f"{SITE_ORIGIN}/business/", "2026-12-13", "0.7"),
+            (f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/", "2026-12-15", "0.8"),
             (f"{SITE_ORIGIN}/about/", "2026-12-15", "0.6"),
         ]
         for st in states_list:
