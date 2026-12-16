@@ -75,6 +75,14 @@ export async function onRequestGet({ request, env }) {
   }
 
   items.push({
+    title: "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
+    link: `${SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/`,
+    description: "Same-basis 2026 study comparing 15.66M CMS Medicare Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US jurisdictions.",
+    category: "Primary Research",
+    dateStr: "2026-12-16",
+  });
+
+  items.push({
     title: "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)",
     link: `${SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/`,
     description: "Original 2026 dataset analyzing 124 US drop-off sites, 51 state laws, 25 UK councils, and 125 patient threads on fees, pharmacy refusals & GLP-1 pens.",

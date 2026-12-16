@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Part D GLP-1 Prescriptions vs US Sharps Laws (2026)</title>
+  <meta name="description" content="Same-basis 2026 study comparing CMS Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US states." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/"}, {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": "https://sharps-disposal-map.webmaster-kazu.com/research/"}, {"@type": "ListItem", "position": 3, "name": "CMS Part D GLP-1 Prescriptions vs. US Sharps Laws", "item": "https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)", "description": "Same-basis 2026 study comparing CMS Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US states.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/"}, "author": {"@type": "Person", "@id": "https://sharps-disposal-map.webmaster-kazu.com/about/#author", "name": "Kazutaka Kobayashi", "alternateName": "webmaster-kazu", "url": "https://sharps-disposal-map.webmaster-kazu.com/about/"}, "publisher": {"@type": "Organization", "name": "US & UK Sharps Disposal Map", "url": "https://sharps-disposal-map.webmaster-kazu.com/"}, "citation": ["Centers for Medicare & Medicaid Services (CMS). Medicare Part D Prescribers - by Geography and Drug (RY2026 / DY2024, MUP_DPR_RY26_P04_V10_DY24_Geo.csv)", "Centers for Disease Control and Prevention (CDC). Behavioral Risk Factor Surveillance System (BRFSS) 2024"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "US 51-Jurisdiction CMS Medicare Part D Injectable GLP-1 & Sharps Disposal Laws Dataset (2026)", "description": "Same-basis 2026 study comparing CMS Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US states.", "url": "https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://sharps-disposal-map.webmaster-kazu.com/about/#author"}, "dateModified": "2026-12-16", "spatialCoverage": "United States", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://sharps-disposal-map.webmaster-kazu.com/data/us_51_cms_partd_glp1_same_basis_v2.csv"}]}</script>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a; --text: #0f172a;
+      --muted: #475569; --light: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --teal: #0f766e; --teal-bg: #f0fdfa; --emerald: #059669; --emerald-bg: #ecfdf5;
+      --amber: #92400e; --amber-bg: #fffbeb; --red: #b91c1c; --red-bg: #fef2f2;
+      --blue: #1d4ed8; --blue-bg: #eff6ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .site-header { background: var(--navy); color: #fff; padding: 12px 16px; }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { color: #fff; font-weight: 800; font-size: 15px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-nav { padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
+    .container { max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 16px 52px; display: flex; flex-direction: column; gap: 20px; }
+    .breadcrumb { font-size: 13px; color: var(--light); }
+    .breadcrumb a { color: var(--teal); font-weight: 600; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    .pill-muted { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-ok { background: var(--emerald-bg); color: #065f46; border-color: #6ee7b7; }
+    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .pill-danger { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+    .pill-info { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+    h1 { margin: 8px 0 10px; font-size: 25px; line-height: 1.25; font-weight: 800; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+    h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    p { margin: 0 0 12px; font-size: 14px; color: #334155; }
+    p:last-child { margin-bottom: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-top: 14px; }
+    .kpi-box { background: var(--teal-bg); border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; text-align: center; }
+    .kpi-box strong { display: block; font-size: 21px; color: var(--teal); font-weight: 800; }
+    .kpi-box span { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .finding-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .method-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #1e3a8a; }
+    .disclaimer-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #78350f; }
+    .bar-row { display: grid; grid-template-columns: 175px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0284c7); border-radius: 999px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .search-input { flex: 1; min-width: 200px; padding: 8px 11px; border: 1px solid var(--border-strong); border-radius: 9px; background: #f8fafc; font-size: 13px; }
+    .filter-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; color: #334155; font-size: 12px; font-weight: 700; }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cite-box { background: #f1f5f9; border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; font-size: 12.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .link-pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .link-pills a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--teal-bg); border: 1px solid #99f6e4; color: var(--teal); font-weight: 700; font-size: 12.5px; }
+    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .footer-links a { color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">📊 US &amp; UK Sharps Disposal Map — Research</a>
+      <nav class="nav-links">
+        <a href="/" class="btn-nav">🇺🇸 US Map</a>
+        <a href="/states/" class="btn-nav">🏛️ 50-State Laws</a>
+        <a href="/uk/" class="btn-nav">🇬🇧 UK Map</a>
+        <a href="/research/" class="btn-nav">📊 All Studies</a>
+        <a href="/about/" class="btn-nav">ℹ️ Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <a href="/research/">Research</a> &rsaquo;
+      <span>CMS Part D GLP-1 vs. US Sharps Laws (2026)</span>
+    </nav>
+
+    <article class="card">
+      <div><span class="pill pill-info">CMS Part D &times; CDC BRFSS &times; 51-State Law Study</span> <span class="pill pill-muted">Published: 2026-12-16</span></div>
+      <h1>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</h1>
+      <p>
+        Weekly injectable GLP-1 medications—including <strong>Ozempic®, Wegovy®, Mounjaro®, and Zepbound®</strong>—generate millions of used pen needles and single-dose auto-injector pens in US homes each month. Because residential sharps disposal laws are set by individual states rather than a single federal rule, we cross-referenced <strong>all 51 US jurisdictions (50 states + DC)</strong> on an identical, population-normalized basis using public-domain <strong>CMS Medicare Part D prescription records (RY2026 / DY2024)</strong> and <strong>CDC BRFSS 2024 diabetes prevalence</strong>.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>15,665,242</strong><span>Injectable GLP-1 Part D Claims (DY2024)</span></div>
+        <div class="kpi-box"><strong>$19.53B</strong><span>Part D Injectable GLP-1 Drug Cost</span></div>
+        <div class="kpi-box"><strong>0 of 10</strong><span>Top-10 GLP-1 Spend States With Statewide Bans</span></div>
+        <div class="kpi-box"><strong>5.50% vs 7.33%</strong><span>Mean GLP-1 Spend Share: Strict vs. Conditional</span></div>
+      </div>
+    </article>
+
+    <section class="card" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">1. Three Key Findings Across All 51 US Jurisdictions</h2>
+      <div class="grid-2">
+        <div>
+          <svg viewBox="0 0 640 390" role="img" aria-label="Scatter plot comparing CDC Metro Diabetes Prevalence vs CMS Part D Injectable GLP-1 Spend Share across all 51 US jurisdictions" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">
+<rect x="56" y="24" width="560" height="318" fill="#f8fafc" />
+<line x1="87.8" y1="24" x2="87.8" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="87.8" y="358" text-anchor="middle" font-size="10.5" fill="#475569">7%</text>
+<line x1="151.5" y1="24" x2="151.5" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="151.5" y="358" text-anchor="middle" font-size="10.5" fill="#475569">8%</text>
+<line x1="215.1" y1="24" x2="215.1" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="215.1" y="358" text-anchor="middle" font-size="10.5" fill="#475569">9%</text>
+<line x1="278.7" y1="24" x2="278.7" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="278.7" y="358" text-anchor="middle" font-size="10.5" fill="#475569">10%</text>
+<line x1="342.4" y1="24" x2="342.4" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="342.4" y="358" text-anchor="middle" font-size="10.5" fill="#475569">11%</text>
+<line x1="406.0" y1="24" x2="406.0" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="406.0" y="358" text-anchor="middle" font-size="10.5" fill="#475569">12%</text>
+<line x1="469.6" y1="24" x2="469.6" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="469.6" y="358" text-anchor="middle" font-size="10.5" fill="#475569">13%</text>
+<line x1="533.3" y1="24" x2="533.3" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="533.3" y="358" text-anchor="middle" font-size="10.5" fill="#475569">14%</text>
+<line x1="596.9" y1="24" x2="596.9" y2="342" stroke="#e2e8f0" stroke-width="1" />
+<text x="596.9" y="358" text-anchor="middle" font-size="10.5" fill="#475569">15%</text>
+<line x1="56" y1="324.3" x2="616" y2="324.3" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="327.8" text-anchor="end" font-size="10.5" fill="#475569">4%</text>
+<line x1="56" y1="280.2" x2="616" y2="280.2" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="283.7" text-anchor="end" font-size="10.5" fill="#475569">5%</text>
+<line x1="56" y1="236.0" x2="616" y2="236.0" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="239.5" text-anchor="end" font-size="10.5" fill="#475569">6%</text>
+<line x1="56" y1="191.8" x2="616" y2="191.8" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="195.3" text-anchor="end" font-size="10.5" fill="#475569">7%</text>
+<line x1="56" y1="147.7" x2="616" y2="147.7" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="151.2" text-anchor="end" font-size="10.5" fill="#475569">8%</text>
+<line x1="56" y1="103.5" x2="616" y2="103.5" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="107.0" text-anchor="end" font-size="10.5" fill="#475569">9%</text>
+<line x1="56" y1="59.3" x2="616" y2="59.3" stroke="#e2e8f0" stroke-width="1" />
+<text x="48" y="62.8" text-anchor="end" font-size="10.5" fill="#475569">10%</text>
+<line x1="75.1" y1="277.8" x2="590.5" y2="89.1" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4" />
+<line x1="56" y1="134.4" x2="616" y2="134.4" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />
+<rect x="66" y="34" width="232" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5" />
+<text x="72" y="48" font-size="9.5" font-weight="700" fill="#991b1b">Top-10 GLP-1 Spend Share (&ge;8.35%):</text>
+<text x="72" y="61" font-size="9.5" fill="#991b1b">0 of 10 have statewide trash bans</text>
+<text x="72" y="72" font-size="9.5" fill="#991b1b">or hospital mandates (r = 0.598)</text>
+<circle cx="208.7" cy="138.8" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Alaska (AK): Metro Diabetes 8.9%, GLP-1 Part D Share 8.20% (conditional)</title></circle>
+<circle cx="501.5" cy="96.0" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Alabama (AL): Metro Diabetes 13.5%, GLP-1 Part D Share 9.17% (conditional)</title></circle>
+<circle cx="406.0" cy="110.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Arkansas (AR): Metro Diabetes 12.0%, GLP-1 Part D Share 8.84% (conditional)</title></circle>
+<circle cx="291.5" cy="227.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Arizona (AZ): Metro Diabetes 10.2%, GLP-1 Part D Share 6.19% (conditional)</title></circle>
+<circle cx="132.4" cy="263.8" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Colorado (CO): Metro Diabetes 7.7%, GLP-1 Part D Share 5.37% (conditional)</title></circle>
+<circle cx="316.9" cy="212.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Connecticut (CT): Metro Diabetes 10.6%, GLP-1 Part D Share 6.53% (conditional)</title></circle>
+<circle cx="113.3" cy="317.3" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>District of Columbia (DC): Metro Diabetes 7.4%, GLP-1 Part D Share 4.16% (conditional)</title></circle>
+<circle cx="450.5" cy="170.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Delaware (DE): Metro Diabetes 12.7%, GLP-1 Part D Share 7.48% (conditional)</title></circle>
+<circle cx="342.4" cy="208.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Florida (FL): Metro Diabetes 11.0%, GLP-1 Part D Share 6.63% (conditional)</title></circle>
+<circle cx="367.8" cy="143.3" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Georgia (GA): Metro Diabetes 11.4%, GLP-1 Part D Share 8.10% (conditional)</title></circle>
+<circle cx="386.9" cy="220.1" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Hawaii (HI): Metro Diabetes 11.7%, GLP-1 Part D Share 6.36% (conditional)</title></circle>
+<circle cx="316.9" cy="132.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Iowa (IA): Metro Diabetes 10.6%, GLP-1 Part D Share 8.35% (conditional)</title></circle>
+<circle cx="266.0" cy="155.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Idaho (ID): Metro Diabetes 9.8%, GLP-1 Part D Share 7.82% (conditional)</title></circle>
+<circle cx="323.3" cy="212.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Illinois (IL): Metro Diabetes 10.7%, GLP-1 Part D Share 6.53% (conditional)</title></circle>
+<circle cx="431.5" cy="123.4" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Indiana (IN): Metro Diabetes 12.4%, GLP-1 Part D Share 8.55% (conditional)</title></circle>
+<circle cx="329.6" cy="160.5" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Kansas (KS): Metro Diabetes 10.8%, GLP-1 Part D Share 7.71% (conditional)</title></circle>
+<circle cx="406.0" cy="144.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Kentucky (KY): Metro Diabetes 12.0%, GLP-1 Part D Share 8.07% (conditional)</title></circle>
+<circle cx="482.4" cy="65.5" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Louisiana (LA): Metro Diabetes 13.2%, GLP-1 Part D Share 9.86% (conditional)</title></circle>
+<circle cx="380.5" cy="225.8" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Maryland (MD): Metro Diabetes 11.6%, GLP-1 Part D Share 6.23% (conditional)</title></circle>
+<circle cx="291.5" cy="257.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Maine (ME): Metro Diabetes 10.2%, GLP-1 Part D Share 5.52% (conditional)</title></circle>
+<circle cx="393.3" cy="206.0" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Michigan (MI): Metro Diabetes 11.8%, GLP-1 Part D Share 6.68% (conditional)</title></circle>
+<circle cx="323.3" cy="177.7" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Missouri (MO): Metro Diabetes 10.7%, GLP-1 Part D Share 7.32% (conditional)</title></circle>
+<circle cx="463.3" cy="109.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Mississippi (MS): Metro Diabetes 12.9%, GLP-1 Part D Share 8.87% (conditional)</title></circle>
+<circle cx="164.2" cy="205.5" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Montana (MT): Metro Diabetes 8.2%, GLP-1 Part D Share 6.69% (conditional)</title></circle>
+<circle cx="329.6" cy="167.1" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>North Carolina (NC): Metro Diabetes 10.8%, GLP-1 Part D Share 7.56% (conditional)</title></circle>
+<circle cx="240.5" cy="136.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>North Dakota (ND): Metro Diabetes 9.4%, GLP-1 Part D Share 8.25% (conditional)</title></circle>
+<circle cx="246.9" cy="217.9" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Nebraska (NE): Metro Diabetes 9.5%, GLP-1 Part D Share 6.41% (conditional)</title></circle>
+<circle cx="253.3" cy="221.0" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>New Hampshire (NH): Metro Diabetes 9.6%, GLP-1 Part D Share 6.34% (local_ban)</title></circle>
+<circle cx="278.7" cy="231.1" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>New Jersey (NJ): Metro Diabetes 10.0%, GLP-1 Part D Share 6.11% (conditional)</title></circle>
+<circle cx="227.8" cy="173.3" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>New Mexico (NM): Metro Diabetes 9.2%, GLP-1 Part D Share 7.42% (conditional)</title></circle>
+<circle cx="342.4" cy="159.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Nevada (NV): Metro Diabetes 11.0%, GLP-1 Part D Share 7.73% (conditional)</title></circle>
+<circle cx="406.0" cy="232.5" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Ohio (OH): Metro Diabetes 12.0%, GLP-1 Part D Share 6.08% (conditional)</title></circle>
+<circle cx="386.9" cy="66.0" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Oklahoma (OK): Metro Diabetes 11.7%, GLP-1 Part D Share 9.85% (conditional)</title></circle>
+<circle cx="348.7" cy="240.4" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Pennsylvania (PA): Metro Diabetes 11.1%, GLP-1 Part D Share 5.90% (conditional)</title></circle>
+<circle cx="450.5" cy="145.0" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>South Carolina (SC): Metro Diabetes 12.7%, GLP-1 Part D Share 8.06% (conditional)</title></circle>
+<circle cx="285.1" cy="181.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>South Dakota (SD): Metro Diabetes 10.1%, GLP-1 Part D Share 7.24% (conditional)</title></circle>
+<circle cx="386.9" cy="155.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Tennessee (TN): Metro Diabetes 11.7%, GLP-1 Part D Share 7.82% (conditional)</title></circle>
+<circle cx="310.5" cy="101.3" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Texas (TX): Metro Diabetes 10.5%, GLP-1 Part D Share 9.05% (conditional)</title></circle>
+<circle cx="157.8" cy="207.7" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Utah (UT): Metro Diabetes 8.1%, GLP-1 Part D Share 6.64% (conditional)</title></circle>
+<circle cx="336.0" cy="228.9" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Virginia (VA): Metro Diabetes 10.9%, GLP-1 Part D Share 6.16% (conditional)</title></circle>
+<circle cx="81.5" cy="242.6" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Vermont (VT): Metro Diabetes 6.9%, GLP-1 Part D Share 5.85% (conditional)</title></circle>
+<circle cx="215.1" cy="232.5" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Washington (WA): Metro Diabetes 9.0%, GLP-1 Part D Share 6.08% (local_ban)</title></circle>
+<circle cx="571.5" cy="56.2" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>West Virginia (WV): Metro Diabetes 14.6%, GLP-1 Part D Share 10.07% (conditional)</title></circle>
+<circle cx="310.5" cy="119.8" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8"><title>Wyoming (WY): Metro Diabetes 10.5%, GLP-1 Part D Share 8.63% (conditional)</title></circle>
+<polygon points="304.2,257.6 310.4,263.8 304.2,270.0 298.0,263.8" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>California (CA): Metro Diabetes 10.4%, GLP-1 Part D Share 5.37% (banned)</title></polygon>
+<polygon points="215.1,277.9 221.3,284.1 215.1,290.3 208.9,284.1" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>Massachusetts (MA): Metro Diabetes 9.0%, GLP-1 Part D Share 4.91% (banned)</title></polygon>
+<polygon points="234.2,228.5 240.4,234.7 234.2,240.9 228.0,234.7" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>Minnesota (MN): Metro Diabetes 9.3%, GLP-1 Part D Share 6.03% (banned)</title></polygon>
+<polygon points="329.6,240.8 335.8,247.0 329.6,253.2 323.4,247.0" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>New York (NY): Metro Diabetes 10.8%, GLP-1 Part D Share 5.75% (mandate_dropoff)</title></polygon>
+<polygon points="278.7,254.1 284.9,260.3 278.7,266.5 272.5,260.3" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>Oregon (OR): Metro Diabetes 10.0%, GLP-1 Part D Share 5.45% (banned)</title></polygon>
+<polygon points="323.3,263.4 329.5,269.6 323.3,275.8 317.1,269.6" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>Rhode Island (RI): Metro Diabetes 10.7%, GLP-1 Part D Share 5.24% (banned)</title></polygon>
+<polygon points="342.4,240.0 348.6,246.2 342.4,252.4 336.2,246.2" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9"><title>Wisconsin (WI): Metro Diabetes 11.0%, GLP-1 Part D Share 5.77% (banned)</title></polygon>
+<text x="508.5" y="107.0" font-size="9.5" font-weight="700" fill="#0f172a">AL</text>
+<text x="288.2" y="276.8" font-size="9.5" font-weight="700" fill="#0f172a">CA</text>
+<text x="139.4" y="273.8" font-size="9.5" font-weight="700" fill="#0f172a">CO</text>
+<text x="489.4" y="69.5" font-size="9.5" font-weight="700" fill="#0f172a">LA</text>
+<text x="197.1" y="296.1" font-size="9.5" font-weight="700" fill="#0f172a">MA</text>
+<text x="216.2" y="227.7" font-size="9.5" font-weight="700" fill="#0f172a">MN</text>
+<text x="336.6" y="242.0" font-size="9.5" font-weight="700" fill="#0f172a">NY</text>
+<text x="393.9" y="70.0" font-size="9.5" font-weight="700" fill="#0f172a">OK</text>
+<text x="317.5" y="96.3" font-size="9.5" font-weight="700" fill="#0f172a">TX</text>
+<text x="88.5" y="246.6" font-size="9.5" font-weight="700" fill="#0f172a">VT</text>
+<text x="349.4" y="258.2" font-size="9.5" font-weight="700" fill="#0f172a">WI</text>
+<text x="551.5" y="70.2" font-size="9.5" font-weight="700" fill="#0f172a">WV</text>
+<text x="336.0" y="380" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Metro-County Adult Diabetes Prevalence (%, CDC BRFSS 2024)</text>
+<text x="16" y="183.0" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 16 183.0)">Injectable GLP-1 Share of Part D Spend (%)</text>
+</svg>
+          <div style="font-size:11.5px;color:#475569;margin-top:6px">
+            <strong>Legend:</strong> <span style="color:#dc2626;font-weight:700">&#9670; Red diamonds</span> = Strict statewide trash ban or hospital mandate (CA, MA, MN, NY, OR, RI, WI; n = 7). <span style="color:#d97706;font-weight:700">&#9679; Amber circles</span> = Conditional or local-ban jurisdictions (n = 44).
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="finding-card">
+            <h3>Finding 1: 0 of the Top-10 GLP-1 Spend Share States Have Statewide Bans</h3>
+            <p style="font-size:13px">
+              Every single one of the Top-10 jurisdictions by injectable GLP-1 share of Part D drug spending—<strong>West Virginia (10.07%), Louisiana (9.86%), Oklahoma (9.85%), Alabama (9.17%), Texas (9.05%), Mississippi (8.87%), Arkansas (8.84%), Wyoming (8.63%), Indiana (8.55%), and Iowa (8.35%)</strong>—operates under <strong>Conditional / general solid-waste rules</strong>, where sealed sharps containers may typically enter landfill trash subject to local hauler rules.
+            </p>
+          </div>
+          <div class="finding-card">
+            <h3>Finding 2: Strict Statewide-Law Jurisdictions Average Lower GLP-1 Spend Shares</h3>
+            <p style="font-size:13px">
+              Across the 7 jurisdictions with either a statewide household trash ban (<code>CA, MA, MN, OR, RI, WI</code>) or a statewide free hospital take-back mandate (<code>NY</code>), injectable GLP-1 drugs represent a mean <strong>5.50% of Part D drug spending</strong> (median <strong>5.45%</strong>; <strong>7.78 claims per 1,000 Part D claims</strong>), compared with <strong>7.33%</strong> (median <strong>7.37%</strong>; <strong>9.55 per 1,000</strong>) across the 44 conditional/local-ban jurisdictions.
+            </p>
+          </div>
+          <div class="finding-card">
+            <h3>Finding 3: Bulky Single-Dose Tirzepatide Pens Are More Concentrated in Conditional States</h3>
+            <p style="font-size:13px">
+              Single-dose tirzepatide pens (Mounjaro® / Zepbound®) fill a 1-quart sharps box in ~7 weekly doses (vs. ~130 slim pen needles for multi-dose Ozempic®). Tirzepatide averages <strong>32.55% of injectable GLP-1 claims</strong> in conditional/local-ban jurisdictions (peaking at <strong>45.4% in LA</strong> and <strong>43.3% in AL</strong>) versus <strong>24.86%</strong> in strict statewide-law states.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="regime-heading">
+      <h2 id="regime-heading">2. Same-Basis Comparison by Statutory Regime (All 51 Jurisdictions)</h2>
+      <p>
+        Within CMS Medicare Part D records (<code>Prscrbr_Geo_Lvl = "State"</code>), we aggregated injectable <code>Semaglutide</code> (Ozempic®, Wegovy®) and <code>Tirzepatide</code> (Mounjaro®, Zepbound®) claims and drug costs while explicitly excluding oral <strong>Rybelsus®</strong> tablets (1,251,169 Part D claims nationwide), which generate zero sharps. Across the 51 jurisdictions, CMS also recorded <strong>6,490,231 diabetic pen needle claims</strong>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Statutory Regime (All 51)</th>
+              <th>Jurisdictions</th>
+              <th>Injectable GLP-1 Claims</th>
+              <th>Mean GLP-1 Spend Share</th>
+              <th>Median Spend Share</th>
+              <th>Mean Claims / 1k Part D</th>
+              <th>Mean Tirzepatide Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill pill-danger">Statewide Trash Ban (CA, MA, MN, OR, RI, WI)</span></td><td>6</td><td>2,223,069</td><td><strong>5.46%</strong></td><td>5.41%</td><td>7.54</td><td>24.1%</td></tr><tr><td><span class="pill pill-ok">Statewide Hospital Mandate (NY)</span></td><td>1</td><td>1,025,871</td><td><strong>5.75%</strong></td><td>5.75%</td><td>9.26</td><td>29.6%</td></tr><tr><td><span class="pill pill-info">County / Local Ban Only (WA, NH)</span></td><td>2</td><td>288,442</td><td><strong>6.21%</strong></td><td>6.21%</td><td>7.93</td><td>28.9%</td></tr><tr><td><span class="pill pill-warn">Conditional / General Waste Rules</span></td><td>42</td><td>12,127,860</td><td><strong>7.38%</strong></td><td>7.45%</td><td>9.62</td><td>32.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="full51-heading">
+      <h2 id="full51-heading">3. Complete 51-Jurisdiction CMS Part D &amp; Sharps Law Table</h2>
+      <div class="filter-bar">
+        <input id="cms51Search" type="search" class="search-input" placeholder="Search state (e.g. West Virginia, Louisiana, Texas, California, New York)..." aria-label="Search 51 US jurisdictions" />
+        <button type="button" class="filter-btn active" data-st="all">All (51)</button>
+        <button type="button" class="filter-btn" data-st="banned">Trash Ban (6)</button>
+        <button type="button" class="filter-btn" data-st="mandate_dropoff">NY Mandate (1)</button>
+        <button type="button" class="filter-btn" data-st="local_ban">Local Ban (2)</button>
+        <button type="button" class="filter-btn" data-st="conditional">Conditional (42)</button>
+      </div>
+      <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State / Jurisdiction</th>
+              <th>Statutory Regime</th>
+              <th>Metro Diabetes %</th>
+              <th>Injectable GLP-1 Claims</th>
+              <th>GLP-1 Spend Share</th>
+              <th>Claims / 1k Part D</th>
+              <th>Tirzepatide Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="js-cms51-row" data-status="conditional" data-search="west virginia wv conditional waste rules"><td>1</td><td><strong>West Virginia</strong> (WV) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>14.6%</td><td>145,520</td><td><strong>10.07%</strong></td><td>11.24</td><td>35.1%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="louisiana la conditional waste rules"><td>2</td><td><strong>Louisiana</strong> (LA) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>13.2%</td><td>395,079</td><td><strong>9.86%</strong></td><td>13.09</td><td>45.4%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="oklahoma ok conditional waste rules"><td>3</td><td><strong>Oklahoma</strong> (OK) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.7%</td><td>274,898</td><td><strong>9.85%</strong></td><td>13.16</td><td>35.4%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="alabama al conditional waste rules"><td>4</td><td><strong>Alabama</strong> (AL) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>13.5%</td><td>405,134</td><td><strong>9.17%</strong></td><td>12.48</td><td>43.3%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="texas tx conditional waste rules"><td>5</td><td><strong>Texas</strong> (TX) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.5%</td><td>1,413,201</td><td><strong>9.05%</strong></td><td>12.32</td><td>34.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="mississippi ms conditional waste rules"><td>6</td><td><strong>Mississippi</strong> (MS) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.9%</td><td>194,276</td><td><strong>8.87%</strong></td><td>10.20</td><td>33.1%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="arkansas ar conditional waste rules"><td>7</td><td><strong>Arkansas</strong> (AR) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.0%</td><td>209,236</td><td><strong>8.84%</strong></td><td>10.22</td><td>35.5%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="wyoming wy conditional waste rules"><td>8</td><td><strong>Wyoming</strong> (WY) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.5%</td><td>19,475</td><td><strong>8.63%</strong></td><td>9.07</td><td>32.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="indiana in conditional waste rules"><td>9</td><td><strong>Indiana</strong> (IN) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.4%</td><td>426,507</td><td><strong>8.55%</strong></td><td>10.67</td><td>38.1%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="iowa ia conditional waste rules"><td>10</td><td><strong>Iowa</strong> (IA) <span class="pill pill-danger">Top-10 Share</span></td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.6%</td><td>175,059</td><td><strong>8.35%</strong></td><td>9.36</td><td>26.7%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="north dakota nd conditional waste rules"><td>11</td><td><strong>North Dakota</strong> (ND)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>9.4%</td><td>38,978</td><td><strong>8.25%</strong></td><td>8.89</td><td>24.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="alaska ak conditional waste rules"><td>12</td><td><strong>Alaska</strong> (AK)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>8.9%</td><td>25,109</td><td><strong>8.20%</strong></td><td>13.04</td><td>26.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="georgia ga conditional waste rules"><td>13</td><td><strong>Georgia</strong> (GA)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.4%</td><td>587,223</td><td><strong>8.10%</strong></td><td>10.87</td><td>37.6%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="kentucky ky conditional waste rules"><td>14</td><td><strong>Kentucky</strong> (KY)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.0%</td><td>340,212</td><td><strong>8.07%</strong></td><td>10.24</td><td>36.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="south carolina sc conditional waste rules"><td>15</td><td><strong>South Carolina</strong> (SC)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.7%</td><td>327,131</td><td><strong>8.06%</strong></td><td>10.81</td><td>38.1%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="idaho id conditional waste rules"><td>16</td><td><strong>Idaho</strong> (ID)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>9.8%</td><td>87,602</td><td><strong>7.82%</strong></td><td>10.46</td><td>33.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="tennessee tn conditional waste rules"><td>17</td><td><strong>Tennessee</strong> (TN)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.7%</td><td>449,115</td><td><strong>7.82%</strong></td><td>10.12</td><td>36.6%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="nevada nv conditional waste rules"><td>18</td><td><strong>Nevada</strong> (NV)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.0%</td><td>117,907</td><td><strong>7.73%</strong></td><td>9.99</td><td>36.4%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="kansas ks conditional waste rules"><td>19</td><td><strong>Kansas</strong> (KS)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.8%</td><td>155,677</td><td><strong>7.71%</strong></td><td>9.47</td><td>33.3%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="north carolina nc conditional waste rules"><td>20</td><td><strong>North Carolina</strong> (NC)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.8%</td><td>616,666</td><td><strong>7.56%</strong></td><td>10.20</td><td>30.7%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="delaware de conditional waste rules"><td>21</td><td><strong>Delaware</strong> (DE)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.7%</td><td>47,874</td><td><strong>7.48%</strong></td><td>9.16</td><td>28.3%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="new mexico nm conditional waste rules"><td>22</td><td><strong>New Mexico</strong> (NM)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>9.2%</td><td>77,221</td><td><strong>7.42%</strong></td><td>9.34</td><td>29.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="missouri mo conditional waste rules"><td>23</td><td><strong>Missouri</strong> (MO)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.7%</td><td>355,049</td><td><strong>7.32%</strong></td><td>8.92</td><td>33.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="south dakota sd conditional waste rules"><td>24</td><td><strong>South Dakota</strong> (SD)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.1%</td><td>44,359</td><td><strong>7.24%</strong></td><td>8.97</td><td>33.7%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="montana mt conditional waste rules"><td>25</td><td><strong>Montana</strong> (MT)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>8.2%</td><td>40,274</td><td><strong>6.69%</strong></td><td>7.64</td><td>23.4%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="michigan mi conditional waste rules"><td>26</td><td><strong>Michigan</strong> (MI)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.8%</td><td>509,051</td><td><strong>6.68%</strong></td><td>8.80</td><td>40.5%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="utah ut conditional waste rules"><td>27</td><td><strong>Utah</strong> (UT)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>8.1%</td><td>89,457</td><td><strong>6.64%</strong></td><td>8.61</td><td>45.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="florida fl conditional waste rules"><td>28</td><td><strong>Florida</strong> (FL)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.0%</td><td>1,129,671</td><td><strong>6.63%</strong></td><td>8.67</td><td>35.0%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="connecticut ct conditional waste rules"><td>29</td><td><strong>Connecticut</strong> (CT)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.6%</td><td>202,577</td><td><strong>6.53%</strong></td><td>10.14</td><td>30.3%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="illinois il conditional waste rules"><td>30</td><td><strong>Illinois</strong> (IL)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.7%</td><td>489,383</td><td><strong>6.53%</strong></td><td>8.16</td><td>29.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="nebraska ne conditional waste rules"><td>31</td><td><strong>Nebraska</strong> (NE)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>9.5%</td><td>90,942</td><td><strong>6.41%</strong></td><td>8.32</td><td>33.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="hawaii hi conditional waste rules"><td>32</td><td><strong>Hawaii</strong> (HI)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.7%</td><td>42,213</td><td><strong>6.36%</strong></td><td>9.16</td><td>23.1%</td></tr><tr class="js-cms51-row" data-status="local_ban" data-search="new hampshire nh county/local ban"><td>33</td><td><strong>New Hampshire</strong> (NH)</td><td><span class="pill pill-info">County/Local Ban</span></td><td>9.6%</td><td>57,037</td><td><strong>6.34%</strong></td><td>8.13</td><td>33.0%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="maryland md conditional waste rules"><td>34</td><td><strong>Maryland</strong> (MD)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.6%</td><td>203,434</td><td><strong>6.23%</strong></td><td>8.59</td><td>30.7%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="arizona az conditional waste rules"><td>35</td><td><strong>Arizona</strong> (AZ)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.2%</td><td>253,321</td><td><strong>6.19%</strong></td><td>8.32</td><td>29.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="virginia va conditional waste rules"><td>36</td><td><strong>Virginia</strong> (VA)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.9%</td><td>289,234</td><td><strong>6.16%</strong></td><td>7.72</td><td>28.1%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="new jersey nj conditional waste rules"><td>37</td><td><strong>New Jersey</strong> (NJ)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.0%</td><td>367,788</td><td><strong>6.11%</strong></td><td>8.75</td><td>33.5%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="ohio oh conditional waste rules"><td>38</td><td><strong>Ohio</strong> (OH)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>12.0%</td><td>550,741</td><td><strong>6.08%</strong></td><td>7.73</td><td>32.4%</td></tr><tr class="js-cms51-row" data-status="local_ban" data-search="washington wa county/local ban"><td>39</td><td><strong>Washington</strong> (WA)</td><td><span class="pill pill-info">County/Local Ban</span></td><td>9.0%</td><td>231,405</td><td><strong>6.08%</strong></td><td>7.72</td><td>24.8%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="minnesota mn statewide trash ban"><td>40</td><td><strong>Minnesota</strong> (MN)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>9.3%</td><td>206,386</td><td><strong>6.03%</strong></td><td>7.56</td><td>23.2%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="pennsylvania pa conditional waste rules"><td>41</td><td><strong>Pennsylvania</strong> (PA)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>11.1%</td><td>670,424</td><td><strong>5.90%</strong></td><td>8.03</td><td>28.5%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="vermont vt conditional waste rules"><td>42</td><td><strong>Vermont</strong> (VT)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>6.9%</td><td>26,227</td><td><strong>5.85%</strong></td><td>8.47</td><td>21.1%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="wisconsin wi statewide trash ban"><td>43</td><td><strong>Wisconsin</strong> (WI)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>11.0%</td><td>226,863</td><td><strong>5.77%</strong></td><td>7.16</td><td>29.2%</td></tr><tr class="js-cms51-row" data-status="mandate_dropoff" data-search="new york ny free hospital mandate"><td>44</td><td><strong>New York</strong> (NY)</td><td><span class="pill pill-ok">Free Hospital Mandate</span></td><td>10.8%</td><td>1,025,871</td><td><strong>5.75%</strong></td><td>9.26</td><td>29.6%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="maine me conditional waste rules"><td>45</td><td><strong>Maine</strong> (ME)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>10.2%</td><td>64,509</td><td><strong>5.52%</strong></td><td>8.05</td><td>27.5%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="oregon or statewide trash ban"><td>46</td><td><strong>Oregon</strong> (OR)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>10.0%</td><td>136,495</td><td><strong>5.45%</strong></td><td>7.07</td><td>21.3%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="california ca statewide trash ban"><td>47</td><td><strong>California</strong> (CA)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>10.4%</td><td>1,303,584</td><td><strong>5.37%</strong></td><td>8.58</td><td>21.8%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="colorado co conditional waste rules"><td>48</td><td><strong>Colorado</strong> (CO)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>7.7%</td><td>157,523</td><td><strong>5.37%</strong></td><td>7.73</td><td>35.8%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="rhode island ri statewide trash ban"><td>49</td><td><strong>Rhode Island</strong> (RI)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>10.7%</td><td>45,136</td><td><strong>5.24%</strong></td><td>6.90</td><td>18.3%</td></tr><tr class="js-cms51-row" data-status="banned" data-search="massachusetts ma statewide trash ban"><td>50</td><td><strong>Massachusetts</strong> (MA)</td><td><span class="pill pill-danger">Statewide Trash Ban</span></td><td>9.0%</td><td>304,605</td><td><strong>4.91%</strong></td><td>7.96</td><td>30.6%</td></tr><tr class="js-cms51-row" data-status="conditional" data-search="district of columbia dc conditional waste rules"><td>51</td><td><strong>District of Columbia</strong> (DC)</td><td><span class="pill pill-warn">Conditional Waste Rules</span></td><td>7.4%</td><td>22,583</td><td><strong>4.16%</strong></td><td>9.04</td><td>27.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px">
+        Download open dataset CSV: <a href="/data/us_51_cms_partd_glp1_same_basis_v2.csv" download><code>us_51_cms_partd_glp1_same_basis_v2.csv</code></a>.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">4. Data Limitations, Public-Domain Attribution &amp; Legal Notice</h2>
+      <div class="method-note" style="margin-bottom:12px">
+        <strong>Scope &amp; Non-Causation Note:</strong> CMS Medicare Part D records reflect outpatient prescriptions filled by Medicare Part D beneficiaries during Data Year 2024 (RY2026 release) and do not capture commercial insurance, cash-pay telehealth prescriptions, or Medicaid-only claims. Furthermore, Part D covers GLP-1 drugs primarily for type 2 diabetes or cardiovascular risk reduction rather than weight loss alone (accounting for 5,103,556 Mounjaro® claims vs. 247 Zepbound® claims). Lower Part D GLP-1 spending shares in states with strict trash bans reflect differences in underlying diabetes prevalence and regional prescribing patterns rather than a deterrent effect of waste regulations.
+      </div>
+      <div class="disclaimer-box" style="margin-bottom:12px">
+        <strong>Public-Domain Attribution &amp; Trademarks:</strong><br>
+        1. Centers for Medicare &amp; Medicaid Services (CMS). <em>Medicare Part D Prescribers – by Geography and Drug</em> (RY2026 / DY2024, file <code>MUP_DPR_RY26_P04_V10_DY24_Geo.csv</code>), U.S. Department of Health and Human Services (HHS), <code>https://data.cms.gov/</code> (Public domain under 17 U.S.C. &sect; 105).<br>
+        2. Centers for Disease Control and Prevention (CDC). <em>Behavioral Risk Factor Surveillance System (BRFSS) 2024</em> (compiled via Rural Health Information Hub, <code>https://www.ruralhealthinfo.org/charts/37</code>; public domain under 17 U.S.C. &sect; 105).<br>
+        3. Independent analysis by webmaster-kazu (<code>https://sharps-disposal-map.webmaster-kazu.com/</code>); not affiliated with or endorsed by CMS, HHS, CDC, or any pharmaceutical manufacturer. Ozempic®, Wegovy®, and Rybelsus® are registered trademarks of Novo Nordisk A/S. Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Informational purposes only—confirm current local ordinances and manufacturer Instructions for Use (IFU) before disposing of sharps.
+      </div>
+      <div class="cite-box">
+        Kobayashi, K. (webmaster-kazu). (2026). <em>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</em>. US &amp; UK Sharps Disposal Map. https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/
+      </div>
+      <ul class="link-pills" style="margin-top:14px">
+        <li><a href="/">🇺🇸 US Interactive Sharps Map</a></li>
+        <li><a href="/states/">🏛️ All 50 States + DC Law Directory</a></li>
+        <li><a href="/guides/zepbound-pen-disposal/">Zepbound® Pen Disposal Guide</a></li>
+        <li><a href="/guides/mounjaro-pen-disposal/">Mounjaro® Pen Disposal Guide</a></li>
+        <li><a href="/research/us-uk-sharps-disposal-data-2026/">📊 2026 US &amp; UK Overview Report</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/">🇺🇸 US Map</a> | <a href="/states/">🏛️ 50-State Laws</a> | <a href="/uk/">🇬🇧 UK Edition</a> | <a href="/research/">📊 Research Hub</a> | <a href="/about/">About &amp; Method</a> | <a href="/feed.xml">📡 RSS</a>
+      </div>
+      <div>© 2026 webmaster-kazu All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('.js-cms51-row'));
+      const input = document.getElementById('cms51Search');
+      const btns = Array.from(document.querySelectorAll('.filter-btn'));
+      let activeSt = 'all';
+      function apply() {
+        const q = (input.value || '').trim().toLowerCase();
+        rows.forEach((tr) => {
+          const st = tr.getAttribute('data-status');
+          const hay = tr.getAttribute('data-search') || '';
+          tr.style.display = ((activeSt === 'all' || st === activeSt) && (!q || hay.includes(q))) ? '' : 'none';
+        });
+      }
+      btns.forEach((b) => b.addEventListener('click', () => {
+        activeSt = b.getAttribute('data-st');
+        btns.forEach((x) => x.classList.toggle('active', x === b));
+        apply();
+      }));
+      input.addEventListener('input', apply);
+    })();
+  </script>
+</body>
+</html>

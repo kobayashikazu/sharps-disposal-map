@@ -82,9 +82,6 @@ def build_title(c: dict) -> str:
 
 
 def build_desc(c: dict, spots: list) -> str:
-    override = str(c.get("meta_description_override") or "").strip()
-    if override and len(override) <= 158:
-        return override
     cnt = len(spots)
     s_pl = "s" if cnt > 1 else ""
     loc = format_city_location(c)
@@ -284,7 +281,9 @@ def main():
             (f"{SITE_ORIGIN}/free-sharps-containers/", fc_lm, "0.9"),
             (f"{SITE_ORIGIN}/guides/", latest_guide_dt, "0.8"),
             (f"{SITE_ORIGIN}/business/", "2026-12-13", "0.7"),
-            (f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/", "2026-12-15", "0.8"),
+            (f"{SITE_ORIGIN}/research/", "2026-12-16", "0.8"),
+            (f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/", "2026-12-16", "0.8"),
+            (f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/", "2026-12-16", "0.8"),
             (f"{SITE_ORIGIN}/about/", "2026-12-15", "0.6"),
         ]
         for st in states_list:

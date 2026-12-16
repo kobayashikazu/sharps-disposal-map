@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Static Research Report Generator for /research/ & /research/us-uk-sharps-disposal-data-2026/
+Static Research Report Generator for /research/
 Zero third-party dependencies (Python 3 standard library only).
 
-Computes strictly same-basis statistics directly from:
-  - data/us_51_jurisdictions_same_basis_2026.csv (All 50 US States + DC: CDC BRFSS 2024 Metro/Nonmetro % x state_laws.json)
-  - spots.json (All 124 audited US facilities: Free $0 vs. Paid $5-$15 operational access)
-  - data/uk_25_councils_same_basis_2026.csv & data/uk_councils.json (All 25 audited UK local authorities across 4 nations)
+Builds:
+  - research/index.html (Indexable Research & Open Data Hub)
+  - research/us-uk-sharps-disposal-data-2026/index.html (Flagship US & UK Dataset Study)
+  - research/cms-partd-glp1-sharps-laws-2026/index.html (CMS Part D Semaglutide/Tirzepatide x 51 Jurisdictions)
 """
 
 import argparse
@@ -14,7 +14,9 @@ from collections import Counter
 import csv
 import html
 import json
+import math
 import os
+import statistics
 
 SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com"
 
@@ -43,13 +45,121 @@ STATUS_BADGE = {
 }
 
 
+def pearson_r(xs: list, ys: list) -> float:
+    n = len(xs)
+    if n < 2:
+        return 0.0
+    mx, my = sum(xs) / n, sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den_x = sum((x - mx) ** 2 for x in xs)
+    den_y = sum((y - my) ** 2 for y in ys)
+    return num / math.sqrt(den_x * den_y) if (den_x > 0 and den_y > 0) else 0.0
+
+
+def ols_slope_intercept(xs: list, ys: list):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    den = sum((x - mx) ** 2 for x in xs)
+    m = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den if den > 0 else 0.0
+    b = my - m * mx
+    return m, b
+
+
+SHARED_CSS = """
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a; --text: #0f172a;
+      --muted: #475569; --light: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --teal: #0f766e; --teal-bg: #f0fdfa; --emerald: #059669; --emerald-bg: #ecfdf5;
+      --amber: #92400e; --amber-bg: #fffbeb; --red: #b91c1c; --red-bg: #fef2f2;
+      --blue: #1d4ed8; --blue-bg: #eff6ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .site-header { background: var(--navy); color: #fff; padding: 12px 16px; }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { color: #fff; font-weight: 800; font-size: 15px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-nav { padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
+    .container { max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 16px 52px; display: flex; flex-direction: column; gap: 20px; }
+    .breadcrumb { font-size: 13px; color: var(--light); }
+    .breadcrumb a { color: var(--teal); font-weight: 600; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    .pill-muted { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-ok { background: var(--emerald-bg); color: #065f46; border-color: #6ee7b7; }
+    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .pill-danger { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+    .pill-info { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+    h1 { margin: 8px 0 10px; font-size: 25px; line-height: 1.25; font-weight: 800; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+    h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    p { margin: 0 0 12px; font-size: 14px; color: #334155; }
+    p:last-child { margin-bottom: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-top: 14px; }
+    .kpi-box { background: var(--teal-bg); border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; text-align: center; }
+    .kpi-box strong { display: block; font-size: 21px; color: var(--teal); font-weight: 800; }
+    .kpi-box span { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .finding-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .method-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #1e3a8a; }
+    .disclaimer-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #78350f; }
+    .bar-row { display: grid; grid-template-columns: 175px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0284c7); border-radius: 999px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .search-input { flex: 1; min-width: 200px; padding: 8px 11px; border: 1px solid var(--border-strong); border-radius: 9px; background: #f8fafc; font-size: 13px; }
+    .filter-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; color: #334155; font-size: 12px; font-weight: 700; }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cite-box { background: #f1f5f9; border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; font-size: 12.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .link-pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .link-pills a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--teal-bg); border: 1px solid #99f6e4; color: var(--teal); font-weight: 700; font-size: 12.5px; }
+    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .footer-links a { color: #fff; font-weight: 600; }
+"""
+
+
+def render_header() -> str:
+    return """  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">📊 US &amp; UK Sharps Disposal Map — Research</a>
+      <nav class="nav-links">
+        <a href="/" class="btn-nav">🇺🇸 US Map</a>
+        <a href="/states/" class="btn-nav">🏛️ 50-State Laws</a>
+        <a href="/uk/" class="btn-nav">🇬🇧 UK Map</a>
+        <a href="/research/" class="btn-nav">📊 All Studies</a>
+        <a href="/about/" class="btn-nav">ℹ️ Method</a>
+      </nav>
+    </div>
+  </header>"""
+
+
+def render_footer() -> str:
+    return """  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/">🇺🇸 US Map</a> | <a href="/states/">🏛️ 50-State Laws</a> | <a href="/uk/">🇬🇧 UK Edition</a> | <a href="/research/">📊 Research Hub</a> | <a href="/about/">About &amp; Method</a> | <a href="/feed.xml">📡 RSS</a>
+      </div>
+      <div>© 2026 webmaster-kazu All rights reserved.</div>
+    </div>
+  </footer>"""
+
+
 def build_us_scatter_svg(us_rows: list) -> str:
-    """Render a crisp, zero-dependency SVG scatter plot of Metro vs. Nonmetro Diabetes % (n=48 states with both)."""
     both = [
         r for r in us_rows
         if r.get("metro_diabetes_pct") not in (None, "") and r.get("nonmetro_diabetes_pct") not in (None, "")
     ]
-    # SVG coordinate system: viewBox 0 0 640 390
     w, h = 640, 390
     pad_l, pad_r, pad_t, pad_b = 56, 24, 24, 48
     plot_w = w - pad_l - pad_r
@@ -68,7 +178,6 @@ def build_us_scatter_svg(us_rows: list) -> str:
         f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" />',
     ]
 
-    # Grid lines
     for xv in [7, 8, 9, 10, 11, 12, 13, 14, 15]:
         px = sx(xv)
         lines.append(f'<line x1="{px:.1f}" y1="{pad_t}" x2="{px:.1f}" y2="{pad_t+plot_h}" stroke="#e2e8f0" stroke-width="1" />')
@@ -78,19 +187,15 @@ def build_us_scatter_svg(us_rows: list) -> str:
         lines.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l+plot_w}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />')
         lines.append(f'<text x="{pad_l-8}" y="{py+3.5:.1f}" text-anchor="end" font-size="10.5" fill="#475569">{yv}%</text>')
 
-    # Parity line y = x (from 7.0 to 15.5)
     lines.append(
         f'<line x1="{sx(7.0):.1f}" y1="{sy(7.0):.1f}" x2="{sx(15.5):.1f}" y2="{sy(15.5):.1f}" '
         f'stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4" />'
     )
-    # Top-10 High-Burden threshold x = 12.0
     x12 = sx(12.0)
     lines.append(
         f'<line x1="{x12:.1f}" y1="{pad_t}" x2="{x12:.1f}" y2="{pad_t+plot_h}" '
         f'stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />'
     )
-
-    # Callout annotations
     lines.append(
         f'<text x="{pad_l+10}" y="{pad_t+18}" font-size="10.5" font-weight="700" fill="#0f766e">'
         f'42 of 48 states (87.5%) sit ABOVE y = x (Rural &gt; Metro)</text>'
@@ -108,19 +213,9 @@ def build_us_scatter_svg(us_rows: list) -> str:
         f'<text x="{x12+12:.1f}" y="{sy(10.6)+39:.1f}" font-size="9.5" fill="#991b1b">bans or hospital mandates</text>'
     )
 
-    # Plot Conditional / Local-Ban circles first, then Strict Statewide diamonds on top
     label_offsets = {
-        "WV": (-18, 13),
-        "SC": (-14, -8),
-        "AL": (7, 4),
-        "AZ": (7, -5),
-        "VA": (7, -5),
-        "OR": (-16, -7),
-        "NY": (7, -5),
-        "WI": (7, 11),
-        "CA": (-15, 13),
-        "MA": (-18, 12),
-        "CO": (7, 10),
+        "WV": (-18, 13), "SC": (-14, -8), "AL": (7, 4), "AZ": (7, -5), "VA": (7, -5),
+        "OR": (-16, -7), "NY": (7, -5), "WI": (7, 11), "CA": (-15, 13), "MA": (-18, 12), "CO": (7, 10),
     }
 
     for r in both:
@@ -156,7 +251,6 @@ def build_us_scatter_svg(us_rows: list) -> str:
             cy = sy(float(r["nonmetro_diabetes_pct"])) + dy
             lines.append(f'<text x="{cx:.1f}" y="{cy:.1f}" font-size="9.5" font-weight="700" fill="#0f172a">{esc(sc)}</text>')
 
-    # Axis titles
     lines.append(
         f'<text x="{pad_l + plot_w/2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'
         f'Metro-County Adult Diabetes Prevalence (%, CDC BRFSS 2024)</text>'
@@ -167,6 +261,530 @@ def build_us_scatter_svg(us_rows: list) -> str:
     )
     lines.append("</svg>")
     return "\n".join(lines)
+
+
+def build_cms_partd_scatter_svg(cms_rows: list) -> str:
+    """Render zero-dependency SVG scatter plot of CDC Metro Diabetes % vs CMS Part D Injectable GLP-1 Spend Share %."""
+    w, h = 640, 390
+    pad_l, pad_r, pad_t, pad_b = 56, 24, 24, 48
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+    xmin, xmax = 6.5, 15.3
+    ymin, ymax = 3.6, 10.8
+
+    def sx(val: float) -> float:
+        return pad_l + (val - xmin) / (xmax - xmin) * plot_w
+
+    def sy(val: float) -> float:
+        return pad_t + plot_h - (val - ymin) / (ymax - ymin) * plot_h
+
+    xs = [float(r["metro_diabetes_pct"]) for r in cms_rows]
+    ys = [float(r["glp1_share_of_partd_spend_pct"]) for r in cms_rows]
+    r_val = pearson_r(xs, ys)
+    m, b = ols_slope_intercept(xs, ys)
+
+    lines = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Scatter plot comparing CDC Metro Diabetes Prevalence vs CMS Part D Injectable GLP-1 Spend Share across all 51 US jurisdictions" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">',
+        f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" />',
+    ]
+
+    for xv in [7, 8, 9, 10, 11, 12, 13, 14, 15]:
+        px = sx(xv)
+        lines.append(f'<line x1="{px:.1f}" y1="{pad_t}" x2="{px:.1f}" y2="{pad_t+plot_h}" stroke="#e2e8f0" stroke-width="1" />')
+        lines.append(f'<text x="{px:.1f}" y="{pad_t+plot_h+16}" text-anchor="middle" font-size="10.5" fill="#475569">{xv}%</text>')
+    for yv in [4, 5, 6, 7, 8, 9, 10]:
+        py = sy(yv)
+        lines.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l+plot_w}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />')
+        lines.append(f'<text x="{pad_l-8}" y="{py+3.5:.1f}" text-anchor="end" font-size="10.5" fill="#475569">{yv}%</text>')
+
+    # OLS trendline
+    x_start, x_end = 6.8, 14.9
+    lines.append(
+        f'<line x1="{sx(x_start):.1f}" y1="{sy(m * x_start + b):.1f}" x2="{sx(x_end):.1f}" y2="{sy(m * x_end + b):.1f}" '
+        f'stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4" />'
+    )
+    # Top-10 threshold y = 8.30%
+    y_top10 = sy(8.30)
+    lines.append(
+        f'<line x1="{pad_l}" y1="{y_top10:.1f}" x2="{pad_l+plot_w}" y2="{y_top10:.1f}" '
+        f'stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3" />'
+    )
+
+    lines.append(
+        f'<rect x="{pad_l+10}" y="{pad_t+10}" width="232" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5" />'
+    )
+    lines.append(
+        f'<text x="{pad_l+16}" y="{pad_t+24}" font-size="9.5" font-weight="700" fill="#991b1b">Top-10 GLP-1 Spend Share (&ge;8.35%):</text>'
+    )
+    lines.append(
+        f'<text x="{pad_l+16}" y="{pad_t+37}" font-size="9.5" fill="#991b1b">0 of 10 have statewide trash bans</text>'
+    )
+    lines.append(
+        f'<text x="{pad_l+16}" y="{pad_t+48}" font-size="9.5" fill="#991b1b">or hospital mandates (r = {r_val:.3f})</text>'
+    )
+
+    label_offsets = {
+        "WV": (-20, 14), "LA": (7, 4), "OK": (7, 4), "AL": (7, 11), "TX": (7, -5),
+        "CA": (-16, 13), "NY": (7, -5), "MA": (-18, 12), "MN": (-18, -7), "WI": (7, 12),
+        "CO": (7, 10), "VT": (7, 4),
+    }
+
+    for r in cms_rows:
+        st_status = r["trash_law_status"]
+        if st_status in ("banned", "mandate_dropoff"):
+            continue
+        mx = float(r["metro_diabetes_pct"])
+        yv = float(r["glp1_share_of_partd_spend_pct"])
+        cx, cy = sx(mx), sy(yv)
+        lines.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.6" fill="#d97706" fill-opacity="0.84" stroke="#0f172a" stroke-width="0.8">'
+            f'<title>{esc(r["state_name"])} ({esc(r["state_code"])}): Metro Diabetes {mx:.1f}%, GLP-1 Part D Share {yv:.2f}% ({esc(st_status)})</title></circle>'
+        )
+
+    for r in cms_rows:
+        st_status = r["trash_law_status"]
+        if st_status not in ("banned", "mandate_dropoff"):
+            continue
+        mx = float(r["metro_diabetes_pct"])
+        yv = float(r["glp1_share_of_partd_spend_pct"])
+        cx, cy = sx(mx), sy(yv)
+        pts = f"{cx:.1f},{cy-6.2:.1f} {cx+6.2:.1f},{cy:.1f} {cx:.1f},{cy+6.2:.1f} {cx-6.2:.1f},{cy:.1f}"
+        lines.append(
+            f'<polygon points="{pts}" fill="#dc2626" fill-opacity="0.92" stroke="#0f172a" stroke-width="0.9">'
+            f'<title>{esc(r["state_name"])} ({esc(r["state_code"])}): Metro Diabetes {mx:.1f}%, GLP-1 Part D Share {yv:.2f}% ({esc(st_status)})</title></polygon>'
+        )
+
+    for r in cms_rows:
+        sc = r["state_code"]
+        if sc in label_offsets:
+            dx, dy = label_offsets[sc]
+            cx = sx(float(r["metro_diabetes_pct"])) + dx
+            cy = sy(float(r["glp1_share_of_partd_spend_pct"])) + dy
+            lines.append(f'<text x="{cx:.1f}" y="{cy:.1f}" font-size="9.5" font-weight="700" fill="#0f172a">{esc(sc)}</text>')
+
+    lines.append(
+        f'<text x="{pad_l + plot_w/2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'
+        f'Metro-County Adult Diabetes Prevalence (%, CDC BRFSS 2024)</text>'
+    )
+    lines.append(
+        f'<text x="16" y="{pad_t + plot_h/2:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" '
+        f'transform="rotate(-90 16 {pad_t + plot_h/2:.1f})">Injectable GLP-1 Share of Part D Spend (%)</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_cms_partd_article(cms_rows: list, today: str) -> str:
+    page_url = f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/"
+    title = "CMS Part D GLP-1 Prescriptions vs US Sharps Laws (2026)"
+    desc = "Same-basis 2026 study comparing CMS Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US states."
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": f"{SITE_ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": f"{SITE_ORIGIN}/research/"},
+            {"@type": "ListItem", "position": 3, "name": "CMS Part D GLP-1 Prescriptions vs. US Sharps Laws", "item": page_url},
+        ],
+    }
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
+        "description": desc,
+        "datePublished": today,
+        "dateModified": today,
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+        "author": {
+            "@type": "Person",
+            "@id": f"{SITE_ORIGIN}/about/#author",
+            "name": "Kazutaka Kobayashi",
+            "alternateName": "webmaster-kazu",
+            "url": f"{SITE_ORIGIN}/about/",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "US & UK Sharps Disposal Map",
+            "url": f"{SITE_ORIGIN}/",
+        },
+        "citation": [
+            "Centers for Medicare & Medicaid Services (CMS). Medicare Part D Prescribers - by Geography and Drug (RY2026 / DY2024, MUP_DPR_RY26_P04_V10_DY24_Geo.csv)",
+            "Centers for Disease Control and Prevention (CDC). Behavioral Risk Factor Surveillance System (BRFSS) 2024",
+        ],
+    }
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "US 51-Jurisdiction CMS Medicare Part D Injectable GLP-1 & Sharps Disposal Laws Dataset (2026)",
+        "description": desc,
+        "url": page_url,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@id": f"{SITE_ORIGIN}/about/#author"},
+        "dateModified": today,
+        "spatialCoverage": "United States",
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE_ORIGIN}/data/us_51_cms_partd_glp1_same_basis_v2.csv",
+            }
+        ],
+    }
+    ld_scripts = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+        for obj in (breadcrumb_ld, article_ld, dataset_ld)
+    )
+
+    scatter_svg = build_cms_partd_scatter_svg(cms_rows)
+
+    tot_glp1_clms = sum(int(r["injectable_glp1_claims"]) for r in cms_rows)
+    tot_glp1_cost_b = sum(float(r["injectable_glp1_cost_usd"]) for r in cms_rows) / 1e9
+    tot_pn_clms = sum(int(r["pen_needle_claims"]) for r in cms_rows)
+
+    # Regime summary table
+    by_st = {}
+    for r in cms_rows:
+        by_st.setdefault(r["trash_law_status"], []).append(r)
+
+    regime_order = [
+        ("banned", "Statewide Trash Ban (CA, MA, MN, OR, RI, WI)"),
+        ("mandate_dropoff", "Statewide Hospital Mandate (NY)"),
+        ("local_ban", "County / Local Ban Only (WA, NH)"),
+        ("conditional", "Conditional / General Waste Rules"),
+    ]
+    regime_trs = []
+    for code, lbl in regime_order:
+        rows = by_st.get(code, [])
+        clms = sum(int(x["injectable_glp1_claims"]) for x in rows)
+        shares = [float(x["glp1_share_of_partd_spend_pct"]) for x in rows]
+        c1k = [float(x["glp1_claims_per_1k_partd_claims"]) for x in rows]
+        tirz = [float(x["tirzepatide_share_of_glp1_claims_pct"]) for x in rows]
+        b_cls, _ = STATUS_BADGE.get(code, ("pill-muted", lbl))
+        regime_trs.append(
+            f'<tr>'
+            f'<td><span class="pill {b_cls}">{esc(lbl)}</span></td>'
+            f'<td>{len(rows)}</td>'
+            f'<td>{clms:,}</td>'
+            f'<td><strong>{statistics.mean(shares):.2f}%</strong></td>'
+            f'<td>{statistics.median(shares):.2f}%</td>'
+            f'<td>{statistics.mean(c1k):.2f}</td>'
+            f'<td>{statistics.mean(tirz):.1f}%</td>'
+            f'</tr>'
+        )
+
+    # Full 51-jurisdiction searchable table sorted by GLP-1 spend share desc
+    all_51_trs = []
+    sorted_cms = sorted(cms_rows, key=lambda x: -float(x["glp1_share_of_partd_spend_pct"]))
+    for idx, r in enumerate(sorted_cms, start=1):
+        sc = r["state_code"]
+        sn = r["state_name"]
+        st = r["trash_law_status"]
+        b_cls, b_lbl = STATUS_BADGE.get(st, ("pill-muted", st))
+        m_dm = float(r["metro_diabetes_pct"])
+        clms = int(r["injectable_glp1_claims"])
+        sh = float(r["glp1_share_of_partd_spend_pct"])
+        c1k = float(r["glp1_claims_per_1k_partd_claims"])
+        tz = float(r["tirzepatide_share_of_glp1_claims_pct"])
+        top_tag = ' <span class="pill pill-danger">Top-10 Share</span>' if idx <= 10 else ""
+        search_txt = f"{sn} {sc} {b_lbl}".lower()
+        all_51_trs.append(
+            f'<tr class="js-cms51-row" data-status="{esc(st)}" data-search="{esc(search_txt)}">'
+            f'<td>{idx}</td>'
+            f'<td><strong>{esc(sn)}</strong> ({esc(sc)}){top_tag}</td>'
+            f'<td><span class="pill {b_cls}">{esc(b_lbl)}</span></td>'
+            f'<td>{m_dm:.1f}%</td>'
+            f'<td>{clms:,}</td>'
+            f'<td><strong>{sh:.2f}%</strong></td>'
+            f'<td>{c1k:.2f}</td>'
+            f'<td>{tz:.1f}%</td>'
+            f'</tr>'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  {ld_scripts}
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+{render_header()}
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <a href="/research/">Research</a> &rsaquo;
+      <span>CMS Part D GLP-1 vs. US Sharps Laws (2026)</span>
+    </nav>
+
+    <article class="card">
+      <div><span class="pill pill-info">CMS Part D &times; CDC BRFSS &times; 51-State Law Study</span> <span class="pill pill-muted">Published: {esc(today)}</span></div>
+      <h1>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</h1>
+      <p>
+        Weekly injectable GLP-1 medications—including <strong>Ozempic®, Wegovy®, Mounjaro®, and Zepbound®</strong>—generate millions of used pen needles and single-dose auto-injector pens in US homes each month. Because residential sharps disposal laws are set by individual states rather than a single federal rule, we cross-referenced <strong>all 51 US jurisdictions (50 states + DC)</strong> on an identical, population-normalized basis using public-domain <strong>CMS Medicare Part D prescription records (RY2026 / DY2024)</strong> and <strong>CDC BRFSS 2024 diabetes prevalence</strong>.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>{tot_glp1_clms:,}</strong><span>Injectable GLP-1 Part D Claims (DY2024)</span></div>
+        <div class="kpi-box"><strong>${tot_glp1_cost_b:.2f}B</strong><span>Part D Injectable GLP-1 Drug Cost</span></div>
+        <div class="kpi-box"><strong>0 of 10</strong><span>Top-10 GLP-1 Spend States With Statewide Bans</span></div>
+        <div class="kpi-box"><strong>5.50% vs 7.33%</strong><span>Mean GLP-1 Spend Share: Strict vs. Conditional</span></div>
+      </div>
+    </article>
+
+    <section class="card" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">1. Three Key Findings Across All 51 US Jurisdictions</h2>
+      <div class="grid-2">
+        <div>
+          {scatter_svg}
+          <div style="font-size:11.5px;color:#475569;margin-top:6px">
+            <strong>Legend:</strong> <span style="color:#dc2626;font-weight:700">&#9670; Red diamonds</span> = Strict statewide trash ban or hospital mandate (CA, MA, MN, NY, OR, RI, WI; n = 7). <span style="color:#d97706;font-weight:700">&#9679; Amber circles</span> = Conditional or local-ban jurisdictions (n = 44).
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="finding-card">
+            <h3>Finding 1: 0 of the Top-10 GLP-1 Spend Share States Have Statewide Bans</h3>
+            <p style="font-size:13px">
+              Every single one of the Top-10 jurisdictions by injectable GLP-1 share of Part D drug spending—<strong>West Virginia (10.07%), Louisiana (9.86%), Oklahoma (9.85%), Alabama (9.17%), Texas (9.05%), Mississippi (8.87%), Arkansas (8.84%), Wyoming (8.63%), Indiana (8.55%), and Iowa (8.35%)</strong>—operates under <strong>Conditional / general solid-waste rules</strong>, where sealed sharps containers may typically enter landfill trash subject to local hauler rules.
+            </p>
+          </div>
+          <div class="finding-card">
+            <h3>Finding 2: Strict Statewide-Law Jurisdictions Average Lower GLP-1 Spend Shares</h3>
+            <p style="font-size:13px">
+              Across the 7 jurisdictions with either a statewide household trash ban (<code>CA, MA, MN, OR, RI, WI</code>) or a statewide free hospital take-back mandate (<code>NY</code>), injectable GLP-1 drugs represent a mean <strong>5.50% of Part D drug spending</strong> (median <strong>5.45%</strong>; <strong>7.78 claims per 1,000 Part D claims</strong>), compared with <strong>7.33%</strong> (median <strong>7.37%</strong>; <strong>9.55 per 1,000</strong>) across the 44 conditional/local-ban jurisdictions.
+            </p>
+          </div>
+          <div class="finding-card">
+            <h3>Finding 3: Bulky Single-Dose Tirzepatide Pens Are More Concentrated in Conditional States</h3>
+            <p style="font-size:13px">
+              Single-dose tirzepatide pens (Mounjaro® / Zepbound®) fill a 1-quart sharps box in ~7 weekly doses (vs. ~130 slim pen needles for multi-dose Ozempic®). Tirzepatide averages <strong>32.55% of injectable GLP-1 claims</strong> in conditional/local-ban jurisdictions (peaking at <strong>45.4% in LA</strong> and <strong>43.3% in AL</strong>) versus <strong>24.86%</strong> in strict statewide-law states.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="regime-heading">
+      <h2 id="regime-heading">2. Same-Basis Comparison by Statutory Regime (All 51 Jurisdictions)</h2>
+      <p>
+        Within CMS Medicare Part D records (<code>Prscrbr_Geo_Lvl = "State"</code>), we aggregated injectable <code>Semaglutide</code> (Ozempic®, Wegovy®) and <code>Tirzepatide</code> (Mounjaro®, Zepbound®) claims and drug costs while explicitly excluding oral <strong>Rybelsus®</strong> tablets (1,251,169 Part D claims nationwide), which generate zero sharps. Across the 51 jurisdictions, CMS also recorded <strong>{tot_pn_clms:,} diabetic pen needle claims</strong>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Statutory Regime (All 51)</th>
+              <th>Jurisdictions</th>
+              <th>Injectable GLP-1 Claims</th>
+              <th>Mean GLP-1 Spend Share</th>
+              <th>Median Spend Share</th>
+              <th>Mean Claims / 1k Part D</th>
+              <th>Mean Tirzepatide Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(regime_trs)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="full51-heading">
+      <h2 id="full51-heading">3. Complete 51-Jurisdiction CMS Part D &amp; Sharps Law Table</h2>
+      <div class="filter-bar">
+        <input id="cms51Search" type="search" class="search-input" placeholder="Search state (e.g. West Virginia, Louisiana, Texas, California, New York)..." aria-label="Search 51 US jurisdictions" />
+        <button type="button" class="filter-btn active" data-st="all">All (51)</button>
+        <button type="button" class="filter-btn" data-st="banned">Trash Ban (6)</button>
+        <button type="button" class="filter-btn" data-st="mandate_dropoff">NY Mandate (1)</button>
+        <button type="button" class="filter-btn" data-st="local_ban">Local Ban (2)</button>
+        <button type="button" class="filter-btn" data-st="conditional">Conditional (42)</button>
+      </div>
+      <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State / Jurisdiction</th>
+              <th>Statutory Regime</th>
+              <th>Metro Diabetes %</th>
+              <th>Injectable GLP-1 Claims</th>
+              <th>GLP-1 Spend Share</th>
+              <th>Claims / 1k Part D</th>
+              <th>Tirzepatide Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(all_51_trs)}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px">
+        Download open dataset CSV: <a href="/data/us_51_cms_partd_glp1_same_basis_v2.csv" download><code>us_51_cms_partd_glp1_same_basis_v2.csv</code></a>.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">4. Data Limitations, Public-Domain Attribution &amp; Legal Notice</h2>
+      <div class="method-note" style="margin-bottom:12px">
+        <strong>Scope &amp; Non-Causation Note:</strong> CMS Medicare Part D records reflect outpatient prescriptions filled by Medicare Part D beneficiaries during Data Year 2024 (RY2026 release) and do not capture commercial insurance, cash-pay telehealth prescriptions, or Medicaid-only claims. Furthermore, Part D covers GLP-1 drugs primarily for type 2 diabetes or cardiovascular risk reduction rather than weight loss alone (accounting for 5,103,556 Mounjaro® claims vs. 247 Zepbound® claims). Lower Part D GLP-1 spending shares in states with strict trash bans reflect differences in underlying diabetes prevalence and regional prescribing patterns rather than a deterrent effect of waste regulations.
+      </div>
+      <div class="disclaimer-box" style="margin-bottom:12px">
+        <strong>Public-Domain Attribution &amp; Trademarks:</strong><br>
+        1. Centers for Medicare &amp; Medicaid Services (CMS). <em>Medicare Part D Prescribers – by Geography and Drug</em> (RY2026 / DY2024, file <code>MUP_DPR_RY26_P04_V10_DY24_Geo.csv</code>), U.S. Department of Health and Human Services (HHS), <code>https://data.cms.gov/</code> (Public domain under 17 U.S.C. &sect; 105).<br>
+        2. Centers for Disease Control and Prevention (CDC). <em>Behavioral Risk Factor Surveillance System (BRFSS) 2024</em> (compiled via Rural Health Information Hub, <code>https://www.ruralhealthinfo.org/charts/37</code>; public domain under 17 U.S.C. &sect; 105).<br>
+        3. Independent analysis by webmaster-kazu (<code>https://sharps-disposal-map.webmaster-kazu.com/</code>); not affiliated with or endorsed by CMS, HHS, CDC, or any pharmaceutical manufacturer. Ozempic®, Wegovy®, and Rybelsus® are registered trademarks of Novo Nordisk A/S. Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Informational purposes only—confirm current local ordinances and manufacturer Instructions for Use (IFU) before disposing of sharps.
+      </div>
+      <div class="cite-box">
+        Kobayashi, K. (webmaster-kazu). (2026). <em>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
+      </div>
+      <ul class="link-pills" style="margin-top:14px">
+        <li><a href="/">🇺🇸 US Interactive Sharps Map</a></li>
+        <li><a href="/states/">🏛️ All 50 States + DC Law Directory</a></li>
+        <li><a href="/guides/zepbound-pen-disposal/">Zepbound® Pen Disposal Guide</a></li>
+        <li><a href="/guides/mounjaro-pen-disposal/">Mounjaro® Pen Disposal Guide</a></li>
+        <li><a href="/research/us-uk-sharps-disposal-data-2026/">📊 2026 US &amp; UK Overview Report</a></li>
+      </ul>
+    </section>
+  </main>
+
+{render_footer()}
+
+  <script>
+    (function () {{
+      const rows = Array.from(document.querySelectorAll('.js-cms51-row'));
+      const input = document.getElementById('cms51Search');
+      const btns = Array.from(document.querySelectorAll('.filter-btn'));
+      let activeSt = 'all';
+      function apply() {{
+        const q = (input.value || '').trim().toLowerCase();
+        rows.forEach((tr) => {{
+          const st = tr.getAttribute('data-status');
+          const hay = tr.getAttribute('data-search') || '';
+          tr.style.display = ((activeSt === 'all' || st === activeSt) && (!q || hay.includes(q))) ? '' : 'none';
+        }});
+      }}
+      btns.forEach((b) => b.addEventListener('click', () => {{
+        activeSt = b.getAttribute('data-st');
+        btns.forEach((x) => x.classList.toggle('active', x === b));
+        apply();
+      }}));
+      input.addEventListener('input', apply);
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
+def render_research_hub(today: str) -> str:
+    page_url = f"{SITE_ORIGIN}/research/"
+    title = "Primary Data & Empirical Research | Sharps Disposal Map"
+    desc = "Open-data research studies and statutory audits on US and UK home medical sharps and GLP-1 pen disposal, built from CMS, CDC, NHS and GOV.UK sources."
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": f"{SITE_ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": page_url},
+        ],
+    }
+    collection_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "US & UK Sharps Disposal Primary Data & Research Hub",
+        "url": page_url,
+        "description": desc,
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": 2,
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
+                    "url": f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)",
+                    "url": f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/",
+                },
+            ],
+        },
+    }
+    ld_scripts = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+        for obj in (breadcrumb_ld, collection_ld)
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  {ld_scripts}
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+{render_header()}
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <span>Research &amp; Open Data</span>
+    </nav>
+
+    <section class="card">
+      <div><span class="pill pill-info">Open Data &amp; Empirical Audits</span> <span class="pill pill-muted">Updated: {esc(today)}</span></div>
+      <h1>US &amp; UK Sharps Disposal Research &amp; Open Datasets (2026)</h1>
+      <p>
+        Every research study below uses strictly same-basis denominators and downloadable CSV datasets cross-referenced against public-domain US federal agencies (CMS, CDC, FDA) and UK public bodies (NHS, GOV.UK).
+      </p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-ok">New Study &middot; CMS Part D RY2026 / DY2024</span></div>
+        <h2 style="margin:0"><a href="/research/cms-partd-glp1-sharps-laws-2026/">Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</a></h2>
+        <p style="font-size:13.5px">
+          Cross-references 15.66 million CMS Medicare Part D injectable semaglutide and tirzepatide claims across all 51 US jurisdictions against state trash-ban statutes and CDC BRFSS 2024 diabetes prevalence—showing that 0 of the Top-10 GLP-1 spending-share states have statewide trash bans or hospital mandates.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/cms-partd-glp1-sharps-laws-2026/">Read Full CMS Part D Study &amp; Download CSV &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-info">Flagship Dataset &middot; 51 US + 25 UK Councils</span></div>
+        <h2 style="margin:0"><a href="/research/us-uk-sharps-disposal-data-2026/">US &amp; UK Home Medical Sharps &amp; GLP-1 Pen Disposal Data Report (2026)</a></h2>
+        <p style="font-size:13.5px">
+          Same-basis audit of all 51 US jurisdictions (CDC BRFSS 2024 metro vs. rural gap), 124 US drop-off sites (64.5% weekend access at $0 sites vs. 5.9% at paid sites), 25 UK councils across 4 nations, and 125 patient forum threads.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/us-uk-sharps-disposal-data-2026/">Read US &amp; UK Overview Study &amp; Download CSVs &rarr;</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+{render_footer()}
+</body>
+</html>
+"""
 
 
 def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) -> str:
@@ -593,6 +1211,7 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
 """
 
 
+
 def main():
     parser = argparse.ArgumentParser(description="Build /research/ primary data report pages")
     parser.add_argument("--spots", default="spots.json")
@@ -600,6 +1219,7 @@ def main():
     parser.add_argument("--states", default="data/states.json")
     parser.add_argument("--us-csv", default="data/us_51_jurisdictions_same_basis_2026.csv")
     parser.add_argument("--uk-csv", default="data/uk_25_councils_same_basis_2026.csv")
+    parser.add_argument("--cms-csv", default="data/us_51_cms_partd_glp1_same_basis_v2.csv")
     parser.add_argument("--out-dir", default="research")
     args = parser.parse_args()
 
@@ -611,6 +1231,8 @@ def main():
         us_rows = list(csv.DictReader(f))
     with open(args.uk_csv, encoding="utf-8") as f:
         uk_rows = list(csv.DictReader(f))
+    with open(args.cms_csv, encoding="utf-8") as f:
+        cms_rows = list(csv.DictReader(f))
 
     total_spots = len(spots)
     free_list = [s for s in spots if s.get("freeDropOff")]
@@ -653,34 +1275,22 @@ def main():
 
     today = "2026-12-16"
     os.makedirs(args.out_dir, exist_ok=True)
+
+    # 1) /research/index.html
+    with open(os.path.join(args.out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_research_hub(today))
+
+    # 2) /research/cms-partd-glp1-sharps-laws-2026/index.html
+    cms_dir = os.path.join(args.out_dir, "cms-partd-glp1-sharps-laws-2026")
+    os.makedirs(cms_dir, exist_ok=True)
+    with open(os.path.join(cms_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_cms_partd_article(cms_rows, today))
+
     sub_dir = os.path.join(args.out_dir, "us-uk-sharps-disposal-data-2026")
     os.makedirs(sub_dir, exist_ok=True)
-
     with open(os.path.join(sub_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_report_page(stats, us_rows, uk_rows, today))
-
-    hub_html = f"""<!DOCTYPE html>
-<html lang="en-US">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sharps Disposal Research &amp; Primary Data Reports (2026)</title>
-  <meta name="description" content="Primary empirical research and statutory audits on US and UK home medical sharps and GLP-1 pen disposal." />
-  <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/" />
-  <meta http-equiv="refresh" content="0; url=/research/us-uk-sharps-disposal-data-2026/" />
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"US Sharps Disposal Map","item":"{SITE_ORIGIN}/"}},{{"@type":"ListItem","position":2,"name":"2026 US & UK Data Report","item":"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/"}}]}}</script>
-</head>
-<body>
-  <p>Redirecting to <a href="/research/us-uk-sharps-disposal-data-2026/">US &amp; UK Home Medical Sharps &amp; GLP-1 Pen Disposal Data Report (2026)</a>...</p>
-  <footer style="font-size:12px;color:#64748b;margin-top:24px;">© 2026 webmaster-kazu All rights reserved.</footer>
-</body>
-</html>
-"""
-    with open(os.path.join(args.out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(hub_html)
-
-    print(f"Built {sub_dir}/index.html and {args.out_dir}/index.html (51 US jurisdictions + 124 US sites + 25 UK councils).")
+    print(f"Built {args.out_dir}/index.html, {sub_dir}/index.html, and {cms_dir}/index.html.")
 
 
 if __name__ == "__main__":

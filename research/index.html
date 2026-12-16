@@ -3,15 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sharps Disposal Research &amp; Primary Data Reports (2026)</title>
-  <meta name="description" content="Primary empirical research and statutory audits on US and UK home medical sharps and GLP-1 pen disposal." />
-  <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/research/us-uk-sharps-disposal-data-2026/" />
-  <meta http-equiv="refresh" content="0; url=/research/us-uk-sharps-disposal-data-2026/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"US Sharps Disposal Map","item":"https://sharps-disposal-map.webmaster-kazu.com/"},{"@type":"ListItem","position":2,"name":"2026 US & UK Data Report","item":"https://sharps-disposal-map.webmaster-kazu.com/research/us-uk-sharps-disposal-data-2026/"}]}</script>
+  <title>Primary Data &amp; Empirical Research | Sharps Disposal Map</title>
+  <meta name="description" content="Open-data research studies and statutory audits on US and UK home medical sharps and GLP-1 pen disposal, built from CMS, CDC, NHS and GOV.UK sources." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/research/" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/"}, {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": "https://sharps-disposal-map.webmaster-kazu.com/research/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "US & UK Sharps Disposal Primary Data & Research Hub", "url": "https://sharps-disposal-map.webmaster-kazu.com/research/", "description": "Open-data research studies and statutory audits on US and UK home medical sharps and GLP-1 pen disposal, built from CMS, CDC, NHS and GOV.UK sources.", "mainEntity": {"@type": "ItemList", "numberOfItems": 2, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)", "url": "https://sharps-disposal-map.webmaster-kazu.com/research/cms-partd-glp1-sharps-laws-2026/"}, {"@type": "ListItem", "position": 2, "name": "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)", "url": "https://sharps-disposal-map.webmaster-kazu.com/research/us-uk-sharps-disposal-data-2026/"}]}}</script>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --navy: #0f172a; --text: #0f172a;
+      --muted: #475569; --light: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --teal: #0f766e; --teal-bg: #f0fdfa; --emerald: #059669; --emerald-bg: #ecfdf5;
+      --amber: #92400e; --amber-bg: #fffbeb; --red: #b91c1c; --red-bg: #fef2f2;
+      --blue: #1d4ed8; --blue-bg: #eff6ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .site-header { background: var(--navy); color: #fff; padding: 12px 16px; }
+    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { color: #fff; font-weight: 800; font-size: 15px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-nav { padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2); }
+    .container { max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 16px 52px; display: flex; flex-direction: column; gap: 20px; }
+    .breadcrumb { font-size: 13px; color: var(--light); }
+    .breadcrumb a { color: var(--teal); font-weight: 600; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    .pill-muted { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-ok { background: var(--emerald-bg); color: #065f46; border-color: #6ee7b7; }
+    .pill-warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .pill-danger { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+    .pill-info { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+    h1 { margin: 8px 0 10px; font-size: 25px; line-height: 1.25; font-weight: 800; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+    h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    p { margin: 0 0 12px; font-size: 14px; color: #334155; }
+    p:last-child { margin-bottom: 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-top: 14px; }
+    .kpi-box { background: var(--teal-bg); border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; text-align: center; }
+    .kpi-box strong { display: block; font-size: 21px; color: var(--teal); font-weight: 800; }
+    .kpi-box span { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 780px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .finding-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .method-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #1e3a8a; }
+    .disclaimer-box { background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #78350f; }
+    .bar-row { display: grid; grid-template-columns: 175px 1fr 68px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 12.5px; }
+    .bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0284c7); border-radius: 999px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .search-input { flex: 1; min-width: 200px; padding: 8px 11px; border: 1px solid var(--border-strong); border-radius: 9px; background: #f8fafc; font-size: 13px; }
+    .filter-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; color: #334155; font-size: 12px; font-weight: 700; }
+    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cite-box { background: #f1f5f9; border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; font-size: 12.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .link-pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .link-pills a { display: inline-block; padding: 7px 13px; border-radius: 999px; background: var(--teal-bg); border: 1px solid #99f6e4; color: var(--teal); font-weight: 700; font-size: 12.5px; }
+    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .footer-links a { color: #fff; font-weight: 600; }
+</style>
 </head>
 <body>
-  <p>Redirecting to <a href="/research/us-uk-sharps-disposal-data-2026/">US &amp; UK Home Medical Sharps &amp; GLP-1 Pen Disposal Data Report (2026)</a>...</p>
-  <footer style="font-size:12px;color:#64748b;margin-top:24px;">© 2026 webmaster-kazu All rights reserved.</footer>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">📊 US &amp; UK Sharps Disposal Map — Research</a>
+      <nav class="nav-links">
+        <a href="/" class="btn-nav">🇺🇸 US Map</a>
+        <a href="/states/" class="btn-nav">🏛️ 50-State Laws</a>
+        <a href="/uk/" class="btn-nav">🇬🇧 UK Map</a>
+        <a href="/research/" class="btn-nav">📊 All Studies</a>
+        <a href="/about/" class="btn-nav">ℹ️ Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <span>Research &amp; Open Data</span>
+    </nav>
+
+    <section class="card">
+      <div><span class="pill pill-info">Open Data &amp; Empirical Audits</span> <span class="pill pill-muted">Updated: 2026-12-16</span></div>
+      <h1>US &amp; UK Sharps Disposal Research &amp; Open Datasets (2026)</h1>
+      <p>
+        Every research study below uses strictly same-basis denominators and downloadable CSV datasets cross-referenced against public-domain US federal agencies (CMS, CDC, FDA) and UK public bodies (NHS, GOV.UK).
+      </p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-ok">New Study &middot; CMS Part D RY2026 / DY2024</span></div>
+        <h2 style="margin:0"><a href="/research/cms-partd-glp1-sharps-laws-2026/">Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</a></h2>
+        <p style="font-size:13.5px">
+          Cross-references 15.66 million CMS Medicare Part D injectable semaglutide and tirzepatide claims across all 51 US jurisdictions against state trash-ban statutes and CDC BRFSS 2024 diabetes prevalence—showing that 0 of the Top-10 GLP-1 spending-share states have statewide trash bans or hospital mandates.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/cms-partd-glp1-sharps-laws-2026/">Read Full CMS Part D Study &amp; Download CSV &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-info">Flagship Dataset &middot; 51 US + 25 UK Councils</span></div>
+        <h2 style="margin:0"><a href="/research/us-uk-sharps-disposal-data-2026/">US &amp; UK Home Medical Sharps &amp; GLP-1 Pen Disposal Data Report (2026)</a></h2>
+        <p style="font-size:13.5px">
+          Same-basis audit of all 51 US jurisdictions (CDC BRFSS 2024 metro vs. rural gap), 124 US drop-off sites (64.5% weekend access at $0 sites vs. 5.9% at paid sites), 25 UK councils across 4 nations, and 125 patient forum threads.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/us-uk-sharps-disposal-data-2026/">Read US &amp; UK Overview Study &amp; Download CSVs &rarr;</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="/">🇺🇸 US Map</a> | <a href="/states/">🏛️ 50-State Laws</a> | <a href="/uk/">🇬🇧 UK Edition</a> | <a href="/research/">📊 Research Hub</a> | <a href="/about/">About &amp; Method</a> | <a href="/feed.xml">📡 RSS</a>
+      </div>
+      <div>© 2026 webmaster-kazu All rights reserved.</div>
+    </div>
+  </footer>
 </body>
 </html>
