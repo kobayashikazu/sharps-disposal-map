@@ -278,7 +278,9 @@ def main():
         entries = [
             (f"{SITE_ORIGIN}/", home_lm, "1.0"),
             (f"{SITE_ORIGIN}/states/", states_hub_lm, "0.9"),
-            (f"{SITE_ORIGIN}/free-sharps-containers/", fc_lm, "0.9"),
+            (f"{SITE_ORIGIN}/free-sharps-containers/", "2026-12-17", "0.9"),
+            (f"{SITE_ORIGIN}/sharps-disposal-kiosk/", "2026-12-17", "0.9"),
+            (f"{SITE_ORIGIN}/mailback-kits-compare/", "2026-12-17", "0.9"),
             (f"{SITE_ORIGIN}/guides/", latest_guide_dt, "0.8"),
             (f"{SITE_ORIGIN}/business/", "2026-12-13", "0.7"),
             (f"{SITE_ORIGIN}/research/", "2026-12-16", "0.8"),

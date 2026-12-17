@@ -66,8 +66,8 @@ def extract_free_container_sites(spots: list, cities_map: dict) -> list:
 
 def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: str) -> str:
     page_url = f"{SITE_ORIGIN}/free-sharps-containers/"
-    title = "Free Sharps Container Near Me: $0 Programs & Map (2026)"
-    desc = "Find free sharps containers near you: compare NovoCare, Eli Lilly & CA MED-Project $0 programs plus 12 verified hospital & county container exchanges."
+    title = "Free Sharps Disposal & Free Containers Near Me ($0, 2026)"
+    desc = "Find free ($0) sharps disposal & free sharps containers near you: NYC/NJ hospitals, NovoCare, Eli Lilly, CA MED-Project & 107 verified $0 US drop-offs."
 
     free_programs = mailback_data.get("free_programs") or []
     discontinued = mailback_data.get("discontinued_watchlist") or []
@@ -455,6 +455,24 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
               <td>Beyond NovoCare® and Eli Lilly GLP-1/insulin programs, specialty injectable brands (such as Emgality®) offer free starter sharps containers.</td>
               <td>US patients prescribed eligible brand-name biologics or migraine auto-injectors (note: AbbVie/Humira ended its free mail-back return service).</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="free-city-disposal-heading">
+      <h2 id="free-city-disposal-heading"><span class="sec-bar"></span>Free ($0) Sharps Disposal Drop-Offs in Top US Cities</h2>
+      <p style="font-size:13.5px;color:var(--muted)">Already have a full sharps box and need <strong>$0 free disposal near you</strong>? 107 of our 124 verified US sites cost $0—jump straight to major free-disposal metros:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>City / Metro</th><th>Free ($0) Disposal Route</th><th>Free Empty Container?</th></tr></thead>
+          <tbody>
+            <tr><td><strong><a href="/new-york-ny/">New York City (NYC) &amp; NY State</a></strong></td><td>Every NY hospital &amp; nursing home must accept home sharps free (no ID)</td><td>Ask hospital outpatient desk or NovoCare® / Eli Lilly</td></tr>
+            <tr><td><strong><a href="/newark-nj/">Newark, Northern &amp; Central NJ</a></strong></td><td>7 verified free NJ hospital drop-offs (Englewood, HMH JFK, St. Peter's)</td><td>Yes—1-for-1 free replacement containers at select hospitals</td></tr>
+            <tr><td><strong><a href="/los-angeles-ca/">Los Angeles</a> &amp; <a href="/san-francisco-ca/">San Francisco, CA</a></strong></td><td>LA S.A.F.E. Centers, SF Walgreens/ZSFG &amp; CA MED-Project prepaid mail-back</td><td>Yes—LA City Halls, SF kiosks &amp; MED-Project CA ($0)</td></tr>
+            <tr><td><strong><a href="/tampa-bay-fl/">Tampa Bay</a> &amp; <a href="/orlando-fl/">Orlando, FL</a></strong></td><td>Pinellas County participating hospitals &amp; Orange County fire stations</td><td>Yes—free replacement boxes at Pinellas hospital exchanges</td></tr>
+            <tr><td><strong><a href="/boston-ma/">Boston, MA</a> &amp; <a href="/denver-co/">Denver, CO</a></strong></td><td>24/7 outdoor public sharps kiosks (<a href="/sharps-disposal-kiosk/">see Kiosk Locator</a>)</td><td>Use NovoCare® / Eli Lilly or local health center</td></tr>
+            <tr><td><strong><a href="/chicago-il/">Chicago Metro, IL</a></strong></td><td>8 verified Cook, DuPage &amp; Lake County municipal &amp; fire-station drop-offs</td><td>Check local township/firehouse exchange or manufacturer $0 box</td></tr>
           </tbody>
         </table>
       </div>

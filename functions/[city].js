@@ -23,6 +23,8 @@ const RESERVED_PATHS = new Set([
   "states",
   "uk",
   "research",
+  "sharps-disposal-kiosk",
+  "mailback-kits-compare",
   "data",
   "api",
   "spots.json",

@@ -45,7 +45,23 @@ export async function onRequestGet({ request, env }) {
 
   // Include core directories + state hubs
   items.push({
-    title: "Free Sharps Container Near Me: $0 Manufacturer Programs & 12 Local Exchanges",
+    title: "Sharps Disposal Kiosk Near Me: 30 Verified 24/7 Outdoor, Police & Fire Drop Boxes (2026)",
+    link: `${SITE_ORIGIN}/sharps-disposal-kiosk/`,
+    description: "Search 30 verified US public sharps disposal kiosks, 24/7 outdoor boxes, police lobby kiosks, and fire station drop boxes with exact container chute size limits.",
+    category: "Public Kiosks",
+    dateStr: "2026-12-17",
+  });
+
+  items.push({
+    title: "Best US Sharps Mail-Back Programs Compared: $0 vs. $27–$88 All-In Costs (2026)",
+    link: `${SITE_ORIGIN}/mailback-kits-compare/`,
+    description: "Compare all-in US sharps mail-back kit pricing including return postage: $0 CA MED-Project, Walgreens ~$27 kit, PureWay 1-gal/2-gal & Stericycle.",
+    category: "Mail-Back Compare",
+    dateStr: "2026-12-17",
+  });
+
+  items.push({
+    title: "Free Sharps Disposal & Free Containers Near Me ($0 Programs & Map, 2026)",
     link: `${SITE_ORIGIN}/free-sharps-containers/`,
     description: "Compare active $0 free sharps container programs (NovoCare, Eli Lilly, Emgality, CA MED-Project) and 12 verified hospital and county container exchanges.",
     category: "Free Programs",

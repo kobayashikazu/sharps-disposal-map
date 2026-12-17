@@ -40,7 +40,7 @@
       "93551",
       "90755"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "All California Residents Get FREE Prepaid Mail-Back Boxes",
@@ -98,9 +98,7 @@
         "a": "No—those LA County distribution sites hand out free empty containers only. Bring full, sealed sharps containers to a S.A.F.E. Center, HHW event, or return via MED-Project mail-back.",
         "source_url": "https://cleanla.lacounty.gov/hhw/sharps-disposal/"
       }
-    ],
-    "seo_title_override": "Los Angeles Sharps Drop-Off: 6 Free Sites & Mail-Back",
-    "meta_description_override": "Household sharps are ILLEGAL in LA trash (CA SB 1305). Find 6 free LA S.A.F.E. Centers, free empty container sites & $0 MED-Project mail-back."
+    ]
   },
   "san-diego-ca": {
     "slug": "san-diego-ca",
@@ -139,7 +137,7 @@
       "92105",
       "91978"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Strict Container Size Limits at Police & Sheriff Kiosks",
@@ -197,9 +195,7 @@
         "a": "Unincorporated County residents can use Sheriff drop boxes in Spring Valley, Lakeside, Alpine, Fallbrook, Imperial Beach, and Valley Center (max 2-Liter container) or free MED-Project mail-back.",
         "source_url": "https://www.sandiegocounty.gov/content/sdc/dpw/recycling/hhw/chd_hhw_sharps.html"
       }
-    ],
-    "seo_title_override": "San Diego Sharps Drop-Off: 6 Free Police & Sheriff Boxes",
-    "meta_description_override": "Sharps are ILLEGAL in San Diego trash (CA SB 1305). Find 6 free Police & Sheriff sharps kiosks (1-gal / 2L caps) & $0 MED-Project mail-back."
+    ]
   },
   "san-francisco-ca": {
     "slug": "san-francisco-ca",
@@ -236,7 +232,7 @@
       "94102",
       "94107"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Medicine Kiosks Reject Pre-Filled Injectors (EpiPen / GLP-1 Pens)",
@@ -289,9 +285,7 @@
         "a": "No—SF Environment specifies that medicine kiosks only take pills, liquids, creams, and inhalers. Pre-filled injectors and needles require a free prepaid mail-back package (call 833-633-7765) or a participating sharps drop-off site.",
         "source_url": "https://www.sfenvironment.org/safe-medicine-disposal"
       }
-    ],
-    "seo_title_override": "San Francisco & Bay Area Sharps Drop-Off: Free Map (2026)",
-    "meta_description_override": "Household sharps are ILLEGAL in SF trash. Find free SF Walgreens & ZSFG drop-offs, free empty containers & $0 CA MED-Project mail-back."
+    ]
   },
   "new-york-ny": {
     "slug": "new-york-ny",
@@ -328,7 +322,7 @@
       "10001",
       "11201"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "NYS Law Mandates FREE Drop-Off at EVERY Hospital & Nursing Home (No ID!)",
@@ -398,9 +392,8 @@
         "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
       }
     ],
-    "seo_title_override": "NYC & NY Sharps Drop-Off: Free Hospitals + $250 Fine (2026)",
-    "h1_override": "Sharps, Needle & Syringe Drop-Off in NYC (New York City, NY)",
-    "meta_description_override": "ALL NY hospitals & nursing homes accept home sharps FREE (no ID). Check NYC's $250 trash fine, DOH refusal hotlines & 24/7 drop-off sites."
+    "seo_title_override": "NYC Sharps Drop-Off: Free NY Hospitals & Containers (2026)",
+    "h1_override": "Sharps, Needle & Syringe Drop-Off in NYC (New York City, NY)"
   },
   "boston-ma": {
     "slug": "boston-ma",
@@ -440,7 +433,7 @@
       "02118",
       "02125"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "11 Outdoor BPHC Sharps Kiosks Are Open 24/7",
@@ -494,8 +487,7 @@
         "source_url": "https://www.boston.gov/departments/boston-public-health-commission/medication-disposal"
       }
     ],
-    "seo_title_override": "Boston Sharps Drop-Off: 6 Free 24/7 Kiosks & MA Ban",
-    "meta_description_override": "Household sharps are ILLEGAL in Massachusetts trash. Find 6 free 24/7 BPHC syringe kiosks & Boston Pharmacy Ordinance free drop-offs."
+    "seo_title_override": "Boston Sharps Drop-Off: Free 24/7 Kiosks & Ban Rules"
   },
   "seattle-wa": {
     "slug": "seattle-wa",
@@ -537,7 +529,7 @@
       "98133",
       "98070"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "King County Drop Box Limit: 2 Containers Max, 2 Quarts (2L) Each",
@@ -584,9 +576,7 @@
         "a": "King County specifies a maximum container size of 2 Liters (2 quarts) and a limit of 2 containers per visit at County transfer station drop boxes. For larger 1-gallon+ boxes, use a USPS mail-back kit or call King County Environmental Health at 206-263-9566.",
         "source_url": "https://kingcounty.gov/en/dept/dph/health-safety/environmental-health/healthy-water-air-soil/sharps-disposal/personal-sharps-disposal"
       }
-    ],
-    "seo_title_override": "Seattle & King County Sharps Drop-Off: 6 Free Sites",
-    "meta_description_override": "Sharps are BANNED from Seattle & King County trash. Find 6 free transfer station drop boxes (2-quart max cap) & check WA pharmacy rules."
+    ]
   },
   "portland-or": {
     "slug": "portland-or",
@@ -662,7 +652,7 @@
       "53211",
       "53233"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "WI DNR Explicit Warning: NEVER Add Bleach to Sharps Containers",
@@ -703,9 +693,7 @@
         "a": "No—both are explicitly warned against by Wisconsin DNR. Putting sharps in household trash is illegal statewide in Wisconsin, and adding bleach is unsafe and ineffective.",
         "source_url": "https://dnr.wisconsin.gov/topic/HealthWaste/HouseholdSharps.html"
       }
-    ],
-    "seo_title_override": "Milwaukee Sharps Drop-Off: WI Trash Ban & DNR Stations",
-    "meta_description_override": "Household sharps are ILLEGAL in Wisconsin trash (NR 526)—never add bleach. Find 3 Milwaukee DNR-registered hospital & pharmacy drop-offs."
+    ]
   },
   "tampa-bay-fl": {
     "slug": "tampa-bay-fl",
@@ -743,9 +731,8 @@
       "33709",
       "34689"
     ],
-    "last_verified": "2026-12-16",
-    "seo_title_override": "Tampa Bay & Pinellas Sharps Drop-Off: 4 Free Hospitals",
-    "meta_description_override": "Find 4 free Pinellas County hospital sharps drop-offs in Clearwater, St. Petersburg (7 days/wk) & Tarpon Springs. Check FL DOH & CVS/Publix rules."
+    "last_verified": "2026-12-17",
+    "seo_title_override": "Sharps Drop-Off in Tampa Bay: Free Sites & Rules (2026)"
   },
   "orlando-fl": {
     "slug": "orlando-fl",
@@ -781,9 +768,8 @@
       "32806",
       "32819"
     ],
-    "last_verified": "2026-12-16",
-    "seo_title_override": "Orlando Sharps Drop-Off: Free Fire Stations & FL Rules",
-    "meta_description_override": "Find free Orange County voluntary fire station sharps drop-offs near Orlando, check Florida DOH recycling bans & authorized USPS mail-back."
+    "last_verified": "2026-12-17",
+    "seo_title_override": "Orlando Sharps Drop-Off: Free Fire Stations & Rules (2026)"
   },
   "chicago-il": {
     "slug": "chicago-il",
@@ -829,7 +815,7 @@
       "60559",
       "60035"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "Naperville Offers Dedicated Weekend Sharps Drop-Off (Sat–Sun 9 AM–2 PM)",
@@ -888,8 +874,7 @@
         "source_url": "https://med-project.org/locations/illinois/find-a-location/"
       }
     ],
-    "seo_title_override": "Chicago & Chicagoland Sharps Drop-Off: 8 Free Sites (2026)",
-    "meta_description_override": "Find 8 free IEPA residential sharps drop-offs in Cook, DuPage & Lake Counties (incl. Naperville weekends), plus City of Chicago condo mail-back."
+    "seo_title_override": "Chicago Sharps Drop-Off: Free Sites, Fees & Rules (2026)"
   },
   "newark-nj": {
     "slug": "newark-nj",
@@ -934,7 +919,7 @@
       "08818",
       "08901"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "3 Northern/Central NJ Hospitals Give Free Replacement Containers",
@@ -986,9 +971,8 @@
         "source_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
       }
     ],
-    "seo_title_override": "New Jersey Sharps Disposal: 7 Free NJ Hospitals (2026)",
-    "h1_override": "New Jersey (NJ) Sharps & Needle Drop-Off — Northern & Central NJ",
-    "meta_description_override": "Find 7 free New Jersey hospital sharps drop-off sites in Northern & Central NJ (4 give free empty containers). Check N.J.S.A. 2C:36-6.1 & CVS rules."
+    "seo_title_override": "Sharps Drop-Off in Newark & NJ: Free Hospitals (2026)",
+    "h1_override": "Sharps, Needle & Syringe Drop-Off in Northern & Central NJ"
   },
   "camden-nj": {
     "slug": "camden-nj",
@@ -1027,16 +1011,15 @@
       "08060",
       "08244"
     ],
-    "last_verified": "2026-12-16",
-    "seo_title_override": "South Jersey, NJ Sharps Disposal: 4 Free Hospitals (2026)",
+    "last_verified": "2026-12-14",
+    "seo_title_override": "Sharps & Needle Drop-Off in South Jersey, NJ (Free Sites)",
     "custom_faqs": [
       {
         "q": "Does CVS or Walgreens accept used sharps in South Jersey (NJ)?",
         "a": "No—retail pharmacy medication drop-off kiosks at NJ CVS and Walgreens locations are for pills and liquids only, not needles or syringes. South Jersey residents can drop off sealed sharps containers free at Virtua Hospitals (Camden, Marlton, Mount Holly) or Shore Medical Center in Somers Point (which also provides free empty replacement containers).",
         "source_url": "https://dep.nj.gov/medwaste/safe-syringe-disposal-guide-home-generated-medical-waste/"
       }
-    ],
-    "meta_description_override": "Find 4 free South Jersey, NJ hospital sharps drop-off locations (Virtua & Shore Medical container exchange). Check New Jersey trash & CVS rules."
+    ]
   },
   "houston-tx": {
     "slug": "houston-tx",
@@ -1155,7 +1138,7 @@
       "75034",
       "76102"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Uptown Pharmacy (Oak Lawn) Accepts Walk-In Sharps M–F 9 AM–6 PM",
@@ -1196,9 +1179,7 @@
         "a": "You can drop off approved sharps containers (for a small fee) at Uptown Pharmacy (2920 Oak Lawn Ave), Buckner Neighborhood Pharmacy, Arlington, or Frisco—or ship from home via a USPS-authorized mail-back kit.",
         "source_url": "https://safeneedledisposal.org/states/texas/"
       }
-    ],
-    "seo_title_override": "Dallas-Fort Worth Sharps Disposal: Sites, Fees & TX Rules",
-    "meta_description_override": "Compare 4 DFW sharps drop-off sites in Dallas, Arlington & Frisco ($10-$15 fees), why CVS/fire stations refuse needles & Texas TCEQ trash rules."
+    ]
   },
   "austin-tx": {
     "slug": "austin-tx",
@@ -1235,7 +1216,7 @@
       "78701",
       "78704"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "Do NOT Drop Sharps at Travis County Constable Pct 5 (1003 Guadalupe)",
@@ -1277,8 +1258,7 @@
         "source_url": "https://www.austintexas.gov/resource-recovery/drugs-medicines-and-pharmaceuticals-disposal"
       }
     ],
-    "seo_title_override": "Austin Sharps Disposal: Drop-Off Fees & TX Rules (2026)",
-    "meta_description_override": "Austin Recycle & Reuse Center refuses sharps—compare 3 Austin drop-off sites, counter fees, USPS mail-back kits & Texas TCEQ sealed-trash rules."
+    "seo_title_override": "Sharps Drop-Off in Austin, TX: Fees, Rules & Map (2026)"
   },
   "el-paso-tx": {
     "slug": "el-paso-tx",
@@ -1315,9 +1295,7 @@
       "79907",
       "79936"
     ],
-    "last_verified": "2026-12-16",
-    "seo_title_override": "El Paso Sharps Drop-Off: 5 Free City Stations (2026)",
-    "meta_description_override": "Find 5 FREE El Paso Citizen Collection Stations accepting home sharps Tue-Sat (bring water bill + ID). Check Texas TCEQ packaging rules."
+    "last_verified": "2026-12-14"
   },
   "phoenix-az": {
     "slug": "phoenix-az",
@@ -1355,7 +1333,7 @@
       "85281",
       "85201"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Police Station Rx Kiosks in Mesa & Phoenix Do NOT Accept Sharps",
@@ -1396,9 +1374,7 @@
         "a": "Yes—City of Phoenix and ADEQ allow household sharps in regular garbage if placed in a non-puncturable plastic/metal container (no glass), sealed securely with tape, and marked 'DO NOT RECYCLE'. Never place in recycling; USPS mail-back is also available.",
         "source_url": "https://www.phoenix.gov/administration/departments/health/community-resources/medical-sharps-disposal.html"
       }
-    ],
-    "seo_title_override": "Phoenix & Scottsdale Sharps Disposal: Sites & ADEQ Rules",
-    "meta_description_override": "Mesa/Phoenix police Rx boxes refuse needles—compare Scottsdale/Chandler sharps drop-offs, ADEQ sealed-trash rules & USPS mail-back kits."
+    ]
   },
   "tucson-az": {
     "slug": "tucson-az",
@@ -1434,7 +1410,14 @@
       "85711",
       "85718"
     ],
-    "last_verified": "2026-12-14"
+    "last_verified": "2026-12-17",
+    "seo_title_override": "Sharps Drop-Off in Tucson, AZ: Fees, Rules & Map (2026)",
+    "custom_faqs": [
+      {
+        "q": "Where do I take a full sharps container in Tucson or Arizona?",
+        "a": "In Tucson and Pima County, drop off sealed boxes at verified local sites listed above (confirm fees before driving), use a USPS mail-back box (/mailback-kits-compare/), or check statewide Arizona rules and Phoenix options at /states/arizona/."
+      }
+    ]
   },
   "atlanta-ga": {
     "slug": "atlanta-ga",
@@ -1473,7 +1456,7 @@
       "30318",
       "30601"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Free North Atlanta Fire Station Drop-Offs in Sandy Springs",
@@ -1514,9 +1497,7 @@
         "a": "Sandy Springs Fire Department Station #1 (1425 Spalding Dr) and Station #3 (6025 Raider Dr) offer free community sharps drop-off (call 770-730-5600 ahead), and Athens-Clarke County CHaRM accepts sharps free.",
         "source_url": "https://safeneedledisposal.org/states/georgia/"
       }
-    ],
-    "seo_title_override": "Atlanta Sharps Drop-Off: Free Fire Stations & Fees (2026)",
-    "meta_description_override": "Find 5 Metro Atlanta sharps drop-off sites—including free Sandy Springs fire stations & Athens CHaRM vs. paid intown pharmacies. Check GA rules."
+    ]
   },
   "denver-co": {
     "slug": "denver-co",
@@ -1554,7 +1535,7 @@
       "80010",
       "80301"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "insider_tips": [
       {
         "title": "Boulder County HMMF Explicitly Bans Milk Jugs (Use Rigid Screw-Lid Bottles)",
@@ -1596,8 +1577,7 @@
         "source_url": "https://bouldercounty.gov/families/disease/safe-disposal-of-syringes/"
       }
     ],
-    "seo_title_override": "Denver & Boulder Sharps Drop-Off: 5 Free Sites (2026)",
-    "meta_description_override": "Find 5 free sharps drop-off boxes in Downtown Denver (24/7 Fire Station #4), Aurora & Boulder HMMF (no milk jugs). Check Colorado rules."
+    "seo_title_override": "Denver Sharps Drop-Off: Free Public Boxes & Map (2026)"
   },
   "colorado-springs-co": {
     "slug": "colorado-springs-co",
@@ -1633,9 +1613,7 @@
       "80904",
       "80909"
     ],
-    "last_verified": "2026-12-16",
-    "seo_title_override": "Colorado Springs Sharps Drop-Off: 3 Free Sites (24/7)",
-    "meta_description_override": "Find 3 free sharps drop-off sites in Colorado Springs—including 24/7 park boxes at Dorchester & Monument Valley Parks plus El Paso County HHW."
+    "last_verified": "2026-12-14"
   },
   "philadelphia-pa": {
     "slug": "philadelphia-pa",
@@ -1672,7 +1650,7 @@
       "19104",
       "19147"
     ],
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-14",
     "insider_tips": [
       {
         "title": "Free Empty Sharps Containers Available at Prevention Point Philadelphia",
@@ -1713,9 +1691,7 @@
         "a": "Philadelphia Department of Public Health lists Prevention Point Philadelphia (2913 Kensington Ave, 215-634-5272) for free sharps containers, and Ozempic/Wegovy patients can also order free containers from NovoCare.",
         "source_url": "https://www.phila.gov/documents/safe-sharps-disposal/"
       }
-    ],
-    "seo_title_override": "Philadelphia Sharps Drop-Off: 24/7 Boxes & Free Containers",
-    "meta_description_override": "Find free 24/7 Philadelphia SUPHR needle drop boxes & free empty FDA sharps containers at Prevention Point Philadelphia (PDPH listed)."
+    ]
   },
   "pittsburgh-pa": {
     "slug": "pittsburgh-pa",

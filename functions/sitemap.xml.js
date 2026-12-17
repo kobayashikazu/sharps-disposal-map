@@ -74,7 +74,9 @@ export async function onRequestGet({ request, env }) {
   const urls = [
     { loc: `${SITE_ORIGIN}/`, lastmod: homeLastmod, priority: "1.0" },
     { loc: `${SITE_ORIGIN}/states/`, lastmod: statesHubLastmod, priority: "0.9" },
-    { loc: `${SITE_ORIGIN}/free-sharps-containers/`, lastmod: freeContainersLastmod, priority: "0.9" },
+    { loc: `${SITE_ORIGIN}/free-sharps-containers/`, lastmod: "2026-12-17", priority: "0.9" },
+    { loc: `${SITE_ORIGIN}/sharps-disposal-kiosk/`, lastmod: "2026-12-17", priority: "0.9" },
+    { loc: `${SITE_ORIGIN}/mailback-kits-compare/`, lastmod: "2026-12-17", priority: "0.9" },
     { loc: `${SITE_ORIGIN}/guides/`, lastmod: latestGuideDate, priority: "0.8" },
     { loc: `${SITE_ORIGIN}/business/`, lastmod: "2026-12-13", priority: "0.7" },
     { loc: `${SITE_ORIGIN}/research/`, lastmod: "2026-12-16", priority: "0.8" },

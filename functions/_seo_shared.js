@@ -230,8 +230,6 @@ export function buildSeoTitle(cityMeta) {
 }
 
 export function buildMetaDescription(cityMeta, spots) {
-  const override = String(cityMeta?.meta_description_override || "").trim();
-  if (override && override.length <= 158) return override;
   const count = spots.length;
   const sPl = count > 1 ? "s" : "";
   const loc = formatCityLocation(cityMeta);
@@ -263,6 +261,10 @@ export function buildCityFaqs(cityMeta, spots) {
     {
       q: `My doctor or pharmacist said putting the cap back on a Zepbound/Wegovy pen is enough—is that true?`,
       a: `No. Pen caps frequently pop off in garbage bags and compaction crushes plastic housings, exposing hidden needles. FDA guidance and manufacturer Instructions for Use (IFU) require placing used auto-injector pens and pen needles into a rigid, puncture-resistant sharps container—never loose in the trash.`,
+    },
+    {
+      q: `Where do I take a full sharps container in ${loc}?`,
+      a: `Once your sharps container reaches the 3/4 fill line, snap or tape the lid permanently shut, label it "SHARPS — DO NOT RECYCLE," and bring it to any of the ${spots.length} verified ${loc} drop-off site${spots.length > 1 ? "s" : ""} listed above (such as ${first.name} — ${first.fee_label}) or use a USPS-authorized mail-back box. Never place full containers in curbside recycling.`,
     },
     {
       q: `Where can I get a free sharps container or $0 mail-back box in ${cityMeta.state_name || cityMeta.state}?`,
@@ -395,7 +397,8 @@ export function buildContextualGuideLinks(cityMeta, spots) {
   const trashStatus = String(cityMeta?.trash_status || "").toLowerCase();
   const hasPaidSites = spots.some((s) => !s.free_drop_off || s.fee_status === "reported");
   const links = [
-    { href: "/free-sharps-containers/", label: "Free Sharps Containers ($0 Map)" },
+    { href: "/free-sharps-containers/", label: "Free Disposal & $0 Containers" },
+    { href: "/sharps-disposal-kiosk/", label: "24/7 Public Kiosk Locator" },
   ];
 
   if (trashStatus === "banned" || trashStatus === "local_ban") {
@@ -410,12 +413,14 @@ export function buildContextualGuideLinks(cityMeta, spots) {
     );
   } else if (hasPaidSites) {
     links.push(
-      { href: "/guides/does-cvs-walgreens-accept-used-needles/", label: "CVS / Walgreens Rules & $5–$15 Fees" },
+      { href: "/guides/cvs-sharps-disposal-policy/", label: "Does CVS Take Sharps?" },
+      { href: "/mailback-kits-compare/", label: "Compare Mail-Back Kits ($0–$88)" },
       { href: "/guides/dispose-needles-without-sharps-container/", label: "Detergent Bottle Legal Rules" }
     );
   } else {
     links.push(
-      { href: "/guides/does-cvs-walgreens-accept-used-needles/", label: "Does CVS / Walgreens Take Needles?" },
+      { href: "/guides/cvs-sharps-disposal-policy/", label: "Does CVS Take Sharps?" },
+      { href: "/guides/walgreens-sharps-disposal-policy/", label: "Does Walgreens Take Sharps?" },
       { href: "/guides/full-sharps-container-what-now/", label: "Full Sharps Container — What Now?" }
     );
   }
@@ -617,7 +622,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
       <h2 id="qa-guides-heading">Recommended Sharps Disposal Guides for ${escapeHtml(titleLoc)}</h2>
       <ul class="bdm-city-links">
         ${contextualGuides.map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.label)}</a></li>`).join("")}
-        <li><a href="/guides/">All 19 Q&amp;A Guides &rarr;</a></li>
+        <li><a href="/guides/">All 22 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
 
