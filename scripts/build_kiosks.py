@@ -154,6 +154,11 @@ def render_kiosks_page(kiosks: list, cities_map: dict, total_spots: int, today: 
   <meta property="og:url" content="{esc(page_url)}" />
   <meta property="og:site_name" content="US Sharps &amp; Injector Pen Disposal Map" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-us-map.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-us-map.png" />
 
   {ld_scripts}
 

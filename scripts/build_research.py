@@ -126,6 +126,20 @@ SHARED_CSS = """
     .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 22px 16px; font-size: 12px; }
     .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
     .footer-links a { color: #fff; font-weight: 600; }
+    .press-box { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0f766e; border-radius: 14px; padding: 18px 20px; }
+    .press-box h2 { color: #0f766e; font-size: 16.5px; margin: 0 0 10px; }
+    .press-quote { margin: 12px 0; padding: 12px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #0f172a; border-radius: 10px; font-size: 13.5px; color: #1e293b; font-style: italic; }
+    .press-quote footer { margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #475569; }
+    .btn-dl { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px; background: #0f766e; color: #fff !important; font-size: 12.5px; font-weight: 700; text-decoration: none !important; }
+    .btn-dl:hover { background: #115e59; }
+    .btn-dl-sec { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px; background: #ffffff; color: #0f172a !important; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 700; text-decoration: none !important; }
+    .btn-dl-sec:hover { background: #f1f5f9; }
+    .dl-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .contact-strip { background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .contact-strip p { margin: 0; color: #cbd5e1; font-size: 13px; }
+    .contact-strip strong { color: #ffffff; }
+    .contact-strip a.mail-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .contact-strip a.mail-btn:hover { background: #14b8a6; }
 """
 
 
@@ -376,8 +390,8 @@ def build_cms_partd_scatter_svg(cms_rows: list) -> str:
 
 def render_cms_partd_article(cms_rows: list, today: str) -> str:
     page_url = f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/"
-    title = "CMS Part D GLP-1 Prescriptions vs US Sharps Laws (2026)"
-    desc = "Same-basis 2026 study comparing CMS Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US states."
+    title = "0 of Top-10 GLP-1 States Ban Sharps in Trash (CMS 2026)"
+    desc = "CMS Part D (15.66M claims) shows 0 of the top-10 injectable GLP-1 spending states have sharps trash bans. Full 51-state data, charts & open CSV."
 
     breadcrumb_ld = {
         "@context": "https://schema.org",
@@ -403,6 +417,7 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
             "name": "Kazutaka Kobayashi",
             "alternateName": "webmaster-kazu",
             "url": f"{SITE_ORIGIN}/about/",
+            "email": "mailto:webmaster.kazu@gmail.com",
         },
         "publisher": {
             "@type": "Organization",
@@ -512,6 +527,18 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-cms-partd-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-cms-partd-2026.png" />
   {ld_scripts}
   <style>{SHARED_CSS}</style>
 </head>
@@ -538,6 +565,24 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
         <div class="kpi-box"><strong>5.50% vs 7.33%</strong><span>Mean GLP-1 Spend Share: Strict vs. Conditional</span></div>
       </div>
     </article>
+
+    <section class="press-box" aria-labelledby="press-summary-heading">
+      <h2 id="press-summary-heading">📰 Media &amp; Press Summary (Key Data Points &amp; Quotable Context)</h2>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;color:#134e4a;">
+        <li><strong>0 of the Top 10 US states</strong> by Medicare Part D injectable GLP-1 spending share (led by WV 10.07%, LA 9.86%, OK 9.85%, AL 9.17%, TX 9.05%) enforce a statewide household sharps trash ban or hospital take-back mandate.</li>
+        <li><strong>5.50% vs. 7.33%:</strong> Strict statewide-law states (CA, MA, MN, OR, RI, WI, NY) average a lower Part D injectable GLP-1 spending share than conditional-waste jurisdictions (n = 44), even as total volume tops <strong>15.66 million claims ($19.55B)</strong>.</li>
+        <li><strong>Bulky single-dose tirzepatide pens</strong> (Mounjaro® / Zepbound®) account for <strong>32.6%</strong> of injectable GLP-1 claims in conditional states (peaking at 45.4% in LA and 43.3% in AL) vs. <strong>24.9%</strong> in strict-ban states.</li>
+      </ul>
+      <blockquote class="press-quote">
+        "Our same-basis audit of 15.66 million CMS Medicare Part D injectable GLP-1 claims shows a clear geographic mismatch: the states experiencing the highest share of injectable GLP-1 demand rely on conditional landfill packaging rules rather than statewide take-back infrastructure—making clear patient packaging and mail-back guidance critical for sanitation worker safety."
+        <footer>— Kazutaka Kobayashi (webmaster-kazu), Independent Data Researcher, US &amp; UK Sharps Disposal Map</footer>
+      </blockquote>
+      <div class="dl-bar">
+        <a href="/assets/charts/cms-partd-glp1-vs-state-laws-2026.png" download class="btn-dl">📥 Download High-Res PNG Chart (Attribution Included)</a>
+        <a href="/data/us_51_cms_partd_glp1_same_basis_v2.csv" download class="btn-dl-sec">📊 Download Open CSV (All 51 Jurisdictions)</a>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=CMS%20Part%20D%20GLP-1%20Data%20Inquiry" class="btn-dl-sec">✉️ Press &amp; State-Specific Data Requests</a>
+      </div>
+    </section>
 
     <section class="card" aria-labelledby="findings-heading">
       <h2 id="findings-heading">1. Three Key Findings Across All 51 US Jurisdictions</h2>
@@ -644,6 +689,13 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
       <div class="cite-box">
         Kobayashi, K. (webmaster-kazu). (2026). <em>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
       </div>
+      <div class="contact-strip" style="margin-top:14px">
+        <div>
+          <p><strong>Press, Fact-Checking &amp; Custom State Breakdowns</strong></p>
+          <p>Journalists, policy analysts, and editors can request brand-by-brand state extracts (Ozempic®, Wegovy®, Mounjaro®, pen needles) or permission-free chart reprints.</p>
+        </div>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=Press%20%2F%20Data%20Inquiry%20-%20US%20Sharps%20Disposal%20Map" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+      </div>
       <ul class="link-pills" style="margin-top:14px">
         <li><a href="/">🇺🇸 US Interactive Sharps Map</a></li>
         <li><a href="/states/">🏛️ All 50 States + DC Law Directory</a></li>
@@ -736,6 +788,18 @@ def render_research_hub(today: str) -> str:
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-cms-partd-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-cms-partd-2026.png" />
   {ld_scripts}
   <style>{SHARED_CSS}</style>
 </head>
@@ -779,6 +843,14 @@ def render_research_hub(today: str) -> str:
         </div>
       </article>
     </section>
+
+    <section class="contact-strip">
+      <div>
+        <p><strong>Media, Research &amp; Open Data Inquiries</strong></p>
+        <p>Need state-level CMS Part D extracts, high-resolution PNG charts with attribution, or methodology verification? Contact Kazutaka Kobayashi directly.</p>
+      </div>
+      <a href="mailto:webmaster.kazu@gmail.com?subject=Media%20%2F%20Data%20Inquiry%20-%20Sharps%20Disposal%20Map" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+    </section>
   </main>
 
 {render_footer()}
@@ -816,6 +888,7 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
             "name": "Kazutaka Kobayashi",
             "alternateName": "webmaster-kazu",
             "url": f"{SITE_ORIGIN}/about/",
+            "email": "mailto:webmaster.kazu@gmail.com",
         },
         "publisher": {
             "@type": "Organization",
@@ -924,6 +997,18 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="{esc(page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-us-uk-report-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-us-uk-report-2026.png" />
   {ld_scripts}
   <style>
     :root {{
@@ -985,6 +1070,17 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
     .site-footer {{ background: var(--navy); color: #cbd5e1; padding: 22px 16px; font-size: 12px; }}
     .footer-inner {{ max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }}
     .footer-links a {{ color: #fff; font-weight: 600; }}
+    .press-box {{ background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0f766e; border-radius: 14px; padding: 18px 20px; }}
+    .press-box h2 {{ color: #0f766e; font-size: 16.5px; margin: 0 0 10px; }}
+    .press-quote {{ margin: 12px 0; padding: 12px 16px; background: #ffffff; border: 1px solid #cbd5e1; border-left: 4px solid #0f172a; border-radius: 10px; font-size: 13.5px; color: #1e293b; font-style: italic; }}
+    .press-quote footer {{ margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: #475569; }}
+    .btn-dl {{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px; background: #0f766e; color: #fff !important; font-size: 12.5px; font-weight: 700; text-decoration: none !important; }}
+    .btn-dl-sec {{ display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px; background: #ffffff; color: #0f172a !important; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 700; text-decoration: none !important; }}
+    .dl-bar {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }}
+    .contact-strip {{ background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }}
+    .contact-strip p {{ margin: 0; color: #cbd5e1; font-size: 13px; }}
+    .contact-strip strong {{ color: #ffffff; }}
+    .contact-strip a.mail-btn {{ display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; }}
   </style>
 </head>
 <body>
@@ -1023,6 +1119,25 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
         <div class="kpi-box"><strong>125 Threads</strong><span>103 US/Intl + 22 UK Forum Posts Coded</span></div>
       </div>
     </article>
+
+    <section class="press-box" aria-labelledby="usuk-press-heading">
+      <h2 id="usuk-press-heading">📰 Media &amp; Press Summary (Reprintable Charts &amp; Open CSVs)</h2>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;color:#134e4a;">
+        <li><strong>US Access Paradox:</strong> Across 124 audited US residential drop-off sites, free ($0) municipal and hospital sites offer weekend access <strong>64.5%</strong> of the time vs. just <strong>5.9%</strong> at paid ($5–$15) pharmacy/clinic drop-offs.</li>
+        <li><strong>Rural Burden Gap:</strong> In <strong>42 of 48 US states (87.5%)</strong> with CDC BRFSS 2024 data, nonmetro/rural diabetes prevalence exceeds metro prevalence (+1.12 percentage points on average)—and <strong>0 of the Top-10 highest-burden states</strong> have statewide sharps trash bans.</li>
+        <li><strong>UK Postcode Lottery Quantified:</strong> While all 25 audited UK councils provide a £0 residential route, <strong>44% (11 of 25)</strong> require extra steps beyond online self-booking (container codes, 5-box minimums, phone registration, or GP/NHS referral emails).</li>
+      </ul>
+      <blockquote class="press-quote">
+        "Patients rarely struggle with sharps disposal because they are careless—they hit structural dead ends. In the US, paid pharmacy drop-offs are almost always closed on weekends; in the UK, nearly half of major councils add extra referral or booking hurdles after NHS England's 2018/2019 commissioning split."
+        <footer>— Kazutaka Kobayashi (webmaster-kazu), Independent Data Researcher, US &amp; UK Sharps Disposal Map</footer>
+      </blockquote>
+      <div class="dl-bar">
+        <a href="/assets/charts/us-51-jurisdictions-diabetes-vs-laws-2026.png" download class="btn-dl">📥 US High-Res PNG Chart</a>
+        <a href="/assets/charts/uk-25-councils-friction-2026.png" download class="btn-dl">📥 UK High-Res PNG Chart</a>
+        <a href="/research/cms-partd-glp1-sharps-laws-2026/" class="btn-dl-sec">📈 Read New CMS Part D GLP-1 Study &rarr;</a>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=Press%20%2F%20Data%20Inquiry%20-%20US%20%26%20UK%20Sharps%20Report" class="btn-dl-sec">✉️ Press Inquiries</a>
+      </div>
+    </section>
 
     <!-- Section 1: US-Only Same-Basis 51 Jurisdictions (CDC BRFSS 2024 x State Laws) -->
     <section class="card" aria-labelledby="us51-heading">
@@ -1163,6 +1278,13 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
       <div class="cite-box">
         Kobayashi, K. (webmaster-kazu). (2026). <em>US &amp; UK Home Medical Sharps &amp; GLP-1 Pen Disposal Data Report (2026)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
       </div>
+      <div class="contact-strip" style="margin-top:14px">
+        <div>
+          <p><strong>Press, Fact-Checking &amp; Custom Regional Extracts</strong></p>
+          <p>Journalists, municipal waste coordinators, and researchers can request custom state/council tables or attribution-ready charts via email.</p>
+        </div>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=Press%20%2F%20Data%20Inquiry%20-%20US%20%26%20UK%20Sharps%20Report" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+      </div>
       <ul class="link-pills" style="margin-top:14px">
         <li><a href="/">🇺🇸 US Interactive Map ({stats["total_spots"]} Sites)</a></li>
         <li><a href="/states/">🏛️ All 50 States + DC Law Directory</a></li>
@@ -1273,7 +1395,7 @@ def main():
         "facility_wknd": Counter(s.get("facilityType") or "other" for s in spots if s.get("weekendOk")),
     }
 
-    today = "2026-12-16"
+    today = "2026-12-17"
     os.makedirs(args.out_dir, exist_ok=True)
 
     # 1) /research/index.html

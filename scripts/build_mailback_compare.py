@@ -98,6 +98,11 @@ def render_mailback_page(mailback_data: dict, today: str) -> str:
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{esc(page_url)}" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-us-map.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-us-map.png" />
 
   {ld_scripts}
 

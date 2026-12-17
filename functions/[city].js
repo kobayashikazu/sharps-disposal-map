@@ -25,6 +25,7 @@ const RESERVED_PATHS = new Set([
   "research",
   "sharps-disposal-kiosk",
   "mailback-kits-compare",
+  "assets",
   "data",
   "api",
   "spots.json",

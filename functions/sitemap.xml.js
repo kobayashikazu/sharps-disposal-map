@@ -79,10 +79,10 @@ export async function onRequestGet({ request, env }) {
     { loc: `${SITE_ORIGIN}/mailback-kits-compare/`, lastmod: "2026-12-17", priority: "0.9" },
     { loc: `${SITE_ORIGIN}/guides/`, lastmod: latestGuideDate, priority: "0.8" },
     { loc: `${SITE_ORIGIN}/business/`, lastmod: "2026-12-13", priority: "0.7" },
-    { loc: `${SITE_ORIGIN}/research/`, lastmod: "2026-12-16", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/`, lastmod: "2026-12-16", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/`, lastmod: "2026-12-16", priority: "0.8" },
-    { loc: `${SITE_ORIGIN}/about/`, lastmod: "2026-12-15", priority: "0.6" },
+    { loc: `${SITE_ORIGIN}/research/`, lastmod: "2026-12-17", priority: "0.8" },
+    { loc: `${SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/`, lastmod: "2026-12-17", priority: "0.8" },
+    { loc: `${SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/`, lastmod: "2026-12-17", priority: "0.8" },
+    { loc: `${SITE_ORIGIN}/about/`, lastmod: "2026-12-17", priority: "0.6" },
   ];
 
   if (Array.isArray(allStates)) {
