@@ -284,6 +284,7 @@ def main():
             (f"{SITE_ORIGIN}/guides/", latest_guide_dt, "0.8"),
             (f"{SITE_ORIGIN}/business/", "2026-12-13", "0.7"),
             (f"{SITE_ORIGIN}/research/", "2026-12-16", "0.8"),
+            (f"{SITE_ORIGIN}/research/us-no-vehicle-households-sharps-access-2026/", "2026-12-18", "0.8"),
             (f"{SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/", "2026-12-18", "0.8"),
             (f"{SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/", "2026-12-17", "0.8"),
             (f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/", "2026-12-17", "0.8"),

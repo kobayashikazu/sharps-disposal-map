@@ -80,6 +80,7 @@ export async function onRequestGet({ request, env }) {
     { loc: `${SITE_ORIGIN}/guides/`, lastmod: latestGuideDate, priority: "0.8" },
     { loc: `${SITE_ORIGIN}/business/`, lastmod: "2026-12-13", priority: "0.7" },
     { loc: `${SITE_ORIGIN}/research/`, lastmod: "2026-12-17", priority: "0.8" },
+    { loc: `${SITE_ORIGIN}/research/us-no-vehicle-households-sharps-access-2026/`, lastmod: "2026-12-18", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/`, lastmod: "2026-12-18", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/`, lastmod: "2026-12-17", priority: "0.8" },
     { loc: `${SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/`, lastmod: "2026-12-17", priority: "0.8" },

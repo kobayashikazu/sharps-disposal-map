@@ -91,6 +91,14 @@ export async function onRequestGet({ request, env }) {
   }
 
   items.push({
+    title: "6.19 Million Car-Free US Households Face Sharps Kiosk & Weekend Access Gaps (ACS 2024 × 34 MSAs)",
+    link: `${SITE_ORIGIN}/research/us-no-vehicle-households-sharps-access-2026/`,
+    description: "US Census ACS 2024 (Table B25044) x 34 audited MSAs: 8 of the top 10 car-free metros lack 24/7 outdoor sharps kiosks & average 40.9% weekend access.",
+    category: "US Primary Research",
+    dateStr: "2026-12-18",
+  });
+
+  items.push({
     title: "England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census & 2.67x Regional Gap (2019–2025)",
     link: `${SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/`,
     description: "7-year NHSBSA PCA census (2019–2025): injectable GLP-1s tripled (+205%), bin capacity grew +60% (3.02M L), and South West dispenses 2.67x London's bin volume.",

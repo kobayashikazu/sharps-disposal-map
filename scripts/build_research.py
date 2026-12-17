@@ -1560,6 +1560,362 @@ def render_uk_nhsbsa_article(yr_rows: list, reg_rows: list, today: str) -> str:
 """
 
 
+
+def build_us_acs_scatter_svg(acs_rows: list) -> str:
+    """Zero-dependency inline SVG scatter plot: No-Vehicle HH % (X) vs Weekend-Open Share % (Y) across 34 MSAs."""
+    w, h = 660, 385
+    pad_l, pad_r, pad_t, pad_b = 56, 24, 24, 48
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+    xmin, xmax = 2.5, 32.5
+    ymin, ymax = -8.0, 112.0
+
+    def sx(val: float) -> float:
+        return pad_l + (val - xmin) / (xmax - xmin) * plot_w
+
+    def sy(val: float) -> float:
+        return pad_t + plot_h - (val - ymin) / (ymax - ymin) * plot_h
+
+    lines = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Scatter plot comparing US Census ACS 2024 no-vehicle household share vs weekend-open sharps drop-off share across 34 audited MSAs" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">',
+        f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" />',
+    ]
+
+    for xv in [5, 10, 15, 20, 25, 30]:
+        px = sx(xv)
+        lines.append(f'<line x1="{px:.1f}" y1="{pad_t}" x2="{px:.1f}" y2="{pad_t+plot_h}" stroke="#e2e8f0" stroke-width="1" />')
+        lines.append(f'<text x="{px:.1f}" y="{pad_t+plot_h+16}" text-anchor="middle" font-size="10.5" fill="#475569">{xv}%</text>')
+    for yv in [0, 20, 40, 60, 80, 100]:
+        py = sy(yv)
+        lines.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l+plot_w}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />')
+        lines.append(f'<text x="{pad_l-8}" y="{py+3.5:.1f}" text-anchor="end" font-size="10.5" fill="#475569">{yv}%</text>')
+
+    # 8.5% threshold line (approx US national average ~8.4%)
+    x85 = sx(8.5)
+    lines.append(f'<line x1="{x85:.1f}" y1="{pad_t}" x2="{x85:.1f}" y2="{pad_t+plot_h}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />')
+    lines.append(f'<rect x="{x85+8:.1f}" y="{sy(88):.1f}" width="214" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5" />')
+    lines.append(f'<text x="{x85+14:.1f}" y="{sy(88)+15:.1f}" font-size="9.5" font-weight="700" fill="#991b1b">High No-Vehicle MSAs (&ge;8.5%, n=10):</text>')
+    lines.append(f'<text x="{x85+14:.1f}" y="{sy(88)+28:.1f}" font-size="9.5" fill="#991b1b">Mean weekend-open: 40.9% (vs. 63.0%)</text>')
+    lines.append(f'<text x="{x85+14:.1f}" y="{sy(88)+39:.1f}" font-size="9.5" fill="#991b1b">8 of 10 lack 24/7 outdoor kiosks</text>')
+
+    # Plot Conditional circles first, then Strict diamonds on top
+    for r in acs_rows:
+        if r["regime"] != "Conditional":
+            continue
+        xv = float(r["no_vehicle_hh_pct"])
+        yv = float(r["weekend_open_pct"])
+        n_s = int(r["audited_sites"])
+        rad = min(8.0, 3.8 + n_s * 0.45)
+        cx, cy = sx(xv), sy(yv)
+        lines.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad:.1f}" fill="#d97706" fill-opacity="0.82" stroke="#0f172a" stroke-width="0.8">'
+            f'<title>{esc(r["msa_name"])}: No-Vehicle {xv:.2f}% (Renters {r["renter_no_vehicle_pct"]}%), Weekend-Open {yv:.1f}%, {n_s} sites</title></circle>'
+        )
+
+    for r in acs_rows:
+        if r["regime"] == "Conditional":
+            continue
+        xv = float(r["no_vehicle_hh_pct"])
+        yv = float(r["weekend_open_pct"])
+        n_s = int(r["audited_sites"])
+        rad = min(8.5, 4.4 + n_s * 0.45)
+        cx, cy = sx(xv), sy(yv)
+        pts = f"{cx:.1f},{cy-rad:.1f} {cx+rad:.1f},{cy:.1f} {cx:.1f},{cy+rad:.1f} {cx-rad:.1f},{cy:.1f}"
+        lines.append(
+            f'<polygon points="{pts}" fill="#dc2626" fill-opacity="0.90" stroke="#0f172a" stroke-width="0.9">'
+            f'<title>{esc(r["msa_name"])}: No-Vehicle {xv:.2f}% (Renters {r["renter_no_vehicle_pct"]}%), Weekend-Open {yv:.1f}%, {n_s} sites ({esc(r["regime"])})</title></polygon>'
+        )
+
+    ann_lbls = {
+        "35620": (-110, -10, "NYC–Newark (30.8%)"),
+        "14460": (8, 4, "Boston (6× 24/7)"),
+        "37980": (8, -6, "Philly (12.4%)"),
+        "16980": (8, 12, "Chicago (12.3%)"),
+        "41860": (8, 4, "SF (12.1%)"),
+        "33340": (8, -6, "Milwaukee"),
+    }
+    for r in acs_rows:
+        cb = str(r["cbsa_code"])
+        if cb in ann_lbls:
+            dx, dy, lbl = ann_lbls[cb]
+            cx = sx(float(r["no_vehicle_hh_pct"])) + dx
+            cy = sy(float(r["weekend_open_pct"])) + dy
+            lines.append(f'<text x="{cx:.1f}" y="{cy:.1f}" font-size="9.3" font-weight="700" fill="#0f172a">{esc(lbl)}</text>')
+
+    lines.append(
+        f'<text x="{pad_l + plot_w/2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'
+        f'No-Vehicle Households (%, US Census ACS 2020–2024 Table B25044)</text>'
+    )
+    lines.append(
+        f'<text x="16" y="{pad_t + plot_h/2:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" '
+        f'transform="rotate(-90 16 {pad_t + plot_h/2:.1f})">Weekend-Open Share of Audited Sites (%)</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_us_acs_novehicle_article(acs_rows: list, today: str) -> str:
+    page_url = f"{SITE_ORIGIN}/research/us-no-vehicle-households-sharps-access-2026/"
+    title = "6.19M Car-Free US Households Face Sharps Access Gaps"
+    desc = "US Census ACS 2024 (B25044) x 34 audited MSAs (124 sites): 8 of the top 10 car-free metros lack 24/7 outdoor sharps kiosks & average 40.9% weekend access."
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US & UK Sharps Disposal Map", "item": f"{SITE_ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": f"{SITE_ORIGIN}/research/"},
+            {"@type": "ListItem", "position": 3, "name": "US No-Vehicle Households & Sharps Access (2026)", "item": page_url},
+        ],
+    }
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "6.19 Million Car-Free US Households Face Sharps Kiosk & Weekend Access Gaps: A 34-MSA Census ACS Audit (2026)",
+        "description": desc,
+        "datePublished": today,
+        "dateModified": today,
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+        "author": {
+            "@type": "Person",
+            "@id": f"{SITE_ORIGIN}/about/#author",
+            "name": "Kazutaka Kobayashi",
+            "alternateName": "webmaster-kazu",
+            "url": f"{SITE_ORIGIN}/about/",
+            "email": "mailto:webmaster.kazu@gmail.com",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "US & UK Sharps Disposal Map",
+            "url": f"{SITE_ORIGIN}/",
+        },
+        "citation": [
+            "U.S. Census Bureau. 2020–2024 American Community Survey (ACS) 5-Year Estimates, Table B25044 (Tenure by Vehicles Available) and Table B01003 (Total Population)."
+        ],
+    }
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "US Census ACS 2020–2024 No-Vehicle Households vs. Audited Sharps Drop-Off Access Across 34 Unique MSAs (2026)",
+        "description": desc,
+        "url": page_url,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@id": f"{SITE_ORIGIN}/about/#author"},
+        "dateModified": today,
+        "spatialCoverage": "United States (34 Metropolitan Statistical Areas)",
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE_ORIGIN}/data/us_34_msas_acs2024_vs_sharps.csv",
+            }
+        ],
+    }
+    ld_scripts = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+        for obj in (breadcrumb_ld, article_ld, dataset_ld)
+    )
+
+    scatter_svg = build_us_acs_scatter_svg(acs_rows)
+
+    msa_trs = []
+    for idx, r in enumerate(sorted(acs_rows, key=lambda x: -float(x["no_vehicle_hh_pct"])), start=1):
+        mname = r["msa_name"]
+        reg = r["regime"]
+        b_cls = "pill-danger" if reg != "Conditional" else "pill-warn"
+        nv = float(r["no_vehicle_hh_pct"])
+        rnv = float(r["renter_no_vehicle_pct"])
+        ns = int(r["audited_sites"])
+        wknd = float(r["weekend_open_pct"])
+        k24 = int(r["kiosk_24h_sites"])
+        hhw = float(r["hhw_share_pct"])
+        slug_first = r["city_slugs"].split(";")[0]
+        k24_lbl = f'<span class="pill pill-ok">{k24} &times; 24/7</span>' if k24 > 0 else '<span class="pill pill-muted">0</span>'
+        search_txt = f"{mname} {reg} {r['city_slugs']}".lower()
+        msa_trs.append(
+            f'<tr class="js-acs34-row" data-regime="{esc(reg)}" data-search="{esc(search_txt)}">'
+            f'<td>{idx}</td>'
+            f'<td><a href="/{esc(slug_first)}/" style="font-weight:700">{esc(mname)}</a></td>'
+            f'<td><span class="pill {b_cls}">{esc(reg)}</span></td>'
+            f'<td><strong>{nv:.2f}%</strong></td>'
+            f'<td>{rnv:.2f}%</td>'
+            f'<td>{ns}</td>'
+            f'<td>{wknd:.1f}%</td>'
+            f'<td>{k24_lbl}</td>'
+            f'<td>{hhw:.0f}%</td>'
+            f'</tr>'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-us-acs2024-no-vehicle.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-us-acs2024-no-vehicle.png" />
+  {ld_scripts}
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+{render_header()}
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US &amp; UK Sharps Disposal Map</a> &rsaquo;
+      <a href="/research/">Research</a> &rsaquo;
+      <span>US No-Vehicle Households &amp; Sharps Access (2026)</span>
+    </nav>
+
+    <article class="card">
+      <div><span class="pill pill-warn">US Census ACS 2020–2024 (Table B25044) &times; 34 Unique MSAs</span> <span class="pill pill-muted">Published: {esc(today)} &middot; 150.1M Residents Covered</span></div>
+      <h1>6.19 Million Car-Free US Households Face Sharps Kiosk &amp; Weekend Access Gaps: A 34-MSA Census ACS Audit (2026)</h1>
+      <p>
+        In patient forums, one practical barrier surfaces repeatedly: <em>"I don't own a car, and the only free sharps drop-off is a suburban county hazardous-waste center open weekdays."</em> To measure how well residential sharps infrastructure serves car-free residents on a <strong>strictly uniform geographic basis</strong>, we cross-referenced <strong>U.S. Census Bureau ACS 2020–2024 5-Year estimates (Table B25044)</strong> with all <strong>124 audited drop-off sites</strong> across our <strong>34 unique Metropolitan Statistical Areas (MSAs)</strong> (deduplicating our 36 city pages so New York–Newark and Philadelphia–Camden are never double-counted).
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>6.19M HH</strong><span>No-Vehicle Households in 34 MSAs (10.86%)</span></div>
+        <div class="kpi-box"><strong>8 of 10</strong><span>Top Car-Free MSAs With Zero 24/7 Kiosks</span></div>
+        <div class="kpi-box"><strong>40.9% vs 63.0%</strong><span>Weekend Open: High (&ge;8.5%) vs. Lower No-Veh</span></div>
+        <div class="kpi-box"><strong>16.3% Mean</strong><span>Renter Households Without a Vehicle</span></div>
+      </div>
+    </article>
+
+    <section class="press-box" aria-labelledby="acs-press-heading">
+      <h2 id="acs-press-heading">📰 Media &amp; Press Summary (Reprintable Chart &amp; Open CSV)</h2>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;color:#134e4a;">
+        <li><strong>8 of the Top 10 Highest No-Vehicle US Metros Lack 24/7 Outdoor Kiosks:</strong> Across the 10 audited MSAs where &ge;8.5% of households lack a vehicle (mean <strong>12.72% overall</strong>; <strong>24.7% among renters</strong>), only <strong>Boston (6 kiosks)</strong> and <strong>Philadelphia (1 kiosk)</strong> have 24/7 outdoor public sharps boxes in our directory—while New York–Newark (30.77% no-vehicle; 51.73% of renters), Chicago (12.33%), San Francisco (12.14%), Washington DC (10.62%), Pittsburgh (9.52%), Providence (9.28%), Milwaukee (8.94%), and Seattle (8.68%) have zero.</li>
+        <li><strong>Lower Weekend Access Where Car-Free Rates Are Highest:</strong> Audited sites in the 10 high no-vehicle MSAs (&ge;8.5%) average <strong>40.9% weekend-open</strong> vs. <strong>63.0%</strong> in the 24 lower no-vehicle MSAs (&lt;8.5%)—a mild negative correlation (<em>r</em> = &minus;0.191 across all 34 MSAs; <em>r</em> = &minus;0.195 excluding New York).</li>
+        <li><strong>Car-Dependent HHW Centers in Strict Trash-Ban Metros:</strong> Even in strict trash-ban MSAs with high car-free renter rates—including <strong>Seattle (18.1% of renters car-free)</strong>, <strong>Minneapolis–St. Paul (19.0%)</strong>, <strong>Portland (16.3%)</strong>, <strong>Los Angeles (12.4%)</strong>, and <strong>Providence (20.1%)</strong>—<strong>100% of our audited physical drop-offs</strong> are drive-up HHW or transfer-station facilities, underscoring why prepaid USPS mail-back (such as California's $0 MED-Project) is essential for car-free patients.</li>
+      </ul>
+      <blockquote class="press-quote">
+        "Drive-up county HHW centers work well for suburban homeowners, but across 34 major US metros—home to 6.19 million car-free households—8 of the 10 most transit-dependent regions have zero 24/7 outdoor sharps kiosks in our directory. For car-free renters in strict trash-ban states, walkable public kiosks or $0 prepaid USPS mail-back programs are the difference between safe disposal and boxes piling up in closets."
+        <footer>— Kazutaka Kobayashi (webmaster-kazu), Independent Data Researcher, US &amp; UK Sharps Disposal Map</footer>
+      </blockquote>
+      <div class="dl-bar">
+        <a href="/assets/charts/us-acs2024-no-vehicle-vs-sharps-34msas.png" download class="btn-dl">📥 Download High-Res PNG Chart (Attribution Included)</a>
+        <a href="/data/us_34_msas_acs2024_vs_sharps.csv" download class="btn-dl-sec">📊 Download Open CSV (All 34 MSAs)</a>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=US%20Census%20ACS%20No-Vehicle%20Sharps%20Data%20Inquiry" class="btn-dl-sec">✉️ Press &amp; Data Inquiries</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="acs-chart-heading">
+      <h2 id="acs-chart-heading">1. No-Vehicle Households vs. Weekend-Open Access Across 34 Unique MSAs</h2>
+      <p>
+        Across the 34 audited MSAs (150.1 million residents; 57.0 million occupied households), no-vehicle rates range from <strong>3.81% in Colorado Springs</strong> to <strong>30.77% in New York–Newark–Jersey City</strong> (median 7.04%). Among renters specifically, car-free rates more than double to a mean of <strong>16.31%</strong> (median 13.29%, peaking at <strong>51.73% in NYC–Newark</strong> and <strong>27.25% in Chicago</strong>).
+      </p>
+      <div style="margin:14px 0">
+        {scatter_svg}
+        <div style="font-size:11.5px;color:#475569;margin-top:6px">
+          <strong>Chart Notes:</strong> <span style="color:#dc2626;font-weight:700">&#9670; Red diamonds</span> = Strict trash-ban or hospital-mandate MSAs (n = 10); <span style="color:#d97706;font-weight:700">&#9679; Amber circles</span> = Conditional-waste MSAs (n = 24). Marker size scales with audited site count. Hover any point for exact ACS 2024 percentages.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="acs-table-heading">
+      <h2 id="acs-table-heading">2. Complete 34-MSA Reference Table (Sorted by No-Vehicle Household Share)</h2>
+      <div class="filter-bar">
+        <input id="acs34Search" type="search" class="search-input" placeholder="Search metro (e.g. New York, Boston, Chicago, Seattle, Los Angeles, Austin)..." aria-label="Search 34 US MSAs" />
+        <button type="button" class="filter-btn active" data-reg="all">All MSAs (34)</button>
+        <button type="button" class="filter-btn" data-reg="Strict / Ban / Mandate">Strict / Ban / Mandate (10)</button>
+        <button type="button" class="filter-btn" data-reg="Conditional">Conditional (24)</button>
+      </div>
+      <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Metropolitan Statistical Area (MSA)</th>
+              <th>Law Regime</th>
+              <th>No-Veh HH %</th>
+              <th>Renter No-Veh %</th>
+              <th>Sites</th>
+              <th>Weekend %</th>
+              <th>24/7 Kiosks</th>
+              <th>HHW %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(msa_trs)}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px">
+        Download open dataset CSV: <a href="/data/us_34_msas_acs2024_vs_sharps.csv" download><code>us_34_msas_acs2024_vs_sharps.csv</code></a> (124 audited sites aggregated across 34 unique CBSAs).
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="acs-method-heading">
+      <h2 id="acs-method-heading">3. Methodology, Limitations &amp; Public-Domain Attribution</h2>
+      <div class="method-note" style="margin-bottom:12px">
+        <strong>Same-Basis Scope &amp; Small-n Guardrail:</strong> This study is restricted strictly to our 36 audited city pages mapped to <strong>34 unique Census CBSAs</strong> (excluding unmapped US metros to prevent coverage bias). Because several MSAs contain 1–3 audited representative sites (e.g., Washington DC, Pittsburgh, Columbus, Tucson, Providence), individual MSA percentages should be interpreted alongside their site count (<code>n</code>). In New York State, all hospitals must accept home sharps free by law even though our map lists representative hubs.
+      </div>
+      <div class="disclaimer-box" style="margin-bottom:12px">
+        <strong>Public-Domain Attribution:</strong> U.S. Census Bureau, <em>2020–2024 American Community Survey (ACS) 5-Year Estimates</em>, Table B25044 (Tenure by Vehicles Available) and Table B01003 (Total Population), accessed via <code>https://api.census.gov/data/2024/acs/acs5</code> (Public domain under 17 U.S.C. &sect; 105). Independent analysis by Kazutaka Kobayashi (webmaster-kazu); not affiliated with or endorsed by the U.S. Census Bureau.
+      </div>
+      <div class="cite-box">
+        Kobayashi, K. (webmaster-kazu). (2026). <em>6.19 Million Car-Free US Households Face Sharps Kiosk &amp; Weekend Access Gaps: A 34-MSA Census ACS Audit (2026)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
+      </div>
+      <div class="contact-strip" style="margin-top:14px">
+        <div>
+          <p><strong>Press, Transit-Equity &amp; Data Inquiries</strong></p>
+          <p>Journalists, municipal planners, and health advocates can request city-level breakdowns or attribution-ready PNG charts via email.</p>
+        </div>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=US%20Census%20ACS%20No-Vehicle%20Sharps%20Data%20Inquiry" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+      </div>
+      <ul class="link-pills" style="margin-top:14px">
+        <li><a href="/sharps-disposal-kiosk/">📦 24/7 Public Kiosk Locator (30 Sites)</a></li>
+        <li><a href="/mailback-kits-compare/">📮 Compare USPS Mail-Back Kits ($0–$88)</a></li>
+        <li><a href="/free-sharps-containers/">🎁 $0 Free Sharps Containers</a></li>
+        <li><a href="/research/">📊 All 5 Open-Data Research Studies</a></li>
+      </ul>
+    </section>
+  </main>
+
+{render_footer()}
+
+  <script>
+    (function () {{
+      const rows = Array.from(document.querySelectorAll('.js-acs34-row'));
+      const input = document.getElementById('acs34Search');
+      const btns = Array.from(document.querySelectorAll('.filter-btn'));
+      let activeReg = 'all';
+      function apply() {{
+        const q = (input.value || '').trim().toLowerCase();
+        rows.forEach((tr) => {{
+          const rg = tr.getAttribute('data-regime');
+          const hay = tr.getAttribute('data-search') || '';
+          tr.style.display = ((activeReg === 'all' || rg === activeReg) && (!q || hay.includes(q))) ? '' : 'none';
+        }});
+      }}
+      btns.forEach((b) => b.addEventListener('click', () => {{
+        activeReg = b.getAttribute('data-reg');
+        btns.forEach((x) => x.classList.toggle('active', x === b));
+        apply();
+      }}));
+      input.addEventListener('input', apply);
+    }})();
+  </script>
+</body>
+</html>
+"""
+
+
 def render_research_hub(today: str) -> str:
     page_url = f"{SITE_ORIGIN}/research/"
     title = "Primary Data & Empirical Research | Sharps Disposal Map"
@@ -1581,29 +1937,35 @@ def render_research_hub(today: str) -> str:
         "description": desc,
         "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": 4,
+            "numberOfItems": 5,
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
+                    "name": "6.19 Million Car-Free US Households Face Sharps Kiosk & Weekend Access Gaps: A 34-MSA Census ACS Audit (2026)",
+                    "url": f"{SITE_ORIGIN}/research/us-no-vehicle-households-sharps-access-2026/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
                     "name": "England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census & 2.67x Regional Commissioning Gap (2019–2025)",
                     "url": f"{SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/",
                 },
                 {
                     "@type": "ListItem",
-                    "position": 2,
+                    "position": 3,
                     "name": "US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)",
                     "url": f"{SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/",
                 },
                 {
                     "@type": "ListItem",
-                    "position": 3,
+                    "position": 4,
                     "name": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
                     "url": f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/",
                 },
                 {
                     "@type": "ListItem",
-                    "position": 4,
+                    "position": 5,
                     "name": "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)",
                     "url": f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/",
                 },
@@ -1659,7 +2021,18 @@ def render_research_hub(today: str) -> str:
 
     <section class="grid-2">
       <article class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div><span class="pill pill-info">New UK Census &middot; NHSBSA PCA 2019–2025</span></div>
+        <div><span class="pill pill-warn">New US Census Audit &middot; ACS 2020–2024 (B25044)</span></div>
+        <h2 style="margin:0"><a href="/research/us-no-vehicle-households-sharps-access-2026/">6.19M Car-Free US Households Face Sharps Kiosk &amp; Weekend Access Gaps</a></h2>
+        <p style="font-size:13.5px">
+          Cross-references US Census ACS 2020–2024 no-vehicle household rates across 34 unique audited MSAs (150.1M residents): 8 of the Top 10 car-free metros lack 24/7 outdoor sharps kiosks and average 40.9% weekend access vs. 63.0%.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/us-no-vehicle-households-sharps-access-2026/">Read 34-MSA Census Study &amp; Download CSV &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-info">UK Census &middot; NHSBSA PCA 2019–2025</span></div>
         <h2 style="margin:0"><a href="/research/uk-nhsbsa-sharps-bins-2019-2025/">England NHS Sharps Bins vs. GLP-1s: 3.05&times; Surge &amp; 2.67&times; Regional Gap</a></h2>
         <p style="font-size:13.5px">
           Complete 7-year England NHS community dispensing census (zero sampling error): injectable GLP-1s tripled (+205%), average bin size jumped 1.35L &rarr; 1.90L (3.02M L total), and London &amp; South East dispense less than half the FP10 bin volume of the rest of England.
@@ -2204,6 +2577,7 @@ def main():
     parser.add_argument("--neiss-csv", default="data/us_neiss_cansi_2009_2025.csv")
     parser.add_argument("--nhs-yr-csv", default="data/nhsbsa_sharps_yearly_same_basis.csv")
     parser.add_argument("--nhs-reg-csv", default="data/nhsbsa_sharps_regions_2025.csv")
+    parser.add_argument("--acs-csv", default="data/us_34_msas_acs2024_vs_sharps.csv")
     parser.add_argument("--out-dir", default="research")
     args = parser.parse_args()
 
@@ -2223,6 +2597,8 @@ def main():
         nhs_yr_rows = list(csv.DictReader(f))
     with open(args.nhs_reg_csv, encoding="utf-8") as f:
         nhs_reg_rows = list(csv.DictReader(f))
+    with open(args.acs_csv, encoding="utf-8") as f:
+        acs_rows = list(csv.DictReader(f))
 
     total_spots = len(spots)
     free_list = [s for s in spots if s.get("freeDropOff")]
@@ -2288,7 +2664,11 @@ def main():
     os.makedirs(uk_nhs_dir, exist_ok=True)
     with open(os.path.join(uk_nhs_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_uk_nhsbsa_article(nhs_yr_rows, nhs_reg_rows, today))
-    print(f"Built {args.out_dir}/index.html + 4 research studies (incl. {uk_nhs_dir}/index.html).")
+    acs_dir = os.path.join(args.out_dir, "us-no-vehicle-households-sharps-access-2026")
+    os.makedirs(acs_dir, exist_ok=True)
+    with open(os.path.join(acs_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_us_acs_novehicle_article(acs_rows, today))
+    print(f"Built {args.out_dir}/index.html + 5 research studies (incl. {acs_dir}/index.html).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,35 @@
+cbsa_code,msa_name,city_slugs,regime,population_acs,occupied_hh_acs,no_vehicle_hh_acs,no_vehicle_hh_pct,renter_share_pct,renter_no_vehicle_pct,audited_sites,sites_per_1m_pop,free_sites,free_share_pct,weekend_open_pct,kiosk_24h_sites,public_kiosk_sites,hhw_car_dep_sites,hhw_share_pct
+35620,"New York-Newark-Jersey City, NY-NJ",new-york-ny;newark-nj,Strict / Ban / Mandate,19798537,7409947,2280228,30.77,48.5,51.73,10,0.51,10,100.0,30.0,0,0,0,0.0
+14460,"Boston-Cambridge-Newton, MA-NH",boston-ma,Strict / Ban / Mandate,4953354,1940688,242222,12.48,38.4,26.43,6,1.21,6,100.0,100.0,6,6,0,0.0
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",camden-nj;philadelphia-pa,Conditional,6272014,2467761,306473,12.42,33.2,25.87,6,0.96,6,100.0,16.7,1,1,0,0.0
+16980,"Chicago-Naperville-Elgin, IL-IN",chicago-il,Conditional,9371595,3643783,449415,12.33,34.5,27.25,8,0.85,8,100.0,12.5,0,6,0,0.0
+41860,"San Francisco-Oakland-Berkeley, CA",san-francisco-ca,Strict / Ban / Mandate,4645029,1744070,211684,12.14,44.5,21.99,2,0.43,2,100.0,50.0,0,0,0,0.0
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",dc-metro,Conditional,6318377,2373022,252099,10.62,36.3,22.64,1,0.16,1,100.0,0.0,0,0,0,0.0
+38300,"Pittsburgh, PA",pittsburgh-pa,Conditional,2439940,1061705,101102,9.52,29.3,23.66,1,0.41,1,100.0,0.0,0,0,0,0.0
+39300,"Providence-Warwick, RI-MA",providence-ri,Strict / Ban / Mandate,1684071,675395,62670,9.28,36.8,20.14,1,0.59,1,100.0,100.0,0,0,1,100.0
+33340,"Milwaukee-Waukesha, WI",milwaukee-wi,Strict / Ban / Mandate,1568938,656436,58663,8.94,39.6,18.97,3,1.91,1,33.3,0.0,0,0,0,0.0
+42660,"Seattle-Tacoma-Bellevue, WA",seattle-wa,Strict / Ban / Mandate,4061920,1608596,139551,8.68,40.0,18.09,6,1.48,6,100.0,100.0,0,0,6,100.0
+19820,"Detroit-Warren-Dearborn, MI",detroit-mi,Conditional,4376828,1768816,139641,7.89,28.8,18.57,2,0.46,2,100.0,100.0,0,0,2,100.0
+31080,"Los Angeles-Long Beach-Anaheim, CA",los-angeles-ca,Strict / Ban / Mandate,12974487,4499409,354267,7.87,51.6,12.37,6,0.46,6,100.0,100.0,0,0,6,100.0
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",miami-fl,Conditional,6249291,2334797,183488,7.86,39.5,13.56,4,0.64,4,100.0,100.0,0,0,4,100.0
+38900,"Portland-Vancouver-Hillsboro, OR-WA",portland-or,Strict / Ban / Mandate,2520987,1010265,77842,7.71,38.3,16.29,2,0.79,2,100.0,100.0,0,0,2,100.0
+29820,"Las Vegas-Henderson-North Las Vegas, NV",las-vegas-nv,Conditional,2329548,862518,65483,7.59,42.2,14.43,3,1.29,3,100.0,0.0,0,1,2,66.7
+41180,"St. Louis, MO-IL",st-louis-mo,Conditional,2810850,1160386,83032,7.16,29.6,17.66,2,0.71,2,100.0,0.0,0,0,2,100.0
+46060,"Tucson, AZ",tucson-az,Conditional,1060490,437827,31270,7.14,34.8,15.41,1,0.94,0,0.0,0.0,0,0,0,0.0
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",minneapolis-st-paul-mn,Strict / Ban / Mandate,3713668,1477259,102453,6.94,29.3,18.98,4,1.08,4,100.0,100.0,0,0,4,100.0
+21340,"El Paso, TX",el-paso-tx,Conditional,874182,300479,19147,6.37,35.7,13.01,5,5.72,5,100.0,100.0,0,0,5,100.0
+18140,"Columbus, OH",columbus-oh,Conditional,2175788,864663,54394,6.29,38.7,12.6,1,0.46,1,100.0,100.0,0,0,1,100.0
+26420,"Houston-Pasadena-The Woodlands, TX",houston-tx,Conditional,7442788,2661739,158166,5.94,38.8,12.02,4,0.54,1,25.0,0.0,0,1,0,0.0
+45300,"Tampa-St. Petersburg-Clearwater, FL",tampa-bay-fl,Conditional,3304691,1330303,78580,5.91,32.1,11.98,4,1.21,4,100.0,50.0,0,0,0,0.0
+19740,"Denver-Aurora-Centennial, CO",denver-co,Conditional,3002721,1221636,72120,5.9,35.9,12.65,5,1.67,5,100.0,60.0,1,3,1,20.0
+41740,"San Diego-Chula Vista-Carlsbad, CA",san-diego-ca,Strict / Ban / Mandate,3288774,1171278,64308,5.49,45.4,8.94,6,1.82,6,100.0,16.7,0,6,0,0.0
+41620,"Salt Lake City-Murray, UT",salt-lake-city-ut,Conditional,1275870,450170,24139,5.36,33.0,11.77,2,1.57,2,100.0,100.0,0,0,2,100.0
+12060,"Atlanta-Sandy Springs-Roswell, GA",atlanta-ga,Conditional,6256377,2313055,123192,5.33,33.9,11.88,5,0.8,3,60.0,60.0,0,2,1,20.0
+38060,"Phoenix-Mesa-Chandler, AZ",phoenix-az,Conditional,5028754,1892613,94385,4.99,33.4,10.61,2,0.4,0,0.0,0.0,0,0,0,0.0
+36740,"Orlando-Kissimmee-Sanford, FL",orlando-fl,Conditional,2793746,1022315,50303,4.92,36.9,9.32,2,0.72,2,100.0,100.0,0,2,0,0.0
+16740,"Charlotte-Concord-Gastonia, NC-SC",charlotte-nc,Conditional,2768407,1076260,52381,4.87,34.1,10.12,4,1.44,4,100.0,100.0,0,0,4,100.0
+12420,"Austin-Round Rock-San Marcos, TX",austin-tx,Conditional,2426592,989434,48020,4.85,41.7,9.37,3,1.24,0,0.0,0.0,0,0,0,0.0
+19100,"Dallas-Fort Worth-Arlington, TX",dallas-tx,Conditional,7985590,2891725,139373,4.82,39.9,9.33,4,0.5,0,0.0,25.0,0,0,0,0.0
+39580,"Raleigh-Cary, NC",raleigh-durham-nc,Conditional,1487302,574295,24421,4.25,33.4,9.32,3,2.02,3,100.0,100.0,0,0,3,100.0
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",nashville-tn,Conditional,2079596,829134,35026,4.22,34.8,8.71,3,1.44,3,100.0,100.0,0,0,3,100.0
+17820,"Colorado Springs, CO",colorado-springs-co,Conditional,767824,302050,11512,3.81,33.2,8.82,3,3.91,3,100.0,100.0,2,2,1,33.3
