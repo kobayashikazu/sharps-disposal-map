@@ -91,6 +91,22 @@ export async function onRequestGet({ request, env }) {
   }
 
   items.push({
+    title: "England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census & 2.67x Regional Gap (2019–2025)",
+    link: `${SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/`,
+    description: "7-year NHSBSA PCA census (2019–2025): injectable GLP-1s tripled (+205%), bin capacity grew +60% (3.02M L), and South West dispenses 2.67x London's bin volume.",
+    category: "UK Primary Research",
+    dateStr: "2026-12-18",
+  });
+
+  items.push({
+    title: "US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)",
+    link: `${SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/`,
+    description: "17-year CPSC NEISS audit (6.26M ER rows): no statistically significant post-GLP-1 surge (0.92 vs. 0.89 per 100k; 95% CI diff -21% to +15%), ~2,900 visits/yr, 48% at home (unweighted).",
+    category: "Primary Research",
+    dateStr: "2026-12-17",
+  });
+
+  items.push({
     title: "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
     link: `${SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/`,
     description: "Same-basis 2026 study comparing 15.66M CMS Medicare Part D injectable semaglutide and tirzepatide claims against residential sharps disposal laws across all 51 US jurisdictions.",

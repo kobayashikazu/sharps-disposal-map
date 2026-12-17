@@ -202,6 +202,7 @@ def render_uk_header(subtitle: str) -> str:
       <nav class="nav-links" aria-label="UK Primary Navigation">
         <a href="/uk/" class="btn-nav">🗺️ UK Map &amp; Postcode</a>
         <a href="/uk/councils/" class="btn-nav">🏛️ UK Councils</a>
+        <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" class="btn-nav">📊 NHS Data</a>
         <a href="/uk/posts/" class="btn-nav">📚 UK Q&amp;A Guides</a>
         <a href="/uk/business/" class="btn-nav">🏥 UK Clinics</a>
         <a href="/" class="btn-nav">🇺🇸 US Edition</a>

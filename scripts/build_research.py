@@ -735,6 +735,831 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
 """
 
 
+
+def build_neiss_cansi_svg(neiss_rows: list) -> str:
+    """Render zero-dependency inline SVG line + 95% CI error-bar chart for 2009-2025 NEISS CANSI rate per 100k."""
+    w, h = 680, 385
+    pad_l, pad_r, pad_t, pad_b = 58, 22, 26, 48
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+    xmin, xmax = 2008.4, 2025.6
+    ymin, ymax = 0.25, 1.75
+
+    def sx(yr: float) -> float:
+        return pad_l + (yr - xmin) / (xmax - xmin) * plot_w
+
+    def sy(val: float) -> float:
+        return pad_t + plot_h - (val - ymin) / (ymax - ymin) * plot_h
+
+    lines = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="17-year US community needlestick ER visit rate per 100,000 residents (CPSC NEISS 2009-2025)" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">',
+        f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" />',
+        # Period shading: Pre-GLP-1 (2009-2019) & GLP-1 Era (2021-2025)
+        f'<rect x="{sx(2008.6):.1f}" y="{pad_t}" width="{sx(2019.4)-sx(2008.6):.1f}" height="{plot_h}" fill="#f0fdfa" fill-opacity="0.85" />',
+        f'<rect x="{sx(2020.6):.1f}" y="{pad_t}" width="{sx(2025.4)-sx(2020.6):.1f}" height="{plot_h}" fill="#eff6ff" fill-opacity="0.90" />',
+        # Jason 2013 benchmark band (0.6 - 0.8)
+        f'<rect x="{pad_l}" y="{sy(0.8):.1f}" width="{plot_w}" height="{sy(0.6)-sy(0.8):.1f}" fill="#cbd5e1" fill-opacity="0.35" />',
+    ]
+
+    # Grid lines
+    for yv in [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6]:
+        py = sy(yv)
+        lines.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l+plot_w}" y2="{py:.1f}" stroke="#e2e8f0" stroke-width="1" />')
+        lines.append(f'<text x="{pad_l-8}" y="{py+3.5:.1f}" text-anchor="end" font-size="10.5" fill="#475569">{yv:.1f}</text>')
+
+    for yr in range(2009, 2026, 2):
+        px = sx(yr)
+        lines.append(f'<text x="{px:.1f}" y="{pad_t+plot_h+16}" text-anchor="middle" font-size="10.5" fill="#475569">{yr}</text>')
+
+    # Period pooled mean lines
+    lines.append(f'<line x1="{sx(2009):.1f}" y1="{sy(0.918):.1f}" x2="{sx(2019):.1f}" y2="{sy(0.918):.1f}" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5,4" />')
+    lines.append(f'<line x1="{sx(2021):.1f}" y1="{sy(0.888):.1f}" x2="{sx(2025):.1f}" y2="{sy(0.888):.1f}" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,4" />')
+
+    # OLS trendline (slope +0.0021/yr)
+    yrs_f = [float(r["year"]) for r in neiss_rows]
+    rates_f = [float(r["rate_per_100k"]) for r in neiss_rows]
+    m, b = ols_slope_intercept(yrs_f, rates_f)
+    lines.append(
+        f'<line x1="{sx(2009):.1f}" y1="{sy(m*2009+b):.1f}" x2="{sx(2025):.1f}" y2="{sy(m*2025+b):.1f}" '
+        f'stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3" />'
+    )
+
+    # Period labels
+    lines.append(f'<text x="{sx(2014.0):.1f}" y="{pad_t+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Pre-GLP-1 (2009–2019): 0.918 / 100k</text>')
+    lines.append(f'<text x="{sx(2023.0):.1f}" y="{pad_t+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">GLP-1 Era (2021–2025): 0.888 / 100k</text>')
+    lines.append(f'<text x="{pad_l+8}" y="{sy(0.61)-3:.1f}" font-size="9.2" font-weight="700" fill="#475569">Jason (2013) 2001–08 ref: 0.7 (0.6–0.8)</text>')
+
+    # Connecting polyline
+    poly_pts = " ".join(f"{sx(float(r['year'])):.1f},{sy(float(r['rate_per_100k'])):.1f}" for r in neiss_rows)
+    lines.append(f'<polyline points="{poly_pts}" fill="none" stroke="#0f172a" stroke-width="1.7" />')
+
+    # Error bars & points
+    for r in neiss_rows:
+        yr = int(r["year"])
+        rt = float(r["rate_per_100k"])
+        lo = float(r["ci_low_per_100k"])
+        hi = float(r["ci_high_per_100k"])
+        est = int(r["national_estimate"])
+        cx = sx(yr)
+        cy = sy(rt)
+        cy_lo = sy(lo)
+        cy_hi = sy(hi)
+        lines.append(f'<line x1="{cx:.1f}" y1="{cy_hi:.1f}" x2="{cx:.1f}" y2="{cy_lo:.1f}" stroke="#94a3b8" stroke-width="1.4" />')
+        lines.append(f'<line x1="{cx-3.5:.1f}" y1="{cy_hi:.1f}" x2="{cx+3.5:.1f}" y2="{cy_hi:.1f}" stroke="#94a3b8" stroke-width="1.3" />')
+        lines.append(f'<line x1="{cx-3.5:.1f}" y1="{cy_lo:.1f}" x2="{cx+3.5:.1f}" y2="{cy_lo:.1f}" stroke="#94a3b8" stroke-width="1.3" />')
+        fill_c = "#1d4ed8" if yr >= 2021 else ("#64748b" if yr == 2020 else "#0f766e")
+        lines.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.3" fill="{fill_c}" stroke="#0f172a" stroke-width="0.9">'
+            f'<title>{yr}: {rt:.3f} per 100k (95% CI {lo:.3f}–{hi:.3f}) | Est. {est:,} US ED visits</title></circle>'
+        )
+
+    lines.append(
+        f'<text x="{pad_l + plot_w/2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'
+        f'Year (CPSC NEISS Public Data 2009–2025 | 6,257,870 ER Records Scanned)</text>'
+    )
+    lines.append(
+        f'<text x="16" y="{pad_t + plot_h/2:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" '
+        f'transform="rotate(-90 16 {pad_t + plot_h/2:.1f})">Estimated ED Visits per 100,000 Residents</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_neiss_cansi_article(neiss_rows: list, today: str) -> str:
+    page_url = f"{SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/"
+    title = "US Needlestick ER Visits: No Measurable Surge (2009–2025)"
+    desc = "17-year CPSC NEISS study (2009–2025, 6.26M rows): no statistically significant surge (~2,900 visits/yr; 95% CI diff -21% to +15%), 48% at home (unweighted)."
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": f"{SITE_ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": f"{SITE_ORIGIN}/research/"},
+            {"@type": "ListItem", "position": 3, "name": "US Needlestick ER Visits (2009–2025 NEISS Study)", "item": page_url},
+        ],
+    }
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)",
+        "description": desc,
+        "datePublished": today,
+        "dateModified": today,
+        "inLanguage": "en-US",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+        "author": {
+            "@type": "Person",
+            "@id": f"{SITE_ORIGIN}/about/#author",
+            "name": "Kazutaka Kobayashi",
+            "alternateName": "webmaster-kazu",
+            "url": f"{SITE_ORIGIN}/about/",
+            "email": "mailto:webmaster.kazu@gmail.com",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "US & UK Sharps Disposal Map",
+            "url": f"{SITE_ORIGIN}/",
+        },
+        "citation": [
+            "U.S. Consumer Product Safety Commission (CPSC). National Electronic Injury Surveillance System (NEISS) Public Data Files, 2009–2025.",
+            "U.S. Census Bureau. National Population Estimates (Intercensal 2009, Vintage 2019, Vintage 2025).",
+            "Jason, J. (2013). Community-acquired, non-occupational needlestick injuries treated in US Emergency Departments. Journal of Public Health, 35(3), 422–430."
+        ],
+    }
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "US Community-Acquired Needlestick ER Visits (CPSC NEISS, 2009–2025)",
+        "description": desc,
+        "url": page_url,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@id": f"{SITE_ORIGIN}/about/#author"},
+        "dateModified": today,
+        "temporalCoverage": "2009/2025",
+        "spatialCoverage": "United States",
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE_ORIGIN}/data/us_neiss_cansi_2009_2025.csv",
+            }
+        ],
+    }
+    ld_scripts = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+        for obj in (breadcrumb_ld, article_ld, dataset_ld)
+    )
+
+    chart_svg = build_neiss_cansi_svg(neiss_rows)
+
+    yearly_trs = []
+    for r in neiss_rows:
+        yr = int(r["year"])
+        sn = int(r["sample_n"])
+        est = int(r["national_estimate"])
+        moe = int(r["moe_95"])
+        rt = float(r["rate_per_100k"])
+        lo = float(r["ci_low_per_100k"])
+        hi = float(r["ci_high_per_100k"])
+        cn = int(r["core_sample_n"])
+        cest = int(r["core_national_estimate"])
+        hosp = int(r["psu_hospitals"])
+        per_tag = '<span class="pill pill-info">GLP-1 Era</span>' if yr >= 2021 else ('<span class="pill pill-muted">COVID</span>' if yr == 2020 else '<span class="pill pill-ok">Pre-GLP-1</span>')
+        yearly_trs.append(
+            f'<tr>'
+            f'<td><strong>{yr}</strong> {per_tag}</td>'
+            f'<td>{sn}</td>'
+            f'<td><strong>{est:,}</strong> &plusmn; {moe:,}</td>'
+            f'<td><strong>{rt:.2f}</strong> ({lo:.2f}–{hi:.2f})</td>'
+            f'<td>{cn}</td>'
+            f'<td>{cest:,}</td>'
+            f'<td>{hosp}</td>'
+            f'</tr>'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-neiss-cansi-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-neiss-cansi-2026.png" />
+  {ld_scripts}
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+{render_header()}
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US Sharps Disposal Map</a> &rsaquo;
+      <a href="/research/">Research</a> &rsaquo;
+      <span>US Needlestick ER Visits (CPSC NEISS 2009–2025)</span>
+    </nav>
+
+    <article class="card">
+      <div><span class="pill pill-ok">17-Year Federal ER Surveillance Audit</span> <span class="pill pill-muted">Updated: {esc(today)} &middot; 6,257,870 Records Scanned</span></div>
+      <h1>US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)</h1>
+      <p>
+        With tens of millions of Americans self-injecting weekly GLP-1 medications such as Ozempic®, Wegovy®, Mounjaro®, and Zepbound®—over <strong>15.66 million Medicare Part D claims in 2024 alone</strong> (<a href="/research/cms-partd-glp1-sharps-laws-2026/">see our CMS Part D study</a>)—a natural public-health question arises: <em>have accidental community-acquired needlestick injuries (CANSIs) surged in US emergency departments?</em>
+      </p>
+      <p>
+        The last national baseline study (Jason, <em>Journal of Public Health</em>, 2013) examined 2001–2008 data and found no upward trend. To update that benchmark through 2025, we scanned all <strong>6,257,870 public emergency department records</strong> published by the U.S. Consumer Product Safety Commission (CPSC) across 17 consecutive years (2009–2025). The weighted national series shows <strong>no statistically significant post-GLP-1 surge</strong>—ruling out a large spike (&gt;26% at 80% power), though a modest increase of up to ~15% remains inside the 95% confidence interval. Meanwhile, roughly <strong>2,900 Americans still visit the ER every year</strong>, and home exposures remain the most commonly recorded setting.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>~2,900 / yr</strong><span>Weighted US ER Visits (49,671 in 17 Yrs)</span></div>
+        <div class="kpi-box"><strong>0.92 vs 0.89</strong><span>Per 100k: Pre vs. Post GLP-1 (95% CI: &minus;21% to +15%)</span></div>
+        <div class="kpi-box"><strong>48% Home*</strong><span>Unweighted Sample (32% Location Unknown)</span></div>
+        <div class="kpi-box"><strong>0 / 1,342</strong><span>ER Narratives Naming a GLP-1 Drug</span></div>
+      </div>
+    </article>
+
+    <section class="press-box" aria-labelledby="neiss-press-heading">
+      <h2 id="neiss-press-heading">📰 Media &amp; Press Summary (Statistical Guardrails &amp; Reprintable Assets)</h2>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;color:#134e4a;">
+        <li><strong>No Statistically Significant Post-GLP-1 Surge:</strong> Across 6.26 million CPSC NEISS emergency-department records (2009–2025), weighted national rates averaged <strong>0.92 per 100,000</strong> in 2009–2019 (95% CI: 0.82–1.01) vs. <strong>0.89 per 100,000</strong> in 2021–2025 (0.75–1.02). The difference (<strong>&minus;0.03 &plusmn; 0.17</strong>; 95% CI: &minus;0.20 to +0.14 per 100k, or <strong>&minus;21% to +15%</strong> relative to baseline; <em>z</em> = &minus;0.35) is not statistically significant, and both OLS (+0.002/yr, <em>t</em> = 0.28) and inverse-variance weighted regression (+0.004/yr, <em>z</em> = 0.56) show no trend.</li>
+        <li><strong>Statistical Power Caveat (Absence of Evidence &ne; Proof of Zero Change):</strong> With 80% statistical power (&alpha; = 0.05), this 17-year NEISS sample can reliably detect a shift of roughly <strong>&plusmn;26%</strong> (&plusmn;0.24 per 100k). Thus, public ER data rules out a major surge but cannot exclude a smaller (&le;15%) rise—and recent point estimates ticked up from 0.69 (2023) to 0.94 (2025) within overlapping CIs, warranting continued monitoring in 2026+.</li>
+        <li><strong>Consistent Domestic Safety Pattern (~2,900 ER Visits/Year):</strong> In the unweighted sample (n = 1,342), <strong>48% occurred at home</strong> (~71% of cases where location was recorded, as 32% were unknown), <strong>42% were foot/toe punctures</strong>, <strong>40% were hand/finger punctures</strong>, and <strong>30% involved children under 18</strong> (note: unweighted pediatric shares are elevated by NEISS's children's hospital oversampling stratum).</li>
+      </ul>
+      <blockquote class="press-quote">
+        "Seventeen years of federal CPSC emergency-room data show no statistically significant surge in community needlesticks during the Ozempic era—ruling out a major spike, even though the confidence interval leaves room for modest shifts and 2023–2025 warrants ongoing tracking. What stands out most is the steady baseline of roughly 2,900 ER visits a year, with home exposures—not parks—as the most commonly documented setting."
+        <footer>— Kazutaka Kobayashi (webmaster-kazu), Independent Data Researcher, US &amp; UK Sharps Disposal Map</footer>
+      </blockquote>
+      <div class="dl-bar">
+        <a href="/assets/charts/neiss-cansi-rate-2009-2025.png" download class="btn-dl">📥 Download High-Res PNG Chart (Attribution Included)</a>
+        <a href="/data/us_neiss_cansi_2009_2025.csv" download class="btn-dl-sec">📊 Download Open CSV (17-Year Series)</a>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=NEISS%20Needlestick%20Study%20Data%20Inquiry" class="btn-dl-sec">✉️ Press &amp; Methodology Inquiries</a>
+      </div>
+    </section>
+
+    <!-- Section 1: 17-Year Trend & Pre/Post GLP-1 Comparison -->
+    <section class="card" aria-labelledby="trend-heading">
+      <h2 id="trend-heading">1. 17-Year Weighted National Trend (2009–2025): What the Data Can — and Cannot — Rule Out</h2>
+      <p>
+        Because annual NEISS samples yield wide single-year confidence intervals (&plusmn;0.24 to &plusmn;0.43 per 100,000), evaluating multi-year pooled periods and regression slopes is far more reliable than reacting to single-year swings. Both pooled testing and trend regressions show no statistically significant increase across the 17-year series:
+      </p>
+      <div style="margin:14px 0">
+        {chart_svg}
+        <div style="font-size:11.5px;color:#475569;margin-top:6px">
+          <strong>Chart Notes:</strong> Points show annual CPSC NEISS weighted ED visit rates per 100,000 US residents (bars = 95% CI via within-stratum PSU variance). Dashed horizontal lines mark pre-GLP-1 (2009–2019: 0.92) and GLP-1-era (2021–2025: 0.89) pooled averages; grey band marks Jason (2013) 2001–2008 reference range (0.6–0.8). Hover any year for exact estimates.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Comparison Period</th><th>Weighted US Visits</th><th>Broad Rate / 100k (95% CI)</th><th>Core Rate / 100k</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pre-GLP-1 (2009–2019)</strong></td>
+                <td>32,126 &plusmn; 3,323</td>
+                <td><strong>0.92</strong> (0.82–1.01)</td>
+                <td>0.42</td>
+              </tr>
+              <tr>
+                <td><strong>GLP-1 Era (2021–2025)</strong></td>
+                <td>14,965 &plusmn; 2,266</td>
+                <td><strong>0.89</strong> (0.75–1.02)</td>
+                <td>0.37</td>
+              </tr>
+              <tr>
+                <td><strong>Difference (Post &minus; Pre)</strong></td>
+                <td>—</td>
+                <td><strong>&minus;0.03 &plusmn; 0.17</strong> (95% CI: &minus;21% to +15%; <em>z</em> = &minus;0.35)</td>
+                <td>&minus;0.05</td>
+              </tr>
+              <tr>
+                <td><strong>17-Year Series (2009–2025)</strong></td>
+                <td><strong>49,671</strong> (~2,900/yr)</td>
+                <td><strong>0.90</strong> (OLS +0.002/yr, <em>t</em> = 0.28; WLS +0.004/yr, <em>z</em> = 0.56)</td>
+                <td>0.40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="finding-card">
+          <h3>Addressing Two Key Statistical Questions</h3>
+          <p style="font-size:13px">
+            <strong>1. What about the 2023 &rarr; 2025 uptick (0.69 &rarr; 0.85 &rarr; 0.94)?</strong> Because Wegovy® (2021), Mounjaro® (2022), and Zepbound® (2023) scaled fastest after 2022, readers naturally notice the 3-year climb from 2023 to 2025. However, 2023 was the lowest point in the entire 17-year series, all three years sit well inside the 2009–2019 range (0.70–1.15) with heavily overlapping 95% CIs, and 2025 (0.94) remains below 2017–2018 (1.13–1.15). Continued monitoring of 2026+ NEISS releases is warranted rather than declaring a trend today.
+          </p>
+          <p style="font-size:13px">
+            <strong>2. How does this compare with Jason (2013)?</strong> Jason's 2001–2008 NEISS-AIP benchmark found <strong>0.7 per 100,000 (0.6–0.8)</strong>. Our 2009 rate (<strong>0.70</strong>) matches closely, and Jason's 0.7 sits between our Broad (0.92) and Core environmental-discard (0.42) definitions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Unweighted Sample Characteristics (Explicitly Distinguished From Weighted Totals) -->
+    <section class="card" aria-labelledby="breakdown-heading">
+      <h2 id="breakdown-heading">2. Unweighted Case Characteristics (n = 1,342 Sample Cases, 2009–2025)</h2>
+      <div class="method-note" style="margin-bottom:14px">
+        <strong>Important Weighting Note (Unweighted vs. Weighted):</strong> National totals and rates in Section 1 use CPSC survey weights (49,671 weighted visits). The demographic and injury shares below reflect <strong>unweighted sample proportions (n = 1,342)</strong> from our summary extraction. Because NEISS includes a dedicated <strong>Children's Hospital stratum (Stratum C)</strong> that oversamples pediatric ERs with smaller case weights, the unweighted pediatric share (30%) likely overstates the true weighted national share of children. For context, where both figures are available, the Core environmental-discard subset is <strong>48.4% unweighted (650 / 1,342)</strong> vs. <strong>44.5% weighted (22,119 / 49,671)</strong>—a 3.9 percentage-point difference.
+      </div>
+      <div class="grid-2">
+        <div class="finding-card">
+          <h3 style="margin-bottom:10px">Location &amp; Age (Unweighted Sample, n = 1,342)</h3>
+          <div class="bar-row"><span>Home / Residence</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><strong>48%</strong></div>
+          <div class="bar-row"><span>Location Not Recorded</span><div class="bar-track"><div class="bar-fill" style="width:32%;background:#94a3b8"></div></div><strong>32%</strong></div>
+          <div class="bar-row"><span>Other Public Property</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><strong>13%</strong></div>
+          <div class="bar-row"><span>Recreation / Sports</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><strong>3%</strong></div>
+          <div class="bar-row"><span>School / Street (2% ea.)</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><strong>4%</strong></div>
+          <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0" />
+          <div class="bar-row"><span>Adults (Ages 18–64)</span><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><strong>63%</strong></div>
+          <div class="bar-row"><span>Children (&lt; 18 Years)*</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#d97706"></div></div><strong>30%*</strong></div>
+          <div class="bar-row"><span>Older Adults (65+)</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:#64748b"></div></div><strong>7%</strong></div>
+          <p style="font-size:12px;color:#64748b;margin-top:8px">
+            *Among the 68% of sample cases with a recorded location, home represents ~71% (48/68); however, 32% lack location coding. Pediatric share (30%*) is unweighted and reflects NEISS Stratum C oversampling.
+          </p>
+        </div>
+        <div class="finding-card">
+          <h3 style="margin-bottom:10px">Body Part &amp; Narrative Drug Mentions (Unweighted)</h3>
+          <div class="bar-row"><span>Foot (473) + Toe (91)</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:#0284c7"></div></div><strong>42.0%</strong></div>
+          <div class="bar-row"><span>Finger (404) + Hand (135)</span><div class="bar-track"><div class="bar-fill" style="width:40.2%;background:#0284c7"></div></div><strong>40.2%</strong></div>
+          <div class="bar-row"><span>Core Discard (Unw / Wgt)</span><div class="bar-track"><div class="bar-fill" style="width:44.5%;background:#475569"></div></div><strong>48% / 45%</strong></div>
+          <div class="bar-row"><span>Diabetes/Insulin (2009–19)</span><div class="bar-track"><div class="bar-fill" style="width:3.3%;background:#64748b"></div></div><strong>3.3%</strong></div>
+          <div class="bar-row"><span>Diabetes/Insulin (2021–25)</span><div class="bar-track"><div class="bar-fill" style="width:4.4%;background:#64748b"></div></div><strong>4.4%</strong></div>
+          <div class="bar-row"><span>GLP-1 Drug Name Text</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><strong style="color:#b91c1c">0 (0.0%)</strong></div>
+          <p style="font-size:12.5px;color:#475569;margin-top:10px">
+            <strong>Interpreting "0 GLP-1 Mentions":</strong> Short ER free-text narratives rarely record the medication inside a stray needle—even diabetes/insulin is noted in only ~3–4% of cases. Zero GLP-1 mentions therefore reflects <em>both</em> the absence of an explicit narrative signal <em>and</em> the low sensitivity of ER free-text notes for identifying specific drug brands—not proof that zero GLP-1 needlesticks occurred.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete 17-Year Table -->
+    <section class="card" aria-labelledby="yearly-heading">
+      <h2 id="yearly-heading">3. Complete 17-Year Weighted Annual Table (CPSC NEISS 2009–2025)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Sample n</th>
+              <th>Weighted US Est. (&plusmn;95% MOE)</th>
+              <th>Rate / 100k (95% CI)</th>
+              <th>Core n</th>
+              <th>Core US Est.</th>
+              <th>NEISS Hospitals</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(yearly_trs)}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px">
+        Download open dataset CSV (3-decimal precision retained for reproducibility): <a href="/data/us_neiss_cansi_2009_2025.csv" download><code>us_neiss_cansi_2009_2025.csv</code></a> (Total weighted estimate 2009–2025 = 49,671 visits; 1,342 sample cases across 6,257,870 scanned rows).
+      </p>
+    </section>
+
+    <!-- Section 4: Reproducible Methodology & Honest Limitations -->
+    <section class="card" aria-labelledby="method-heading">
+      <h2 id="method-heading">4. Reproducible Methodology, Case Definition &amp; Statistical Limitations</h2>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="finding-card">
+          <h3>Why Narrative Screening Was Required</h3>
+          <p style="font-size:13px">
+            In CPSC's NEISS product coding manual, <em>"Hypodermic needles or syringes"</em> are designated <strong>out-of-scope ("Do not report")</strong> as a standalone product code. Consequently, community needlesticks enter public NEISS files under unrelated consumer-product codes (such as trash bags, furniture, flooring, or sewing needles). Screening free-text ER <code>Narrative</code> fields is therefore the only way to capture them in public NEISS files.
+          </p>
+          <p style="font-size:13px">
+            <strong>Inclusion (Broad):</strong> Explicit narrative mention of a hypodermic needle or syringe puncture (e.g., <em>needlestick, stuck by needle, stepped on needle, dirty needle, retained needle</em>).<br>
+            <strong>Core Subset (44.5% weighted / 48.4% unweighted):</strong> Broad cases explicitly mentioning environmental discard (<em>discarded, trash, ground, park, stepped on</em>).<br>
+            <strong>Exclusions (3 manual review rounds, ~70 cases):</strong> Sewing/knitting/crochet needles; paresthesia (<em>"pins and needles"</em>); occupational/clinical exposures (nurses, phlebotomy, IV, surgery, <em>"at work"</em>); active self-injection or recapping; tattoos, acupuncture, and lancets; self-lancing; fishhooks, pine needles, cactus spines, and needle-nose pliers. Estimated precision: <strong>~90%</strong>.
+          </p>
+        </div>
+        <div class="finding-card">
+          <h3>Eight Methodological &amp; Statistical Limitations</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.6px;color:#334155;">
+            <li style="margin-bottom:4px"><strong>Statistical Power / MDE:</strong> At 80% power (&alpha; = 0.05), the pre/post comparison can detect shifts of &ge;26% (&plusmn;0.24/100k); smaller increases (&le;15%) cannot be ruled out.</li>
+            <li style="margin-bottom:4px"><strong>Unweighted Demographic Shares:</strong> Location, age, and body-part percentages in Section 2 are unweighted sample proportions; NEISS's Children's Hospital stratum (Stratum C) oversamples pediatric visits.</li>
+            <li style="margin-bottom:4px"><strong>Public NEISS vs. NEISS-AIP:</strong> Jason (2013) used restricted NEISS-AIP files; this audit uses public consumer-product NEISS files (same-order update, not identical-instrument replication).</li>
+            <li style="margin-bottom:4px"><strong>Narrative Drug Sensitivity:</strong> Specific medication names are rarely documented in brief ER narratives (even insulin/diabetes appears in ~3–4% of cases).</li>
+            <li style="margin-bottom:4px"><strong>Residual Noise &amp; Unmeasured Recall:</strong> ~10% false-positive noise may remain after manual review, and true recall (missed cases) is unmeasured.</li>
+            <li style="margin-bottom:4px"><strong>COVID-19 ER Disruption (2020–2021):</strong> 2020 is excluded from period comparisons due to pandemic ER volume drops.</li>
+            <li style="margin-bottom:4px"><strong>Wide Annual CIs &amp; Hospital Count:</strong> Single-year 95% CIs span &plusmn;0.24–0.43/100k; reporting hospitals shifted from 93 (2009) to 77 (2025), adjusted via survey weights.</li>
+            <li><strong>Variance Approximation:</strong> Standard errors use within-stratum PSU variance; minor differences vs. internal CPSC SUDAAN routines are possible.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box" style="margin-bottom:12px">
+        <strong>Public-Domain Attribution, Trademarks &amp; Safety Notice:</strong><br>
+        1. U.S. Consumer Product Safety Commission (CPSC). <em>National Electronic Injury Surveillance System (NEISS) Public Data Files, 2009–2025</em> (Public domain under 17 U.S.C. &sect; 105).<br>
+        2. U.S. Census Bureau. <em>National Population Estimates</em> (Intercensal 2009, Vintage 2019, Vintage 2025; public domain under 17 U.S.C. &sect; 105).<br>
+        3. Independent analysis by Kazutaka Kobayashi (webmaster-kazu); not affiliated with or endorsed by CPSC, CDC, FDA, or any pharmaceutical company. Ozempic® and Wegovy® are registered trademarks of Novo Nordisk A/S; Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. If you suffer an accidental needlestick injury, wash with soap and water immediately and seek urgent medical evaluation.
+      </div>
+
+      <div class="cite-box">
+        Kobayashi, K. (webmaster-kazu). (2026). <em>US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
+      </div>
+
+      <div class="contact-strip" style="margin-top:14px">
+        <div>
+          <p><strong>Press, Fact-Checking &amp; Reproducibility Inquiries</strong></p>
+          <p>Journalists, public-health researchers, and editors can request our classifier rules, aggregated JSON/CSV tables, or attribution-ready charts directly via email.</p>
+        </div>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=Press%20%2F%20Data%20Inquiry%20-%20NEISS%20Needlestick%20Study" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+      </div>
+
+      <ul class="link-pills" style="margin-top:14px">
+        <li><a href="/">🇺🇸 Find Free US Sharps Drop-Offs (124 Sites)</a></li>
+        <li><a href="/free-sharps-containers/">🎁 Get a $0 Free Sharps Container</a></li>
+        <li><a href="/sharps-disposal-kiosk/">📦 24/7 Public Kiosk Locator (30 Sites)</a></li>
+        <li><a href="/states/">🏛️ All 50 States + DC Laws</a></li>
+        <li><a href="/research/cms-partd-glp1-sharps-laws-2026/">📈 CMS Part D GLP-1 Study (51 States)</a></li>
+      </ul>
+    </section>
+  </main>
+
+{render_footer()}
+</body>
+</html>
+"""
+
+
+
+def build_uk_nhsbsa_index_svg(yr_rows: list) -> str:
+    """Zero-dependency inline SVG line chart: England NHS Dispensing Index (2019 = 100)."""
+    w, h = 660, 380
+    pad_l, pad_r, pad_t, pad_b = 56, 36, 26, 48
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+    xmin, xmax = 2018.8, 2025.3
+    ymin, ymax = 75.0, 325.0
+
+    def sx(yr: float) -> float:
+        return pad_l + (yr - xmin) / (xmax - xmin) * plot_w
+
+    def sy(val: float) -> float:
+        return pad_t + plot_h - (val - ymin) / (ymax - ymin) * plot_h
+
+    lines = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="England NHS Dispensing Growth Index (2019 = 100) comparing injectable GLP-1 items, sharps bin litres, sharps bin count, and pen needle quantity" style="width:100%;height:auto;display:block;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;">',
+        f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" />',
+    ]
+
+    for yv in [100, 150, 200, 250, 300]:
+        py = sy(yv)
+        dash = ' stroke-dasharray="4,3"' if yv == 100 else ""
+        col = "#94a3b8" if yv == 100 else "#e2e8f0"
+        lines.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l+plot_w}" y2="{py:.1f}" stroke="{col}" stroke-width="1"{dash} />')
+        lines.append(f'<text x="{pad_l-8}" y="{py+3.5:.1f}" text-anchor="end" font-size="10.5" fill="#475569">{yv}</text>')
+
+    for r in yr_rows:
+        yr = int(r["year"])
+        px = sx(yr)
+        lines.append(f'<text x="{px:.1f}" y="{pad_t+plot_h+16}" text-anchor="middle" font-size="10.5" fill="#475569">{yr}</text>')
+
+    series_defs = [
+        ("idx_glp1_injectable_items", "#dc2626", "2.4", "", "Injectable GLP-1 Items"),
+        ("idx_sharps_bin_litres", "#0f766e", "2.4", "", "Sharps Bin Volume (Litres)"),
+        ("idx_sharps_bin_qty", "#0284c7", "1.9", ' stroke-dasharray="5,3"', "Sharps Bin Count (Qty)"),
+        ("idx_pen_needle_qty", "#64748b", "1.8", ' stroke-dasharray="2,3"', "Pen Needle Quantity"),
+    ]
+
+    for col_key, color, sw, dash, label in series_defs:
+        pts = " ".join(f"{sx(int(r['year'])):.1f},{sy(float(r[col_key])):.1f}" for r in yr_rows)
+        lines.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{sw}"{dash} />')
+        for r in yr_rows:
+            yr = int(r["year"])
+            val = float(r[col_key])
+            cx, cy = sx(yr), sy(val)
+            lines.append(
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.0" fill="{color}" stroke="#ffffff" stroke-width="1.0">'
+                f'<title>{yr} — {label}: Index {val:.1f} (2019 = 100)</title></circle>'
+            )
+
+    # Clean end labels at 2025
+    last = yr_rows[-1]
+    lines.append(f'<text x="{sx(2025)-8:.1f}" y="{sy(float(last["idx_glp1_injectable_items"]))-10:.1f}" text-anchor="end" font-size="10" font-weight="700" fill="#b91c1c">GLP-1: 305.3 (+205%)</text>')
+    lines.append(f'<text x="{sx(2025)-8:.1f}" y="{sy(float(last["idx_sharps_bin_litres"]))-10:.1f}" text-anchor="end" font-size="10" font-weight="700" fill="#0f766e">Bin Litres: 159.7 (+60%)</text>')
+    lines.append(f'<text x="{sx(2025)-8:.1f}" y="{sy(float(last["idx_sharps_bin_qty"]))-9:.1f}" text-anchor="end" font-size="9.5" font-weight="700" fill="#0369a1">Bin Qty: 113.3 (+13%)</text>')
+    lines.append(f'<text x="{sx(2025)-8:.1f}" y="{sy(float(last["idx_pen_needle_qty"]))+15:.1f}" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">Pen Needles: 100.5 (Flat)</text>')
+
+    lines.append(
+        f'<text x="{pad_l + plot_w/2:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'
+        f'Calendar Year (NHSBSA PCA Complete England Community Census, 2019–2025)</text>'
+    )
+    lines.append(
+        f'<text x="16" y="{pad_t + plot_h/2:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" '
+        f'transform="rotate(-90 16 {pad_t + plot_h/2:.1f})">Dispensing Index (2019 = 100)</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
+def render_uk_nhsbsa_article(yr_rows: list, reg_rows: list, today: str) -> str:
+    page_url = f"{SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/"
+    title = "England NHS Sharps Bins vs GLP-1s: 2.67x Regional Gap"
+    desc = "7-year NHSBSA PCA census (2019–2025): injectable GLP-1s tripled (+205%), bin capacity grew +60% (3.02M L), and South West dispenses 2.67x London's bin volume."
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US & UK Sharps Disposal Map", "item": f"{SITE_ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": "Research & Primary Data", "item": f"{SITE_ORIGIN}/research/"},
+            {"@type": "ListItem", "position": 3, "name": "England NHSBSA Sharps Bins vs. GLP-1s (2019–2025)", "item": page_url},
+        ],
+    }
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census & 2.67x Regional Commissioning Gap (2019–2025)",
+        "description": desc,
+        "datePublished": today,
+        "dateModified": today,
+        "inLanguage": "en-GB",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+        "author": {
+            "@type": "Person",
+            "@id": f"{SITE_ORIGIN}/about/#author",
+            "name": "Kazutaka Kobayashi",
+            "alternateName": "webmaster-kazu",
+            "url": f"{SITE_ORIGIN}/about/",
+            "email": "mailto:webmaster.kazu@gmail.com",
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "US & UK Sharps Disposal Map",
+            "url": f"{SITE_ORIGIN}/",
+        },
+        "citation": [
+            "NHS Business Services Authority (NHSBSA). Prescription Cost Analysis (PCA) Annual Statistics, Calendar Years 2019–2025. NHSBSA Open Data Portal (Open Government Licence v3.0)."
+        ],
+    }
+    dataset_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "England NHS Community Dispensing: Sharps Bins, Pen Needles & Injectable GLP-1s (NHSBSA PCA, 2019–2025)",
+        "description": desc,
+        "url": page_url,
+        "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "creator": {"@id": f"{SITE_ORIGIN}/about/#author"},
+        "dateModified": today,
+        "temporalCoverage": "2019/2025",
+        "spatialCoverage": "England, United Kingdom",
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE_ORIGIN}/data/nhsbsa_sharps_yearly_same_basis.csv",
+            },
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{SITE_ORIGIN}/data/nhsbsa_sharps_regions_2025.csv",
+            },
+        ],
+    }
+    ld_scripts = "\n  ".join(
+        f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+        for obj in (breadcrumb_ld, article_ld, dataset_ld)
+    )
+
+    index_svg = build_uk_nhsbsa_index_svg(yr_rows)
+
+    pretty_reg = {
+        "SOUTH WEST": "South West",
+        "NORTH EAST AND YORKSHIRE": "North East & Yorkshire",
+        "MIDLANDS": "Midlands",
+        "EAST OF ENGLAND": "East of England",
+        "NORTH WEST": "North West",
+        "SOUTH EAST": "South East",
+        "LONDON": "London",
+    }
+
+    yr_trs = []
+    for r in yr_rows:
+        yr = r["year"]
+        b_qty = int(r["sharps_bin_qty"])
+        b_lit = float(r["sharps_bin_total_litres"])
+        avg_l = float(r["avg_bin_size_litres"])
+        pn_qty = int(r["pen_needle_qty"])
+        glp_it = int(r["glp1_injectable_items"])
+        glp_nic = float(r["glp1_injectable_nic_gbp"]) / 1e6
+        lit_100k = float(r["bin_litres_per_100k_pen_needles"])
+        idx_glp = float(r["idx_glp1_injectable_items"])
+        yr_trs.append(
+            f'<tr>'
+            f'<td><strong>{esc(yr)}</strong></td>'
+            f'<td>{b_qty:,}</td>'
+            f'<td><strong>{b_lit/1e6:.2f}M L</strong> (avg {avg_l:.2f}L)</td>'
+            f'<td>{pn_qty/1e6:.1f}M</td>'
+            f'<td><strong>{glp_it:,}</strong> (£{glp_nic:.1f}M)</td>'
+            f'<td>{lit_100k:,.1f} L</td>'
+            f'<td>{idx_glp:.1f}</td>'
+            f'</tr>'
+        )
+
+    reg_trs = []
+    for r in sorted(reg_rows, key=lambda x: -float(x["bin_litres_per_100k_pen_needles"])):
+        rname = r["region_name"]
+        p_name = pretty_reg.get(rname, rname)
+        is_low = rname in ("LONDON", "SOUTH EAST")
+        badge = ' <span class="pill pill-danger">Commissioning Split</span>' if is_low else ' <span class="pill pill-ok">FP10-Heavy</span>'
+        b_qty = int(r["sharps_bin_qty"])
+        b_lit = float(r["sharps_bin_litres"])
+        avg_l = float(r["avg_bin_size_litres"])
+        pn_qty = int(r["pen_needle_qty"])
+        glp_it = int(r["glp1_injectable_items"])
+        b100k = float(r["bins_per_100k_pen_needles"])
+        l100k = float(r["bin_litres_per_100k_pen_needles"])
+        reg_trs.append(
+            f'<tr>'
+            f'<td><strong>{esc(p_name)}</strong>{badge}</td>'
+            f'<td>{b_qty:,}</td>'
+            f'<td>{b_lit:,.0f} L (avg {avg_l:.2f}L)</td>'
+            f'<td>{pn_qty/1e6:.2f}M</td>'
+            f'<td>{glp_it:,}</td>'
+            f'<td>{b100k:.1f}</td>'
+            f'<td><strong>{l100k:,.1f} L</strong></td>'
+            f'</tr>'
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(desc)}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{esc(page_url)}" />
+  <meta property="og:site_name" content="US &amp; UK Sharps Disposal Map" />
+  <meta property="og:image" content="{SITE_ORIGIN}/assets/og/og-uk-nhsbsa-2026.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(desc)}" />
+  <meta name="twitter:image" content="{SITE_ORIGIN}/assets/og/og-uk-nhsbsa-2026.png" />
+  {ld_scripts}
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+{render_header()}
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">US &amp; UK Sharps Disposal Map</a> &rsaquo;
+      <a href="/research/">Research</a> &rsaquo;
+      <span>England NHSBSA Sharps Bins vs. GLP-1s (2019–2025)</span>
+    </nav>
+
+    <article class="card">
+      <div><span class="pill pill-info">Complete England NHS Dispensing Census (Zero Sampling Error)</span> <span class="pill pill-muted">Published: {esc(today)} &middot; Calendar Years 2019–2025</span></div>
+      <h1>England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census &amp; 2.67&times; Regional Commissioning Gap (2019–2025)</h1>
+      <p>
+        Unlike sample surveys that carry wide margins of error, the NHS Business Services Authority (NHSBSA) <strong>Prescription Cost Analysis (PCA)</strong> records <strong>100% of NHS community pharmacy dispensing in England</strong>. Auditing seven consecutive calendar years (2019–2025) on a strictly uniform denominator—measuring <strong>both bin count and total bin capacity (litres) per 100,000 pen needles</strong>—reveals two major shifts reshaping home clinical waste in England.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><strong>+205% (3.05&times;)</strong><span>NHS Injectable GLP-1 Items (3.94M in 2025)</span></div>
+        <div class="kpi-box"><strong>3.02M Litres</strong><span>FP10 Sharps Bin Volume in 2025 (+59.7% vs 2019)</span></div>
+        <div class="kpi-box"><strong>1.35L &rarr; 1.90L</strong><span>Average NHS Sharps Bin Size (+40.7%)</span></div>
+        <div class="kpi-box"><strong>2.67&times; Gap</strong><span>South West (1,462L) vs. London (547L / 100k)</span></div>
+      </div>
+    </article>
+
+    <section class="press-box" aria-labelledby="uk-press-heading">
+      <h2 id="uk-press-heading">📰 Media &amp; Press Summary (Reprintable Chart &amp; Open CSVs)</h2>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:13.5px;color:#134e4a;">
+        <li><strong>2025 NHS GLP-1 Surge vs. Flat Sharps Bin Volume:</strong> Injectable GLP-1 items dispensed in England community pharmacies more than tripled from <strong>1.29M (2019) to 3.94M (2025, +205%)</strong>—leaping <strong>+71.6% in 2025 alone</strong> (Net Ingredient Cost £532.5M, +142.9% YoY) as GLP-1s rose to <strong>31.1%</strong> of all NHS insulin + GLP-1 injectable items. Yet total FP10 sharps bin volume grew only <strong>+2.8% in 2025</strong>, causing bin litres per 1,000 injectable drug items to fall <strong>&minus;10.4% YoY</strong> (266.1L &rarr; 238.3L).</li>
+        <li><strong>Patients Shifted to Larger Bins (+40.7% Average Size):</strong> Counting bin units alone hides the real shift. While annual FP10 bin count rose +13.3% (1.40M &rarr; 1.58M bins), <strong>average container size climbed from 1.35L (2019) to 1.90L (2025)</strong>—pushing total dispensed bin capacity up <strong>+59.7%</strong> to <strong>3.02 million litres</strong> (£2.41M NIC).</li>
+        <li><strong>2.67&times; Regional Commissioning Split in 2025:</strong> Across all 7 NHS England regions (summing to 100.0% of England's total), <strong>London (546.8 L)</strong> and the <strong>South East (593.1 L)</strong> dispense less than half the FP10 sharps bin capacity per 100,000 pen needles of the other five regions combined (<strong>1,291.6 L</strong>; peaking at <strong>1,461.6 L in the South West</strong>). Together, London &amp; South East account for <strong>27.9% of England's pen needles</strong> but just <strong>14.6% of FP10 sharps bin volume</strong>.</li>
+      </ul>
+      <blockquote class="press-quote">
+        "Seven years of complete NHSBSA dispensing data quantify what UK patients call the sharps 'postcode lottery.' London and the South East dispense less than half as much FP10 sharps bin capacity per 100,000 pen needles as the rest of England—reflecting a patchwork where some boroughs supply bins through council contracts while others rely on GP FP10 prescriptions. Meanwhile, a 72% single-year jump in NHS injectable GLP-1 items in 2025—on top of private online pharmacy pens excluded from NHS counts—is testing container capacity nationwide."
+        <footer>— Kazutaka Kobayashi (webmaster-kazu), Independent Data Researcher, US &amp; UK Sharps Disposal Map</footer>
+      </blockquote>
+      <div class="dl-bar">
+        <a href="/assets/charts/uk-nhsbsa-sharps-bins-2019-2025.png" download class="btn-dl">📥 Download High-Res PNG Chart (OGL v3.0 Credit)</a>
+        <a href="/data/nhsbsa_sharps_yearly_same_basis.csv" download class="btn-dl-sec">📊 Download 7-Year CSV</a>
+        <a href="/data/nhsbsa_sharps_regions_2025.csv" download class="btn-dl-sec">🗺️ Download 2025 Regional CSV</a>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=UK%20NHSBSA%20Sharps%20Data%20Inquiry" class="btn-dl-sec">✉️ Press &amp; Data Inquiries</a>
+      </div>
+    </section>
+
+    <!-- Section 1: 7-Year Indexed National Trend (2019-2025) -->
+    <section class="card" aria-labelledby="uk-trend-heading">
+      <h2 id="uk-trend-heading">1. Seven-Year National Trend (2019–2025): Larger Bins Absorbed Growth Until 2025's GLP-1 Jump</h2>
+      <p>
+        Measuring both <strong>container count</strong> and <strong>total container volume (litres)</strong> against a stable baseline of pen needles (~275M–286M needles/year; 120.2–122.3 needles per prescription item every year) shows why unit counts alone are misleading:
+      </p>
+      <div style="margin:14px 0">
+        {index_svg}
+        <div style="font-size:11.5px;color:#475569;margin-top:6px">
+          <strong>Chart Notes:</strong> Base year 2019 = 100. Oral semaglutide tablets (Rybelsus®) are explicitly excluded from injectable GLP-1 counts. The 2024 dip in injectable GLP-1 items (2.55M &rarr; 2.30M) aligns with NHS supply-shortage prescribing restrictions, followed by a +71.6% surge to 3.94M items in 2025 (average NIC rising from £95.49 to £135.16 per item).
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Sharps Bins (Qty)</th>
+              <th>Total Bin Volume (Avg Size)</th>
+              <th>Pen Needles (Qty)</th>
+              <th>Injectable GLP-1 Items (NIC)</th>
+              <th>Litres / 100k Needles</th>
+              <th>GLP-1 Index (2019=100)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(yr_trs)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: 2025 Regional Commissioning Split (All 7 NHS England Regions) -->
+    <section class="card" aria-labelledby="uk-reg-heading">
+      <h2 id="uk-reg-heading">2. 2025 Regional Comparison: Why London &amp; South East Dispense Less Than Half the FP10 Volume</h2>
+      <div class="method-note" style="margin-bottom:14px">
+        <strong>Critical Institutional Context (Do Not Misread as Illegal Dumping):</strong> A lower FP10 sharps bin rate in London (546.8 L/100k) and the South East (593.1 L/100k) does <em>not</em> automatically mean residents discard twice as many needles in household rubbish. Following NHS England's 2018/2019 commissioning split, many London boroughs and South East trusts supply empty sharps bins directly through local council clinical-waste contractors or hospital clinics rather than via GP FP10 prescriptions—meaning those bins do not appear in community pharmacy PCA counts. The data quantifies the <strong>fragmented commissioning split</strong> that forces patients to navigate conflicting GP vs. council rules (<a href="/uk/councils/">see our 25 UK Councils Directory</a>).
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NHS England Region (2025)</th>
+              <th>Sharps Bins (Qty)</th>
+              <th>Total Bin Litres (Avg Size)</th>
+              <th>Pen Needles (Qty)</th>
+              <th>Injectable GLP-1 Items</th>
+              <th>Bins / 100k Needles</th>
+              <th>Litres / 100k Needles</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(reg_trs)}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:8px">
+        Reconciliation check: The 7 NHS England regions sum to 100.00% of the 2025 national total (1,584,471 bins; 276,784,838 pen needles; 3,939,976 injectable GLP-1 items).
+      </p>
+    </section>
+
+    <!-- Section 3: Methodology, Scope & NHSBSA OGL v3.0 / AI Disclosure -->
+    <section class="card" aria-labelledby="uk-method-heading">
+      <h2 id="uk-method-heading">3. Methodology, Scope Boundaries &amp; NHSBSA OGL v3.0 Attribution</h2>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="finding-card">
+          <h3>Same-Basis Classification &amp; Quality Audit</h3>
+          <p style="font-size:13px">
+            All seven annual <code>pca_stp_snomed</code> calendar-year files (2019–2025) were parsed with a deterministic, zero-dependency classifier (<code>scripts/analyze_nhsbsa_pca.py</code>) separating mutually exclusive categories: <strong>Sharps Bins</strong> (Sharpsguard®, Sharpsafe®, Clinisafe®, Bio-Bin®), <strong>Pen Needles</strong>, <strong>Hypodermic Syringes</strong>, <strong>Lancets</strong>, <strong>Injectable GLP-1s</strong> (semaglutide, tirzepatide, liraglutide, dulaglutide, exenatide — <em>explicitly excluding oral Rybelsus® tablets</em>), and <strong>Insulin</strong>. Container volumes (e.g. 0.6L, 1L, 1.8L, 5L) were parsed directly from BNF presentation names and multiplied by dispensed quantity.
+          </p>
+        </div>
+        <div class="finding-card">
+          <h3>Four Scope Boundaries (Disclosed Up Front)</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.6px;color:#334155;">
+            <li style="margin-bottom:4px"><strong>NHS Community Dispensing Only:</strong> PCA covers England NHS FP10 community prescriptions; it excludes hospital-supplied bins, council-provided empty bins, and prison healthcare.</li>
+            <li style="margin-bottom:4px"><strong>Private Online Pharmacy GLP-1s Excluded:</strong> Private UK weight-loss prescriptions (Mounjaro® / Wegovy® bought online) do not appear in NHSBSA PCA—meaning real-world pen disposal demand is higher than NHS totals alone.</li>
+            <li style="margin-bottom:4px"><strong>England Only:</strong> Scotland, Wales, and Northern Ireland publish separate prescription datasets and use distinct return pathways (<a href="/uk/posts/uk-four-nations-sharps-rules-and-myths/">see 4-Nations Guide</a>).</li>
+            <li><strong>Pen Needles vs. Single-Dose Pens:</strong> Most UK GLP-1 pens (KwikPen®, FlexTouch®) use screw-on pen needles, though pack/needle pairing varies across clinical regimens.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box" style="margin-bottom:12px">
+        <strong>NHSBSA Open Government Licence v3.0 &amp; AI Transparency Notice:</strong><br>
+        1. <strong>Data Source:</strong> NHS Business Services Authority (NHSBSA). <em>Prescription Cost Analysis (PCA) Annual Statistics</em> (Calendar Years 2019–2025), NHSBSA Open Data Portal, <code>https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-annual-statistics</code>. Contains public sector information licensed under the <strong>Open Government Licence v3.0</strong>.<br>
+        2. <strong>AI &amp; Independence Disclosure (Per NHSBSA Guidance):</strong> AI-assisted coding and editorial tools were used in preparing the aggregation scripts, visualisations, and summary text for this independent analysis by Kazutaka Kobayashi (webmaster-kazu). This analysis has <strong>not been reviewed, verified, or endorsed by the NHSBSA, NHS England, or any pharmaceutical manufacturer</strong>.
+      </div>
+
+      <div class="cite-box">
+        Kobayashi, K. (webmaster-kazu). (2026). <em>England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census &amp; 2.67x Regional Commissioning Gap (2019–2025)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
+      </div>
+
+      <div class="contact-strip" style="margin-top:14px">
+        <div>
+          <p><strong>UK Press, Council &amp; Data Inquiries</strong></p>
+          <p>Journalists, ICB medicines-optimisation teams, and UK local authorities can request custom ICB/regional extracts or attribution-ready charts via email.</p>
+        </div>
+        <a href="mailto:webmaster.kazu@gmail.com?subject=UK%20NHSBSA%20Sharps%20Data%20Inquiry" class="mail-btn">✉️ webmaster.kazu@gmail.com</a>
+      </div>
+
+      <ul class="link-pills" style="margin-top:14px">
+        <li><a href="/uk/">🇬🇧 UK Sharps Bin Map &amp; Postcode Checker</a></li>
+        <li><a href="/uk/councils/">🏛️ 25 UK Councils Collection Directory</a></li>
+        <li><a href="/uk/posts/private-online-pharmacy-glp1-sharps-uk/">💊 Private Online GLP-1 Sharps Guide (UK)</a></li>
+        <li><a href="/uk/posts/sharps-bin-prescription-vs-council-collection/">📋 FP10 Prescription vs. Council Collection</a></li>
+        <li><a href="/research/">📊 All 4 Open-Data Research Studies</a></li>
+      </ul>
+    </section>
+  </main>
+
+{render_footer()}
+</body>
+</html>
+"""
+
+
 def render_research_hub(today: str) -> str:
     page_url = f"{SITE_ORIGIN}/research/"
     title = "Primary Data & Empirical Research | Sharps Disposal Map"
@@ -756,17 +1581,29 @@ def render_research_hub(today: str) -> str:
         "description": desc,
         "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": 2,
+            "numberOfItems": 4,
             "itemListElement": [
                 {
                     "@type": "ListItem",
                     "position": 1,
+                    "name": "England NHS Sharps Bins vs. the GLP-1 Surge: A 7-Year NHSBSA Census & 2.67x Regional Commissioning Gap (2019–2025)",
+                    "url": f"{SITE_ORIGIN}/research/uk-nhsbsa-sharps-bins-2019-2025/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "US Community Needlestick ER Visits Show No Measurable Surge in the Ozempic Era: A 17-Year CPSC NEISS Analysis (2009–2025)",
+                    "url": f"{SITE_ORIGIN}/research/us-neiss-needlestick-injuries-2009-2025/",
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)",
                     "url": f"{SITE_ORIGIN}/research/cms-partd-glp1-sharps-laws-2026/",
                 },
                 {
                     "@type": "ListItem",
-                    "position": 2,
+                    "position": 4,
                     "name": "US & UK Home Medical Sharps & GLP-1 Pen Disposal Data Report (2026)",
                     "url": f"{SITE_ORIGIN}/research/us-uk-sharps-disposal-data-2026/",
                 },
@@ -821,6 +1658,28 @@ def render_research_hub(today: str) -> str:
     </section>
 
     <section class="grid-2">
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-info">New UK Census &middot; NHSBSA PCA 2019–2025</span></div>
+        <h2 style="margin:0"><a href="/research/uk-nhsbsa-sharps-bins-2019-2025/">England NHS Sharps Bins vs. GLP-1s: 3.05&times; Surge &amp; 2.67&times; Regional Gap</a></h2>
+        <p style="font-size:13.5px">
+          Complete 7-year England NHS community dispensing census (zero sampling error): injectable GLP-1s tripled (+205%), average bin size jumped 1.35L &rarr; 1.90L (3.02M L total), and London &amp; South East dispense less than half the FP10 bin volume of the rest of England.
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/">Read England NHSBSA Study &amp; Download CSVs &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;gap:10px">
+        <div><span class="pill pill-ok">17-Year ER Audit &middot; CPSC NEISS 2009–2025</span></div>
+        <h2 style="margin:0"><a href="/research/us-neiss-needlestick-injuries-2009-2025/">US Community Needlestick ER Visits Show No Measurable Surge (2009–2025)</a></h2>
+        <p style="font-size:13.5px">
+          Updates Jason (2013) across 6.26M federal ER records: no statistically significant post-GLP-1 surge (0.92 vs. 0.89 per 100k; 95% CI diff −21% to +15%), with ~2,900 visits/yr and 48% at home (unweighted).
+        </p>
+        <div style="margin-top:auto;font-size:13px;font-weight:700">
+          <a href="/research/us-neiss-needlestick-injuries-2009-2025/">Read 17-Year NEISS Study &amp; Download CSV &rarr;</a>
+        </div>
+      </article>
+
       <article class="card" style="display:flex;flex-direction:column;gap:10px">
         <div><span class="pill pill-ok">New Study &middot; CMS Part D RY2026 / DY2024</span></div>
         <h2 style="margin:0"><a href="/research/cms-partd-glp1-sharps-laws-2026/">Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</a></h2>
@@ -1342,6 +2201,9 @@ def main():
     parser.add_argument("--us-csv", default="data/us_51_jurisdictions_same_basis_2026.csv")
     parser.add_argument("--uk-csv", default="data/uk_25_councils_same_basis_2026.csv")
     parser.add_argument("--cms-csv", default="data/us_51_cms_partd_glp1_same_basis_v2.csv")
+    parser.add_argument("--neiss-csv", default="data/us_neiss_cansi_2009_2025.csv")
+    parser.add_argument("--nhs-yr-csv", default="data/nhsbsa_sharps_yearly_same_basis.csv")
+    parser.add_argument("--nhs-reg-csv", default="data/nhsbsa_sharps_regions_2025.csv")
     parser.add_argument("--out-dir", default="research")
     args = parser.parse_args()
 
@@ -1355,6 +2217,12 @@ def main():
         uk_rows = list(csv.DictReader(f))
     with open(args.cms_csv, encoding="utf-8") as f:
         cms_rows = list(csv.DictReader(f))
+    with open(args.neiss_csv, encoding="utf-8") as f:
+        neiss_rows = list(csv.DictReader(f))
+    with open(args.nhs_yr_csv, encoding="utf-8") as f:
+        nhs_yr_rows = list(csv.DictReader(f))
+    with open(args.nhs_reg_csv, encoding="utf-8") as f:
+        nhs_reg_rows = list(csv.DictReader(f))
 
     total_spots = len(spots)
     free_list = [s for s in spots if s.get("freeDropOff")]
@@ -1395,7 +2263,7 @@ def main():
         "facility_wknd": Counter(s.get("facilityType") or "other" for s in spots if s.get("weekendOk")),
     }
 
-    today = "2026-12-17"
+    today = "2026-12-18"
     os.makedirs(args.out_dir, exist_ok=True)
 
     # 1) /research/index.html
@@ -1412,7 +2280,15 @@ def main():
     os.makedirs(sub_dir, exist_ok=True)
     with open(os.path.join(sub_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_report_page(stats, us_rows, uk_rows, today))
-    print(f"Built {args.out_dir}/index.html, {sub_dir}/index.html, and {cms_dir}/index.html.")
+    neiss_dir = os.path.join(args.out_dir, "us-neiss-needlestick-injuries-2009-2025")
+    os.makedirs(neiss_dir, exist_ok=True)
+    with open(os.path.join(neiss_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_neiss_cansi_article(neiss_rows, today))
+    uk_nhs_dir = os.path.join(args.out_dir, "uk-nhsbsa-sharps-bins-2019-2025")
+    os.makedirs(uk_nhs_dir, exist_ok=True)
+    with open(os.path.join(uk_nhs_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_uk_nhsbsa_article(nhs_yr_rows, nhs_reg_rows, today))
+    print(f"Built {args.out_dir}/index.html + 4 research studies (incl. {uk_nhs_dir}/index.html).")
 
 
 if __name__ == "__main__":
