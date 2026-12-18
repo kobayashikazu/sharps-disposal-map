@@ -169,7 +169,7 @@
       },
       {
         "name": "Use Free Municipal, Hospital, or State Alternatives First",
-        "text": "In New York State, EVERY hospital and nursing home must accept household sharps free with no ID. In California, MED-Project ships free prepaid mail-back boxes statewide. In Boston, Seattle, San Diego, Denver, and El Paso, free municipal kiosks or transfer stations beat retail pharmacies."
+        "text": "In New York State, EVERY hospital and nursing home must accept household sharps free by law (NYSDOH advises anonymous/no-ID drop-off). In California, MED-Project ships free prepaid mail-back boxes statewide. In Boston, Seattle, San Diego, Denver, and El Paso, free municipal kiosks or transfer stations beat retail pharmacies."
       },
       {
         "name": "If Trying a Pharmacy, Call & Ask Three Exact Questions",
@@ -229,7 +229,7 @@
     "faqs": [
       {
         "q": "Does CVS take sharps containers in New Jersey or New York?",
-        "a": "No—CVS medication drop boxes in NJ and NY take pills and liquids only. In NY, every hospital and nursing home is legally required to take home sharps free with no ID. In NJ, 11+ participating hospitals accept residential sharps free (several also provide free empty containers)."
+        "a": "No—CVS medication drop boxes in NJ and NY take pills and liquids only. In NY, every hospital and nursing home is legally required to take home sharps free by law (NYSDOH advises anonymous/no-ID drop-off). In NJ, 11+ participating hospitals accept residential sharps free (several also provide free empty containers)."
       },
       {
         "q": "Why did a pharmacist tell me on the phone to bring my sharps, then refuse them in person?",
@@ -561,7 +561,7 @@
     "data_box": {
       "heading": "Destination Rules If You Are Traveling to Major US Hubs",
       "bullets": [
-        "Visiting New York City? Under NY State law, ANY hospital must accept household sharps for free with no ID—and NYC enforces a $250 fine for improper trash disposal.",
+        "Visiting New York City? Under NY State law, ANY hospital must accept household sharps for free by law (NYSDOH advises anonymous/no-ID drop-off)—and NYC enforces a $250 fine for improper trash disposal.",
         "Visiting Boston or Denver? Both cities operate free 24/7 outdoor public sharps kiosks (11 BPHC sites in Boston; Fire Station #4 and park boxes in Colorado) that require no residency ID.",
         "Visiting Los Angeles, San Diego, or San Francisco? California bans all sharps in trash—pack a travel shuttle and bring used pens home, or use a local SF/San Diego kiosk."
       ]
@@ -1172,7 +1172,7 @@
       "heading": "Why Pharmacy Counters Refuse Mounjaro® Pens (And Where to Go Instead)",
       "bullets": [
         "Standard pharmacy drug take-back kiosks only accept pills and liquids—not hidden-needle auto-injectors.",
-        "In New York State, EVERY hospital and nursing home must accept sealed Mounjaro® sharps containers free with no ID required (and NYC enforces a $250 fine for improper trash disposal).",
+        "In New York State, EVERY hospital and nursing home must accept sealed Mounjaro® sharps containers free by law (NYSDOH advises anonymous/no-ID drop-off) required (and NYC enforces a $250 fine for improper trash disposal).",
         "In California, MED-Project ships 100% FREE prepaid USPS mail-back boxes directly to residents under SB 212."
       ]
     },
@@ -1915,7 +1915,7 @@
       "heading": "How US States Split Across the 50-State Spectrum",
       "bullets": [
         "6 Strict Trash-Ban States: California, Massachusetts, Oregon, Wisconsin, Minnesota, and Rhode Island (illegal in trash even inside a sealed bottle).",
-        "1 Mandated Free Hospital State: New York (every hospital & nursing home must accept home sharps free with no ID).",
+        "1 Mandated Free Hospital State: New York (every hospital & nursing home must accept home sharps free by law (NYSDOH advises anonymous/no-ID drop-off)).",
         "Local / County Bans: Washington (King & Snohomish Counties ban trash disposal) and New Hampshire (local municipal rules).",
         "42 Conditional / Unregulated States: Follow FDA 4-step rigid-container guidance, local county HHW drop-offs, or USPS mail-back."
       ]
@@ -2275,7 +2275,7 @@
       },
       {
         "name": "In New York & California: Use Mandated Free State Routes",
-        "text": "Every NY hospital must take home sharps free with no ID (/states/new-york/), and California residents get $0 prepaid USPS mail-back from MED-Project CA (/states/california/)."
+        "text": "Every NY hospital must take home sharps free by law (NYSDOH advises anonymous/no-ID drop-off) (/states/new-york/), and California residents get $0 prepaid USPS mail-back from MED-Project CA (/states/california/)."
       },
       {
         "name": "Find a Verified $0 Kiosk or Compare USPS Mail-Back Kits",

@@ -311,8 +311,8 @@
     "agency_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/",
     "free_mailback_url": "https://www.novocare.com/diabetes/resources/order-container-online.html",
     "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
-    "fee_summary": "ALL New York State hospitals and nursing homes are legally required to accept home-generated sharps for FREE with NO ID required.",
-    "residency_rule": "Call the hospital or nursing home's main desk first and ask for the 'Sharps Coordinator' to confirm drop-off lobby entrance and hours. No ID or patient relationship is required by law.",
+    "fee_summary": "Under NY Public Health Law § 1389-dd, all New York State hospitals and nursing homes must accept home-generated sharps FREE ($0); NYSDOH guidance recommends anonymous/no-ID drop-off (confirm desk procedure).",
+    "residency_rule": "Call the hospital or nursing home to confirm drop-off lobby entrance and hours. Free acceptance is mandated under NY PHL § 1389-dd; NYSDOH guidance advises against requiring ID or patient status, though intake steps may vary.",
     "local_law_note": "New York State Public Health Law mandates that every hospital and nursing home accept home-generated sharps FREE with NO ID required. In November 2026, NYC DSNY raised improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries doubled from 37 (2024) to 73 (2026) amid surging GLP-1 pen use; if trash is used as a last resort, sharps MUST be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling.",
     "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, insulin pen needles, or lancets to any NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) or nursing home for free disposal—or use an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
@@ -378,7 +378,7 @@
     "custom_faqs": [
       {
         "q": "Does CVS or Walgreens accept used sharps or needle containers in NYC or NY?",
-        "a": "Most CVS and Walgreens medication drop boxes in New York accept pills and liquids only—not loose needles, syringes, or sharps containers. Instead, NY State Public Health Law requires EVERY NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) and nursing home to accept home-generated sharps for FREE with no ID required.",
+        "a": "Most CVS and Walgreens medication drop boxes in New York accept pills and liquids only—not loose needles, syringes, or sharps containers. Instead, NY State Public Health Law requires EVERY NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) and nursing home to accept home-generated sharps for FREE free by law (NY PHL § 1389-dd), with NYSDOH guidance recommending anonymous/no-ID acceptance.",
         "source_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
       },
       {

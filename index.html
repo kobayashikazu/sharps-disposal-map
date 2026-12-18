@@ -382,6 +382,19 @@
     @media (min-width: 640px) { .brand-badge { display: inline-flex; } .hero h1 { font-size: 24px; } .steps-grid { grid-template-columns: 1fr 1fr; } .footer-inner { flex-direction: row; } }
     @media (min-width: 768px) { .mobile-tabs { display: none; } .workspace { border-radius: 14px; height: 650px; } .sidebar { display: flex; width: 430px; flex-shrink: 0; } }
     @media (min-width: 1024px) { .sidebar { width: 450px; } .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+    .decision-panel { max-width: 1200px; margin: 12px auto 0; padding: 0 14px; }
+    .decision-card { background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .decision-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+    .decision-controls select { padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: #f8fafc; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+    .decision-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 820px) { .decision-grid { grid-template-columns: 1.15fr 1fr 1.05fr; } }
+    .route-opt { background: #f8fafc; border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; font-size: 12.5px; }
+    .route-opt.opt-free { background: #f0fdfa; border-color: #99f6e4; }
+    .route-opt h3 { margin: 4px 0 5px; font-size: 13.5px; color: var(--navy); }
+    .route-opt p { margin: 0 0 6px; color: var(--muted); line-height: 1.45; }
+    .tag-conf-ok { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+    .tag-conf-warn { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+    .script-box { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; color: #1e293b; margin: 5px 0 7px; font-style: italic; }
   </style>
 </head>
 <body>
@@ -515,6 +528,54 @@
   <!-- P2 Remote Area Auto-Suggestion Banner (Triggered if GPS nearest site > 25 miles) -->
   <div id="remoteAreaAlert" class="remote-alert hidden" role="status"></div>
 
+  <!-- v4.9 Optimal Disposal Route Decision Panel -->
+  <section id="decisionRoutePanel" class="decision-panel" aria-labelledby="decision-route-heading">
+    <div class="decision-card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div style="font-size:14.5px;font-weight:800;color:var(--navy)" id="decision-route-heading">
+          🧭 Your Optimal Sharps Disposal Route <span style="font-size:11.5px;font-weight:600;color:var(--teal)">(Decision Platform — $0 First)</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--light)">Updates automatically with your map search &amp; device</div>
+      </div>
+      <div class="decision-controls">
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">Device:
+          <select id="routeDeviceSelect" aria-label="Select injection device">
+            <option value="glp1_single">Mounjaro® / Zepbound® / Wegovy® (Single-Dose Pen)</option>
+            <option value="glp1_needle">Ozempic® / Saxenda® (Screw-On Pen Needles)</option>
+            <option value="insulin">Insulin Syringes / Pen Needles / Lancets</option>
+            <option value="pet">Pet Insulin Needles (Dog / Cat)</option>
+          </select>
+        </label>
+        <label style="font-size:12px;font-weight:700;color:var(--muted)">Container:
+          <select id="routeSizeSelect" aria-label="Select sharps container size">
+            <option value="1-quart">1-Quart Box (Small / Kiosk-Friendly)</option>
+            <option value="1-gallon">1-Gallon Box (Standard)</option>
+            <option value="2-gallon">2-Gallon Box (Bulky GLP-1 Pens)</option>
+          </select>
+        </label>
+      </div>
+      <div class="decision-grid">
+        <div class="route-opt opt-free" id="routeOptionA">
+          <span class="tag tag-conf-ok">Option A &middot; $0 Free Local Route</span>
+          <h3>Loading best local $0 option...</h3>
+          <p>Use the search bar or GPS button below to rank the nearest verified free drop-off for your container.</p>
+        </div>
+        <div class="route-opt" id="routeOptionB">
+          <span class="tag tag-state">Option B &middot; Car-Free / Mail-Back</span>
+          <h3>USPS Mail-Back &amp; $0 Programs</h3>
+          <p>California residents get $0 prepaid USPS mail-back via MED-Project. Outside CA, compare Walgreens (~$27) or PureWay 2-gal (~$55).</p>
+          <a href="/mailback-kits-compare/" class="btn btn-outline btn-xs" data-track-action="route_mailback_compare">Compare All Mail-Back Kits &rarr;</a>
+        </div>
+        <div class="route-opt" id="routeOptionScript">
+          <span class="tag tag-metro">Before You Go &middot; Phone Script</span>
+          <h3>Confirm in 15 Seconds (Avoid Refusal)</h3>
+          <div id="decisionScriptText" class="script-box">"Hi, I'm a local resident. Do you currently accept sealed 1-quart home sharps containers, and is there any fee or appointment required?"</div>
+          <button type="button" id="copyDecisionScriptBtn" class="btn btn-blue btn-xs" data-track-action="copy_decision_script">📞 Copy Phone Script</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Map & Sidebar -->
   <section id="map-workspace" class="workspace-wrap">
     <div class="mobile-tabs">
@@ -573,7 +634,7 @@
             <label><input id="weekendCheck" type="checkbox" /> Open Weekends</label>
           </div>
           <div class="row" style="justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:var(--light)">
-            <span>Showing <strong id="resultCount" style="color:var(--text)">0</strong> drop-off sites (fees shown)</span>
+            <span>Showing <strong id="resultCount" style="color:var(--text)">124</strong> drop-off sites (fees shown)</span>
             <span id="sortStatus">Default order</span>
           </div>
         </div>
@@ -1343,12 +1404,126 @@
       return list;
     }
 
+    window.__sharpsTrack = function (action, detail) {
+      try {
+        window.__sharpsEvents = window.__sharpsEvents || [];
+        window.__sharpsEvents.push({ action, detail: detail || '', ts: Date.now() });
+        if (typeof window.gtag === 'function') window.gtag('event', action, { event_category: 'route_success', event_label: detail || '' });
+      } catch (e) {}
+    };
+
+    function getConfidenceBadgeHtml(s) {
+      const tier = s.confidenceTier || (s.url ? 'officially_documented' : 'unverified');
+      const ageDays = s.updatedAt ? Math.floor((Date.now() - Date.parse(s.updatedAt)) / 86400000) : 999;
+      if (ageDays > 120 || tier === 'unverified') return '<span class="tag tag-conf-warn">Needs Recheck</span>';
+      if (tier === 'facility_confirmed') return '<span class="tag tag-conf-ok">✓ Facility Confirmed</span>';
+      if (tier === 'community_reported') return '<span class="tag tag-conf-warn">Community Reported</span>';
+      return '<span class="tag tag-conf-ok">✓ Officially Documented</span>';
+    }
+
+    function buildCallScriptText(sizeLabel, deviceVal) {
+      const devMap = {
+        glp1_single: 'sealed single-dose GLP-1 auto-injector pens (like Mounjaro/Wegovy)',
+        glp1_needle: 'sealed pen needles from Ozempic/Saxenda',
+        insulin: 'sealed home insulin syringes and needles',
+        pet: 'sealed pet insulin syringes/needles',
+      };
+      const devDesc = devMap[deviceVal] || 'sealed home sharps containers';
+      return `"Hi, I'm a local resident. Do you currently accept ${sizeLabel} ${devDesc} in a rigid sharps container, and is there any fee or appointment required?"`;
+    }
+
+    function copyTextToClipboard(text, btnEl) {
+      const done = () => {
+        if (!btnEl) return;
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✓ Script Copied!';
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    function updateDecisionPanel(filtered) {
+      const optA = el('routeOptionA');
+      const optB = el('routeOptionB');
+      const scriptEl = el('decisionScriptText');
+      if (!optA || !optB || !scriptEl) return;
+
+      const dev = (el('routeDeviceSelect') && el('routeDeviceSelect').value) || 'glp1_single';
+      const sz = (el('routeSizeSelect') && el('routeSizeSelect').value) || '1-quart';
+      scriptEl.textContent = buildCallScriptText(sz, dev);
+
+      const freeList = filtered.filter((s) => s.freeDropOff);
+      const best = freeList[0] || filtered[0];
+      const topState = best ? best.state : '';
+
+      if (best) {
+        const distTxt = best.miles !== undefined ? ` (${best.miles.toFixed(1)} mi away)` : ` (${best.city}, ${best.state})`;
+        const isBigBox = sz === '2-gallon';
+        const isSmallChute = /2\s*qt|2l|small|chute|1\s*gal/i.test(best.containerMaxSize || '') || best.kiosk24h;
+        const sizeWarn = isBigBox && isSmallChute
+          ? `<p style="color:#92400e;font-weight:700">⚠️ Size alert: Your 2-gallon box may exceed this site's chute cap (${esc(best.containerMaxSize || 'check limit')}). Consider Option B mail-back or a county HHW drop-off.</p>`
+          : `<p><strong>Container fit:</strong> ${esc(best.containerMaxSize || 'Standard rigid <= 3/4 full')} &middot; <strong>Hours:</strong> ${esc(best.hours)}</p>`;
+        const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(best.lat + ',' + best.lng)}`;
+        optA.innerHTML = `
+          <span class="tag ${best.freeDropOff ? 'tag-conf-ok' : 'tag-conf-warn'}">Option A &middot; ${best.freeDropOff ? '$0 Free Local Drop-Off' : 'Nearest Listed Site (Fee Applies)'}</span>
+          <h3>${esc(best.name)}${esc(distTxt)}</h3>
+          <p>📍 ${esc(best.address)} &middot; 💵 <strong>${esc(best.feeLabel || '$0 Free')}</strong></p>
+          ${sizeWarn}
+          <a href="${gmap}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-xs" data-track-action="route_option_a_directions">🗺️ Open Directions ↗</a>
+        `;
+      } else {
+        optA.innerHTML = `
+          <span class="tag tag-conf-warn">Option A &middot; No Local Match</span>
+          <h3>No site matched your active filters</h3>
+          <p>Clear filters below or use a $0 manufacturer container / prepaid USPS mail-back box in Option B.</p>
+        `;
+      }
+
+      if (topState === 'CA') {
+        optB.innerHTML = `
+          <span class="tag tag-conf-ok">Option B &middot; $0 California Prepaid Mail-Back</span>
+          <h3>MED-Project California ($0 All-In)</h3>
+          <p>California residents (including pet insulin &amp; bulky GLP-1 pens) qualify for <strong>$0 free prepaid USPS mail-back boxes</strong> shipped to your door.</p>
+          <a href="/free-sharps-containers/" class="btn btn-outline btn-xs" data-track-action="route_option_b_ca_free">Get $0 CA Mail-Back &rarr;</a>
+        `;
+      } else if (dev === 'pet') {
+        optB.innerHTML = `
+          <span class="tag tag-state">Option B &middot; Pet Insulin Mail-Back</span>
+          <h3>Commercial USPS Mail-Back (No Rx Gate)</h3>
+          <p>Manufacturer free boxes exclude pet insulin. Compare <strong>Walgreens (~$27)</strong> or <strong>PureWay 1–2 gal ($35–$65)</strong> with prepaid USPS return.</p>
+          <a href="/mailback-kits-compare/" class="btn btn-outline btn-xs" data-track-action="route_option_b_pet">Compare Pet Mail-Back &rarr;</a>
+        `;
+      } else {
+        const recSize = dev === 'glp1_single' ? '2-gallon (~60 pens = 1+ yr, ~$55–$65)' : '1-qt/2-qt (~$27 Walgreens benchmark)';
+        optB.innerHTML = `
+          <span class="tag tag-state">Option B &middot; Car-Free / Mail-Back</span>
+          <h3>$0 Free Box or Prepaid USPS Mail-Back</h3>
+          <p>Claim a <strong>$0 empty FDA box</strong> (NovoCare® / Eli Lilly) or order a prepaid USPS mail-back kit: best fit for your selection is <strong>${recSize}</strong>.</p>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <a href="/free-sharps-containers/" class="btn btn-outline btn-xs" data-track-action="route_option_b_free">🎁 $0 Free Boxes</a>
+            <a href="/mailback-kits-compare/" class="btn btn-outline btn-xs" data-track-action="route_option_b_compare">📮 Compare Mail-Back</a>
+          </div>
+        `;
+      }
+    }
+
     function render() {
       const filtered = getFiltered();
       el('resultCount').textContent = filtered.length;
       el('mobileCountBadge').textContent = filtered.length;
       el('sortStatus').textContent = state.userLocation ? 'Sorted by nearest (miles)' : (state.cityContextActive && window.__CITY_CONTEXT__ ? `${window.__CITY_CONTEXT__.city} area` : 'Default order');
       renderMarkers(filtered);
+      updateDecisionPanel(filtered);
 
       // P2 Remote Area Auto Mail-Back Logic (>25 miles to nearest mapped drop-off)
       const remoteEl = el('remoteAreaAlert');
@@ -1373,6 +1548,7 @@
               <div class="row" style="gap:4px;flex-wrap:wrap">
                 <span class="tag tag-state">${esc(s.state)}</span>
                 ${sig.feeTagHtml}
+                ${getConfidenceBadgeHtml(s)}
                 ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">📞 Call First</span>'}
                 ${sig.refusalTagHtml}
               </div>
@@ -1383,8 +1559,9 @@
             <div style="font-size:11px;color:${sig.feeSurprise ? 'var(--amber)' : 'var(--teal)'};font-weight:700;margin-bottom:3px">💵 ${esc(sig.feeDisplay)}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} &middot; 🕒 ${esc(s.hours)}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:5px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
-            <div class="row" style="gap:6px;margin-top:6px">
-              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-xs" style="flex:1">🗺️ Directions ↗</a>
+            <div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap">
+              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-xs" style="flex:1" data-track-action="directions_card">🗺️ Directions ↗</a>
+              <button type="button" class="btn btn-outline btn-xs js-copy-call-script" data-spot-name="${esc(s.name)}" data-spot-size="${esc(s.containerMaxSize || '1-quart')}" data-track-action="copy_call_script_card">📞 Call Script</button>
               <button type="button" class="btn btn-outline btn-xs js-open-report" data-report-id="${esc(s.id)}" data-report-name="${esc(s.name)}">Verify / Refusal</button>
             </div>
           </article>
@@ -1561,6 +1738,32 @@
 
       render();
       initMapWhenReady();
+    });
+    // v4.9 Decision Panel & 1-Click Phone Script Event Listeners
+    if (el('routeDeviceSelect')) el('routeDeviceSelect').addEventListener('change', () => updateDecisionPanel(getFiltered()));
+    if (el('routeSizeSelect')) el('routeSizeSelect').addEventListener('change', () => updateDecisionPanel(getFiltered()));
+    if (el('copyDecisionScriptBtn')) {
+      el('copyDecisionScriptBtn').addEventListener('click', (e) => {
+        const txt = (el('decisionScriptText') && el('decisionScriptText').textContent) || '';
+        copyTextToClipboard(txt, e.currentTarget);
+        window.__sharpsTrack('copy_decision_script', txt.slice(0, 60));
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const cpBtn = e.target.closest('.js-copy-call-script');
+      if (cpBtn) {
+        const nm = cpBtn.getAttribute('data-spot-name') || 'your facility';
+        const sz = cpBtn.getAttribute('data-spot-size') || '1-quart';
+        const dev = (el('routeDeviceSelect') && el('routeDeviceSelect').value) || 'glp1_single';
+        const msg = buildCallScriptText(sz, dev);
+        copyTextToClipboard(msg, cpBtn);
+        window.__sharpsTrack('copy_call_script', nm);
+        return;
+      }
+      const trk = e.target.closest('[data-track-action]');
+      if (trk) {
+        window.__sharpsTrack(trk.getAttribute('data-track-action'), trk.getAttribute('href') || trk.textContent.trim().slice(0, 50));
+      }
     });
   </script>
 </body>

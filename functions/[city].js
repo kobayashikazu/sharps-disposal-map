@@ -129,6 +129,7 @@ export async function onRequestGet(context) {
       },
     })
     .on("#dynamicH1", { element(el) { el.setInnerContent(h1Text); } })
+    .on("#resultCount", { element(el) { el.setInnerContent(String(citySpots.length)); } })
     .on("#dynamicLead", { element(el) { el.setInnerContent(leadText); } })
     .on("#ssr-city-content", { element(el) { el.setInnerContent(localContentHtml, { html: true }); } });
 

@@ -116,6 +116,7 @@ export function normalizeSpot(raw) {
     container_max_size: containerMaxSize,
     refusal_risk_note: refusalRiskNote,
     verification_status: verificationStatus,
+    confidence_tier: String(raw.confidenceTier || (raw.url ? "officially_documented" : "unverified")),
     refusal_count_90d: refusalCount90d,
     refusal_severity: refusalSeverity,
     refusal_last_type: refusalLastType,
@@ -462,7 +463,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
   const zeroDollarRoute = cityMeta.state === "CA"
     ? `CA SB 212 FREE prepaid USPS mail-back (<a href="https://med-project.org/locations/california/sharps/" target="_blank" rel="noopener noreferrer">MED-Project CA ↗</a>) + NovoCare / Lilly free containers.`
     : cityMeta.state === "NY"
-    ? `FREE at ANY NY hospital/nursing home by state law (no ID) + <a href="https://www.novocare.com/diabetes/resources/safe-disposal.html" target="_blank" rel="noopener noreferrer">NovoCare ↗</a> / <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Lilly ↗</a> free containers.`
+    ? `FREE at ANY NY hospital/nursing home by state law (NY PHL § 1389-dd; NYSDOH advises anonymous drop-off) + <a href="https://www.novocare.com/diabetes/resources/safe-disposal.html" target="_blank" rel="noopener noreferrer">NovoCare ↗</a> / <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Lilly ↗</a> free containers.`
     : `${freeCount > 0 ? `${freeCount} free local drop-off site${freeCount > 1 ? "s" : ""} listed below` : "No free municipal kiosks listed locally"} + <a href="https://www.novocare.com/diabetes/resources/safe-disposal.html" target="_blank" rel="noopener noreferrer">NovoCare ↗</a> / <a href="https://www.mounjaro.com/sharps-container-registration" target="_blank" rel="noopener noreferrer">Lilly ↗</a> free containers.`;
 
   const facilityCardsHtml = spots
@@ -521,7 +522,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
       return `<article class="bdm-spot-card" data-spot-id="${escapeHtml(s.id)}">
         <div class="bdm-spot-head">
           <h3>${escapeHtml(s.name)}</h3>
-          <div class="bdm-tags">${badges}</div>
+          <div class="bdm-tags">${badges}<span class="bdm-tag ${s.confidence_tier === "officially_documented" || s.confidence_tier === "facility_confirmed" ? "bdm-tag-ok" : "bdm-tag-warn"}">${s.confidence_tier === "facility_confirmed" ? "✓ Facility Confirmed" : s.confidence_tier === "officially_documented" ? "✓ Officially Documented" : s.confidence_tier === "community_reported" ? "Community Reported" : "Unverified"}</span></div>
         </div>
         <dl class="bdm-spot-meta">
           <div><dt>Address</dt><dd>${escapeHtml(s.address)}</dd></div>
@@ -533,8 +534,9 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
           ${s.refusal_risk_note ? `<div><dt>Refusal Prevention Tip</dt><dd>${escapeHtml(s.refusal_risk_note)}</dd></div>` : ""}
         </dl>
         <div class="bdm-spot-actions">
-          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Directions (Google Maps) ↗</a>
-          ${s.url ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Official Agency Page ↗</a>` : ""}
+          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" data-track-action="directions_ssr">Directions (Google Maps) ↗</a>
+          ${s.url ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" data-track-action="official_source_ssr">Official Agency Page ↗</a>` : ""}
+          <button type="button" class="js-copy-call-script" data-spot-name="${escapeHtml(s.name)}" data-spot-size="${escapeHtml(s.container_max_size || '1-quart')}" data-track-action="copy_call_script_ssr" style="padding:5px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer">📞 Copy Call Script</button>
           <a href="#report-site" class="js-open-report" data-report-id="${escapeHtml(s.id)}" data-report-name="${escapeHtml(s.name)}">Verify / Report Refusal or Fee</a>
         </div>
       </article>`;
