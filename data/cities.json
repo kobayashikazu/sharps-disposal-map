@@ -313,7 +313,7 @@
     "free_mailback_label": "NovoCare Free Container (Ozempic/Wegovy/Insulin)",
     "fee_summary": "Under NY Public Health Law § 1389-dd, all New York State hospitals and nursing homes must accept home-generated sharps FREE ($0); NYSDOH guidance recommends anonymous/no-ID drop-off (confirm desk procedure).",
     "residency_rule": "Call the hospital or nursing home to confirm drop-off lobby entrance and hours. Free acceptance is mandated under NY PHL § 1389-dd; NYSDOH guidance advises against requiring ID or patient status, though intake steps may vary.",
-    "local_law_note": "New York State Public Health Law mandates that every hospital and nursing home accept home-generated sharps FREE with NO ID required. In November 2026, NYC DSNY raised improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries doubled from 37 (2024) to 73 (2026) amid surging GLP-1 pen use; if trash is used as a last resort, sharps MUST be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling.",
+    "local_law_note": "New York State Public Health Law § 1389-dd requires all NYS hospitals and nursing homes to accept home-generated sharps free of charge (NYSDOH guidance recommends anonymous drop-off; confirm lobby desk hours). NYC DSNY prohibits placing loose needles or sharps containers in recycling and strongly urges using mandated hospital drop-offs; if household trash is used as a last resort under local rules, sharps must be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING'.",
     "pen_policy": "Bring sealed containers of Ozempic®, Wegovy®, Mounjaro®, insulin pen needles, or lancets to any NYC hospital (Bellevue, Lenox Hill, Mount Sinai, etc.) or nursing home for free disposal—or use an FDA-cleared USPS mail-back kit. Mounjaro®/Zepbound® patients can also check Eli Lilly's free sharps container registration.",
     "zip_codes": [
       "10016",
@@ -325,8 +325,8 @@
     "last_verified": "2026-12-17",
     "insider_tips": [
       {
-        "title": "NYS Law Mandates FREE Drop-Off at EVERY Hospital & Nursing Home (No ID!)",
-        "detail": "You do not have to be a patient and you do not have to show ID. Call the main hospital switchboard and ask for the 'Sharps Coordinator' for the exact intake desk.",
+        "title": "NYS Law (PHL § 1389-dd) Mandates FREE Hospital & Nursing Home Drop-Off",
+        "detail": "State law requires hospitals and nursing homes to accept household sharps free of charge, and NYSDOH guidance recommends accepting them anonymously without requiring patient status. Call the main switchboard and ask for the 'Sharps Coordinator' to confirm the exact intake desk and hours.",
         "source_type": "official",
         "source_url": "https://www.health.ny.gov/diseases/aids/consumers/prevention/needles_syringes/sharps/"
       },
@@ -339,12 +339,6 @@
       {
         "title": "NYC Community Syringe Redemption Pays $0.20/Syringe (Min 5)",
         "detail": "NYC Health Department operates a Community Syringe Redemption Program returning 20 cents per used syringe (5 to 50 syringes, up to $10/day) at participating sites.",
-        "source_type": "official",
-        "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
-      },
-      {
-        "title": "NYC Raised Improper Sharps Trash Fines From $100 to $250 (Nov 2026)",
-        "detail": "Following a surge in sanitation worker needlestick injuries linked to improperly discarded weight-loss injector pens, NYC DSNY increased fines to $250—use any NYC hospital's free drop-off instead.",
         "source_type": "official",
         "source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02423"
       }

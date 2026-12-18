@@ -117,6 +117,7 @@ export function normalizeSpot(raw) {
     refusal_risk_note: refusalRiskNote,
     verification_status: verificationStatus,
     confidence_tier: String(raw.confidenceTier || (raw.url ? "officially_documented" : "unverified")),
+    fee_basis: String(raw.feeBasis || (!freeDropOff ? "fee_applies" : (state === "NY" ? "state_law" : (raw.url ? "official_site" : "fee_unknown")))),
     refusal_count_90d: refusalCount90d,
     refusal_severity: refusalSeverity,
     refusal_last_type: refusalLastType,
@@ -522,11 +523,11 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
       return `<article class="bdm-spot-card" data-spot-id="${escapeHtml(s.id)}">
         <div class="bdm-spot-head">
           <h3>${escapeHtml(s.name)}</h3>
-          <div class="bdm-tags">${badges}<span class="bdm-tag ${s.confidence_tier === "officially_documented" || s.confidence_tier === "facility_confirmed" ? "bdm-tag-ok" : "bdm-tag-warn"}">${s.confidence_tier === "facility_confirmed" ? "✓ Facility Confirmed" : s.confidence_tier === "officially_documented" ? "✓ Officially Documented" : s.confidence_tier === "community_reported" ? "Community Reported" : "Unverified"}</span></div>
+          <div class="bdm-tags">${badges}<span class="bdm-tag ${s.confidence_tier === "officially_documented" || s.confidence_tier === "facility_confirmed" ? "bdm-tag-ok" : "bdm-tag-warn"}">${s.confidence_tier === "facility_confirmed" ? "Facility confirmed" : s.confidence_tier === "officially_documented" ? "Official source" : s.confidence_tier === "community_reported" ? "User report" : "Unverified"}</span></div>
         </div>
         <dl class="bdm-spot-meta">
           <div><dt>Address</dt><dd>${escapeHtml(s.address)}</dd></div>
-          <div><dt>Fee Transparency</dt><dd><strong>${escapeHtml(sig.feeDisplayText)}</strong></dd></div>
+          <div><dt>Fee &amp; Basis</dt><dd><strong>${s.fee_basis === "state_law" ? "Free — required by state law" : s.fee_basis === "facility_confirmed" ? "Free — facility confirmed" : s.fee_basis === "official_site" ? "Free — listed on official site" : s.fee_basis === "fee_applies" ? "Fee applies" : "Fee unknown"}</strong> (${escapeHtml(sig.feeDisplayText)})</dd></div>
           <div><dt>Container Limit</dt><dd>${escapeHtml(s.container_max_size)} — ${escapeHtml(s.container_rule)}${containerExtra}</dd></div>
           ${s.hours ? `<div><dt>Hours</dt><dd>${escapeHtml(s.hours)}</dd></div>` : ""}
           ${s.phone ? `<div><dt>Phone (Verify First)</dt><dd><a href="tel:${escapeHtml(s.phone.replace(/[^0-9+]/g, ""))}">${escapeHtml(s.phone)}</a></dd></div>` : ""}

@@ -102,7 +102,7 @@
         "name": "My doctor or pharmacist told me putting the cap back on an Ozempic, Wegovy, or Zepbound pen is enough—can I throw it in the trash?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Pen caps frequently pop off in garbage bags and trash truck compaction crushes plastic housings, exposing hidden needles. FDA guidance and manufacturer Instructions for Use (IFU) require placing used injector pens and pen needles in a rigid, puncture-resistant sharps container. NYC raised improper sharps trash fines from $100 to $250 in November 2026 after sanitation worker needlestick injuries doubled."
+          "text": "No. Pen caps frequently pop off in garbage bags and trash truck compaction crushes plastic housings, exposing hidden needles. FDA guidance and manufacturer Instructions for Use (IFU) require placing used injector pens and pen needles in a rigid, puncture-resistant sharps container. NYC DSNY prohibits placing loose needles or sharps containers in recycling and urges residents to use New York's mandated free hospital drop-off program under NY PHL § 1389-dd."
         }
       },
       {
@@ -395,6 +395,16 @@
     .tag-conf-ok { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
     .tag-conf-warn { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
     .script-box { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; color: #1e293b; margin: 5px 0 7px; font-style: italic; }
+    .hero-zip-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; max-width: 720px; }
+    .hero-zip-form input { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; border: 1px solid #334155; background: #ffffff; color: #0f172a; font-size: 14px; font-weight: 600; }
+    .btn-hero-find { padding: 11px 18px; border-radius: 10px; border: 0; background: #14b8a6; color: #0f172a; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-hero-find:hover { background: #2dd4bf; }
+    .hero-alt-link { color: #cbd5e1; font-size: 12.5px; font-weight: 600; text-decoration: underline; margin-left: 4px; }
+    .zero-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--amber); border-radius: 12px; padding: 14px; text-align: left; font-size: 12.5px; color: var(--text); }
+    .zero-card h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--navy); }
+    .zero-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .zero-list li a, .zero-list li button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: #ffffff; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .zero-list li a:hover, .zero-list li button:hover { background: #f0fdfa; border-color: var(--teal); }
   </style>
 </head>
 <body>
@@ -430,6 +440,14 @@
     <div class="wrap">
       <h1 id="dynamicH1">Sharps, Needle &amp; Syringe Drop-Off Near Me (Free US Map &amp; 50-State Laws)</h1>
       <p id="dynamicLead" class="hero-lead">Find free sharps drop-off locations and free sharps containers near you for used needles, syringes, lancets, and Ozempic®/Wegovy®/Mounjaro®/Zepbound® pens. Check 50-state trash-ban laws, verified drop-off fees ($0 vs. $5–$15), CVS/Walgreens pharmacy rules, and container fill timelines.</p>
+      <form id="heroZipForm" class="hero-zip-form" role="search" aria-label="Find local sharps disposal options by ZIP code">
+        <input id="heroZipInput" type="search" inputmode="text" placeholder="Enter US ZIP code or city (e.g. 10001, 90012, Boston)" aria-label="Enter US ZIP code or city" />
+        <button type="submit" class="btn-hero-find">Find options</button>
+        <a href="#browse-cities" class="hero-alt-link">or choose state / city &darr;</a>
+      </form>
+      <p style="margin:8px 0 0;font-size:12px;color:#94a3b8">
+        Covers 124 mapped representative sites across 36 metros + all 50-state rules &amp; $0 mail-back fallbacks if your ZIP has no listed site.
+      </p>
     </div>
   </section>
 
@@ -533,7 +551,7 @@
     <div class="decision-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
         <div style="font-size:14.5px;font-weight:800;color:var(--navy)" id="decision-route-heading">
-          🧭 Your Optimal Sharps Disposal Route <span style="font-size:11.5px;font-weight:600;color:var(--teal)">(Decision Platform — $0 First)</span>
+          🧭 Compare Your Disposal Options <span style="font-size:11.5px;font-weight:600;color:var(--teal)">(Optional: Refine by Device &amp; Container)</span>
         </div>
         <div style="font-size:11.5px;color:var(--light)">Updates automatically with your map search &amp; device</div>
       </div>
@@ -694,7 +712,7 @@
         </ul>
       </section>
 
-      <section class="bdm-section" aria-labelledby="city-guides-heading">
+      <section id="browse-cities" class="bdm-section" aria-labelledby="city-guides-heading">
         <h2 id="city-guides-heading">Browse US City Sharps &amp; GLP-1 Pen Disposal Guides (36 Metros)</h2>
         <p style="margin:0 0 12px;font-size:.88rem;color:#475569">Select your metro area for our <strong>Today's Answer 3-Status Panel</strong> (state/county trash law, verified fees &amp; chute size limits, refusal alerts, and $0 free routes):</p>
         <ul class="bdm-city-links">
@@ -732,64 +750,6 @@
           <li><a href="/el-paso-tx/">El Paso, TX</a></li>
           <li><a href="/houston-tx/">Houston, TX</a></li>
           <li><a href="/salt-lake-city-ut/">Salt Lake City, UT</a></li>
-          <li><a href="/seattle-wa/">Seattle, WA</a></li>
-          <li><a href="/milwaukee-wi/">Milwaukee, WI</a></li>
-        </ul>
-        <p class="bdm-b2b-note" style="margin-top:14px;">
-          <strong>Medical clinic, GLP-1 med-spa, pharmacy, vet, or tattoo studio?</strong>
-          Public kiosks prohibit commercial regulated medical waste (RMW).
-          <a href="/business/">Request licensed commercial RMW pickup or partner with us &rarr;</a>
-        </p>
-      </section>
-    </div>
-        <p style="margin:0 0 12px;font-size:.88rem;color:#475569">Check primary state statutes, trash bans, CVS/Walgreens reality, and mapped free drop-offs by state:</p>
-        <ul class="bdm-city-links">
-          <li><a href="/states/arizona/">Arizona (AZ)</a></li>
-          <li><a href="/states/california/">California (CA)</a></li>
-          <li><a href="/states/colorado/">Colorado (CO)</a></li>
-          <li><a href="/states/florida/">Florida (FL)</a></li>
-          <li><a href="/states/georgia/">Georgia (GA)</a></li>
-          <li><a href="/states/illinois/">Illinois (IL)</a></li>
-          <li><a href="/states/maryland/">Maryland (MD)</a></li>
-          <li><a href="/states/massachusetts/">Massachusetts (MA)</a></li>
-          <li><a href="/states/new-jersey/">New Jersey (NJ)</a></li>
-          <li><a href="/states/new-york/">New York (NY)</a></li>
-          <li><a href="/states/oregon/">Oregon (OR)</a></li>
-          <li><a href="/states/pennsylvania/">Pennsylvania (PA)</a></li>
-          <li><a href="/states/texas/">Texas (TX)</a></li>
-          <li><a href="/states/washington/">Washington (WA)</a></li>
-          <li><a href="/states/wisconsin/">Wisconsin (WI)</a></li>
-          <li><a href="/states/">All 50 States + DC Table &rarr;</a></li>
-        </ul>
-      </section>
-
-      <section class="bdm-section" aria-labelledby="city-guides-heading">
-        <h2 id="city-guides-heading">Browse US City Sharps &amp; GLP-1 Pen Disposal Guides (25 Metros)</h2>
-        <p style="margin:0 0 12px;font-size:.88rem;color:#475569">Select your metro area for our <strong>Today's Answer 3-Status Panel</strong> (state/county trash law, verified fees &amp; chute size limits, refusal alerts, and $0 free routes):</p>
-        <ul class="bdm-city-links">
-          <li><a href="/phoenix-az/">Phoenix & Scottsdale, AZ</a></li>
-          <li><a href="/tucson-az/">Tucson, AZ</a></li>
-          <li><a href="/los-angeles-ca/">Los Angeles, CA</a></li>
-          <li><a href="/san-diego-ca/">San Diego, CA</a></li>
-          <li><a href="/san-francisco-ca/">San Francisco, CA</a></li>
-          <li><a href="/colorado-springs-co/">Colorado Springs, CO</a></li>
-          <li><a href="/denver-co/">Denver & Boulder, CO</a></li>
-          <li><a href="/orlando-fl/">Orlando (Orange County), FL</a></li>
-          <li><a href="/tampa-bay-fl/">Tampa Bay (Pinellas), FL</a></li>
-          <li><a href="/atlanta-ga/">Atlanta, GA</a></li>
-          <li><a href="/chicago-il/">Chicago, IL</a></li>
-          <li><a href="/boston-ma/">Boston, MA</a></li>
-          <li><a href="/dc-metro/">DC Metro (MD / VA / DC), MD</a></li>
-          <li><a href="/newark-nj/">Northern & Central NJ, NJ</a></li>
-          <li><a href="/camden-nj/">South Jersey, NJ</a></li>
-          <li><a href="/new-york-ny/">New York City, NY</a></li>
-          <li><a href="/portland-or/">Portland, OR</a></li>
-          <li><a href="/philadelphia-pa/">Philadelphia, PA</a></li>
-          <li><a href="/pittsburgh-pa/">Pittsburgh, PA</a></li>
-          <li><a href="/austin-tx/">Austin, TX</a></li>
-          <li><a href="/dallas-tx/">Dallas-Fort Worth, TX</a></li>
-          <li><a href="/el-paso-tx/">El Paso, TX</a></li>
-          <li><a href="/houston-tx/">Houston, TX</a></li>
           <li><a href="/seattle-wa/">Seattle, WA</a></li>
           <li><a href="/milwaukee-wi/">Milwaukee, WI</a></li>
         </ul>
@@ -932,7 +892,7 @@
       <div class="myth-grid">
         <article class="myth-card">
           <p class="myth-q">❌ Myth 1: "My doctor/pharmacist said putting the cap back on is enough for the trash."</p>
-          <p class="myth-a"><strong>Fact:</strong> Pen caps routinely fall off inside garbage bags, and compaction crushes plastic housings. NYC raised improper sharps trash fines from <strong>$100 to $250 in Nov 2026</strong> after sanitation worker needlestick injuries doubled (37 &rarr; 73). Always use a rigid sharps container.</p>
+          <p class="myth-a"><strong>Fact:</strong> Pen caps routinely fall off inside garbage bags, and compaction crushes plastic housings. NYC DSNY prohibits placing loose needles or sharps containers in recycling and urges residents to use New York's mandated free hospital drop-off program under NY PHL &sect; 1389-dd.</p>
         </article>
         <article class="myth-card">
           <p class="myth-q">❌ Myth 2: "Zepbound®, Mounjaro®, and Wegovy® needles are hidden, so they're safe."</p>
@@ -1415,10 +1375,25 @@
     function getConfidenceBadgeHtml(s) {
       const tier = s.confidenceTier || (s.url ? 'officially_documented' : 'unverified');
       const ageDays = s.updatedAt ? Math.floor((Date.now() - Date.parse(s.updatedAt)) / 86400000) : 999;
-      if (ageDays > 120 || tier === 'unverified') return '<span class="tag tag-conf-warn">Needs Recheck</span>';
-      if (tier === 'facility_confirmed') return '<span class="tag tag-conf-ok">✓ Facility Confirmed</span>';
-      if (tier === 'community_reported') return '<span class="tag tag-conf-warn">Community Reported</span>';
-      return '<span class="tag tag-conf-ok">✓ Officially Documented</span>';
+      if (ageDays > 120 || tier === 'unverified') return '<span class="tag tag-conf-warn">Needs recheck</span>';
+      if (tier === 'facility_confirmed') return '<span class="tag tag-conf-ok">Facility confirmed</span>';
+      if (tier === 'community_reported') return '<span class="tag tag-conf-warn">User report</span>';
+      return '<span class="tag tag-conf-ok">Official source</span>';
+    }
+
+    function getShortFeeTagHtml(s, sig) {
+      if (sig.feeSurprise) return '<span class="tag tag-conf-warn">Fee reported</span>';
+      if (s.feeBasis === 'fee_unknown') return '<span class="tag tag-state">Unknown</span>';
+      return s.freeDropOff ? '<span class="tag tag-conf-ok">Free</span>' : '<span class="tag tag-conf-warn">Fee</span>';
+    }
+
+    function getFeeBasisLine(s, sig) {
+      if (sig.feeSurprise) return `Fee reported by user — ${sig.feeDisplay}`;
+      if (s.feeBasis === 'state_law') return 'Free — required by state law (confirm desk hours)';
+      if (s.feeBasis === 'facility_confirmed') return 'Free — facility confirmed';
+      if (s.feeBasis === 'official_site') return 'Free — listed on official site';
+      if (s.feeBasis === 'fee_applies') return `Fee applies — ${sig.feeDisplay}`;
+      return 'Fee unknown — confirm by phone';
     }
 
     function buildCallScriptText(sizeLabel, deviceVal) {
@@ -1535,7 +1510,18 @@
       }
 
       if (filtered.length === 0) {
-        el('spotList').innerHTML = '<div style="text-align:center;padding:24px 12px;color:var(--light);font-size:12px">No drop-off sites match those filters. Try Reset Filters, check your State Law above, or use a <a href="#mailback-compare" style="color:var(--teal);font-weight:700;text-decoration:underline">USPS Mail-Back Kit</a>.</div>';
+        el('spotList').innerHTML = `
+          <div class="zero-card" role="status">
+            <h3>No mapped site matched this ZIP or filter</h3>
+            <p style="margin:0;color:var(--muted)">Our map currently lists 124 representative sites across 36 metros. You still have 5 safe next steps:</p>
+            <ul class="zero-list">
+              <li><a href="/states/" data-track-action="zero_check_state_law">1. Check your State &amp; County disposal rules (All 50 States + DC) &rarr;</a></li>
+              <li><a href="#browse-cities" data-track-action="zero_choose_city">2. Choose your nearest major city (36 US metros) &darr;</a></li>
+              <li><a href="/free-sharps-containers/" data-track-action="zero_free_container">3. Check $0 free manufacturer boxes (NovoCare® / Eli Lilly / CA MED-Project) &rarr;</a></li>
+              <li><a href="/mailback-kits-compare/" data-track-action="zero_mailback">4. Compare prepaid USPS mail-back kits ($0–$65) &rarr;</a></li>
+              <li><button type="button" class="js-open-report" data-report-id="unmapped-area" data-report-name="Unmapped ZIP / Local Site Request" data-track-action="zero_report_missing">5. Report a missing city or local drop-off site &rarr;</button></li>
+            </ul>
+          </div>`;
         return;
       }
       el('spotList').innerHTML = filtered.map((s) => {
@@ -1547,16 +1533,16 @@
             <div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:5px">
               <div class="row" style="gap:4px;flex-wrap:wrap">
                 <span class="tag tag-state">${esc(s.state)}</span>
-                ${sig.feeTagHtml}
+                ${getShortFeeTagHtml(s, sig)}
                 ${getConfidenceBadgeHtml(s)}
-                ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">📞 Call First</span>'}
+                ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">Call first</span>'}
                 ${sig.refusalTagHtml}
               </div>
               ${dist}
             </div>
             <div style="font-size:13px;font-weight:700;margin-bottom:3px">${esc(s.name)}</div>
             <div style="font-size:11px;color:var(--muted);margin-bottom:3px">📍 ${esc(s.address)}</div>
-            <div style="font-size:11px;color:${sig.feeSurprise ? 'var(--amber)' : 'var(--teal)'};font-weight:700;margin-bottom:3px">💵 ${esc(sig.feeDisplay)}</div>
+            <div style="font-size:11px;color:${sig.feeSurprise || !s.freeDropOff ? 'var(--amber)' : 'var(--teal)'};font-weight:700;margin-bottom:3px">💵 ${esc(getFeeBasisLine(s, sig))}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} &middot; 🕒 ${esc(s.hours)}</div>
             <div style="font-size:11px;color:var(--light);margin-bottom:5px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
             <div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap">
@@ -1739,6 +1725,21 @@
       render();
       initMapWhenReady();
     });
+    // v5.0 Hero ZIP Search Form -> Sync with map search & scroll to results
+    if (el('heroZipForm')) {
+      el('heroZipForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = (el('heroZipInput') && el('heroZipInput').value || '').trim();
+        if (el('searchInput')) {
+          el('searchInput').value = q;
+          el('searchInput').dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        window.__sharpsTrack('hero_zip_search', q || 'empty');
+        const target = el('decisionRoutePanel') || el('map-workspace');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
     // v4.9 Decision Panel & 1-Click Phone Script Event Listeners
     if (el('routeDeviceSelect')) el('routeDeviceSelect').addEventListener('change', () => updateDecisionPanel(getFiltered()));
     if (el('routeSizeSelect')) el('routeSizeSelect').addEventListener('change', () => updateDecisionPanel(getFiltered()));

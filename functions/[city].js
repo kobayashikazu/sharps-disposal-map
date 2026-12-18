@@ -92,8 +92,8 @@ export async function onRequestGet(context) {
   const canonicalUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
   const titleLoc = formatCityLocation(cityMeta);
   const h1Text = cityMeta.h1_override
-    ? `${cityMeta.h1_override} (${citySpots.length} Site${citySpots.length > 1 ? "s" : ""})`
-    : `Sharps, Needle & Syringe Drop-Off in ${titleLoc} (${citySpots.length} Site${citySpots.length > 1 ? "s" : ""})`;
+    ? `${cityMeta.h1_override} (${citySpots.length} Mapped Site${citySpots.length > 1 ? "s" : ""})`
+    : `Sharps, Needle & Syringe Drop-Off in ${titleLoc} (${citySpots.length} Mapped Site${citySpots.length > 1 ? "s" : ""})`;
   const leadText = `${cityMeta.trash_label}. ${cityMeta.fee_summary}`;
   const robotsMeta = quality.isIndexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow";
   const jsonLdHtml = renderJsonLdScripts(cityMeta, citySpots);

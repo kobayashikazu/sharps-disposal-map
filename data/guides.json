@@ -18,7 +18,7 @@
       "heading": "Why 'Just Put the Cap Back On' Fails (Official Rules & 2026 Enforcement)",
       "paragraphs": [
         "A common piece of misinformation circulating among new GLP-1 patients is that because single-dose pens (Wegovy®, Zepbound®, Mounjaro®) retract or shield the needle—or because you can snap the cap back on—the pen can go straight into kitchen garbage. In practice, pen caps routinely pop off inside trash bags, and garbage truck compaction crushes plastic housings, exposing glass cartridges and steel needles.",
-        "Enforcement is tightening rapidly as GLP-1 adoption has surged to roughly 11% of US adults. In November 2026, New York City DSNY raised improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries nearly doubled from 37 (2024) to 73 (2026). Across all 50 states, placing any sharps container into blue curbside recycling is strictly prohibited."
+        "Enforcement is tightening rapidly as GLP-1 adoption has surged to roughly 11% of US adults. NYC DSNY prohibits placing loose needles or sharps containers in recycling and urges residents to use New York's mandated free hospital drop-off program under NY PHL § 1389-dd. Across all 50 states, placing any sharps container into blue curbside recycling is strictly prohibited."
       ],
       "sources": [
         {
@@ -561,7 +561,7 @@
     "data_box": {
       "heading": "Destination Rules If You Are Traveling to Major US Hubs",
       "bullets": [
-        "Visiting New York City? Under NY State law, ANY hospital must accept household sharps for free by law (NYSDOH advises anonymous/no-ID drop-off)—and NYC enforces a $250 fine for improper trash disposal.",
+        "Visiting New York City? Under NY State law, ANY hospital must accept household sharps for free by law (NYSDOH advises anonymous/no-ID drop-off)—and NYC DSNY prohibits placing loose needles or sharps in recycling.",
         "Visiting Boston or Denver? Both cities operate free 24/7 outdoor public sharps kiosks (11 BPHC sites in Boston; Fire Station #4 and park boxes in Colorado) that require no residency ID.",
         "Visiting Los Angeles, San Diego, or San Francisco? California bans all sharps in trash—pack a travel shuttle and bring used pens home, or use a local SF/San Diego kiosk."
       ]
@@ -1172,7 +1172,7 @@
       "heading": "Why Pharmacy Counters Refuse Mounjaro® Pens (And Where to Go Instead)",
       "bullets": [
         "Standard pharmacy drug take-back kiosks only accept pills and liquids—not hidden-needle auto-injectors.",
-        "In New York State, EVERY hospital and nursing home must accept sealed Mounjaro® sharps containers free by law (NYSDOH advises anonymous/no-ID drop-off) required (and NYC enforces a $250 fine for improper trash disposal).",
+        "In New York State, EVERY hospital and nursing home must accept sealed Mounjaro® sharps containers free by law (NYSDOH advises anonymous/no-ID drop-off) (never place sharps in NYC recycling).",
         "In California, MED-Project ships 100% FREE prepaid USPS mail-back boxes directly to residents under SB 212."
       ]
     },
@@ -1254,7 +1254,7 @@
     "why_section": {
       "heading": "Wegovy® Single-Dose vs. FlexTouch® Rules — Plus Malfunctioning Pen Advice",
       "paragraphs": [
-        "Wegovy®'s official patient guide explicitly instructs users: 'After injecting your Wegovy® dose, do not throw away the pen in your household trash or recycling bin.' Even though the needle retracts behind a shield, trash compaction crushes the plastic barrel and exposes the needle—a major driver behind NYC raising improper sharps trash fines to $250 in November 2026.",
+        "Wegovy®'s official patient guide explicitly instructs users: 'After injecting your Wegovy® dose, do not throw away the pen in your household trash or recycling bin.' Even though the needle retracts behind a shield, trash compaction crushes the plastic barrel and exposes the needle—a primary reason FDA and municipal agencies require rigid puncture-resistant containers for all auto-injector pens.",
         "Device format also matters: standard US Wegovy® single-dose pens have a built-in needle, so the whole pen goes into your sharps box right after injection. For multi-dose Wegovy® FlexTouch® pens (used in several markets/doses with screw-on pen needles), remove the used needle after each dose into your sharps container, and place the finished FlexTouch® pen itself into a sharps container once all 4 doses are complete."
       ],
       "sources": [

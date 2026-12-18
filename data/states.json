@@ -134,13 +134,13 @@
     "slug": "new-york",
     "name": "New York",
     "seo_title": "New York Sharps Disposal Laws: Free Hospitals & NYC Fines",
-    "meta_description": "NY law (PHL § 1389-dd) requires all NY hospitals & nursing homes to accept home sharps FREE (NYSDOH advises no-ID drop-off). See NYC's $250 fine & map.",
+    "meta_description": "NY law (PHL § 1389-dd) requires NY hospitals & nursing homes to accept home sharps FREE (NYSDOH advises anonymous drop-off). See NYC rules & map.",
     "trash_status": "mandate_dropoff",
-    "trash_badge": "✅ FREE Hospital Mandate (NYS Law) • $250 NYC Fine",
+    "trash_badge": "✅ FREE Hospital Mandate (NY PHL § 1389-dd)",
     "statute_citation": "NYS Public Health Law § 1389-dd & NYC DSNY 2026 Fine Update",
     "statute_summary": "Under New York State Public Health Law, EVERY hospital and nursing home statewide is legally mandated to accept home-generated needles, syringes, and injector pens for FREE with NO ID or patient relationship required.",
-    "contradiction_title": "The New York Paradox: Free Hospital Mandate vs. $250 NYC Fines & Counter Confusion",
-    "contradiction_detail": "New York has one of the strongest free disposal laws in America—yet in November 2026 NYC DSNY had to raise improper sharps trash fines from $100 to $250 after sanitation worker needlestick injuries doubled (37 to 73). Why? Because retail pharmacies (CVS/Walgreens) refuse needles, and hospital receptionists sometimes don't know where their own intake desk is. Always call the hospital switchboard first and ask specifically for the 'Sharps Coordinator'—and if a NY hospital illegally refuses your sealed container, report them directly to NYS DOH (800-804-5447).",
+    "contradiction_title": "The New York Paradox: Free Hospital Mandate vs. Front-Desk Confusion",
+    "contradiction_detail": "New York has one of the strongest free residential disposal laws in the US (NY Public Health Law § 1389-dd), requiring hospitals and nursing homes statewide to accept home-generated sharps at $0 cost. Yet patients still face turnaways because retail pharmacies (CVS/Walgreens) generally refuse needles and hospital reception desks sometimes do not know where their internal intake drop-off is located. Always call the hospital switchboard first and ask specifically for the 'Sharps Coordinator'—and if a NY hospital refuses a properly sealed container, report it to NYS DOH (800-804-5447).",
     "pharmacy_policy": "Standard CVS and Walgreens drug take-back boxes in New York accept pills and liquids only—not needles, syringes, or GLP-1 pens. Skip retail pharmacies and use any NYS hospital or nursing home for $0 free drop-off.",
     "free_programs": [
       {
@@ -176,11 +176,11 @@
     "faqs": [
       {
         "q": "What if a New York hospital refuses to take my sharps container?",
-        "a": "All NYS hospitals and nursing homes are legally required to accept home-generated sharps free with no ID. Ask for the Sharps Coordinator; if still refused, report the facility to NYS DOH at 800-804-5447 (hospitals) or 888-201-4563 (nursing homes)."
+        "a": "All NYS hospitals and nursing homes are legally required to accept home-generated sharps free under NY PHL § 1389-dd (NYSDOH guidance recommends anonymous drop-off). Ask for the Sharps Coordinator; if still refused, report the facility to NYS DOH at 800-804-5447 (hospitals) or 888-201-4563 (nursing homes)."
       },
       {
         "q": "Can I throw a sealed sharps container in the trash in NYC?",
-        "a": "DSNY strongly urges using free mandated hospitals. In November 2026 NYC raised improper disposal fines from $100 to $250; if trash is used as a last resort, sharps must be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' and NEVER placed in recycling."
+        "a": "NYC DSNY strongly urges using free mandated hospitals and prohibits placing sharps in recycling. If trash is used as a last resort, sharps must be sealed in a taped rigid container labeled 'HOME SHARPS - NOT FOR RECYCLING' per official NYC311/DSNY guidance."
       },
       {
         "q": "Do Long Island or Upstate NY residents have the same free hospital right?",
