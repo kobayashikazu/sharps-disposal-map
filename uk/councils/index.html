@@ -183,6 +183,23 @@
     }
     .footer-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .footer-links a { color: #fff; font-weight: 600; }
+    .nhs-bench { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 14px; padding: 16px 18px; }
+    .nhs-bench h2 { color: #1e3a8a; font-size: 16.5px; margin: 0 0 8px; }
+    .nhs-bench p { margin: 0 0 8px; font-size: 13.5px; color: #1e293b; }
+    .uk-script-box { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #1e293b; font-style: italic; margin: 8px 0 10px; }
+    .uk-micro-fb { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #334155; }
+    .uk-micro-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .uk-micro-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .uk-micro-btn:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-micro-tags { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .uk-tag-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .uk-tag-btn:hover { background: #fef3c7; }
+    .uk-zero-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .uk-zero-list li a, .uk-zero-list li button { display: block; width: 100%; text-align: left; padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .uk-zero-list li a:hover, .uk-zero-list li button:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
+    .uk-toast.hidden { display: none; }
+    .uk-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 2px; }
 </style>
 </head>
 <body>
@@ -198,6 +215,7 @@
       <nav class="nav-links" aria-label="UK Primary Navigation">
         <a href="/uk/" class="btn-nav">🗺️ UK Map &amp; Postcode</a>
         <a href="/uk/councils/" class="btn-nav">🏛️ UK Councils</a>
+        <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" class="btn-nav">📊 NHS Data</a>
         <a href="/uk/posts/" class="btn-nav">📚 UK Q&amp;A Guides</a>
         <a href="/uk/business/" class="btn-nav">🏥 UK Clinics</a>
         <a href="/" class="btn-nav">🇺🇸 US Edition</a>
@@ -214,7 +232,7 @@
     <section class="card">
       <div class="meta-row">
         <span class="pill pill-info">25 Verified UK Councils</span>
-        <span class="pill pill-muted">Last Verified: 2026-12-15</span>
+        <span class="pill pill-muted">Last Verified: 2026-12-19</span>
       </div>
       <h1>UK Council Sharps Bin Collection &amp; Disposal Directory (2026)</h1>
       <p>

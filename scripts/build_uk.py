@@ -5,6 +5,7 @@ Zero third-party dependencies (Python 3 standard library only).
 """
 
 import argparse
+import csv
 import html
 import json
 import os
@@ -186,6 +187,23 @@ SHARED_CSS = """
     }
     .footer-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .footer-links a { color: #fff; font-weight: 600; }
+    .nhs-bench { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 14px; padding: 16px 18px; }
+    .nhs-bench h2 { color: #1e3a8a; font-size: 16.5px; margin: 0 0 8px; }
+    .nhs-bench p { margin: 0 0 8px; font-size: 13.5px; color: #1e293b; }
+    .uk-script-box { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #1e293b; font-style: italic; margin: 8px 0 10px; }
+    .uk-micro-fb { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #334155; }
+    .uk-micro-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .uk-micro-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .uk-micro-btn:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-micro-tags { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .uk-tag-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .uk-tag-btn:hover { background: #fef3c7; }
+    .uk-zero-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .uk-zero-list li a, .uk-zero-list li button { display: block; width: 100%; text-align: left; padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .uk-zero-list li a:hover, .uk-zero-list li button:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
+    .uk-toast.hidden { display: none; }
+    .uk-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 2px; }
 """
 
 
@@ -244,6 +262,199 @@ def status_pill_cls(st: str) -> str:
     if st in ("drop_off_pharmacy", "paid_collection"):
         return "pill-warn"
     return "pill-info"
+
+
+
+PRETTY_NHS_REGION = {
+    "LONDON": "London",
+    "SOUTH EAST": "South East England",
+    "SOUTH WEST": "South West England",
+    "EAST OF ENGLAND": "East of England",
+    "MIDLANDS": "Midlands",
+    "NORTH WEST": "North West England",
+    "NORTH EAST AND YORKSHIRE": "North East & Yorkshire",
+}
+
+
+def build_uk_call_script(c: dict) -> str:
+    if c["nation"] == "Scotland":
+        return f"\"Hello, I live in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked yellow-lid sharps bin from home self-injections—do you currently have space in your NHS clinical waste return bin, or should I book via the council/NHS board?\""
+    if c["nation"] == "Wales":
+        return f"\"Hello, I'm a resident in {c['name']} ({c['postcode_prefixes'][0]}). Can I book a free household clinical waste sharps box collection directly, or do I need a GP/health-board referral form first?\""
+    if c["nation"] == "Northern Ireland":
+        return f"\"Hello, I live in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked domestic sharps box—can I book a council clinical waste collection directly or return it via my local pharmacy/HSC Trust?\""
+    return f"\"Hello, I'm a resident in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked household sharps bin (BS EN ISO 23907). Can I book a free clinical waste collection directly, and do you accept bins from private online prescriptions or require a GP referral?\""
+
+
+def build_uk_nhs_benchmark_html(c: dict, nhs_reg_map: dict) -> str:
+    reg_key = c.get("nhs_region", "")
+    if reg_key in nhs_reg_map:
+        r = nhs_reg_map[reg_key]
+        p_reg = PRETTY_NHS_REGION.get(reg_key, reg_key.title())
+        lit_100k = float(r["bin_litres_per_100k_pen_needles"])
+        bins_100k = float(r["bins_per_100k_pen_needles"])
+        avg_l = float(r["avg_bin_size_litres"])
+        glp1_it = int(float(r["glp1_injectable_items"]))
+        tot_bins = int(float(r["sharps_bin_qty"]))
+        eng_avg = 1090.1
+        rel_diff = (lit_100k - eng_avg) / eng_avg * 100.0
+        if reg_key in ("LONDON", "SOUTH EAST"):
+            interp = (
+                f"<strong>Why {esc(p_reg)} sits {abs(rel_diff):.0f}% below the England average ({eng_avg:,.1f} L):</strong> "
+                f"Following NHS England's 2018/19 commissioning split, many {esc(p_reg)} councils and trusts supply empty bins "
+                f"directly via local clinical-waste contractors rather than GP FP10 prescriptions—which is why checking "
+                f"{esc(c['name'])}'s exact booking/referral rule above is essential."
+            )
+        else:
+            direction = f"{abs(rel_diff):.0f}% above" if rel_diff >= 0 else f"{abs(rel_diff):.0f}% below"
+            interp = (
+                f"<strong>Regional FP10 Context ({esc(p_reg)} sits {direction} the England mean of {eng_avg:,.1f} L):</strong> "
+                f"GPs and community pharmacies across {esc(p_reg)} dispensed {tot_bins:,} FP10 sharps bins in 2025 (average size {avg_l:.2f}L), "
+                f"while council clinical waste teams handle full-box doorstep collection."
+            )
+        return f"""    <section class="nhs-bench" aria-labelledby="nhs-bench-heading">
+      <h2 id="nhs-bench-heading">📊 {esc(p_reg)} NHS Sharps Commissioning Benchmark (NHSBSA PCA 2025)</h2>
+      <p>
+        In our 7-year audit of complete England NHS community dispensing (<a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">NHSBSA PCA 2019–2025 census</a>),
+        <strong>{esc(p_reg)}</strong> dispensed <strong>{lit_100k:,.1f} litres of FP10 sharps bin capacity per 100,000 pen needles</strong>
+        ({bins_100k:.1f} bins/100k; avg bin size <strong>{avg_l:.2f}L</strong>) alongside <strong>{glp1_it:,} NHS injectable GLP-1 prescription items</strong> in 2025 (excluding private online pharmacy pens).
+      </p>
+      <p>{interp}</p>
+      <p style="font-size:11.5px;color:#475569;margin-bottom:0">
+        Source: NHS Business Services Authority (NHSBSA) PCA Calendar Year 2025 (Open Government Licence v3.0). Independent analysis by webmaster-kazu using AI-assisted aggregation; not reviewed or endorsed by NHSBSA.
+      </p>
+    </section>"""
+
+    # Devolved Nation Context (Scotland, Wales, Northern Ireland)
+    nation = c["nation"]
+    if nation == "Scotland":
+        body = (
+            f"Scotland operates a separate NHS commissioning structure from England's council-only model: regional "
+            f"<strong>NHS Scotland Health Boards</strong> commission community pharmacies and GP treatment rooms for "
+            f"sharps returns, while councils like {esc(c['name'])} typically restrict doorstep collection to NHS-referred clinical patients."
+        )
+    elif nation == "Wales":
+        body = (
+            f"Wales operates through <strong>NHS Wales Local Health Boards</strong> alongside local authorities like {esc(c['name'])}, "
+            f"creating distinct local funding splits where some residents return locked bins via community pharmacies and others "
+            f"book council/contractor doorstep pickup."
+        )
+    else:
+        body = (
+            f"Northern Ireland coordinates household sharps collection between <strong>local councils (such as {esc(c['name'])})</strong> "
+            f"and <strong>Health and Social Care (HSC) Trusts</strong>, separate from England's NHSBSA FP10 commissioning split."
+        )
+    return f"""    <section class="nhs-bench" aria-labelledby="nhs-bench-heading">
+      <h2 id="nhs-bench-heading">📊 {esc(nation)} NHS Commissioning Context vs. England</h2>
+      <p>{body}</p>
+      <p style="margin-bottom:0;font-size:13px">
+        Compare all four UK nations on our <a href="/uk/posts/uk-four-nations-sharps-rules-and-myths/" style="font-weight:700">UK 4-Nations Sharps Rules Guide &rarr;</a>
+        or view our <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">England NHSBSA 2019–2025 Benchmark &rarr;</a>
+      </p>
+    </section>"""
+
+
+UK_MICRO_JS = r"""  <div id="ukMicroToast" class="uk-toast hidden" role="status" aria-live="polite">
+    <span id="ukMicroToastMsg">Script copied! After calling, tap 👍 or 🚫 above to help other UK patients.</span>
+    <button type="button" id="ukMicroToastClose" aria-label="Dismiss">&times;</button>
+  </div>
+  <script>
+    (function () {
+      let toastTimer = null;
+      function showUkToast(msg) {
+        const box = document.getElementById('ukMicroToast');
+        const txt = document.getElementById('ukMicroToastMsg');
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+      }
+      const closeBtn = document.getElementById('ukMicroToastClose');
+      if (closeBtn) closeBtn.addEventListener('click', () => document.getElementById('ukMicroToast').classList.add('hidden'));
+
+      function postUkMicro(payload) {
+        return fetch('/api/submit-spot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        }).catch(() => {});
+      }
+
+      document.addEventListener('click', (e) => {
+        const cp = e.target.closest('.js-uk-copy-script');
+        if (cp) {
+          const targetId = cp.getAttribute('data-target');
+          const elTxt = targetId ? document.getElementById(targetId) : null;
+          const text = elTxt ? elTxt.textContent.trim() : (cp.getAttribute('data-script') || '');
+          const done = () => {
+            const orig = cp.textContent;
+            cp.textContent = '✓ Script Copied!';
+            setTimeout(() => { cp.textContent = orig; }, 1800);
+            showUkToast('UK call script copied! After checking, tap 👍 or 🚫 to keep this council accurate.');
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+          else done();
+          return;
+        }
+        const mBtn = e.target.closest('.js-uk-micro-fb');
+        if (mBtn) {
+          const wrap = mBtn.closest('.uk-micro-fb');
+          if (!wrap || wrap.getAttribute('data-sent') === '1') return;
+          wrap.setAttribute('data-sent', '1');
+          const cid = wrap.getAttribute('data-council-id') || 'uk_council';
+          const cname = wrap.getAttribute('data-council-name') || 'UK Council';
+          const cnation = wrap.getAttribute('data-council-nation') || 'UK';
+          const outcome = mBtn.getAttribute('data-outcome') || 'uk_verified_free';
+          postUkMicro({
+            reportType: 'UK_MICRO_VERIFY',
+            category: 'verification',
+            spotId: 'uk-' + cid,
+            name: cname,
+            state: cnation,
+            city: cname,
+            outcome,
+            note: 'UK 1-tap micro-feedback',
+            sourceUrl: window.location.href,
+          });
+          if (outcome === 'uk_refused_or_delay') {
+            wrap.innerHTML = '<span style="color:#92400e;font-weight:700">✓ Thanks! Optional — what happened? (1 tap)</span>' +
+              '<div class="uk-micro-tags">' +
+              '<button type="button" class="uk-tag-btn js-uk-micro-tag" data-tag="gp_referral_required">GP referral required</button>' +
+              '<button type="button" class="uk-tag-btn js-uk-micro-tag" data-tag="private_glp1_refused">Private GLP-1 refused</button>' +
+              '<button type="button" class="uk-tag-btn js-uk-micro-tag" data-tag="pharmacy_counter_full">Pharmacy counter full</button>' +
+              '<button type="button" class="uk-tag-btn js-uk-micro-tag" data-tag="form_or_phone_unresponsive">Form / Phone unresponsive</button>' +
+              '</div>';
+          } else {
+            wrap.innerHTML = '<span style="color:#0f766e;font-weight:700">✓ Confirmed — thank you for keeping UK council rules accurate!</span>';
+          }
+          return;
+        }
+        const tBtn = e.target.closest('.js-uk-micro-tag');
+        if (tBtn) {
+          const wrap = tBtn.closest('.uk-micro-fb');
+          if (!wrap) return;
+          const cid = wrap.getAttribute('data-council-id') || 'uk_council';
+          const cname = wrap.getAttribute('data-council-name') || 'UK Council';
+          const cnation = wrap.getAttribute('data-council-nation') || 'UK';
+          const tag = tBtn.getAttribute('data-tag') || '';
+          postUkMicro({
+            reportType: 'UK_MICRO_TAG',
+            category: 'verification',
+            spotId: 'uk-' + cid,
+            name: cname,
+            state: cnation,
+            city: cname,
+            outcome: 'uk_tag_' + tag,
+            note: 'UK 1-tap reason tag: ' + tag,
+            sourceUrl: window.location.href,
+          });
+          wrap.innerHTML = '<span style="color:#0f766e;font-weight:700">✓ Reason saved (' + tBtn.textContent + ') — thank you!</span>';
+        }
+      });
+    })();
+  </script>
+"""
 
 
 def render_uk_home(councils: list, posts: list, today: str) -> str:
@@ -634,12 +845,25 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
             <a href="/uk/councils/${{match.slug}}/">Open Full ${{match.name}} Guide &rarr;</a>
             <a href="${{match.url}}" target="_blank" rel="noopener noreferrer">Official Council Page ↗</a>
           </div>
+          <div class="uk-micro-fb" data-council-id="${{match.slug}}" data-council-name="${{match.name}}" data-council-nation="${{match.nation}}">
+            <span>Still free (£0) in ${{match.name}}? (1 tap)</span>
+            <div class="uk-micro-btns">
+              <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_verified_free">👍 Yes</button>
+              <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_refused_or_delay">🚫 Refused / Delay</button>
+            </div>
+          </div>
         `;
       }} else {{
-        box.className = 'verdict-box info';
+        box.className = 'verdict-box warn';
         box.innerHTML = `
-          <strong>Postcode "${{clean}}" is outside our 25 featured council hubs:</strong>
-          Check our <a href="/uk/councils/" style="font-weight:700">UK Council Directory</a> or use <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer" style="font-weight:700">GOV.UK's official council clinical waste finder ↗</a> (England &amp; Wales).
+          <div style="font-weight:800;margin-bottom:4px">Postcode "${{clean}}" is outside our 25 featured UK council pages — 5 safe next steps:</div>
+          <ul class="uk-zero-list">
+            <li><a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer">1. Find your exact council on GOV.UK Clinical Waste Collection Finder (England &amp; Wales) ↗</a></li>
+            <li><a href="/uk/posts/uk-four-nations-sharps-rules-and-myths/">2. Check Scotland (NHS Boards), Wales &amp; Northern Ireland rules &rarr;</a></li>
+            <li><a href="/uk/posts/mounjaro-kwikpen-wegovy-disposal-uk/">3. Private online GLP-1 (Mounjaro® KwikPen / Wegovy® / PenCycle) guide &rarr;</a></li>
+            <li><a href="/uk/posts/unprescribed-self-injection-sharps-disposal-uk/">4. Use a confidential Pharmacy Needle Exchange (£0, no GP referral) &rarr;</a></li>
+            <li><button type="button" onclick="openUkModal('uk_postcode_' + '${{clean}}', 'Unmapped UK Postcode: ${{clean}}')">5. Request your council or report a pharmacy refusal &rarr;</button></li>
+          </ul>
         `;
       }}
     }}
@@ -789,12 +1013,13 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
       }}
     }});
   </script>
+{UK_MICRO_JS}
 </body>
 </html>
 """
 
 
-def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list) -> str:
+def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg_map: dict) -> str:
     slug = c["slug"]
     page_url = f"{SITE_ORIGIN}/uk/councils/{slug}/"
     pcls = status_pill_cls(c["collection_status"])
@@ -920,11 +1145,26 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list) -> str:
             <tr><th>Collection / Return Rule</th><td>{esc(c["booking_rule"])}</td></tr>
             <tr><th>Required Lid Colour</th><td>{esc(c["lid_color_rule"])}</td></tr>
             <tr><th>Covered Postcode Prefixes</th><td>{esc(prefixes_str)}</td></tr>
-            <tr><th>Household Wheelie Bin?</th><td><strong>Strictly Prohibited</strong> — Never put needles or locked sharps boxes in general waste or recycling bins.</td></tr>
+            <tr><th>Fee &amp; Source Basis</th><td><strong>{"Free — NHS Board / pharmacy policy" if c["nation"] == "Scotland" else "Free — official council clinical waste policy"}</strong> (Official source checked {esc(c["updated_at"])})</td></tr>
+            <tr><th>Household Wheelie Bin / Tip (HWRC)?</th><td><strong>Strictly Prohibited</strong> — Never put needles, glass jars, or locked sharps boxes in wheelie bins; UK council tips (HWRCs) generally refuse domestic clinical sharps.</td></tr>
           </tbody>
         </table>
       </div>
+      <div style="margin-top:14px">
+        <div style="font-size:13px;font-weight:800;color:var(--navy)">📞 Before You Call or Visit {esc(c["name"])} (1-Click UK Script)</div>
+        <div id="ukCallScriptText" class="uk-script-box">{esc(build_uk_call_script(c))}</div>
+        <button type="button" class="btn-primary js-uk-copy-script" data-target="ukCallScriptText" style="border:0;cursor:pointer">📞 Copy UK Call Script</button>
+      </div>
+      <div class="uk-micro-fb" data-council-id="{esc(slug)}" data-council-name="{esc(c["name"])}" data-council-nation="{esc(c["nation"])}">
+        <span><strong>Still free (£0) &amp; working in {esc(c["name"])}?</strong> <span style="color:#64748b">(Help other UK patients — 1 tap)</span></span>
+        <div class="uk-micro-btns">
+          <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_verified_free">👍 Yes, still works</button>
+          <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_refused_or_delay">🚫 Refused / Delay</button>
+        </div>
+      </div>
     </section>
+
+{build_uk_nhs_benchmark_html(c, nhs_reg_map)}
 
     <section class="cta-bar">
       <div>
@@ -960,6 +1200,7 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list) -> str:
   </main>
 
 {render_uk_footer()}
+{UK_MICRO_JS}
 </body>
 </html>
 """
@@ -1590,11 +1831,17 @@ def main():
     parser = argparse.ArgumentParser(description="Build /uk/ subdirectory pages")
     parser.add_argument("--councils", default="data/uk_councils.json")
     parser.add_argument("--posts", default="data/uk_posts.json")
+    parser.add_argument("--nhs-reg", default="data/nhsbsa_sharps_regions_2025.csv")
     parser.add_argument("--out-dir", default="uk")
     args = parser.parse_args()
 
     councils = json.load(open(args.councils, encoding="utf-8"))
     posts = json.load(open(args.posts, encoding="utf-8"))
+    nhs_reg_map = {}
+    if os.path.exists(args.nhs_reg):
+        with open(args.nhs_reg, encoding="utf-8") as nf:
+            for nr in csv.DictReader(nf):
+                nhs_reg_map[nr["region_name"]] = nr
     councils_by_slug = {c["slug"]: c for c in councils}
     posts_by_slug = {p["slug"]: p for p in posts}
     latest_dt = max(
@@ -1614,7 +1861,7 @@ def main():
         sub = os.path.join(c_dir, c["slug"])
         os.makedirs(sub, exist_ok=True)
         with open(os.path.join(sub, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_uk_council_page(c, councils_by_slug, posts))
+            f.write(render_uk_council_page(c, councils_by_slug, posts, nhs_reg_map))
 
     p_dir = os.path.join(args.out_dir, "posts")
     os.makedirs(p_dir, exist_ok=True)

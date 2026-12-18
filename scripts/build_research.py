@@ -1363,9 +1363,21 @@ def render_uk_nhsbsa_article(yr_rows: list, reg_rows: list, today: str) -> str:
         glp_it = int(r["glp1_injectable_items"])
         b100k = float(r["bins_per_100k_pen_needles"])
         l100k = float(r["bin_litres_per_100k_pen_needles"])
+        region_council_links = {
+            "SOUTH WEST": [("bristol", "Bristol"), ("cornwall", "Cornwall")],
+            "NORTH EAST AND YORKSHIRE": [("leeds", "Leeds"), ("sheffield", "Sheffield"), ("newcastle-upon-tyne", "Newcastle")],
+            "MIDLANDS": [("birmingham", "Birmingham"), ("leicester", "Leicester"), ("nottingham", "Nottingham"), ("coventry", "Coventry")],
+            "EAST OF ENGLAND": [("southend-on-sea", "Southend"), ("three-rivers", "Three Rivers")],
+            "NORTH WEST": [("manchester", "Manchester"), ("liverpool", "Liverpool")],
+            "SOUTH EAST": [("brighton-and-hove", "Brighton"), ("southampton", "Southampton")],
+            "LONDON": [("westminster", "Westminster"), ("lambeth", "Lambeth"), ("camden", "Camden"), ("islington", "Islington"), ("tower-hamlets", "Tower Hamlets"), ("kensington-and-chelsea", "K&C")],
+        }
+        c_links_html = " &middot; ".join(
+            f'<a href="/uk/councils/{cs}/">{cl}</a>' for cs, cl in region_council_links.get(rname, [])
+        )
         reg_trs.append(
             f'<tr>'
-            f'<td><strong>{esc(p_name)}</strong>{badge}</td>'
+            f'<td><strong>{esc(p_name)}</strong>{badge}<br><span style="font-size:11.5px;color:#475569">Councils: {c_links_html}</span></td>'
             f'<td>{b_qty:,}</td>'
             f'<td>{b_lit:,.0f} L (avg {avg_l:.2f}L)</td>'
             f'<td>{pn_qty/1e6:.2f}M</td>'
@@ -2496,7 +2508,7 @@ def render_report_page(stats: dict, us_rows: list, uk_rows: list, today: str) ->
             <strong>1. The 2018/2019 NHS England Contract Split:</strong> Separating GP prescribing (FP10 empty Sharpsguard® bins) from collection shifted disposal onto ~400 local councils—creating a postcode lottery across fees (£0 vs. £3.24–£8.50), batch rules, and referrals.
           </p>
           <p style="font-size:13px;margin-bottom:8px">
-            <strong>2. The Private GLP-1 &amp; Unprescribed Gap:</strong> BMJ estimates cited in Nov 2026 warn of up to <strong>6 million weight-loss pens improperly discarded annually in the UK</strong>. Online pharmacies supply empty starter boxes without return routes, while unprescribed B12 self-injectors face prescription-only barriers.
+            <strong>2. The Private GLP-1 &amp; Unprescribed Gap:</strong> Our 7-year England NHSBSA PCA census shows NHS injectable GLP-1 dispensing jumped <strong>+71.6% in 2025 alone to 3.94M items</strong> (excluding private online pharmacy prescriptions). Online pharmacies often supply empty starter boxes without return routes, while unprescribed B12 self-injectors face prescription-only barriers.
           </p>
           <p style="font-size:13px;margin:0">
             <strong>3. Four UK Nations Divergence:</strong> England, Wales, and Northern Ireland rely on council clinical waste collections, whereas Scottish NHS boards commission community pharmacy take-back (though counter capacity varies).

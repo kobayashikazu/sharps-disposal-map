@@ -116,9 +116,9 @@
       "birmingham"
     ],
     "related_posts": [
+      "does-boots-superdrug-take-sharps-bins-uk",
       "sharps-bin-prescription-vs-council-collection",
-      "mounjaro-wegovy-lantus-pen-1l-sharps-box-fit",
-      "yellow-vs-orange-lid-sharps-bin-uk"
+      "mounjaro-kwikpen-wegovy-disposal-uk"
     ]
   },
   {
@@ -483,7 +483,7 @@
     "why_section": {
       "heading": "Why Online Weight-Loss Patients Get Caught in the UK Sharps Gap",
       "paragraphs": [
-        "With hundreds of thousands of UK patients buying Mounjaro® or Wegovy® through private online prescribers—and BMJ estimates cited in November 2026 pointing to up to 6 million weight-loss pens improperly discarded annually in Britain—patients on Mumsnet and r/mounjarouk repeatedly report hitting a wall once their starter sharps bin fills up.",
+        "With hundreds of thousands of UK patients buying Mounjaro® or Wegovy® through private online prescribers—as NHS England community injectable GLP-1 dispensing tripled (+205%) to 3.94 million items in 2025 before even counting private online pharmacy pens (NHSBSA PCA census)—patients on Mumsnet and r/mounjarouk repeatedly report hitting a wall once their starter sharps bin fills up.",
         "Online pharmacies tell patients to 'use your local council or GP,' while local GPs say 'we didn't prescribe it,' and some councils ask for an NHS referral or reject boxes that arrived pre-locked in transit. Separating screw-on pen needles (yellow sharps bin -> council collection) from empty needle-free FlexTouch® pens (PenCycle® or household rubbish per leaflet) avoids the trap."
       ],
       "sources": [
@@ -582,9 +582,9 @@
       "birmingham"
     ],
     "related_posts": [
-      "wont-my-gp-take-sharps-bins-anymore",
-      "mounjaro-wegovy-lantus-pen-1l-sharps-box-fit",
-      "unprescribed-self-injection-sharps-disposal-uk"
+      "mounjaro-kwikpen-wegovy-disposal-uk",
+      "does-boots-superdrug-take-sharps-bins-uk",
+      "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk"
     ]
   },
   {
@@ -766,7 +766,7 @@
     "data_box": {
       "heading": "Why Accurate UK Sharps Disposal Matters in 2026",
       "bullets": [
-        "BMJ estimates cited in Nov 2026 warn that up to 6 million weight-loss pens are improperly discarded each year in the UK.",
+        "NHSBSA PCA census data (2019–2025) shows England NHS injectable GLP-1 dispensing jumped +71.6% in 2025 alone to 3.94M items—excluding private online pharmacy prescriptions.",
         "Across 22 UK patient forum threads we analysed, circular referrals between GPs, chemists, and councils were the #1 trigger for patients leaving full boxes under the sink for months.",
         "Booking your local council collection at the 3/4 fill line (and keeping a spare FP10 box ready) eliminates storage bottlenecks."
       ]
@@ -822,9 +822,370 @@
       "lambeth"
     ],
     "related_posts": [
+      "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk",
+      "does-boots-superdrug-take-sharps-bins-uk",
+      "mounjaro-kwikpen-wegovy-disposal-uk"
+    ]
+  },
+  {
+    "slug": "does-boots-superdrug-take-sharps-bins-uk",
+    "category": "UK Pharmacy Rules",
+    "question_h1": "Does Boots, Superdrug, or Asda Take Full Sharps Bins in the UK? (2026)",
+    "seo_title": "Does Boots or Superdrug Take Sharps Bins? (UK 2026)",
+    "meta_description": "Boots & most England pharmacies refuse full sharps bins after 2018/19 NHS changes. Learn PenCycle (pens only), Scotland/Wales pharmacy rules & council routes.",
+    "published_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "quick_answer_badge": "🚫 Boots & Most England Chemists Refuse Full Bins • PenCycle = Pens Only",
+    "quick_answer_status": "danger",
+    "quick_answer": [
+      "No—in England, Boots, Superdrug, Asda, Well, and most independent high-street pharmacies do NOT accept full residential sharps bins over the counter following the 2018/19 NHS England contract changes.",
+      "Why forums give conflicting answers: (1) Boots participates in PenCycle, which recycles empty Novo Nordisk® pre-filled pens ONLY (never needles or sharps boxes), and (2) select pharmacies in Scotland, Wales, and Northern Ireland still operate local NHS Board or Health Board return contracts.",
+      "If you live in England, book a free (£0) household clinical waste collection with your local council—or use a confidential pharmacy Needle Exchange if you cannot use a council route."
+    ],
+    "why_section": {
+      "heading": "Why UK Forums Disagree About Boots & High-Street Pharmacies",
+      "paragraphs": [
+        "On Mumsnet's Weight Loss Injections board and r/mounjarouk, users regularly post directly opposite advice—one person says 'Boots took mine,' while the next gets turned away at the pharmacy counter with a locked 1L yellow sharps box.",
+        "Two separate policies cause this confusion. First, NHS England stopped funding routine pharmacy sharps take-back in 2018/19, shifting household collection to local councils (though our 7-year NHSBSA PCA census shows a 2.67x commissioning split between South West England and London). Second, Boots stores accept empty needle-free Novo Nordisk pens (Ozempic®, Wegovy®, Saxenda®, FlexPen®) through the PenCycle recycling scheme—which patients often mistake for a general sharps bin drop-off."
+      ],
+      "sources": [
+        {
+          "label": "NHS: How Should I Dispose of Used Needles or Sharps?",
+          "url": "https://www.nhs.uk/common-health-questions/accidents-first-aid-and-treatments/how-should-i-dispose-of-used-needles-or-sharps/"
+        },
+        {
+          "label": "GOV.UK: Request a Clinical Waste Collection (England & Wales)",
+          "url": "https://www.gov.uk/request-clinical-waste-collection"
+        },
+        {
+          "label": "PenCycle UK: Novo Nordisk Pen Recycling (Empty Pens Only — No Needles)",
+          "url": "https://www.pen-cycle.co.uk/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Do NOT Walk Into an England Boots / Superdrug With a Full Sharps Bin",
+        "text": "Unless your local chemist explicitly holds a council or ICB sharps-return contract, high-street pharmacy counters in England are not funded to take locked domestic sharps boxes."
+      },
+      {
+        "name": "Separate PenCycle (Empty Novo Nordisk Pens) From Used Needles",
+        "text": "If you use Wegovy®, Ozempic®, Saxenda®, or Novo Nordisk insulin FlexPens, unscrew the needle into your yellow-lid sharps box—only the needle-free empty plastic pen goes into a PenCycle box at participating Boots or pharmacies."
+      },
+      {
+        "name": "In England: Book Free (£0) Local Council Clinical Waste Collection",
+        "text": "Use our UK Postcode Checker (/uk/) or GOV.UK's official council clinical waste finder to book free household collection. Keep your GP FP10 prescription for empty replacement bins where applicable."
+      },
+      {
+        "name": "In Scotland & Wales: Call Your Local Pharmacy Counter First",
+        "text": "NHS Scotland boards (such as NHS Lothian in Edinburgh and NHS GGC in Glasgow) and parts of Wales commission selected community pharmacies for sharps bin returns—always phone first to confirm their clinical waste bin isn't full."
+      },
+      {
+        "name": "If Stuck Without a Council Route: Use a Pharmacy Needle Exchange",
+        "text": "Commissioned Needle & Syringe Programme (NSP) pharmacies across the UK accept locked sharps bins confidentially at £0 with no GP referral—call ahead to confirm they accept your box size."
+      }
+    ],
+    "data_box": {
+      "heading": "Quick UK Pharmacy Counter Triage (2026)",
+      "bullets": [
+        "Full Yellow/Orange Sharps Bin at Boots / Superdrug (England): Generally REFUSED (use local council collection).",
+        "Empty Novo Nordisk Pen Body (Needle Removed) via PenCycle: ACCEPTED at participating Boots & pharmacies.",
+        "NHS Scotland / Select Wales Community Pharmacies: ACCEPTED at participating branches (phone ahead to check bin capacity)."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Pharmacy / Scheme",
+        "Full Sharps Bin?",
+        "Empty GLP-1 Pen (No Needle)?",
+        "Where It Works"
+      ],
+      "rows": [
+        [
+          "Boots / Superdrug / Asda (Standard Counter — England)",
+          "No (Refused)",
+          "No (Unless PenCycle box)",
+          "England (post-2018/19 NHS split)"
+        ],
+        [
+          "PenCycle Box (Inside Participating Boots / Pharmacies)",
+          "No (Needles strictly banned)",
+          "Yes (Novo Nordisk pens only)",
+          "UK-wide participating branches + free postal boxes"
+        ],
+        [
+          "NHS Board Participating Chemist (Scotland / Wales)",
+          "Yes (Call ahead for capacity)",
+          "Check local board rule",
+          "Scotland (NHS Lothian/GGC) & select Wales areas"
+        ],
+        [
+          "Community Pharmacy Needle Exchange (NSP)",
+          "Yes (Confidential, £0)",
+          "Needles/boxes; check pen rules",
+          "UK-wide commissioned pharmacies"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Will Boots take my full yellow sharps bin in England?",
+        "a": "No—Boots counters in England do not routinely accept full domestic sharps bins for clinical disposal. Boots participates in PenCycle for empty, needle-free Novo Nordisk pens only. Book a free collection through your local council instead."
+      },
+      {
+        "q": "Does Superdrug or Asda pharmacy dispose of Mounjaro® or insulin sharps bins?",
+        "a": "Like Boots, Superdrug and Asda pharmacies in England generally do not accept full household sharps containers over the counter. Check your local council via /uk/councils/ or use a commissioned Needle Exchange pharmacy if your council refuses private bins."
+      }
+    ],
+    "related_councils": [
+      "westminster",
+      "lambeth",
+      "glasgow",
+      "edinburgh"
+    ],
+    "related_posts": [
       "wont-my-gp-take-sharps-bins-anymore",
+      "mounjaro-kwikpen-wegovy-disposal-uk",
+      "private-online-pharmacy-glp1-sharps-uk"
+    ]
+  },
+  {
+    "slug": "mounjaro-kwikpen-wegovy-disposal-uk",
+    "category": "UK GLP-1 Pens",
+    "question_h1": "How to Dispose of Mounjaro® KwikPen & Wegovy® Pens in the UK (Needles vs. Pens)",
+    "seo_title": "Mounjaro KwikPen & Wegovy Disposal UK: Needles vs Pens",
+    "meta_description": "UK Mounjaro KwikPen & Wegovy use screw-on pen needles (unlike US pens). Learn what goes in your yellow sharps bin, MedExpress/private bins & PenCycle rules.",
+    "published_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "quick_answer_badge": "💉 Unscrew Needle Into Yellow Bin • UK KwikPen ≠ US Single-Dose Pen",
+    "quick_answer_status": "ok",
+    "quick_answer": [
+      "Unlike US single-dose Mounjaro® auto-injectors (which must be thrown whole into a sharps bin), the UK Mounjaro® KwikPen and UK Wegovy® FlexTouch® pen are 4-dose pens using removable screw-on pen needles.",
+      "After every weekly injection, immediately unscrew the single-use pen needle and drop ONLY the needle into a yellow-lid sharps bin (HTM 07-01)—making a 1L UK sharps box last roughly 2+ years for weekly pen needles alone.",
+      "Once all 4 doses are finished and the needle is removed, check the pen brand: empty Wegovy® pens can be recycled free via PenCycle, while empty needle-free Mounjaro® KwikPens follow Eli Lilly UK's Patient Information Leaflet (domestic waste—never household recycling, and never with a needle attached)."
+    ],
+    "why_section": {
+      "heading": "Why US Reddit Advice Breaks UK Sharps Bins (And the Private Online Pharmacy Trap)",
+      "paragraphs": [
+        "Many UK patients reading r/Mounjaro or TikTok see Americans stuffing bulky whole single-dose pens into giant 2-gallon boxes—and panic when their UK KwikPen jams in a standard 1L Sharpsguard® aperture. Because UK KwikPens use slim removable pen needles, separating the sharp needle (into your yellow-lid sharps bin) from the finished needle-free pen body solves the 1L fit problem immediately.",
+        "The second UK-specific hurdle hits private online pharmacy patients (MedExpress, Asda Online Doctor, Juniper, Voy, etc.): some starter kits arrive with a tiny sharps box—occasionally already clicked shut in transit—and several councils refuse to collect non-NHS bins unless supplied via an FP10 prescription. Always check your council's private-prescription rule first on /uk/councils/."
+      ],
+      "sources": [
+        {
+          "label": "NHS: How Should I Dispose of Used Needles or Sharps?",
+          "url": "https://www.nhs.uk/common-health-questions/accidents-first-aid-and-treatments/how-should-i-dispose-of-used-needles-or-sharps/"
+        },
+        {
+          "label": "PenCycle UK: Free Recycling for Empty Wegovy® / Ozempic® Pens",
+          "url": "https://www.pen-cycle.co.uk/"
+        },
+        {
+          "label": "Our 7-Year England NHSBSA PCA Census (3.94M NHS GLP-1 Items in 2025)",
+          "url": "https://sharps-disposal-map.webmaster-kazu.com/research/uk-nhsbsa-sharps-bins-2019-2025/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Unscrew the Pen Needle Straight Into a Yellow-Lid Sharps Bin",
+        "text": "Never store or discard a UK Mounjaro® KwikPen or Wegovy® pen with the needle still screwed on. Put every used pen needle straight into a BS EN ISO 23907 yellow-lid sharps container (medicinal sharps)."
+      },
+      {
+        "name": "Don't Put Whole Empty KwikPens Into a 1L Box",
+        "text": "Dropping whole pen bodies into a 1L UK box fills it in weeks and jams the aperture. If you prefer keeping empty pens inside a sharps bin rather than domestic waste, use a 5L wide-aperture yellow-lid box."
+      },
+      {
+        "name": "Use Free PenCycle for Empty Wegovy® / Ozempic® Pens (Needle Removed)",
+        "text": "Order a free PenCycle postal return box or drop empty needle-free Novo Nordisk pens at participating Boots and community pharmacies—never put needles in PenCycle."
+      },
+      {
+        "name": "If Your MedExpress / Online Starter Bin Arrived Already Locked Shut",
+        "text": "Once a UK sharps bin lid is pressed into its permanent lock position, never pry it open. Contact your online pharmacy immediately for a replacement unlocked bin (or buy a compliant 1L/5L yellow-lid Sharpsguard® bin)."
+      },
+      {
+        "name": "When Your Yellow Bin Hits the Fill Line: Check Council vs. Needle Exchange",
+        "text": "Check whether your local council accepts private-prescription sharps bins (/uk/councils/). If your council demands an NHS GP referral you don't have, a commissioned pharmacy Needle Exchange accepts locked sharps bins free and confidentially."
+      }
+    ],
+    "data_box": {
+      "heading": "UK Mounjaro® KwikPen vs. Wegovy® Quick Disposal Split",
+      "bullets": [
+        "Used Screw-On Pen Needles (Both Brands): Yellow-lid sharps bin ONLY (~130 needles per 1L box = ~2.5 years of weekly jabs).",
+        "Empty Wegovy® / Ozempic® Pen Body (Needle Removed): Free PenCycle recycling at Boots/by post (never curbside recycling).",
+        "Empty Mounjaro® KwikPen Body (Needle Removed): Domestic bin per UK PIL (never household recycling) OR 5L yellow sharps bin if medication remains."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Item (UK Version)",
+        "Yellow-Lid Sharps Bin?",
+        "PenCycle Box?",
+        "Household Recycling?"
+      ],
+      "rows": [
+        [
+          "Used Pen Needle (Mounjaro® / Wegovy®)",
+          "Yes (Required immediately)",
+          "No (Strictly banned)",
+          "No (Never)"
+        ],
+        [
+          "Empty Wegovy® / Ozempic® Pen (No Needle)",
+          "Optional (5L bin)",
+          "Yes (Free at Boots / Post)",
+          "No (Never)"
+        ],
+        [
+          "Empty Mounjaro® KwikPen (No Needle)",
+          "Optional (Required if unused dose left)",
+          "No (Novo Nordisk only)",
+          "No (Never)"
+        ],
+        [
+          "Outer Cardboard Carton & Leaflet",
+          "No",
+          "No",
+          "Yes (Paper recycling)"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Do I put the whole Mounjaro® KwikPen in my UK sharps bin?",
+        "a": "No—unlike single-dose US pens, the UK Mounjaro® KwikPen uses removable pen needles. Drop each used needle into your yellow-lid sharps bin. Once all 4 doses are finished and the needle is removed, follow the UK Patient Information Leaflet (domestic waste, never recycling) or place expired/part-used pens in a 5L sharps bin."
+      },
+      {
+        "q": "What if my council refuses my private MedExpress sharps bin?",
+        "a": "Some UK councils require an NHS GP referral or NHS prescription code. If your council turns away a private-pharmacy sharps box, ask your online provider about paid return options or call a local commissioned pharmacy Needle Exchange, which accepts locked sharps boxes confidentially at £0."
+      }
+    ],
+    "related_councils": [
+      "birmingham",
+      "manchester",
+      "glasgow",
+      "cardiff"
+    ],
+    "related_posts": [
       "private-online-pharmacy-glp1-sharps-uk",
-      "unprescribed-self-injection-sharps-disposal-uk"
+      "does-boots-superdrug-take-sharps-bins-uk",
+      "mounjaro-wegovy-lantus-pen-1l-sharps-box-fit"
+    ]
+  },
+  {
+    "slug": "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk",
+    "category": "UK Safety & Myths",
+    "question_h1": "Can You Take a Sharps Bin to the Tip (HWRC) or Use a Glass Jar in the UK?",
+    "seo_title": "Can You Take a Sharps Bin to the Tip (HWRC) in the UK?",
+    "meta_description": "Can you drop a full sharps bin at a UK council tip (HWRC) or put needles in a glass jar in the wheelie bin? See GOV.UK & NHS HTM 07-01 disposal rules.",
+    "published_at": "2026-12-19",
+    "updated_at": "2026-12-19",
+    "quick_answer_badge": "🚫 Never Use Glass Jars / Wheelie Bins • Most UK Tips Refuse Sharps Boxes",
+    "quick_answer_status": "danger",
+    "quick_answer": [
+      "No—almost all UK Household Waste Recycling Centres (HWRCs / local 'tips') refuse domestic clinical sharps bins, and placing needles inside a glass jar, coffee tin, or milk carton in your household wheelie bin is unsafe and contradicts NHS & GOV.UK guidance.",
+      "Why people get misled: some council call-centre scripts confuse 'needles found on public land' (handled by street cleansing) with household clinical waste, or repeat outdated non-UK DIY bottle advice from US forums.",
+      "Under NHS HTM 07-01 and UK hazardous waste rules, used medical needles and medicinal sharps must be sealed inside a compliant BS EN ISO 23907 rigid sharps box and sent for high-temperature clinical incineration via your council collection, NHS Board return, or Needle Exchange."
+    ],
+    "why_section": {
+      "heading": "Why the 'Glass Jar in the Wheelie Bin' Myth Is Dangerous for UK Refuse Crews",
+      "paragraphs": [
+        "On Mumsnet and UK diabetes forums, residents occasionally report being told—even by misinformed general waste call-handlers—to 'put used needles in a glass jam jar or plastic milk bottle, tape the lid, and drop it in the black wheelie bin.'",
+        "That advice is dangerous in the UK: glass jars shatter instantly inside refuse-collection compactors, and thin plastic milk jugs crush open, exposing bin crews and sorting-line workers to bloodborne-pathogen needlestick injuries (hepatitis B/C, HIV). Unlike conditional US states that permit taped detergent jugs in landfill trash, UK clinical waste policy across all four nations prohibits domestic needles in household wheelie bins and recycling."
+      ],
+      "sources": [
+        {
+          "label": "NHS: How Should I Dispose of Used Needles or Sharps?",
+          "url": "https://www.nhs.uk/common-health-questions/accidents-first-aid-and-treatments/how-should-i-dispose-of-used-needles-or-sharps/"
+        },
+        {
+          "label": "GOV.UK: Request a Clinical Waste Collection",
+          "url": "https://www.gov.uk/request-clinical-waste-collection"
+        },
+        {
+          "label": "NHS England: Health Technical Memorandum 07-01 (Safe Management of Healthcare Waste)",
+          "url": "https://www.england.nhs.uk/publication/management-and-disposal-of-healthcare-waste-htm-07-01/"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "Never Put Needles in Glass Jars, Milk Cartons, or Household Wheelie Bins",
+        "text": "Glass shatters under compaction and thin plastic punctures easily. Never put loose needles, recapped pens, or locked sharps boxes into black general-waste or recycling wheelie bins."
+      },
+      {
+        "name": "Do NOT Drive a Full Sharps Box to Your Local Tip (HWRC)",
+        "text": "UK Household Waste Recycling Centres are generally not licensed to receive domestic clinical/infectious sharps waste. Turning up at the tip almost always results in being turned away at the gate."
+      },
+      {
+        "name": "Use a Proper BS EN ISO 23907 Sharps Container (Yellow or Orange Lid)",
+        "text": "Request a free FP10 prescription empty sharps bin from your GP surgery (yellow lid for insulin/GLP-1 medicinal sharps; orange lid for non-medicated lancets only)."
+      },
+      {
+        "name": "Book Your Free (£0) Council Clinical Waste Collection Online",
+        "text": "Check your exact booking rule on our 25 UK Councils Directory (/uk/councils/) or enter your postcode on GOV.UK's official clinical waste finder."
+      },
+      {
+        "name": "If Your Council Form Gets No Reply: Escalate or Use Needle Exchange",
+        "text": "If a council clinical-waste request goes unanswered, phone the council's Environmental Services / Clinical Waste team directly (using our 1-click UK Call Script), or drop a locked box confidentially at a commissioned pharmacy Needle Exchange."
+      }
+    ],
+    "data_box": {
+      "heading": "UK Household Sharps Disposal: Permitted vs. Prohibited",
+      "bullets": [
+        "Household Wheelie Bin (Black / Green / Blue) — Even Inside a Glass Jar or Milk Carton: PROHIBITED.",
+        "Local Council Tip / Household Waste Recycling Centre (HWRC): GENERALLY REFUSED (clinical waste licence excluded).",
+        "Council Clinical Waste Collection / NHS Board Return / Pharmacy Needle Exchange: PERMITTED (£0 free routes)."
+      ]
+    },
+    "comparison_table": {
+      "headers": [
+        "Disposal Method",
+        "Permitted in UK?",
+        "Why?"
+      ],
+      "rows": [
+        [
+          "Glass jar or milk bottle in black wheelie bin",
+          "No (Unsafe / Prohibited)",
+          "Glass shatters & thin plastic crushes in refuse trucks, injuring crews"
+        ],
+        [
+          "Council Tip / Recycling Centre (HWRC)",
+          "No (Generally refused)",
+          "Domestic clinical sharps require licensed clinical waste transfer/incineration"
+        ],
+        [
+          "Council Clinical Waste Collection (Pre-booked)",
+          "Yes (£0 in England/Wales/NI)",
+          "Collected separately for clinical incineration under HTM 07-01"
+        ],
+        [
+          "NHS Board Pharmacy / GP Return (Scotland) or Needle Exchange",
+          "Yes (£0)",
+          "Licensed clinical waste stream with secure sharps transport"
+        ]
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Can I take a sealed yellow sharps bin to my local council tip (HWRC)?",
+        "a": "No—almost all UK Household Waste Recycling Centres (tips) refuse domestic medical sharps bins because they are classed as clinical/hazardous waste requiring specialist collection. Book a free household clinical waste collection via your council instead."
+      },
+      {
+        "q": "My council phone advisor told me to put needles in a glass jar in the bin—is that right?",
+        "a": "No—that is outdated or incorrect guidance. NHS and GOV.UK rules state used needles must go into a rigid, compliant sharps bin (BS EN ISO 23907) and never into household wheelie bins or glass containers that shatter during compaction."
+      }
+    ],
+    "related_councils": [
+      "birmingham",
+      "leeds",
+      "manchester",
+      "cornwall"
+    ],
+    "related_posts": [
+      "uk-four-nations-sharps-rules-and-myths",
+      "does-boots-superdrug-take-sharps-bins-uk",
+      "mounjaro-kwikpen-wegovy-disposal-uk"
     ]
   }
 ]

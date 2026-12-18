@@ -60,7 +60,8 @@
       "birmingham",
       "manchester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SCOTLAND"
   },
   {
     "slug": "edinburgh",
@@ -115,7 +116,8 @@
       "leeds",
       "manchester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SCOTLAND"
   },
   {
     "slug": "leicester",
@@ -158,7 +160,8 @@
       "sheffield",
       "three-rivers"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "MIDLANDS"
   },
   {
     "slug": "three-rivers",
@@ -201,7 +204,8 @@
       "westminster",
       "leicester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "EAST OF ENGLAND"
   },
   {
     "slug": "kensington-and-chelsea",
@@ -247,7 +251,8 @@
       "tower-hamlets",
       "three-rivers"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "southend-on-sea",
@@ -290,7 +295,8 @@
       "westminster",
       "three-rivers"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "EAST OF ENGLAND"
   },
   {
     "slug": "cornwall",
@@ -343,7 +349,8 @@
       "cardiff",
       "birmingham"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SOUTH WEST"
   },
   {
     "slug": "birmingham",
@@ -422,7 +429,8 @@
       "manchester",
       "bristol"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "MIDLANDS"
   },
   {
     "slug": "manchester",
@@ -479,7 +487,8 @@
       "leeds",
       "sheffield"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTH WEST"
   },
   {
     "slug": "leeds",
@@ -541,7 +550,8 @@
       "manchester",
       "edinburgh"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTH EAST AND YORKSHIRE"
   },
   {
     "slug": "liverpool",
@@ -599,7 +609,8 @@
       "birmingham",
       "cardiff"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTH WEST"
   },
   {
     "slug": "sheffield",
@@ -654,7 +665,8 @@
       "manchester",
       "leicester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTH EAST AND YORKSHIRE"
   },
   {
     "slug": "bristol",
@@ -707,7 +719,8 @@
       "cornwall",
       "birmingham"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SOUTH WEST"
   },
   {
     "slug": "westminster",
@@ -750,7 +763,8 @@
       "lambeth",
       "camden"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "tower-hamlets",
@@ -792,7 +806,8 @@
       "kensington-and-chelsea",
       "southend-on-sea"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "cardiff",
@@ -838,7 +853,8 @@
       "birmingham",
       "liverpool"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "WALES"
   },
   {
     "slug": "belfast",
@@ -892,7 +908,8 @@
       "liverpool",
       "manchester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTHERN IRELAND"
   },
   {
     "slug": "lambeth",
@@ -942,7 +959,8 @@
       "kensington-and-chelsea",
       "tower-hamlets"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "camden",
@@ -987,7 +1005,8 @@
       "westminster",
       "kensington-and-chelsea"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "islington",
@@ -1031,7 +1050,8 @@
       "tower-hamlets",
       "westminster"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "LONDON"
   },
   {
     "slug": "nottingham",
@@ -1079,7 +1099,8 @@
       "sheffield",
       "birmingham"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "MIDLANDS"
   },
   {
     "slug": "newcastle-upon-tyne",
@@ -1126,7 +1147,8 @@
       "leeds",
       "manchester"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "NORTH EAST AND YORKSHIRE"
   },
   {
     "slug": "brighton-and-hove",
@@ -1168,7 +1190,8 @@
       "southampton",
       "westminster"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SOUTH EAST"
   },
   {
     "slug": "southampton",
@@ -1212,7 +1235,8 @@
       "bristol",
       "lambeth"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "SOUTH EAST"
   },
   {
     "slug": "coventry",
@@ -1256,6 +1280,7 @@
       "leicester",
       "nottingham"
     ],
-    "updated_at": "2026-12-15"
+    "updated_at": "2026-12-19",
+    "nhs_region": "MIDLANDS"
   }
 ]

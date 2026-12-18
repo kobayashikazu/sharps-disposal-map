@@ -196,6 +196,23 @@
     }
     .footer-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .footer-links a { color: #fff; font-weight: 600; }
+    .nhs-bench { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1d4ed8; border-radius: 14px; padding: 16px 18px; }
+    .nhs-bench h2 { color: #1e3a8a; font-size: 16.5px; margin: 0 0 8px; }
+    .nhs-bench p { margin: 0 0 8px; font-size: 13.5px; color: #1e293b; }
+    .uk-script-box { background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: #1e293b; font-style: italic; margin: 8px 0 10px; }
+    .uk-micro-fb { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #334155; }
+    .uk-micro-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .uk-micro-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .uk-micro-btn:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-micro-tags { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .uk-tag-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .uk-tag-btn:hover { background: #fef3c7; }
+    .uk-zero-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .uk-zero-list li a, .uk-zero-list li button { display: block; width: 100%; text-align: left; padding: 8px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .uk-zero-list li a:hover, .uk-zero-list li button:hover { background: #f0fdfa; border-color: #0f766e; }
+    .uk-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
+    .uk-toast.hidden { display: none; }
+    .uk-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 2px; }
 </style>
 </head>
 <body>
@@ -211,6 +228,7 @@
       <nav class="nav-links" aria-label="UK Primary Navigation">
         <a href="/uk/" class="btn-nav">🗺️ UK Map &amp; Postcode</a>
         <a href="/uk/councils/" class="btn-nav">🏛️ UK Councils</a>
+        <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" class="btn-nav">📊 NHS Data</a>
         <a href="/uk/posts/" class="btn-nav">📚 UK Q&amp;A Guides</a>
         <a href="/uk/business/" class="btn-nav">🏥 UK Clinics</a>
         <a href="/" class="btn-nav">🇺🇸 US Edition</a>
@@ -244,7 +262,7 @@
 
     <section class="card" aria-labelledby="why-heading">
       <h2 id="why-heading"><span class="sec-bar"></span>Why Online Weight-Loss Patients Get Caught in the UK Sharps Gap</h2>
-      <p>With hundreds of thousands of UK patients buying Mounjaro® or Wegovy® through private online prescribers—and BMJ estimates cited in November 2026 pointing to up to 6 million weight-loss pens improperly discarded annually in Britain—patients on Mumsnet and r/mounjarouk repeatedly report hitting a wall once their starter sharps bin fills up.</p>
+      <p>With hundreds of thousands of UK patients buying Mounjaro® or Wegovy® through private online prescribers—as NHS England community injectable GLP-1 dispensing tripled (+205%) to 3.94 million items in 2025 before even counting private online pharmacy pens (NHSBSA PCA census)—patients on Mumsnet and r/mounjarouk repeatedly report hitting a wall once their starter sharps bin fills up.</p>
       <p>Online pharmacies tell patients to &#x27;use your local council or GP,&#x27; while local GPs say &#x27;we didn&#x27;t prescribe it,&#x27; and some councils ask for an NHS referral or reject boxes that arrived pre-locked in transit. Separating screw-on pen needles (yellow sharps bin -&gt; council collection) from empty needle-free FlexTouch® pens (PenCycle® or household rubbish per leaflet) avoids the trap.</p>
       <div class="source-chips">
         <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer">GOV.UK: Request Clinical Waste Collection (England &amp; Wales) ↗</a>
@@ -315,7 +333,7 @@
     <section class="card" aria-labelledby="rel-posts-heading">
       <h2 id="rel-posts-heading"><span class="sec-bar"></span>Related UK Sharps Guides</h2>
       <div class="grid-3">
-        <article class="sub-card"><span class="pill pill-muted">NHS &amp; GP Policy</span><h3><a href="/uk/posts/wont-my-gp-take-sharps-bins-anymore/">Why Won&#x27;t My GP or Pharmacy Take My Sharps Bin Anymore? (2018 NHS England Change)</a></h3><p style="font-size:13px;margin:0">Most GPs and pharmacies in England stopped taking full sharps bins after the 2018/19 NHS contract change. Learn how to book free council collection in the UK.</p></article><article class="sub-card"><span class="pill pill-muted">UK Pen &amp; Box Sizing</span><h3><a href="/uk/posts/mounjaro-wegovy-lantus-pen-1l-sharps-box-fit/">Can You Put Mounjaro®, Wegovy® or Lantus® Pens in a 1L UK Sharps Box?</a></h3><p style="font-size:13px;margin:0">1L UK sharps boxes have a narrow opening that jams Lantus, Mounjaro KwikPens and Wegovy FlexTouch pens. Check UK pen needle vs whole-pen rules and 5L sizing.</p></article><article class="sub-card"><span class="pill pill-muted">Unprescribed &amp; B12 Sharps</span><h3><a href="/uk/posts/unprescribed-self-injection-sharps-disposal-uk/">How to Dispose of Unprescribed Self-Injection Needles in the UK (B12 &amp; Private Supplies)</a></h3><p style="font-size:13px;margin:0">Self-injecting vitamin B12 or private supplies in the UK without a GP prescription? Compare pharmacy Needle Exchange, council rules and private pickups.</p></article>
+        <article class="sub-card"><span class="pill pill-muted">UK GLP-1 Pens</span><h3><a href="/uk/posts/mounjaro-kwikpen-wegovy-disposal-uk/">How to Dispose of Mounjaro® KwikPen &amp; Wegovy® Pens in the UK (Needles vs. Pens)</a></h3><p style="font-size:13px;margin:0">UK Mounjaro KwikPen &amp; Wegovy use screw-on pen needles (unlike US pens). Learn what goes in your yellow sharps bin, MedExpress/private bins &amp; PenCycle rules.</p></article><article class="sub-card"><span class="pill pill-muted">UK Pharmacy Rules</span><h3><a href="/uk/posts/does-boots-superdrug-take-sharps-bins-uk/">Does Boots, Superdrug, or Asda Take Full Sharps Bins in the UK? (2026)</a></h3><p style="font-size:13px;margin:0">Boots &amp; most England pharmacies refuse full sharps bins after 2018/19 NHS changes. Learn PenCycle (pens only), Scotland/Wales pharmacy rules &amp; council routes.</p></article><article class="sub-card"><span class="pill pill-muted">UK Safety &amp; Myths</span><h3><a href="/uk/posts/sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk/">Can You Take a Sharps Bin to the Tip (HWRC) or Use a Glass Jar in the UK?</a></h3><p style="font-size:13px;margin:0">Can you drop a full sharps bin at a UK council tip (HWRC) or put needles in a glass jar in the wheelie bin? See GOV.UK &amp; NHS HTM 07-01 disposal rules.</p></article>
       </div>
     </section>
   </main>
