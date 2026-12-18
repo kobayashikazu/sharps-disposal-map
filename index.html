@@ -405,6 +405,17 @@
     .zero-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .zero-list li a, .zero-list li button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: #ffffff; color: var(--navy); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
     .zero-list li a:hover, .zero-list li button:hover { background: #f0fdfa; border-color: var(--teal); }
+    .micro-fb { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); }
+    .micro-fb-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .micro-btn { padding: 3px 8px; border-radius: 7px; border: 1px solid var(--border-strong); background: #ffffff; color: var(--navy); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .micro-btn:hover { background: #f0fdfa; border-color: var(--teal); }
+    .micro-btn.is-active { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .micro-tags { width: 100%; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .micro-tag-btn { padding: 3px 7px; border-radius: 999px; border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .micro-tag-btn:hover { background: #fef3c7; }
+    .micro-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: var(--navy); color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
+    .micro-toast.hidden { display: none; }
+    .micro-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 2px; }
   </style>
 </head>
 <body>
@@ -1550,6 +1561,13 @@
               <button type="button" class="btn btn-outline btn-xs js-copy-call-script" data-spot-name="${esc(s.name)}" data-spot-size="${esc(s.containerMaxSize || '1-quart')}" data-track-action="copy_call_script_card">📞 Call Script</button>
               <button type="button" class="btn btn-outline btn-xs js-open-report" data-report-id="${esc(s.id)}" data-report-name="${esc(s.name)}">Verify / Refusal</button>
             </div>
+            <div class="micro-fb" data-spot-id="${esc(s.id)}" data-spot-name="${esc(s.name)}" data-spot-state="${esc(s.state)}" data-spot-city="${esc(s.city)}">
+              <span class="micro-fb-prompt">${s.freeDropOff ? 'Still free ($0)?' : 'Info accurate?'} <span style="color:var(--light)">(1 tap)</span></span>
+              <div class="micro-fb-btns">
+                <button type="button" class="micro-btn js-micro-fb" data-outcome="${s.freeDropOff ? 'verified_free' : 'verified_accurate'}">👍 Yes</button>
+                <button type="button" class="micro-btn js-micro-fb" data-outcome="refused_or_fee">🚫 Refused / Fee</button>
+              </div>
+            </div>
           </article>
         `;
       }).join('');
@@ -1725,6 +1743,92 @@
       render();
       initMapWhenReady();
     });
+    // v5.1 Non-Intrusive Toast & 1-Tap Micro-Feedback (D1 /api/submit-spot)
+    let microToastTimer = null;
+    function showMicroToast(msg) {
+      const box = el('microToast');
+      const txt = el('microToastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      if (microToastTimer) clearTimeout(microToastTimer);
+      microToastTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+    }
+    if (el('microToastClose')) {
+      el('microToastClose').addEventListener('click', () => {
+        if (el('microToast')) el('microToast').classList.add('hidden');
+      });
+    }
+
+    function postMicroReport(payload) {
+      return fetch('/api/submit-spot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).catch(() => {});
+    }
+
+    function handleMicroFeedbackClick(btn) {
+      const wrap = btn.closest('.micro-fb');
+      if (!wrap || wrap.getAttribute('data-submitted') === '1') return;
+      const spotId = wrap.getAttribute('data-spot-id') || '';
+      const spotName = wrap.getAttribute('data-spot-name') || 'Sharps Drop-Off Site';
+      const spotState = wrap.getAttribute('data-spot-state') || '';
+      const spotCity = wrap.getAttribute('data-spot-city') || '';
+      const outcome = btn.getAttribute('data-outcome') || 'verified_free';
+
+      wrap.setAttribute('data-submitted', '1');
+      window.__sharpsTrack('micro_feedback_' + outcome, spotId);
+      postMicroReport({
+        reportType: 'MICRO_VERIFY',
+        category: 'verification',
+        spotId,
+        name: spotName,
+        state: spotState,
+        city: spotCity,
+        outcome,
+        note: '1-tap micro-feedback from facility card',
+        sourceUrl: window.location.href,
+      });
+
+      if (outcome === 'refused_or_fee') {
+        wrap.innerHTML = `
+          <span style="color:var(--amber);font-weight:700">✓ Thanks! Optional — what happened? (1 tap)</span>
+          <div class="micro-tags">
+            <button type="button" class="micro-tag-btn js-micro-tag" data-tag="customers_only">Customers only</button>
+            <button type="button" class="micro-tag-btn js-micro-tag" data-tag="size_limit">Container size limit</button>
+            <button type="button" class="micro-tag-btn js-micro-tag" data-tag="charged_fee">Charged a fee</button>
+            <button type="button" class="micro-tag-btn js-micro-tag" data-tag="closed_or_stopped">Closed / Stopped</button>
+          </div>`;
+      } else {
+        wrap.innerHTML = `<span style="color:var(--teal);font-weight:700">✓ Confirmed — thank you for keeping this accurate!</span>`;
+      }
+    }
+
+    function handleMicroTagClick(btn) {
+      const wrap = btn.closest('.micro-fb');
+      if (!wrap) return;
+      const spotId = wrap.getAttribute('data-spot-id') || '';
+      const spotName = wrap.getAttribute('data-spot-name') || 'Sharps Drop-Off Site';
+      const spotState = wrap.getAttribute('data-spot-state') || '';
+      const spotCity = wrap.getAttribute('data-spot-city') || '';
+      const tag = btn.getAttribute('data-tag') || '';
+
+      window.__sharpsTrack('micro_feedback_tag_' + tag, spotId);
+      postMicroReport({
+        reportType: 'MICRO_TAG',
+        category: 'verification',
+        spotId,
+        name: spotName,
+        state: spotState,
+        city: spotCity,
+        outcome: 'tag_' + tag,
+        note: '1-tap reason tag: ' + tag,
+        sourceUrl: window.location.href,
+      });
+      wrap.innerHTML = `<span style="color:var(--teal);font-weight:700">✓ Reason saved (${esc(btn.textContent)}) — thank you!</span>`;
+    }
+
     // v5.0 Hero ZIP Search Form -> Sync with map search & scroll to results
     if (el('heroZipForm')) {
       el('heroZipForm').addEventListener('submit', (e) => {
@@ -1759,6 +1863,17 @@
         const msg = buildCallScriptText(sz, dev);
         copyTextToClipboard(msg, cpBtn);
         window.__sharpsTrack('copy_call_script', nm);
+        showMicroToast('Script copied! After calling, tap 👍 or 🚫 on the card to help others.');
+        return;
+      }
+      const mBtn = e.target.closest('.js-micro-fb');
+      if (mBtn) {
+        handleMicroFeedbackClick(mBtn);
+        return;
+      }
+      const tBtn = e.target.closest('.js-micro-tag');
+      if (tBtn) {
+        handleMicroTagClick(tBtn);
         return;
       }
       const trk = e.target.closest('[data-track-action]');
@@ -1767,5 +1882,9 @@
       }
     });
   </script>
+  <div id="microToast" class="micro-toast hidden" role="status" aria-live="polite">
+    <span id="microToastMsg">Got an answer by phone? Tap 👍 or 🚫 on the card to help others.</span>
+    <button type="button" id="microToastClose" aria-label="Dismiss">&times;</button>
+  </div>
 </body>
 </html>

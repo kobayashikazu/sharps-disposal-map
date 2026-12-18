@@ -540,6 +540,13 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
           <button type="button" class="js-copy-call-script" data-spot-name="${escapeHtml(s.name)}" data-spot-size="${escapeHtml(s.container_max_size || '1-quart')}" data-track-action="copy_call_script_ssr" style="padding:5px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer">📞 Copy Call Script</button>
           <a href="#report-site" class="js-open-report" data-report-id="${escapeHtml(s.id)}" data-report-name="${escapeHtml(s.name)}">Verify / Report Refusal or Fee</a>
         </div>
+        <div class="micro-fb" data-spot-id="${escapeHtml(s.id)}" data-spot-name="${escapeHtml(s.name)}" data-spot-state="${escapeHtml(s.state)}" data-spot-city="${escapeHtml(s.city)}">
+          <span class="micro-fb-prompt">${s.free_drop_off ? "Still free ($0)?" : "Info accurate?"} <span style="color:#64748b">(Help keep this accurate — 1 tap)</span></span>
+          <div class="micro-fb-btns">
+            <button type="button" class="micro-btn js-micro-fb" data-outcome="${s.free_drop_off ? "verified_free" : "verified_accurate"}">👍 Yes</button>
+            <button type="button" class="micro-btn js-micro-fb" data-outcome="refused_or_fee">🚫 Refused / Fee</button>
+          </div>
+        </div>
       </article>`;
     })
     .join("\n");
