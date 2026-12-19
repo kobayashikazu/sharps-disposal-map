@@ -30,7 +30,6 @@
 
   <!-- Preconnect only to essential map hosts -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
-  <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
   <link rel="dns-prefetch" href="https://unpkg.com" />
   <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
@@ -652,8 +651,9 @@
     }
     .micro-btn:hover { background: #f0fdfa; border-color: #5eead4; color: var(--teal); }
 
-    /* Serene Map & Floating Popover Styling */
+    /* Serene Map & Floating Popover Styling (API-key-free OSM + calm light tile filter) */
     .map-panel { background: #f1f5f9; }
+    .leaflet-tile-pane { filter: saturate(0.28) brightness(1.04) contrast(0.92); }
     .map-legend {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
@@ -1543,8 +1543,7 @@
         map.setView([window.__CITY_CONTEXT__.lat, window.__CITY_CONTEXT__.lng], window.__CITY_CONTEXT__.zoom || 10);
       }
       L.control.zoom({ position: 'topright' }).addTo(map);
-      const cartoTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
-      cartoTiles.on('tileerror', () => { if (!map._osmFallback) { map._osmFallback = true; L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map); } });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
       markersLayer = L.layerGroup().addTo(map);
       el('mapPlaceholder').classList.add('hidden');
       renderMarkers(getFiltered());

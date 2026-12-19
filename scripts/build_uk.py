@@ -594,6 +594,7 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
   {ld_scripts}
 
   <style>{SHARED_CSS}
+    .leaflet-tile-pane {{ filter: saturate(0.28) brightness(1.04) contrast(0.92); }}
     #ukMap {{ width: 100%; height: 390px; border-radius: 12px; border: 1px solid var(--border); z-index: 1; }}
     .map-grid {{ display: grid; grid-template-columns: 1fr; gap: 16px; }}
     @media (min-width: 840px) {{ .map-grid {{ grid-template-columns: 1.2fr 0.8fr; }} }}
