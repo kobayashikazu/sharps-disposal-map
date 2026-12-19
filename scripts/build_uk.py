@@ -204,6 +204,17 @@ SHARED_CSS = """
     .uk-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
     .uk-toast.hidden { display: none; }
     .uk-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+
+    /* === v5.3 Unified Light Editorial Theme === */
+    :root { --bg: #fafaf9; --surface: #ffffff; --border: #e5e7eb; --border-strong: #d1d5db; }
+    body { background: #fafaf9; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .site-header { background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); color: #0f172a !important; border-bottom: 1px solid #e5e7eb !important; box-shadow: none !important; }
+    .site-header .brand, .site-header .brand-title, .site-header a.brand { color: #0f172a !important; }
+    .site-header .brand-sub { color: #64748b !important; }
+    .site-header .brand-icon { background: #f0fdfa !important; border: 1px solid #99f6e4; color: #0f766e !important; }
+    .site-header .btn-nav { background: #ffffff !important; color: #334155 !important; border: 1px solid #e5e7eb !important; border-radius: 999px !important; transition: all 0.15s; }
+    .site-header .btn-nav:hover { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f766e !important; }
+    .card { border-color: #e5e7eb; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
 """
 
 

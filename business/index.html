@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Commercial Sharps RMW, Pharmacy Listings &amp; Partner Portal</title>
-  <meta name="description" content="Request licensed US medical waste (RMW) pickup for clinics, list an independent pharmacy as a verified drop-off site, or license patient disposal guides." />
+  <title>Commercial Sharps &amp; Regulated Medical Waste Disposal (US Clinics &amp; Partners)</title>
+  <meta name="description" content="Municipal sharps kiosks and HHW facilities prohibit commercial regulated medical waste (RMW). Request licensed US medical waste pickup for clinics, med-spas, pharmacies, vets, and tattoo studios, or partner with our directory." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://sharps-disposal-map.webmaster-kazu.com/business/" />
-  <link rel="alternate" type="application/rss+xml" title="US &amp; UK Sharps Disposal Guides" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <script type="application/ld+json">
   {
@@ -16,7 +15,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "US Sharps Disposal Map", "item": "https://sharps-disposal-map.webmaster-kazu.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Commercial RMW, Pharmacy Listings & Partners", "item": "https://sharps-disposal-map.webmaster-kazu.com/business/" }
+      { "@type": "ListItem", "position": 2, "name": "Commercial Medical Waste & Partners", "item": "https://sharps-disposal-map.webmaster-kazu.com/business/" }
     ]
   }
   </script>
@@ -25,125 +24,87 @@
     :root {
       --bg: #f8fafc; --surface: #fff; --navy: #0f172a; --text: #0f172a; --muted: #475569;
       --border: #e2e8f0; --border-strong: #cbd5e1; --teal: #0f766e; --teal-bg: #f0fdfa;
-      --emerald: #059669; --emerald-bg: #ecfdf5; --blue: #1d4ed8; --blue-bg: #eff6ff;
+      --emerald: #059669; --emerald-bg: #ecfdf5;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
     a { color: var(--teal); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .site-header { background: var(--navy); color: #fff; padding: 12px 16px; border-bottom: 1px solid #1e293b; }
-    .header-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .brand { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
     .btn-nav { padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,.2); }
-    .container { max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+    .container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
     .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; margin-bottom: 8px; }
     h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.25; }
     h2 { margin: 0 0 10px; font-size: 18px; }
-    h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
     .household-banner { background: var(--emerald-bg); border: 1px solid #a7f3d0; border-left: 4px solid var(--emerald); border-radius: 10px; padding: 11px 14px; font-size: 13px; color: #065f46; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 760px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-    .prod-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .prod-card:hover { border-color: var(--teal); }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 820px) { .grid-2 { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
-    .mode-tabs { display: grid; grid-template-columns: 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 10px; margin-bottom: 14px; }
-    @media (min-width: 600px) { .mode-tabs { grid-template-columns: repeat(3, 1fr); } }
-    .mode-tab { border: 0; border-radius: 8px; padding: 9px 8px; font-size: 12px; font-weight: 700; background: transparent; color: var(--muted); cursor: pointer; }
-    .mode-tab.active { background: #fff; color: var(--navy); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 10px; margin-bottom: 14px; }
+    .mode-tab { border: 0; border-radius: 8px; padding: 9px; font-size: 12.5px; font-weight: 700; background: transparent; color: var(--muted); cursor: pointer; }
+    .mode-tab.active { background: #fff; color: var(--navy); }
     .form-grid { display: grid; gap: 12px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 560px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
     label.field { display: grid; gap: 4px; font-size: 12.5px; font-weight: 700; color: #1e293b; }
     .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 8px; font: inherit; font-weight: 400; font-size: 13px; background: #f8fafc; }
     .submit-btn { padding: 11px 16px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-sm { display: inline-block; padding: 6px 11px; border-radius: 8px; background: var(--teal-bg); border: 1px solid #99f6e4; color: var(--teal); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 20px 16px; font-size: 12px; }
+    .site-footer { background: var(--navy); color: #cbd5e1; margin-top: auto; padding: 20px 16px; font-size: 12px; text-align: center; }
+  
+    /* === v5.3 Unified Light Editorial Theme === */
+    :root { --bg: #fafaf9; --surface: #ffffff; --border: #e5e7eb; --border-strong: #d1d5db; }
+    body { background: #fafaf9; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .site-header { background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); color: #0f172a !important; border-bottom: 1px solid #e5e7eb !important; box-shadow: none !important; }
+    .site-header .brand, .site-header .brand-title, .site-header a.brand { color: #0f172a !important; }
+    .site-header .brand-sub { color: #64748b !important; }
+    .site-header .brand-icon { background: #f0fdfa !important; border: 1px solid #99f6e4; color: #0f766e !important; }
+    .site-header .btn-nav { background: #ffffff !important; color: #334155 !important; border: 1px solid #e5e7eb !important; border-radius: 999px !important; transition: all 0.15s; }
+    .site-header .btn-nav:hover { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f766e !important; }
+    .card { border-color: #e5e7eb; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand">💉 US Sharps &amp; Pen Disposal Map</a>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="/" class="btn-nav">← Residential Map</a>
-        <a href="/uk/business/" class="btn-nav">🇬🇧 UK Business</a>
-        <a href="/research/us-uk-sharps-disposal-data-2026/" class="btn-nav">📊 2026 Data Report</a>
-        <a href="/about/" class="btn-nav">ℹ️ About</a>
-      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="/" class="btn-nav">← Residential Map</a><a href="/about/" class="btn-nav">ℹ️ About &amp; Developer</a></div>
     </div>
   </header>
 
   <main class="container">
     <section class="card">
-      <span class="eyebrow">Commercial RMW • Pharmacy Listings • Telehealth Licensing</span>
-      <h1>US Commercial Sharps RMW, Pharmacy Listings &amp; Partner Programs</h1>
+      <span class="eyebrow">Commercial RMW &amp; Sponsorships</span>
+      <h1>Commercial Medical Waste (RMW) &amp; Sharps Partner Inquiries</h1>
       <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">
-        Municipal sharps kiosks and HHW facilities strictly prohibit commercial regulated medical waste (RMW). At the same time, patients searching for local drop-offs or starting GLP-1 / diabetes therapy need verified pharmacy locations and state-accurate disposal guidance. Choose from our three B2B programs below:
+        Public drop-off kiosks, municipal HHW sites, and hospital community sharps programs are strictly for <strong>home-generated residential sharps</strong>. Clinics, GLP-1 weight-loss med-spas, pharmacies, dental offices, veterinary practices, and tattoo studios must use OSHA/DOT-compliant Regulated Medical Waste (RMW) disposal with manifests.
       </p>
       <div class="household-banner">
         <strong>Disposing of personal home needles or Ozempic®/Wegovy®/Mounjaro® pens?</strong> Use our <a href="/">free US Residential Sharps Disposal Map &amp; 50-State Law Checker</a> instead.
       </div>
     </section>
 
-    <!-- 3-Product B2B Overview -->
-    <section class="card" aria-labelledby="b2b-products-heading">
-      <h2 id="b2b-products-heading">3 Ways We Partner With Clinics, Pharmacies &amp; Healthcare Brands</h2>
-      <div class="grid-3">
-        <article class="prod-card">
-          <strong style="font-size:12px;color:#0f766e;">1. CLINICS, MED-SPAS &amp; HAULERS</strong>
-          <h3>Commercial RMW Pickup &amp; Mail-Back</h3>
-          <p style="font-size:13px;color:var(--muted);margin:0;">
-            Connect GLP-1 weight-loss clinics, pharmacies, dental offices, vets, and tattoo studios with OSHA/DOT-compliant sharps pickup and Certificates of Destruction—or sponsor regional mail-back placement.
-          </p>
-          <div style="margin-top:auto;padding-top:6px;">
-            <button type="button" class="btn-sm js-pick-mode" data-mode="clinic">Select Clinic / Hauler Form &darr;</button>
-          </div>
-        </article>
-        <article class="prod-card">
-          <strong style="font-size:12px;color:#1d4ed8;">2. INDEPENDENT PHARMACIES</strong>
-          <h3>"Verified Drop-Off Store" Listing</h3>
-          <p style="font-size:13px;color:var(--muted);margin:0;">
-            While big-box chains turn patients away, independent pharmacies offering sharps or drug take-back kiosks capture high-intent local foot traffic. List your exact counter fee ($0 or $5–$15), hours &amp; container rules.
-          </p>
-          <div style="margin-top:auto;padding-top:6px;">
-            <button type="button" class="btn-sm js-pick-mode" data-mode="pharmacy_listing">List Your Pharmacy &darr;</button>
-          </div>
-        </article>
-        <article class="prod-card">
-          <strong style="font-size:12px;color:#059669;">3. TELEHEALTH &amp; MAIL-ORDER RX</strong>
-          <h3>State-by-State Patient Disposal Guides</h3>
-          <p style="font-size:13px;color:var(--muted);margin:0;">
-            Reduce patient support tickets for compounded or brand-name GLP-1, fertility (IVF), and insulin shipments with white-label 50-state disposal inserts, ZIP lookup widgets, or dataset licensing.
-          </p>
-          <div style="margin-top:auto;padding-top:6px;">
-            <button type="button" class="btn-sm js-pick-mode" data-mode="online_pharmacy_guide">Request Data / Insert License &darr;</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="grid-2" id="b2b-form-sec">
+    <div class="grid-2">
       <section class="card">
         <h2>Submit a Commercial or Partnership Request</h2>
         <div id="cityContextPill" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:var(--teal-bg);border:1px solid #99f6e4;font-size:12.5px;color:#115e59;font-weight:600;"></div>
 
         <div class="mode-tabs">
-          <button type="button" class="mode-tab active" data-mode="clinic">🏥 Clinic RMW / Hauler</button>
-          <button type="button" class="mode-tab" data-mode="pharmacy_listing">💊 Pharmacy Listing</button>
-          <button type="button" class="mode-tab" data-mode="online_pharmacy_guide">🌐 Telehealth / Data</button>
+          <button type="button" class="mode-tab active" data-mode="clinic">🏥 Clinic / Business RMW Pickup</button>
+          <button type="button" class="mode-tab" data-mode="partner">🤝 Mail-Back / Hauler Partner</button>
         </div>
 
         <form id="b2bForm" class="form-grid">
           <input type="hidden" name="inquiryMode" id="inquiryModeInput" value="clinic" />
           <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true"><label>Leave blank<input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
           <div class="form-row-2">
-            <label class="field">Practice / Pharmacy / Company Name *<input name="company" required maxlength="120" placeholder="e.g., Harbor Med-Spa / Oak Street Pharmacy" /></label>
+            <label class="field">Practice / Company Name *<input name="company" required maxlength="120" placeholder="e.g., Harbor Med-Spa / Family Dental" /></label>
             <label class="field">Contact Name *<input name="contactName" required maxlength="80" placeholder="Your full name" /></label>
           </div>
           <div class="form-row-2">
-            <label class="field">Work Email *<input name="email" type="email" required maxlength="120" placeholder="you@company.com" /></label>
+            <label class="field">Work Email *<input name="email" type="email" required maxlength="120" placeholder="you@clinic.com" /></label>
             <label class="field">Phone (Optional)<input name="phone" type="tel" maxlength="40" placeholder="(555) 123-4567" /></label>
           </div>
           <div class="form-row-2">
@@ -151,8 +112,8 @@
             <label class="field">City &amp; ZIP *<input name="city" id="b2bCityInput" required maxlength="100" placeholder="e.g., Los Angeles, CA 90021" /></label>
           </div>
           <label class="field">
-            <span id="notesPromptLabel">Facility Type &amp; Monthly Volume / Partnership Scope *</span>
-            <textarea name="notes" id="notesTextarea" required rows="4" maxlength="900" placeholder="e.g., GLP-1 med-spa generating ~4x 2-gallon sharps containers/month, or independent pharmacy offering $10 sharps container drop-off..."></textarea>
+            Facility Type &amp; Monthly Volume / Partnership Scope *
+            <textarea name="notes" required rows="4" maxlength="900" placeholder="e.g., GLP-1 med-spa generating ~4x 2-gallon sharps containers/month, or USPS mail-back vendor interested in regional sponsorship..."></textarea>
           </label>
           <button type="submit" id="b2bSubmitBtn" class="submit-btn">Submit Inquiry</button>
           <p id="b2bStatus" role="status" style="margin:0;font-size:13px;font-weight:700;"></p>
@@ -161,17 +122,17 @@
 
       <aside style="display:flex;flex-direction:column;gap:16px;">
         <section class="card">
-          <h2>Why Healthcare Brands Partner With Us</h2>
+          <h2>Who Uses Commercial RMW Pickup?</h2>
           <ul style="padding-left:18px;margin:0;font-size:13.5px;color:#334155;">
-            <li style="margin-bottom:6px;"><strong>High-Intent Patient Traffic:</strong> 124 verified drop-off locations across 36 US metros, 51 state/DC law profiles, and 19 Q&amp;A guides.</li>
-            <li style="margin-bottom:6px;"><strong>Strict YMYL Independence:</strong> Free public drop-offs are never pay-to-play; verified pharmacy listings and commercial placements are clearly disclosed.</li>
-            <li style="margin-bottom:6px;"><strong>Primary Empirical Dataset:</strong> See our <a href="/research/us-uk-sharps-disposal-data-2026/">2026 US &amp; UK Sharps Disposal Data Report</a> for fee distributions and refusal benchmarks.</li>
+            <li style="margin-bottom:6px;"><strong>GLP-1 / Weight-Loss Clinics &amp; Med-Spas:</strong> High-frequency syringe, pen, and vial disposal requiring Certificates of Destruction.</li>
+            <li style="margin-bottom:6px;"><strong>Independent Pharmacies &amp; Immunization Sites:</strong> Vaccine sharps and patient take-back kiosks.</li>
+            <li style="margin-bottom:6px;"><strong>Dental, Veterinary &amp; Tattoo Studios:</strong> Small-quantity generator mail-back boxes or scheduled route pickup.</li>
           </ul>
         </section>
         <section class="card" id="partners">
-          <h2>Direct Contact &amp; Editorial Standards</h2>
+          <h2>Mail-Back &amp; Medical Waste Partnerships</h2>
           <p style="font-size:13.5px;color:var(--muted);margin:0;">
-            Need multi-state RMW routing, pharmacy network onboarding, or custom patient education sheets? Submit the form or review our verification protocol on <a href="/about/">/about/</a>.
+            We partner with USPS-authorized sharps mail-back providers, OSHA-compliant medical waste haulers, and telehealth/GLP-1 patient support platforms. Free public drop-off listings always remain independent; commercial placements are clearly disclosed with <code>rel="sponsored"</code>.
           </p>
         </section>
       </aside>
@@ -179,19 +140,15 @@
   </main>
 
   <footer class="site-footer">
-    <div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+    <div style="max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
         <a href="/" style="color:#fff;font-weight:600">🇺🇸 US Sharps Map Home</a>
         <span>|</span>
-        <a href="/states/" style="color:#fff;font-weight:600">🏛️ 50-State Laws</a>
-        <span>|</span>
-        <a href="/guides/" style="color:#fff;font-weight:600">📚 Guides</a>
-        <span>|</span>
-        <a href="/uk/business/" style="color:#fff;font-weight:600">🇬🇧 UK Business</a>
-        <span>|</span>
         <a href="/about/" style="color:#fff;font-weight:600">About &amp; Developer</a>
         <span>|</span>
-        <a href="/feed.xml" style="color:#fff;font-weight:600">📡 RSS</a>
+        <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:600">🔋 Battery Disposal Map</a>
+        <span>|</span>
+        <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:600">Blog / Lab</a>
       </div>
       <div>© 2026 webmaster-kazu All rights reserved.</div>
     </div>
@@ -204,40 +161,12 @@
       const stateInput = document.getElementById('b2bStateInput');
       const cityInput = document.getElementById('b2bCityInput');
       const pill = document.getElementById('cityContextPill');
-      const notesLabel = document.getElementById('notesPromptLabel');
-      const notesArea = document.getElementById('notesTextarea');
 
-      const MODE_COPY = {
-        clinic: {
-          report: 'SHARPS - Commercial RMW Inquiry',
-          label: 'Facility Type & Monthly Container Volume *',
-          ph: 'e.g., GLP-1 med-spa generating ~4x 2-gallon sharps containers/month requiring OSHA/DOT manifests...'
-        },
-        pharmacy_listing: {
-          report: 'SHARPS - Pharmacy Verified Listing',
-          label: 'Counter Fee ($0 or $5-$15), Accepted Box Sizes & Hours *',
-          ph: 'e.g., Independent pharmacy accepting sealed 1-qt to 2-gal sharps containers Mon-Fri 9 AM-6 PM for $10/container...'
-        },
-        online_pharmacy_guide: {
-          report: 'SHARPS - Telehealth / Data Licensing',
-          label: 'Monthly Patient Shipments & Guide / Widget Requirements *',
-          ph: 'e.g., Telehealth GLP-1 clinic shipping to 35 states looking for state-specific patient disposal inserts...'
-        }
-      };
-
-      function setMode(m) {
-        modeInput.value = m;
-        tabs.forEach((b) => b.classList.toggle('active', b.getAttribute('data-mode') === m));
-        const cfg = MODE_COPY[m] || MODE_COPY.clinic;
-        notesLabel.textContent = cfg.label;
-        notesArea.placeholder = cfg.ph;
-      }
-
-      tabs.forEach((btn) => btn.addEventListener('click', () => setMode(btn.getAttribute('data-mode'))));
-      document.querySelectorAll('.js-pick-mode').forEach((btn) => {
+      tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
-          setMode(btn.getAttribute('data-mode'));
-          document.getElementById('b2b-form-sec').scrollIntoView({ behavior: 'smooth' });
+          const m = btn.getAttribute('data-mode');
+          modeInput.value = m;
+          tabs.forEach((b) => b.classList.toggle('active', b === btn));
         });
       });
 
@@ -257,8 +186,6 @@
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(form);
-        const m = fd.get('inquiryMode') || 'clinic';
-        const cfg = MODE_COPY[m] || MODE_COPY.clinic;
         btn.disabled = true;
         btn.textContent = 'Sending...';
         try {
@@ -267,11 +194,11 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               category: 'b2b',
-              inquiryMode: m,
-              reportType: cfg.report,
+              inquiryMode: fd.get('inquiryMode') || 'clinic',
+              reportType: fd.get('inquiryMode') === 'partner' ? 'SHARPS - Partner / Sponsor' : 'SHARPS - Commercial RMW Inquiry',
               company: fd.get('company') || '',
               contactName: fd.get('contactName') || '',
-              name: `[SHARPS B2B:${m}] ${fd.get('company')} (${fd.get('contactName')})`,
+              name: `[SHARPS B2B] ${fd.get('company')} (${fd.get('contactName')})`,
               email: fd.get('email') || '',
               phone: fd.get('phone') || '',
               state: fd.get('state') || '',

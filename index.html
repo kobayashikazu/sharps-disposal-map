@@ -30,6 +30,7 @@
 
   <!-- Preconnect only to essential map hosts -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
   <link rel="dns-prefetch" href="https://unpkg.com" />
   <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
@@ -416,58 +417,488 @@
     .micro-toast { position: fixed; right: 14px; bottom: 14px; z-index: 90; max-width: 340px; background: var(--navy); color: #f8fafc; border: 1px solid #334155; border-left: 4px solid #14b8a6; border-radius: 10px; padding: 10px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,0.22); display: flex; align-items: center; gap: 10px; }
     .micro-toast.hidden { display: none; }
     .micro-toast button { background: transparent; border: 0; color: #94a3b8; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+
+    /* === v5.3 Modern Map-First Open-Source Design System (shadcn/ui-inspired) === */
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #64748b;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --blue: #0f766e;
+      --blue-bg: #f0fdfa;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Calm Minimal White Sticky Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .header-inner { max-width: 1440px; padding: 10px 20px; gap: 16px; }
+    .brand { gap: 9px; color: var(--text); }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: #f0fdfa; border: 1px solid #99f6e4; color: var(--teal);
+      font-size: 16px;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; color: var(--navy); }
+    .nav-center { display: none; align-items: center; gap: 20px; }
+    @media (min-width: 860px) { .nav-center { display: flex; } }
+    .nav-link { font-size: 13.5px; font-weight: 500; color: #334155; transition: color 0.15s; white-space: nowrap; }
+    .nav-link:hover { color: var(--teal); }
+    .btn-report-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px;
+      background: #ffffff; color: var(--navy);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px; font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-report-top:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    /* Mobile Secondary Nav Strip */
+    .mobile-nav-strip {
+      display: flex; gap: 14px; overflow-x: auto; padding: 7px 16px;
+      background: #ffffff; border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .mobile-nav-strip::-webkit-scrollbar { display: none; }
+    .mobile-nav-strip a { font-size: 12px; font-weight: 600; color: #475569; white-space: nowrap; }
+    @media (min-width: 860px) { .mobile-nav-strip { display: none; } }
+
+    /* Compact Editorial Title Bar + Single-Row Search & Filter Toolbar */
+    .app-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0 13px;
+    }
+    .topbar-inner { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+    .topbar-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .topbar-head h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--navy); line-height: 1.25; }
+    .topbar-lead { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); max-width: 940px; line-height: 1.45; }
+    .toolbar-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .toolbar-search {
+      display: flex; align-items: center; gap: 6px;
+      flex: 1 1 320px; max-width: 430px;
+    }
+    .toolbar-input-wrap {
+      position: relative; flex: 1; display: flex; align-items: center;
+    }
+    .toolbar-input-wrap svg {
+      position: absolute; left: 11px; width: 15px; height: 15px; color: #64748b; pointer-events: none;
+    }
+    .toolbar-input {
+      width: 100%; padding: 8px 12px 8px 33px;
+      border-radius: 9px; border: 1px solid var(--border-strong);
+      background: #ffffff; color: var(--navy);
+      font-size: 13px; font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar-input:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--teal); }
+    .btn-find {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 15px; border-radius: 9px; border: 0;
+      background: var(--teal); color: #ffffff;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-find:hover { background: #115e59; }
+    .pill-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #ffffff;
+      color: #334155; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      user-select: none; transition: all 0.15s; white-space: nowrap;
+    }
+    .pill-toggle:hover { background: #f8fafc; border-color: #94a3b8; }
+    .pill-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .pill-toggle:has(input:checked) {
+      background: #f0fdfa; border-color: #5eead4; color: #0f766e; font-weight: 600;
+    }
+    .toolbar-select {
+      padding: 7px 11px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: #ffffff;
+      color: #334155; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      max-width: 195px;
+    }
+    .toolbar-select:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--teal); }
+    .btn-subtle {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: #f8fafc;
+      color: #475569; font-size: 12px; font-weight: 600;
+    }
+    .btn-subtle:hover { background: #f1f5f9; color: var(--navy); }
+
+    /* Split-Screen First-View Workspace */
+    .workspace-wrap {
+      max-width: 1440px; width: 100%; margin: 0 auto; padding: 0;
+    }
+    .workspace {
+      border-radius: 0; border-left: 0; border-right: 0; border-top: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: none;
+      height: 610px;
+    }
+    @media (min-width: 960px) {
+      .workspace {
+        height: min(690px, calc(100vh - 180px));
+        min-height: 540px;
+      }
+      .sidebar {
+        display: flex !important;
+        width: 415px;
+        flex-shrink: 0;
+        background: var(--bg);
+        border-right: 1px solid var(--border);
+      }
+      .mobile-tabs { display: none; }
+    }
+    .sidebar-header {
+      padding: 12px 16px 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 12;
+    }
+    .sidebar-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; color: var(--navy); font-weight: 700;
+    }
+    .sidebar-sub-note {
+      font-size: 11.5px; color: var(--light); margin-top: 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .metro-drawer { margin-top: 8px; }
+    .metro-drawer summary {
+      font-size: 11.5px; font-weight: 600; color: var(--teal); cursor: pointer;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .metro-drawer summary::-webkit-details-marker { display: none; }
+    .metro-drawer .chips { margin-top: 7px; max-height: 112px; overflow-y: auto; }
+    .chip {
+      border: 1px solid var(--border); background: #ffffff; color: #334155;
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 500;
+    }
+    .chip.active { background: var(--teal); color: #ffffff; border-color: var(--teal); font-weight: 600; }
+
+    /* Calm Hairline Facility Cards (Prototype-Matched) */
+    .spot-list { padding: 12px 14px 20px; gap: 11px; background: var(--bg); }
+    .spot-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .spot-card:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .spot-card.selected {
+      border-color: var(--border-strong);
+      border-left: 3.5px solid var(--teal);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.09);
+    }
+    .spot-title { font-size: 14px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; margin-bottom: 2px; }
+    .spot-addr { font-size: 12px; color: var(--light); margin-bottom: 8px; }
+    .tag {
+      border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 600;
+    }
+    .tag-conf-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .tag-conf-src { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+    .tag-conf-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .tag-state { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+    .tag-metro { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .spot-basis { font-size: 11.5px; color: var(--muted); margin: 7px 0 9px; line-height: 1.4; }
+    .btn-card-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: #ffffff;
+      color: var(--navy); font-size: 11.5px; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-card-action:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-card-primary {
+      background: var(--teal); color: #ffffff; border-color: var(--teal);
+    }
+    .btn-card-primary:hover { background: #115e59; border-color: #115e59; }
+    .micro-fb {
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;
+      font-size: 11px; color: var(--light);
+    }
+    .micro-btn {
+      padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fafaf9; color: #334155; font-size: 11px; font-weight: 600;
+    }
+    .micro-btn:hover { background: #f0fdfa; border-color: #5eead4; color: var(--teal); }
+
+    /* Serene Map & Floating Popover Styling */
+    .map-panel { background: #f1f5f9; }
+    .map-legend {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      color: #334155;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      box-shadow: var(--shadow-md) !important;
+      border: 1px solid var(--border);
+      padding: 0 !important;
+    }
+    .leaflet-popup-content { margin: 0 !important; width: auto !important; }
+    .leaflet-popup-tip { box-shadow: none !important; }
+    .pop-card { padding: 15px 16px; width: 286px; font-family: inherit; }
+    .pop-title { font-size: 14.5px; font-weight: 700; color: var(--navy); margin: 0 0 2px; line-height: 1.3; }
+    .pop-addr { font-size: 12px; color: var(--light); margin: 0 0 10px; }
+    .pop-meta { font-size: 12px; color: #334155; margin: 0 0 12px; display: flex; flex-direction: column; gap: 4px; }
+    .pop-meta strong { color: var(--navy); }
+    .pop-actions { display: flex; flex-direction: column; gap: 7px; }
+    .pop-btn-primary {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      background: var(--teal); color: #ffffff !important;
+      font-size: 12.5px; font-weight: 600; text-decoration: none !important;
+    }
+    .pop-btn-primary:hover { background: #115e59; }
+    .pop-btn-sec {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 8px 12px; border-radius: 9px;
+      background: #ffffff; color: var(--navy);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .pop-btn-sec:hover { background: #f8fafc; }
+
+    /* Below-the-Fold Hybrid SEO & Decision Sections */
+    .below-fold-wrap { max-width: 1240px; width: 100%; margin: 22px auto 0; padding: 0 16px; }
+    .decision-panel { max-width: 1240px; margin: 18px auto 0; padding: 0 16px; }
+    .decision-card { border: 1px solid var(--border); border-left: 3.5px solid var(--teal); box-shadow: var(--shadow-sm); }
+    .tools-strip { max-width: 1240px; margin: 16px auto 0; }
+    .tool-card { border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .main-content { max-width: 1240px; }
   </style>
 </head>
 <body>
 
+  <!-- v5.3 Calm Minimal Light Sticky Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="brand">
-        <div class="brand-icon" aria-hidden="true">💉</div>
-        <div style="min-width:0">
-          <div class="row" style="gap:8px">
-            <span class="brand-title">US Sharps &amp; Pen Disposal Map</span>
-            <span class="brand-badge">🇺🇸 50-State Law + 124 Sites (Fees &amp; Rules)</span>
-          </div>
-          <div class="brand-sub">Verified Drop-Off Fees, Refusal Alerts &amp; GLP-1 Pen Disposal for Ozempic®, Wegovy®, Mounjaro® &amp; Zepbound®</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
         </div>
+        <span class="brand-title">SharpsMap</span>
       </a>
-      <div class="row" style="gap:6px;flex-shrink:0">
-        <a href="/states/" class="btn btn-lang btn-xs">🏛️ 50-State Laws</a>
-        <a href="/free-sharps-containers/" class="btn btn-lang btn-xs">🎁 Free Boxes</a>
-        <a href="/guides/" class="btn btn-lang btn-xs">📚 Q&amp;A Guides</a>
-        <a href="#container-calc" class="btn btn-lang btn-xs">📏 Fit Calc</a>
-        <a href="#myth-hub" class="btn btn-lang btn-xs">🚫 Myths</a>
-        <a href="/sharps-disposal-kiosk/" class="btn btn-lang btn-xs">📦 Kiosks</a>
-        <a href="/mailback-kits-compare/" class="btn btn-lang btn-xs">📮 Mail-Back</a>
-        <a href="/business/" class="btn btn-lang btn-xs">🏥 Clinics</a>
-        <a href="/about/" class="btn btn-lang btn-xs">ℹ️ About</a>
-        <a href="/uk/" class="btn btn-lang btn-xs">🇬🇧 UK Edition</a>
+
+      <nav class="nav-center" aria-label="Primary navigation">
+        <a href="/states/" class="nav-link">50-State Laws</a>
+        <a href="/free-sharps-containers/" class="nav-link">Free Boxes</a>
+        <a href="/guides/" class="nav-link">Guides</a>
+        <a href="/research/" class="nav-link">Research</a>
+        <a href="/mailback-kits-compare/" class="nav-link">Mail-Back</a>
+        <a href="/uk/" class="nav-link">UK Edition</a>
+      </nav>
+
+      <div class="row" style="gap:8px;flex-shrink:0">
+        <button type="button" class="btn-report-top js-open-report" data-report-id="header-new-site" data-report-name="New or Updated Sharps Site">+ Report a Site</button>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <h1 id="dynamicH1">Sharps, Needle &amp; Syringe Drop-Off Near Me (Free US Map &amp; 50-State Laws)</h1>
-      <p id="dynamicLead" class="hero-lead">Find free sharps drop-off locations and free sharps containers near you for used needles, syringes, lancets, and Ozempic®/Wegovy®/Mounjaro®/Zepbound® pens. Check 50-state trash-ban laws, verified drop-off fees ($0 vs. $5–$15), CVS/Walgreens pharmacy rules, and container fill timelines.</p>
-      <form id="heroZipForm" class="hero-zip-form" role="search" aria-label="Find local sharps disposal options by ZIP code">
-        <input id="heroZipInput" type="search" inputmode="text" placeholder="Enter US ZIP code or city (e.g. 10001, 90012, Boston)" aria-label="Enter US ZIP code or city" />
-        <button type="submit" class="btn-hero-find">Find options</button>
-        <a href="#browse-cities" class="hero-alt-link">or choose state / city &darr;</a>
+  <nav class="mobile-nav-strip" aria-label="Mobile quick links">
+    <a href="/states/">50-State Laws</a>
+    <a href="/free-sharps-containers/">Free Boxes</a>
+    <a href="/guides/">Guides</a>
+    <a href="/research/">Research</a>
+    <a href="/mailback-kits-compare/">Mail-Back</a>
+    <a href="/sharps-disposal-kiosk/">Kiosks</a>
+    <a href="/uk/">UK Edition</a>
+    <a href="/about/">About</a>
+  </nav>
+
+  <!-- Compact Editorial Title & Single-Row Calm Search Toolbar -->
+  <section class="app-topbar" aria-label="Search sharps drop-off locations">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div>
+          <h1 id="dynamicH1">Sharps, Needle &amp; Syringe Drop-Off Near Me (Free US Map &amp; 50-State Laws)</h1>
+          <p id="dynamicLead" class="topbar-lead">Find verified free sharps drop-offs and containers across 36 US metros (124 mapped sites) + all 50-state rules for Ozempic®, Wegovy®, Mounjaro®, Zepbound® &amp; insulin needles.</p>
+        </div>
+        <span id="dataSourceBadge" class="tag tag-conf-src">124 Verified Sites</span>
+      </div>
+
+      <form id="heroZipForm" class="toolbar-row" role="search" aria-label="Search by ZIP code, city, or filter">
+        <div class="toolbar-search">
+          <div class="toolbar-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input id="searchInput" type="search" class="toolbar-input" placeholder="ZIP code, city, or hospital (e.g. 10001, Boston)..." aria-label="Search city, ZIP code, or site" />
+            <input id="heroZipInput" type="hidden" value="" />
+          </div>
+          <button type="submit" class="btn-find">Find options</button>
+          <button id="gpsBtn" type="button" class="btn-subtle" title="Sort by nearest sites in miles">📍 Nearest</button>
+        </div>
+
+        <label class="pill-toggle"><input id="freeOnlyCheck" type="checkbox" /> ✓ Free ($0)</label>
+        <label class="pill-toggle"><input id="kiosk24Check" type="checkbox" /> 24/7 Kiosk</label>
+        <label class="pill-toggle"><input id="weekendCheck" type="checkbox" /> Open Weekends</label>
+
+        <select id="routeDeviceSelect" class="toolbar-select" aria-label="Filter advice by injection device">
+          <option value="glp1_single">Device: GLP-1 Pen</option>
+          <option value="glp1_needle">Device: Ozempic® Needles</option>
+          <option value="insulin">Device: Insulin / Lancets</option>
+          <option value="pet">Device: Pet Insulin</option>
+        </select>
+
+        <select id="stateSelect" class="toolbar-select" aria-label="Filter map by State">
+          <option value="all">State: All (36 Metros)</option>
+        </select>
+
+        <button id="resetFiltersBtn" type="button" class="btn-subtle">Reset</button>
       </form>
-      <p style="margin:8px 0 0;font-size:12px;color:#94a3b8">
-        Covers 124 mapped representative sites across 36 metros + all 50-state rules &amp; $0 mail-back fallbacks if your ZIP has no listed site.
-      </p>
     </div>
   </section>
 
-  <!-- Dual Interactive Utility Strip: Device Selector + P0-1 Today's Answer 50-State Checker -->
+  <!-- First-View Split-Screen Map & Facility Sidebar -->
+  <section id="map-workspace" class="workspace-wrap" aria-label="Interactive Sharps Disposal Map and Directory">
+    <div class="mobile-tabs">
+      <button id="mobileTabMap" type="button" class="mobile-tab active">🗺️ Map View</button>
+      <button id="mobileTabList" type="button" class="mobile-tab">📋 Drop-Offs (<span id="mobileCountBadge">124</span>)</button>
+    </div>
+
+    <div class="workspace">
+      <aside id="sidebarPanel" class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-meta-row">
+            <span><strong id="resultCount">124</strong> mapped sites</span>
+            <span id="sortStatus" style="font-size:11.5px;font-weight:500;color:var(--light)">Default order</span>
+          </div>
+          <div class="sidebar-sub-note">
+            <span>Fee basis &amp; verification date shown per site</span>
+            <a href="#browse-cities" style="color:var(--teal);font-weight:600">All 50 states &darr;</a>
+          </div>
+          <details class="metro-drawer">
+            <summary>▾ Quick metro filter (30 cities)</summary>
+            <div class="chips" id="metroChips">
+            <button type="button" data-metro="all" class="chip active">All Cities</button>
+            <button type="button" data-metro="Los Angeles" class="chip">Los Angeles</button>
+            <button type="button" data-metro="San Diego" class="chip">San Diego</button>
+            <button type="button" data-metro="San Francisco" class="chip">SF</button>
+            <button type="button" data-metro="New York City" class="chip">NYC</button>
+            <button type="button" data-metro="Boston" class="chip">Boston</button>
+            <button type="button" data-metro="Seattle" class="chip">Seattle</button>
+            <button type="button" data-metro="Portland" class="chip">Portland</button>
+            <button type="button" data-metro="Milwaukee" class="chip">Milwaukee</button>
+            <button type="button" data-metro="Chicago" class="chip">Chicago</button>
+            <button type="button" data-metro="Northern NJ" class="chip">North NJ</button>
+            <button type="button" data-metro="Houston" class="chip">Houston</button>
+            <button type="button" data-metro="Dallas-Fort Worth" class="chip">DFW</button>
+            <button type="button" data-metro="Austin" class="chip">Austin</button>
+            <button type="button" data-metro="Phoenix" class="chip">Phoenix</button>
+            <button type="button" data-metro="Atlanta" class="chip">Atlanta</button>
+            <button type="button" data-metro="Denver" class="chip">Denver</button>
+            <button type="button" data-metro="Philadelphia" class="chip">Philadelphia</button>
+            <button type="button" data-metro="Tampa Bay" class="chip">Tampa Bay</button>
+            <button type="button" data-metro="Miami" class="chip">Miami</button>
+            <button type="button" data-metro="Minneapolis-St. Paul" class="chip">Minneapolis</button>
+            <button type="button" data-metro="Providence" class="chip">Providence</button>
+            <button type="button" data-metro="Las Vegas" class="chip">Las Vegas</button>
+            <button type="button" data-metro="Detroit" class="chip">Detroit</button>
+            <button type="button" data-metro="Charlotte" class="chip">Charlotte</button>
+            <button type="button" data-metro="Raleigh-Durham" class="chip">Raleigh</button>
+            <button type="button" data-metro="Nashville" class="chip">Nashville</button>
+            <button type="button" data-metro="Columbus" class="chip">Columbus</button>
+            <button type="button" data-metro="Salt Lake City" class="chip">Salt Lake</button>
+            <button type="button" data-metro="St. Louis" class="chip">St. Louis</button>
+          </div>
+          </details>
+        </div>
+
+        <div id="spotList" class="spot-list"></div>
+      </aside>
+
+      <div id="mapPanel" class="map-panel">
+        <div id="mapPlaceholder" class="map-placeholder">Loading interactive US sharps drop-off map...</div>
+        <div id="map"></div>
+        <div class="map-legend">
+          <strong>Legend</strong><br />
+          <span class="dot" style="background:#0f766e"></span>Free ($0)
+          <span class="dot" style="background:#2563eb;margin-left:6px"></span>24/7 Kiosk
+          <span class="dot" style="background:#d97706;margin-left:6px"></span>Fee / Alert
+          <span class="dot" style="background:#dc2626;margin-left:6px"></span>High Refusal
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Remote Area Auto-Suggestion Banner (Triggered if GPS nearest site > 25 miles) -->
+  <div id="remoteAreaAlert" class="remote-alert hidden" role="status"></div>
+
+  <!-- Below-the-Fold Decision Panel (Optional Device & Container Comparison) -->
+  <section id="decisionRoutePanel" class="decision-panel" aria-labelledby="decision-route-heading">
+    <div class="decision-card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <div style="font-size:14.5px;font-weight:700;color:var(--navy)" id="decision-route-heading">
+          Compare Your Disposal Options <span style="font-size:12px;font-weight:500;color:var(--muted)">&middot; Local $0 drop-off vs. USPS mail-back &amp; phone check</span>
+        </div>
+        <label style="font-size:12px;font-weight:600;color:var(--muted)">Container size:
+          <select id="routeSizeSelect" class="toolbar-select" style="padding:4px 10px;margin-left:4px" aria-label="Select sharps container size">
+            <option value="1-quart">1-Quart (Kiosk-Friendly)</option>
+            <option value="1-gallon">1-Gallon (Standard)</option>
+            <option value="2-gallon">2-Gallon (Bulky GLP-1 Pens)</option>
+          </select>
+        </label>
+      </div>
+      <div class="decision-grid" style="margin-top:10px">
+        <div class="route-opt opt-free" id="routeOptionA">
+          <span class="tag tag-conf-ok">Option A &middot; Free ($0) Local Route</span>
+          <h3>Loading best local option...</h3>
+          <p>Enter a ZIP code or select a city above to rank nearby verified drop-offs.</p>
+        </div>
+        <div class="route-opt" id="routeOptionB">
+          <span class="tag tag-state">Option B &middot; Car-Free / Mail-Back</span>
+          <h3>USPS Mail-Back &amp; $0 Programs</h3>
+          <p>California residents qualify for $0 prepaid USPS mail-back via MED-Project. Outside CA, compare Walgreens (~$27) or PureWay 2-gal (~$55).</p>
+          <a href="/mailback-kits-compare/" class="btn-card-action" data-track-action="route_mailback_compare">Compare Mail-Back Kits &rarr;</a>
+        </div>
+        <div class="route-opt" id="routeOptionScript">
+          <span class="tag tag-metro">Before You Go &middot; 15-Sec Call Script</span>
+          <h3>Avoid Counter Turnaways</h3>
+          <div id="decisionScriptText" class="script-box">"Hi, I'm a local resident. Do you currently accept sealed 1-quart home sharps containers, and is there any fee or appointment required?"</div>
+          <button type="button" id="copyDecisionScriptBtn" class="btn-card-action btn-card-primary" data-track-action="copy_decision_script">📞 Copy Phone Script</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Below-the-Fold Interactive Tools: Device Rules + 50-State Law Checker -->
   <section class="tools-strip" aria-label="Device Guide and 50-State Law Checker">
     <div class="tool-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap">
-        <strong style="font-size:13px">💊 Step 1: What Are You Disposing Of?</strong>
-        <span id="dataSourceBadge" class="tag tag-state">Loading Drop-Off Sites...</span>
+        <strong style="font-size:13.5px;color:var(--navy)">Device-Specific Disposal Rules</strong>
+        <a href="/free-sharps-containers/" style="font-size:12px;color:var(--teal);font-weight:600">Free $0 Containers &rarr;</a>
       </div>
       <div class="seg-control">
         <button type="button" data-device="glp1" class="device-btn seg-btn active">GLP-1 / Insulin Pens</button>
@@ -484,7 +915,7 @@
       </div>
       <div id="deviceSyringes" class="device-callout hidden">
         <strong>Loose Needles, Syringes &amp; Blood-Glucose Lancets:</strong>
-        Never recap, bend, or clip needles, and <strong>never add bleach</strong>. Seal at 3/4 full, check exact container-size &amp; fee rules below (to prevent drop-off refusal), or use a <a href="#mailback-compare">USPS mail-back kit</a>.
+        Never recap, bend, or clip needles, and <strong>never add bleach</strong>. Seal at 3/4 full, check exact container-size &amp; fee rules above (to prevent drop-off refusal), or use a <a href="#mailback-compare">USPS mail-back kit</a>.
       </div>
       <div id="deviceEpipen" class="device-callout warn hidden">
         <strong>⚠️ EpiPen® &amp; Pre-Filled Auto-Injectors:</strong>
@@ -493,7 +924,7 @@
     </div>
 
     <div class="tool-card">
-      <strong style="font-size:13px;display:block;margin-bottom:6px">⚖️ Step 2: Today's Answer — 50-State Trash Law &amp; $0 Route Checker</strong>
+      <strong style="font-size:13.5px;display:block;margin-bottom:6px;color:var(--navy)">50-State Sharps Trash Law &amp; $0 Route Checker</strong>
       <select id="lawStateSelect" class="select" aria-label="Select your US state to check sharps law">
         <option value="">Select your state (All 50 States + DC)...</option>
         <option value="AL">Alabama (AL)</option>
@@ -550,137 +981,6 @@
       </select>
       <div id="lawResultBox" class="law-result">
         Rules split across <strong>3 layers</strong> (State law &rarr; County/City ordinance &rarr; Local hauler/facility policy). Pick your state above for an instant legality verdict, official citation, and $0 free route.
-      </div>
-    </div>
-  </section>
-
-  <!-- P2 Remote Area Auto-Suggestion Banner (Triggered if GPS nearest site > 25 miles) -->
-  <div id="remoteAreaAlert" class="remote-alert hidden" role="status"></div>
-
-  <!-- v4.9 Optimal Disposal Route Decision Panel -->
-  <section id="decisionRoutePanel" class="decision-panel" aria-labelledby="decision-route-heading">
-    <div class="decision-card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
-        <div style="font-size:14.5px;font-weight:800;color:var(--navy)" id="decision-route-heading">
-          🧭 Compare Your Disposal Options <span style="font-size:11.5px;font-weight:600;color:var(--teal)">(Optional: Refine by Device &amp; Container)</span>
-        </div>
-        <div style="font-size:11.5px;color:var(--light)">Updates automatically with your map search &amp; device</div>
-      </div>
-      <div class="decision-controls">
-        <label style="font-size:12px;font-weight:700;color:var(--muted)">Device:
-          <select id="routeDeviceSelect" aria-label="Select injection device">
-            <option value="glp1_single">Mounjaro® / Zepbound® / Wegovy® (Single-Dose Pen)</option>
-            <option value="glp1_needle">Ozempic® / Saxenda® (Screw-On Pen Needles)</option>
-            <option value="insulin">Insulin Syringes / Pen Needles / Lancets</option>
-            <option value="pet">Pet Insulin Needles (Dog / Cat)</option>
-          </select>
-        </label>
-        <label style="font-size:12px;font-weight:700;color:var(--muted)">Container:
-          <select id="routeSizeSelect" aria-label="Select sharps container size">
-            <option value="1-quart">1-Quart Box (Small / Kiosk-Friendly)</option>
-            <option value="1-gallon">1-Gallon Box (Standard)</option>
-            <option value="2-gallon">2-Gallon Box (Bulky GLP-1 Pens)</option>
-          </select>
-        </label>
-      </div>
-      <div class="decision-grid">
-        <div class="route-opt opt-free" id="routeOptionA">
-          <span class="tag tag-conf-ok">Option A &middot; $0 Free Local Route</span>
-          <h3>Loading best local $0 option...</h3>
-          <p>Use the search bar or GPS button below to rank the nearest verified free drop-off for your container.</p>
-        </div>
-        <div class="route-opt" id="routeOptionB">
-          <span class="tag tag-state">Option B &middot; Car-Free / Mail-Back</span>
-          <h3>USPS Mail-Back &amp; $0 Programs</h3>
-          <p>California residents get $0 prepaid USPS mail-back via MED-Project. Outside CA, compare Walgreens (~$27) or PureWay 2-gal (~$55).</p>
-          <a href="/mailback-kits-compare/" class="btn btn-outline btn-xs" data-track-action="route_mailback_compare">Compare All Mail-Back Kits &rarr;</a>
-        </div>
-        <div class="route-opt" id="routeOptionScript">
-          <span class="tag tag-metro">Before You Go &middot; Phone Script</span>
-          <h3>Confirm in 15 Seconds (Avoid Refusal)</h3>
-          <div id="decisionScriptText" class="script-box">"Hi, I'm a local resident. Do you currently accept sealed 1-quart home sharps containers, and is there any fee or appointment required?"</div>
-          <button type="button" id="copyDecisionScriptBtn" class="btn btn-blue btn-xs" data-track-action="copy_decision_script">📞 Copy Phone Script</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Map & Sidebar -->
-  <section id="map-workspace" class="workspace-wrap">
-    <div class="mobile-tabs">
-      <button id="mobileTabMap" type="button" class="mobile-tab active">🗺️ Map View</button>
-      <button id="mobileTabList" type="button" class="mobile-tab">📋 Drop-Offs (<span id="mobileCountBadge">0</span>)</button>
-    </div>
-
-    <div class="workspace">
-      <aside id="sidebarPanel" class="sidebar">
-        <div class="filter-box">
-          <div class="row">
-            <input id="searchInput" type="search" class="input" placeholder="Search city, ZIP (e.g. 90021, 60540), or site..." aria-label="Search city, ZIP code, or site" />
-            <button id="gpsBtn" type="button" class="btn btn-blue" title="Find nearest sites in miles">📍 Nearest</button>
-          </div>
-          <div class="grid-2" style="margin-top:8px">
-            <select id="stateSelect" class="select" aria-label="Filter map by State">
-              <option value="all">All Mapped States</option>
-            </select>
-            <button id="resetFiltersBtn" type="button" class="btn btn-ghost">Reset Filters</button>
-          </div>
-          <div class="chips" id="metroChips">
-            <button type="button" data-metro="all" class="chip active">All Cities</button>
-            <button type="button" data-metro="Los Angeles" class="chip">Los Angeles</button>
-            <button type="button" data-metro="San Diego" class="chip">San Diego</button>
-            <button type="button" data-metro="San Francisco" class="chip">SF</button>
-            <button type="button" data-metro="New York City" class="chip">NYC</button>
-            <button type="button" data-metro="Boston" class="chip">Boston</button>
-            <button type="button" data-metro="Seattle" class="chip">Seattle</button>
-            <button type="button" data-metro="Portland" class="chip">Portland</button>
-            <button type="button" data-metro="Milwaukee" class="chip">Milwaukee</button>
-            <button type="button" data-metro="Chicago" class="chip">Chicago</button>
-            <button type="button" data-metro="Northern NJ" class="chip">North NJ</button>
-            <button type="button" data-metro="Houston" class="chip">Houston</button>
-            <button type="button" data-metro="Dallas-Fort Worth" class="chip">DFW</button>
-            <button type="button" data-metro="Austin" class="chip">Austin</button>
-            <button type="button" data-metro="Phoenix" class="chip">Phoenix</button>
-            <button type="button" data-metro="Atlanta" class="chip">Atlanta</button>
-            <button type="button" data-metro="Denver" class="chip">Denver</button>
-            <button type="button" data-metro="Philadelphia" class="chip">Philadelphia</button>
-            <button type="button" data-metro="Tampa Bay" class="chip">Tampa Bay</button>
-            <button type="button" data-metro="Miami" class="chip">Miami</button>
-            <button type="button" data-metro="Minneapolis-St. Paul" class="chip">Minneapolis</button>
-            <button type="button" data-metro="Providence" class="chip">Providence</button>
-            <button type="button" data-metro="Las Vegas" class="chip">Las Vegas</button>
-            <button type="button" data-metro="Detroit" class="chip">Detroit</button>
-            <button type="button" data-metro="Charlotte" class="chip">Charlotte</button>
-            <button type="button" data-metro="Raleigh-Durham" class="chip">Raleigh</button>
-            <button type="button" data-metro="Nashville" class="chip">Nashville</button>
-            <button type="button" data-metro="Columbus" class="chip">Columbus</button>
-            <button type="button" data-metro="Salt Lake City" class="chip">Salt Lake</button>
-            <button type="button" data-metro="St. Louis" class="chip">St. Louis</button>
-          </div>
-          <div class="checks">
-            <label><input id="freeOnlyCheck" type="checkbox" /> $0 Free Only</label>
-            <label><input id="kiosk24Check" type="checkbox" /> 24/7 Kiosks</label>
-            <label><input id="weekendCheck" type="checkbox" /> Open Weekends</label>
-          </div>
-          <div class="row" style="justify-content:space-between;margin-top:8px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:var(--light)">
-            <span>Showing <strong id="resultCount" style="color:var(--text)">124</strong> drop-off sites (fees shown)</span>
-            <span id="sortStatus">Default order</span>
-          </div>
-        </div>
-
-        <div id="spotList" class="spot-list"></div>
-      </aside>
-
-      <div id="mapPanel" class="map-panel">
-        <div id="mapPlaceholder" class="map-placeholder">🗺️ Loading interactive US sharps drop-off map...</div>
-        <div id="map"></div>
-        <div class="map-legend">
-          <strong>Map Legend</strong><br />
-          <span class="dot" style="background:#059669"></span>$0 Free
-          <span class="dot" style="background:#2563eb;margin-left:6px"></span>24/7 Kiosk
-          <span class="dot" style="background:#d97706;margin-left:6px"></span>Fee / Soft Alert
-          <span class="dot" style="background:#dc2626;margin-left:6px"></span>High Refusal
-        </div>
       </div>
     </div>
   </section>
@@ -1243,7 +1543,8 @@
         map.setView([window.__CITY_CONTEXT__.lat, window.__CITY_CONTEXT__.lng], window.__CITY_CONTEXT__.zoom || 10);
       }
       L.control.zoom({ position: 'topright' }).addTo(map);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+      const cartoTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+      cartoTiles.on('tileerror', () => { if (!map._osmFallback) { map._osmFallback = true; L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map); } });
       markersLayer = L.layerGroup().addTo(map);
       el('mapPlaceholder').classList.add('hidden');
       renderMarkers(getFiltered());
@@ -1307,10 +1608,10 @@
         ? '#dc2626'
         : (sig.feeSurprise || sig.severity === 'soft' || !s.freeDropOff)
           ? '#d97706'
-          : (s.kiosk24h ? '#2563eb' : '#059669');
+          : (s.kiosk24h ? '#2563eb' : '#0f766e');
       return L.divIcon({
-        html: `<svg width="26" height="26" viewBox="0 0 32 32"><path fill="${color}" stroke="#fff" stroke-width="2" d="M16 2C9.9 2 5 6.9 5 13c0 7.5 11 17 11 17s11-9.5 11-17c0-6.1-4.9-11-11-11z"/><circle cx="16" cy="13" r="4.5" fill="#fff"/></svg>`,
-        className: 'sh-pin', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -22]
+        html: `<svg width="28" height="28" viewBox="0 0 32 32" style="filter:drop-shadow(0 2px 4px rgba(15,23,42,.22))"><path fill="${color}" stroke="#ffffff" stroke-width="2.2" d="M16 2C9.9 2 5 6.9 5 13c0 7.5 11 17 11 17s11-9.5 11-17c0-6.1-4.9-11-11-11z"/><circle cx="16" cy="13" r="4.2" fill="#ffffff"/></svg>`,
+        className: 'sh-pin', iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -24]
       });
     }
 
@@ -1318,22 +1619,17 @@
       const sig = getSpotSignals(s);
       const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
       return `
-        <div style="padding:10px;font-size:12px;width:285px">
-          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px">
-            <span class="tag tag-state">${esc(s.state)}</span>
-            ${sig.feeTagHtml}
-            ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">📞 Call First</span>'}
-            ${sig.refusalTagHtml}
+        <div class="pop-card">
+          <div class="pop-title">${esc(s.name)}</div>
+          <div class="pop-addr">${esc(s.address)}</div>
+          <div class="pop-meta">
+            <div><strong>Hours:</strong> ${esc(s.hours)}</div>
+            <div><strong>Container:</strong> ${esc(s.containerMaxSize || 'Standard sealed rigid box')}</div>
+            <div><strong>Fee:</strong> ${esc(getFeeBasisLine(s, sig))}</div>
           </div>
-          <strong style="font-size:13px;display:block;margin-bottom:4px">${esc(s.name)}</strong>
-          <div style="color:#475569;margin-bottom:3px">📍 ${esc(s.address)}</div>
-          <div style="color:${sig.feeSurprise ? '#92400e' : '#0f766e'};font-weight:700;font-size:11px;margin-bottom:3px">💵 ${esc(sig.feeDisplay)}</div>
-          <div style="color:#64748b;font-size:11px;margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} — ${esc(s.containerRule || '')}</div>
-          <div style="color:#64748b;font-size:11px;margin-bottom:3px">🕒 ${esc(s.hours)}</div>
-          <div style="color:#64748b;font-size:11px;margin-bottom:8px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-xs" style="flex:1">Directions ↗</a>
-            <button type="button" class="btn btn-outline btn-xs js-open-report" data-report-id="${esc(s.id)}" data-report-name="${esc(s.name)}">Verify / Refusal</button>
+          <div class="pop-actions">
+            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="pop-btn-primary" data-track-action="directions_popup">Get Directions ↗</a>
+            <button type="button" class="pop-btn-sec js-copy-call-script" data-spot-name="${esc(s.name)}" data-spot-size="${esc(s.containerMaxSize || '1-quart')}" data-track-action="copy_call_script_popup">📞 Copy Phone Script</button>
           </div>
         </div>
       `;
@@ -1389,7 +1685,7 @@
       if (ageDays > 120 || tier === 'unverified') return '<span class="tag tag-conf-warn">Needs recheck</span>';
       if (tier === 'facility_confirmed') return '<span class="tag tag-conf-ok">Facility confirmed</span>';
       if (tier === 'community_reported') return '<span class="tag tag-conf-warn">User report</span>';
-      return '<span class="tag tag-conf-ok">Official source</span>';
+      return '<span class="tag tag-conf-src">Official source</span>';
     }
 
     function getShortFeeTagHtml(s, sig) {
@@ -1541,31 +1837,28 @@
         const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}`;
         return `
           <article data-id="${esc(s.id)}" class="spot-card${s.id === state.selectedId ? ' selected' : ''}">
-            <div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:5px">
-              <div class="row" style="gap:4px;flex-wrap:wrap">
-                <span class="tag tag-state">${esc(s.state)}</span>
-                ${getShortFeeTagHtml(s, sig)}
-                ${getConfidenceBadgeHtml(s)}
-                ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">Call first</span>'}
-                ${sig.refusalTagHtml}
-              </div>
+            <div class="row" style="justify-content:space-between;align-items:flex-start;gap:6px">
+              <div class="spot-title">${esc(s.name)}</div>
               ${dist}
             </div>
-            <div style="font-size:13px;font-weight:700;margin-bottom:3px">${esc(s.name)}</div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:3px">📍 ${esc(s.address)}</div>
-            <div style="font-size:11px;color:${sig.feeSurprise || !s.freeDropOff ? 'var(--amber)' : 'var(--teal)'};font-weight:700;margin-bottom:3px">💵 ${esc(getFeeBasisLine(s, sig))}</div>
-            <div style="font-size:11px;color:var(--light);margin-bottom:3px">📦 ${esc(s.containerMaxSize || '')} &middot; 🕒 ${esc(s.hours)}</div>
-            <div style="font-size:11px;color:var(--light);margin-bottom:5px">📅 ${esc(formatLastChecked(s.updatedAt))}</div>
-            <div class="row" style="gap:5px;margin-top:6px;flex-wrap:wrap">
-              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-xs" style="flex:1" data-track-action="directions_card">🗺️ Directions ↗</a>
-              <button type="button" class="btn btn-outline btn-xs js-copy-call-script" data-spot-name="${esc(s.name)}" data-spot-size="${esc(s.containerMaxSize || '1-quart')}" data-track-action="copy_call_script_card">📞 Call Script</button>
-              <button type="button" class="btn btn-outline btn-xs js-open-report" data-report-id="${esc(s.id)}" data-report-name="${esc(s.name)}">Verify / Refusal</button>
+            <div class="spot-addr">${esc(s.address)}</div>
+            <div class="row" style="gap:5px;flex-wrap:wrap">
+              ${getShortFeeTagHtml(s, sig)}
+              ${getConfidenceBadgeHtml(s)}
+              ${s.kiosk24h ? '<span class="tag tag-metro">24/7 Kiosk</span>' : '<span class="tag tag-state">Call first</span>'}
+              ${sig.refusalTagHtml}
+            </div>
+            <div class="spot-basis">${esc(getFeeBasisLine(s, sig))} &middot; ${esc(formatLastChecked(s.updatedAt))}</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap">
+              <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn-card-action" data-track-action="directions_card">↗ Directions</a>
+              <button type="button" class="btn-card-action js-copy-call-script" data-spot-name="${esc(s.name)}" data-spot-size="${esc(s.containerMaxSize || '1-quart')}" data-track-action="copy_call_script_card">📞 Call Script</button>
+              <button type="button" class="btn-card-action js-open-report" style="margin-left:auto;color:var(--light)" data-report-id="${esc(s.id)}" data-report-name="${esc(s.name)}">Report</button>
             </div>
             <div class="micro-fb" data-spot-id="${esc(s.id)}" data-spot-name="${esc(s.name)}" data-spot-state="${esc(s.state)}" data-spot-city="${esc(s.city)}">
-              <span class="micro-fb-prompt">${s.freeDropOff ? 'Still free ($0)?' : 'Info accurate?'} <span style="color:var(--light)">(1 tap)</span></span>
+              <span class="micro-fb-prompt">${s.freeDropOff ? 'Still free?' : 'Accurate?'}</span>
               <div class="micro-fb-btns">
                 <button type="button" class="micro-btn js-micro-fb" data-outcome="${s.freeDropOff ? 'verified_free' : 'verified_accurate'}">👍 Yes</button>
-                <button type="button" class="micro-btn js-micro-fb" data-outcome="refused_or_fee">🚫 Refused / Fee</button>
+                <button type="button" class="micro-btn js-micro-fb" data-outcome="refused_or_fee">🚫 Refused</button>
               </div>
             </div>
           </article>
@@ -1829,18 +2122,17 @@
       wrap.innerHTML = `<span style="color:var(--teal);font-weight:700">✓ Reason saved (${esc(btn.textContent)}) — thank you!</span>`;
     }
 
-    // v5.0 Hero ZIP Search Form -> Sync with map search & scroll to results
+    // v5.3 Calm Search Toolbar Form -> Filter live, fit map bounds & switch mobile tab to list if narrowed
     if (el('heroZipForm')) {
       el('heroZipForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const q = (el('heroZipInput') && el('heroZipInput').value || '').trim();
-        if (el('searchInput')) {
-          el('searchInput').value = q;
-          el('searchInput').dispatchEvent(new Event('input', { bubbles: true }));
-        }
+        const q = (el('searchInput') && el('searchInput').value || '').trim();
+        state.cityContextActive = false;
+        state.query = q;
+        render();
+        fitToFiltered();
+        if (window.innerWidth < 960 && q) setMobileView('list');
         window.__sharpsTrack('hero_zip_search', q || 'empty');
-        const target = el('decisionRoutePanel') || el('map-workspace');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
 
