@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-21",
   "free_programs": [
     {
       "name": "MED-Project California (Statewide SB 212)",
@@ -64,6 +64,112 @@
       "name": "Accredo Specialty Pharmacy Free Mail-Back",
       "ended_note": "Discontinued complimentary mail-back boxes and redirects callers to general directories.",
       "alternative": "Check your state hub under /states/ or compare prepaid USPS mail-back options."
+    }
+  ],
+  "disclosure_note": "Free-First Editorial Policy: We always highlight $0 state, municipal, hospital, and manufacturer programs first. Commercial mail-back links below may include affiliate or referral links that earn a small commission at no extra cost to you—helping fund our independent facility, law, and public-data audits.",
+  "commercial_kits": [
+    {
+      "id": "pureway_2gal_glp1",
+      "name": "PureWay 2-Gallon Sharps Mail-Back System",
+      "region": "US",
+      "active": true,
+      "is_commercial": true,
+      "categories": [
+        "glp1_bulky",
+        "pet_and_general"
+      ],
+      "badge": "Best Value for Bulky GLP-1 Pens",
+      "price_benchmark": "~$50–$65 all-in",
+      "cost_per_pen_note": "~$0.90–$1.10 / pen",
+      "size_label": "2-Gallon (~60 bulky GLP-1 pens = 1+ year)",
+      "pet_ok": "Yes (All 50 states, no Rx required)",
+      "privacy_note": "Includes FDA-cleared box, prepaid USPS return label & online destruction tracking.",
+      "official_url": "https://www.pureway.com/sharps-disposal-by-mail",
+      "affiliate_url": "",
+      "cta": "Check PureWay 2-Gal Price"
+    },
+    {
+      "id": "pureway_1gal_standard",
+      "name": "PureWay 1-Gallon Sharps Mail-Back System",
+      "region": "US",
+      "active": true,
+      "is_commercial": true,
+      "categories": [
+        "glp1_bulky",
+        "budget_insulin",
+        "pet_and_general"
+      ],
+      "badge": "Most Popular Mid-Size",
+      "price_benchmark": "~$35–$45 all-in",
+      "cost_per_pen_note": "~$1.20–$1.50 / pen",
+      "size_label": "1-Gallon (~30 bulky pens or ~400+ pen needles)",
+      "pet_ok": "Yes (All 50 states, no Rx required)",
+      "privacy_note": "Compact footprint for apartments; prepaid USPS return & manifest included.",
+      "official_url": "https://www.pureway.com/sharps-disposal-by-mail",
+      "affiliate_url": "",
+      "cta": "Check PureWay 1-Gal Price"
+    },
+    {
+      "id": "walgreens_mailback_kit",
+      "name": "Walgreens Prepaid Sharps Mail-Back Kit",
+      "region": "US",
+      "active": true,
+      "is_commercial": true,
+      "categories": [
+        "budget_insulin",
+        "pet_and_general"
+      ],
+      "badge": "Lowest Commercial Entry Cost",
+      "price_benchmark": "~$27 benchmark",
+      "cost_per_pen_note": "Best for needles/lancets",
+      "size_label": "1-Quart / 2-Quart (~7–14 bulky pens; ~130–260 pen needles)",
+      "pet_ok": "Yes (No Rx required)",
+      "privacy_note": "Lowest retail price benchmark when in stock; local store inventory fluctuates.",
+      "official_url": "https://www.walgreens.com/search/results.jsp?Ntt=sharps+mail+back+container",
+      "affiliate_url": "",
+      "cta": "Check Walgreens Stock"
+    },
+    {
+      "id": "sharps_compliance_recovery",
+      "name": "Sharps Compliance / Stericycle Recovery System",
+      "region": "US",
+      "active": true,
+      "is_commercial": true,
+      "categories": [
+        "compliance_manifest",
+        "glp1_bulky",
+        "pet_and_general"
+      ],
+      "badge": "Formal Tracking Manifest",
+      "price_benchmark": "~$45–$88 all-in",
+      "cost_per_pen_note": "Includes formal manifest",
+      "size_label": "1-Gallon to 3-Gallon USPS-authorized mail-back",
+      "pet_ok": "Yes (All 50 states)",
+      "privacy_note": "Widely used for home-care & small-practice tracking documentation; higher retail price per box.",
+      "official_url": "https://www.sharpsinc.com/sharps-recovery-system",
+      "affiliate_url": "",
+      "cta": "Check Recovery Systems"
+    },
+    {
+      "id": "amazon_usps_mailback_search",
+      "name": "FDA-Cleared USPS Mail-Back Boxes (Amazon Benchmark)",
+      "region": "US",
+      "active": true,
+      "is_commercial": true,
+      "categories": [
+        "budget_insulin",
+        "glp1_bulky",
+        "pet_and_general"
+      ],
+      "badge": "Fast Prime Shipping",
+      "price_benchmark": "~$32–$68 all-in",
+      "cost_per_pen_note": "Verify USPS return label included",
+      "size_label": "1-Quart, 1-Gallon & 2-Gallon prepaid mail-back kits",
+      "pet_ok": "Yes — confirm 'Prepaid USPS Return Included' before checkout",
+      "privacy_note": "Watch out for cheap $8–$12 empty-only containers that do NOT include disposal or return postage.",
+      "official_url": "https://www.amazon.com/s?k=usps+prepaid+sharps+mail+back+container+fda+cleared",
+      "affiliate_url": "",
+      "cta": "Compare on Amazon"
     }
   ]
 }

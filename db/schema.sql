@@ -42,3 +42,24 @@ CREATE INDEX IF NOT EXISTS idx_submissions_ip_created ON submissions(ip_hash, cr
 --
 -- 3) Resolve a fixed sticky issue (e.g., after re-verifying a kiosk reopened or fee changed back to $0):
 --    UPDATE submissions SET status = 'resolved' WHERE spot_id = 'SPOT_ID_HERE' AND outcome IN ('refused_type_b','refused_type_d','accepted_fee');
+
+-- =============================================================================
+-- v5.4 Privacy-First Outbound Click & Route Success Analytics (No PII / No IP)
+-- =============================================================================
+CREATE TABLE IF NOT EXISTS outbound_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_name TEXT NOT NULL,
+  target TEXT DEFAULT '',
+  page_path TEXT DEFAULT '',
+  country TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_outbound_event_created ON outbound_events(event_name, created_at DESC);
+
+-- Sample 30-day partner & conversion pitch metrics query:
+--   SELECT event_name, target, COUNT(*) AS clicks
+--   FROM outbound_events
+--   WHERE created_at >= datetime('now', '-30 days')
+--   GROUP BY event_name, target
+--   ORDER BY clicks DESC LIMIT 30;

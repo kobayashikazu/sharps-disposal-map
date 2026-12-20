@@ -1675,6 +1675,10 @@
         window.__sharpsEvents = window.__sharpsEvents || [];
         window.__sharpsEvents.push({ action, detail: detail || '', ts: Date.now() });
         if (typeof window.gtag === 'function') window.gtag('event', action, { event_category: 'route_success', event_label: detail || '' });
+        if (/^(directions_|copy_call_script|copy_decision_script|route_|zero_|hero_zip_search|micro_feedback_)/.test(String(action || ''))) {
+          const payload = JSON.stringify({ event: String(action), target: String(detail || '').slice(0, 160), page: location.pathname });
+          if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }));
+        }
       } catch (e) {}
     };
 
