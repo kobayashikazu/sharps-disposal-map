@@ -1,0 +1,46 @@
+name: IndexNow Notify (Bing & Search Engines)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "spots.json"
+      - "data/*.json"
+      - "functions/*.js"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Submission mode: changed (latest commit) or all (full 135-URL sitemap)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - changed
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Submit updated URLs to IndexNow after Cloudflare Pages deploy
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "all" ]; then
+            python scripts/submit_indexnow.py --all --verify-live
+          else
+            python scripts/submit_indexnow.py --changed --wait-seconds 75 --verify-live
+          fi
