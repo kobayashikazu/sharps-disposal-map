@@ -1721,7 +1721,34 @@
       "15222",
       "15217"
     ],
-    "last_verified": "2026-12-14"
+    "last_verified": "2026-12-14",
+    "enriched": true,
+    "insider_tips": [
+      {
+        "title": "St. Clair Hospital Lobby Valet Also Provides Free Replacement Boxes",
+        "detail": "Bring sealed sharps containers or taped heavy-duty detergent bottles Mon–Fri 8 AM–4 PM to St. Clair Hospital (1000 Bower Hill Rd, 1st Floor Lobby Valet). Environmental Services (412-942-1701) welcomes all Greater Pittsburgh residents with no residency restriction.",
+        "source_type": "official",
+        "source_url": "https://safeneedledisposal.org/locations/snl0004391/"
+      },
+      {
+        "title": "Pennsylvania Recycling Ban & Retail Pharmacy Reality",
+        "detail": "Never place needles or sealed sharps boxes in Pittsburgh curbside recycling bins. Retail pharmacy counters (CVS/Walgreens) in Allegheny County generally refuse used sharps—use St. Clair Hospital or a USPS-authorized mail-back kit instead.",
+        "source_type": "official",
+        "source_url": "https://www.pa.gov/agencies/dep.html"
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Is there a free sharps drop-off in Pittsburgh without residency restrictions?",
+        "a": "Yes—St. Clair Hospital (1000 Bower Hill Rd, 1st Floor Lobby Valet) accepts sealed household sharps containers free Mon–Fri 8 AM–4 PM and provides free replacement boxes. Call 412-942-1701 to verify current lobby intake hours.",
+        "source_url": "https://safeneedledisposal.org/locations/snl0004391/"
+      },
+      {
+        "q": "Can I drop off used Mounjaro® or Ozempic® pens at a Pittsburgh CVS or Walgreens?",
+        "a": "Most retail pharmacies in Pittsburgh do not accept full home sharps containers over the counter. Use St. Clair Hospital's free program or an FDA-cleared USPS mail-back kit.",
+        "source_url": "https://safeneedledisposal.org/locations/snl0004391/"
+      }
+    ]
   },
   "dc-metro": {
     "slug": "dc-metro",
@@ -1760,7 +1787,34 @@
       "20001",
       "22201"
     ],
-    "last_verified": "2026-12-14"
+    "last_verified": "2026-12-14",
+    "enriched": true,
+    "insider_tips": [
+      {
+        "title": "Holy Cross Hospital (Silver Spring, MD) Exchanges Full Boxes for Free New Ones",
+        "detail": "Holy Cross Hospital (1500 Forest Glen Rd, 301-754-7000) accepts sealed home sharps containers free of charge and provides a brand-new empty container after a brief intake form.",
+        "source_type": "official",
+        "source_url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      },
+      {
+        "title": "Do Not Confuse Fairfax County Medication Disposal Kits With Sharps Disposal",
+        "detail": "Fairfax County Health Department drug disposal kits and pharmacy Rx kiosks in DC, Maryland, and Northern Virginia are strictly for pills/medications—never needles, syringes, or pre-filled GLP-1 pens.",
+        "source_type": "official",
+        "source_url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      }
+    ],
+    "custom_faqs": [
+      {
+        "q": "Where can DC, Montgomery County MD, and Northern VA residents drop off sharps for free?",
+        "a": "Holy Cross Hospital in Silver Spring, MD (1500 Forest Glen Rd, 301-754-7000) operates a free residential sharps drop-off and empty container exchange program. Call ahead to confirm intake desk hours.",
+        "source_url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      },
+      {
+        "q": "Can I put sealed sharps containers in curbside recycling in DC, MD, or VA?",
+        "a": "No—Washington DC, Montgomery County MD, and Fairfax County VA strictly prohibit needles and sharps containers in curbside recycling bins. Use hospital exchange or an FDA-cleared USPS mail-back box.",
+        "source_url": "https://apps.montgomerycountymd.gov/DepHowDoI/material.aspx?tag=syringes&material_key=26"
+      }
+    ]
   },
   "minneapolis-st-paul-mn": {
     "slug": "minneapolis-st-paul-mn",

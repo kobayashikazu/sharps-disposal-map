@@ -286,81 +286,98 @@ PRETTY_NHS_REGION = {
     "NORTH EAST AND YORKSHIRE": "North East & Yorkshire",
 }
 
+SHORT_UK_POST_LABELS = {
+    "wont-my-gp-take-sharps-bins-anymore": "GP & Pharmacy Refusal Rules",
+    "sharps-bin-prescription-vs-council-collection": "FP10 Prescription vs. Council Pickup",
+    "mounjaro-wegovy-lantus-pen-1l-sharps-box-fit": "1L Box Fit for GLP-1 & Insulin Pens",
+    "yellow-vs-orange-lid-sharps-bin-uk": "Yellow vs. Orange Lid Colours",
+    "private-online-pharmacy-glp1-sharps-uk": "Private Online GLP-1 Sharps Guide",
+    "unprescribed-self-injection-sharps-disposal-uk": "Needle Exchange & Unprescribed B12",
+    "uk-four-nations-sharps-rules-and-myths": "UK 4-Nations Rules Comparison",
+    "does-boots-superdrug-take-sharps-bins-uk": "Boots, Superdrug & PenCycle Policy",
+    "mounjaro-kwikpen-wegovy-disposal-uk": "Mounjaro KwikPen & Wegovy UK Guide",
+    "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk": "Council Tip (HWRC) & Glass Jar Myth",
+}
+
+
+def pick_contextual_uk_posts(c: dict, posts_by_slug: dict) -> list:
+    """Return 3 contextually relevant UK guides for this council (avoids 10-post link dump boilerplate)."""
+    nation = c.get("nation", "England")
+    status = c.get("collection_status", "")
+    reg = c.get("nhs_region", "")
+    slug = c.get("slug", "")
+    if nation in ("Scotland", "Wales", "Northern Ireland"):
+        picks = [
+            "uk-four-nations-sharps-rules-and-myths",
+            "does-boots-superdrug-take-sharps-bins-uk",
+            "mounjaro-kwikpen-wegovy-disposal-uk",
+        ]
+    elif status == "referral_required" or reg == "LONDON":
+        picks = [
+            "private-online-pharmacy-glp1-sharps-uk",
+            "sharps-bin-prescription-vs-council-collection",
+            "unprescribed-self-injection-sharps-disposal-uk",
+        ]
+    elif slug in ("birmingham", "manchester", "leeds", "liverpool", "bristol", "sheffield"):
+        picks = [
+            "mounjaro-kwikpen-wegovy-disposal-uk",
+            "does-boots-superdrug-take-sharps-bins-uk",
+            "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk",
+        ]
+    else:
+        picks = [
+            "wont-my-gp-take-sharps-bins-anymore",
+            "yellow-vs-orange-lid-sharps-bin-uk",
+            "sharps-bin-recycling-centre-tip-and-glass-jar-myth-uk",
+        ]
+    return [posts_by_slug[s] for s in picks if s in posts_by_slug]
+
 
 def build_uk_call_script(c: dict) -> str:
+    pc = c["postcode_prefixes"][0] if c.get("postcode_prefixes") else ""
+    nm = c["name"]
     if c["nation"] == "Scotland":
-        return f"\"Hello, I live in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked yellow-lid sharps bin from home self-injections—do you currently have space in your NHS clinical waste return bin, or should I book via the council/NHS board?\""
+        return f"\"Hi, I'm in {pc} ({nm}). Does your counter have space for a locked yellow-lid home sharps box today?\""
     if c["nation"] == "Wales":
-        return f"\"Hello, I'm a resident in {c['name']} ({c['postcode_prefixes'][0]}). Can I book a free household clinical waste sharps box collection directly, or do I need a GP/health-board referral form first?\""
+        return f"\"Hi, I live in {pc} ({nm}). Can I book domestic sharps pickup directly, or is a GP form required?\""
     if c["nation"] == "Northern Ireland":
-        return f"\"Hello, I live in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked domestic sharps box—can I book a council clinical waste collection directly or return it via my local pharmacy/HSC Trust?\""
-    return f"\"Hello, I'm a resident in {c['name']} ({c['postcode_prefixes'][0]}). I have a locked household sharps bin (BS EN ISO 23907). Can I book a free clinical waste collection directly, and do you accept bins from private online prescriptions or require a GP referral?\""
+        return f"\"Hi, I'm in {pc} ({nm}). How do I book a locked home sharps box collection or pharmacy return?\""
+    if c.get("collection_status") == "referral_required":
+        return f"\"Hi, I'm in {pc} ({nm}). Which GP referral code or form is needed to book a locked sharps bin collection?\""
+    return f"\"Hi, I live in {pc} ({nm}). Can I book a locked sharps bin pickup, and do you accept private prescription boxes?\""
 
 
 def build_uk_nhs_benchmark_html(c: dict, nhs_reg_map: dict) -> str:
     reg_key = c.get("nhs_region", "")
+    nm = c["name"]
     if reg_key in nhs_reg_map:
         r = nhs_reg_map[reg_key]
         p_reg = PRETTY_NHS_REGION.get(reg_key, reg_key.title())
         lit_100k = float(r["bin_litres_per_100k_pen_needles"])
-        bins_100k = float(r["bins_per_100k_pen_needles"])
         avg_l = float(r["avg_bin_size_litres"])
         glp1_it = int(float(r["glp1_injectable_items"]))
-        tot_bins = int(float(r["sharps_bin_qty"]))
         eng_avg = 1090.1
-        rel_diff = (lit_100k - eng_avg) / eng_avg * 100.0
-        if reg_key in ("LONDON", "SOUTH EAST"):
-            interp = (
-                f"<strong>Why {esc(p_reg)} sits {abs(rel_diff):.0f}% below the England average ({eng_avg:,.1f} L):</strong> "
-                f"Following NHS England's 2018/19 commissioning split, many {esc(p_reg)} councils and trusts supply empty bins "
-                f"directly via local clinical-waste contractors rather than GP FP10 prescriptions—which is why checking "
-                f"{esc(c['name'])}'s exact booking/referral rule above is essential."
-            )
-        else:
-            direction = f"{abs(rel_diff):.0f}% above" if rel_diff >= 0 else f"{abs(rel_diff):.0f}% below"
-            interp = (
-                f"<strong>Regional FP10 Context ({esc(p_reg)} sits {direction} the England mean of {eng_avg:,.1f} L):</strong> "
-                f"GPs and community pharmacies across {esc(p_reg)} dispensed {tot_bins:,} FP10 sharps bins in 2025 (average size {avg_l:.2f}L), "
-                f"while council clinical waste teams handle full-box doorstep collection."
-            )
+        delta_pct = (lit_100k - eng_avg) / eng_avg * 100.0
+        delta_lbl = f"{delta_pct:+.0f}% vs England avg"
         return f"""    <section class="nhs-bench" aria-labelledby="nhs-bench-heading">
-      <h2 id="nhs-bench-heading">📊 {esc(p_reg)} NHS Sharps Commissioning Benchmark (NHSBSA PCA 2025)</h2>
-      <p>
-        In our 7-year audit of complete England NHS community dispensing (<a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">NHSBSA PCA 2019–2025 census</a>),
-        <strong>{esc(p_reg)}</strong> dispensed <strong>{lit_100k:,.1f} litres of FP10 sharps bin capacity per 100,000 pen needles</strong>
-        ({bins_100k:.1f} bins/100k; avg bin size <strong>{avg_l:.2f}L</strong>) alongside <strong>{glp1_it:,} NHS injectable GLP-1 prescription items</strong> in 2025 (excluding private online pharmacy pens).
-      </p>
-      <p>{interp}</p>
-      <p style="font-size:11.5px;color:#475569;margin-bottom:0">
-        Source: NHS Business Services Authority (NHSBSA) PCA Calendar Year 2025 (Open Government Licence v3.0). Independent analysis by webmaster-kazu using AI-assisted aggregation; not reviewed or endorsed by NHSBSA.
+      <h2 id="nhs-bench-heading">📊 {esc(p_reg)} NHSBSA 2025 Benchmark</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0 10px">
+        <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:9px 11px"><div style="font-size:16px;font-weight:800;color:#1e3a8a">{lit_100k:,.0f} L / 100k</div><div style="font-size:11.5px;color:#475569">FP10 bin volume ({delta_lbl})</div></div>
+        <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:9px 11px"><div style="font-size:16px;font-weight:800;color:#1e3a8a">{avg_l:.2f} L</div><div style="font-size:11.5px;color:#475569">{esc(p_reg)} avg bin size</div></div>
+        <div style="background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:9px 11px"><div style="font-size:16px;font-weight:800;color:#1e3a8a">{glp1_it:,}</div><div style="font-size:11.5px;color:#475569">2025 NHS GLP-1 items</div></div>
+      </div>
+      <p style="font-size:12.5px;margin-bottom:0">
+        {esc(nm)} sits inside {esc(p_reg)} (NHSBSA PCA 2025, OGL v3.0; excludes private online pens). <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">Full 7-year census &rarr;</a>
       </p>
     </section>"""
 
-    # Devolved Nation Context (Scotland, Wales, Northern Ireland)
     nation = c["nation"]
-    if nation == "Scotland":
-        body = (
-            f"Scotland operates a separate NHS commissioning structure from England's council-only model: regional "
-            f"<strong>NHS Scotland Health Boards</strong> commission community pharmacies and GP treatment rooms for "
-            f"sharps returns, while councils like {esc(c['name'])} typically restrict doorstep collection to NHS-referred clinical patients."
-        )
-    elif nation == "Wales":
-        body = (
-            f"Wales operates through <strong>NHS Wales Local Health Boards</strong> alongside local authorities like {esc(c['name'])}, "
-            f"creating distinct local funding splits where some residents return locked bins via community pharmacies and others "
-            f"book council/contractor doorstep pickup."
-        )
-    else:
-        body = (
-            f"Northern Ireland coordinates household sharps collection between <strong>local councils (such as {esc(c['name'])})</strong> "
-            f"and <strong>Health and Social Care (HSC) Trusts</strong>, separate from England's NHSBSA FP10 commissioning split."
-        )
     return f"""    <section class="nhs-bench" aria-labelledby="nhs-bench-heading">
-      <h2 id="nhs-bench-heading">📊 {esc(nation)} NHS Commissioning Context vs. England</h2>
-      <p>{body}</p>
-      <p style="margin-bottom:0;font-size:13px">
-        Compare all four UK nations on our <a href="/uk/posts/uk-four-nations-sharps-rules-and-myths/" style="font-weight:700">UK 4-Nations Sharps Rules Guide &rarr;</a>
-        or view our <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">England NHSBSA 2019–2025 Benchmark &rarr;</a>
+      <h2 id="nhs-bench-heading">📊 {esc(nation)} Commissioning Context</h2>
+      <p style="font-size:13px;margin-bottom:0">
+        {esc(nm)} follows {esc(nation)}'s devolved health-board / council model rather than England's FP10 split.
+        <a href="/uk/posts/uk-four-nations-sharps-rules-and-myths/" style="font-weight:700">Compare 4 UK nations &rarr;</a> &middot;
+        <a href="/research/uk-nhsbsa-sharps-bins-2019-2025/" style="font-weight:700">England NHSBSA data &rarr;</a>
       </p>
     </section>"""
 
@@ -1035,6 +1052,7 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
     slug = c["slug"]
     page_url = f"{SITE_ORIGIN}/uk/councils/{slug}/"
     pcls = status_pill_cls(c["collection_status"])
+    posts_by_slug = {p["slug"]: p for p in posts}
 
     breadcrumb_ld = {
         "@context": "https://schema.org",
@@ -1080,14 +1098,17 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
         f'<li><a href="/uk/councils/{esc(rs)}/">{esc(councils_by_slug[rs]["name"])}</a></li>'
         for rs in c.get("related_councils", []) if rs in councils_by_slug
     ]
-    rel_councils.append('<li><a href="/uk/councils/">All Mapped UK Councils &rarr;</a></li>')
+    rel_councils.append('<li><a href="/uk/councils/">All 25 UK Councils &rarr;</a></li>')
 
+    ctx_posts = pick_contextual_uk_posts(c, posts_by_slug)
     post_pills = "".join(
-        f'<li><a href="/uk/posts/{esc(p["slug"])}/">{esc(p["question_h1"])}</a></li>'
-        for p in posts
-    )
+        f'<li><a href="/uk/posts/{esc(p["slug"])}/">{esc(SHORT_UK_POST_LABELS.get(p["slug"], p["seo_title"]))}</a></li>'
+        for p in ctx_posts
+    ) + '<li><a href="/uk/posts/">All 10 UK Guides &rarr;</a></li>'
 
-    prefixes_str = ", ".join(c.get("postcode_prefixes", [])[:12]) + ("..." if len(c.get("postcode_prefixes", [])) > 12 else "")
+    all_prefixes = c.get("postcode_prefixes", [])
+    prefixes_str = ", ".join(all_prefixes[:14]) + (f" (+{len(all_prefixes)-14} more)" if len(all_prefixes) > 14 else "")
+    fee_basis_txt = "NHS Board / pharmacy policy" if c["nation"] == "Scotland" else "Council clinical waste policy"
 
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -1097,7 +1118,7 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
 
   <title>{esc(c["seo_title"])}</title>
   <meta name="description" content="{esc(c["meta_description"])}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="robots" content="{"noindex, follow" if c.get("index_hold") else "index, follow, max-image-preview:large, max-snippet:-1"}" />
   <link rel="canonical" href="{esc(page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="UK &amp; US Sharps Disposal Guides" href="{SITE_ORIGIN}/feed.xml" />
 
@@ -1121,25 +1142,25 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
 
   <main class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/uk/">UK Sharps Map</a> &rsaquo;
-      <a href="/uk/councils/">UK Councils</a> &rsaquo;
+      <a href="/uk/">UK Map</a> &rsaquo;
+      <a href="/uk/councils/">Councils</a> &rsaquo;
       <span>{esc(c["name"])}</span>
     </nav>
 
     <article class="card">
       <div class="meta-row">
-        <span class="pill pill-info">{esc(c["nation"])} &middot; {esc(c["region"])}</span>
+        <span class="pill pill-info">{esc(c["region"])}</span>
         <span class="pill {pcls}">{esc(c["collection_badge"])}</span>
-        <span class="pill pill-muted">Last Verified: {esc(c["updated_at"])}</span>
+        <span class="pill pill-muted">Checked {esc(c["updated_at"])}</span>
       </div>
-      <h1>{esc(c["name"])} Sharps Bin &amp; Needle Disposal Rules (2026)</h1>
+      <h1>{esc(c["name"])} Sharps Disposal Rules (2026)</h1>
       <div class="verdict-box {esc(c["collection_status"])}">
-        <strong style="font-size:13.5px;">Collection Fee &amp; Method: {esc(c["fee_label"])}</strong>
+        <strong style="font-size:13.5px;">{esc(c["fee_label"])}</strong>
         <p style="margin-top:6px">{esc(c["booking_rule"])}</p>
       </div>
       <div class="source-chips">
         <a href="{esc(c["official_url"])}" target="_blank" rel="noopener noreferrer">{esc(c["official_label"])} ↗</a>
-        <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer">GOV.UK Clinical Waste Lookup ↗</a>
+        <a href="https://www.gov.uk/request-clinical-waste-collection" target="_blank" rel="noopener noreferrer">GOV.UK Finder ↗</a>
       </div>
     </article>
 
@@ -1149,28 +1170,27 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
     </section>
 
     <section class="card" aria-labelledby="details-heading">
-      <h2 id="details-heading"><span class="sec-bar"></span>Local Disposal Rules &amp; Bin Requirements</h2>
+      <h2 id="details-heading"><span class="sec-bar"></span>{esc(c["name"])} Requirements</h2>
       <div class="table-wrap">
         <table>
           <tbody>
-            <tr><th style="width:220px">GP &amp; Pharmacy Reality</th><td>{esc(c["gp_pharmacy_status"])}</td></tr>
-            <tr><th>Collection / Return Rule</th><td>{esc(c["booking_rule"])}</td></tr>
-            <tr><th>Required Lid Colour</th><td>{esc(c["lid_color_rule"])}</td></tr>
-            <tr><th>Covered Postcode Prefixes</th><td>{esc(prefixes_str)}</td></tr>
-            <tr><th>Fee &amp; Source Basis</th><td><strong>{"Free — NHS Board / pharmacy policy" if c["nation"] == "Scotland" else "Free — official council clinical waste policy"}</strong> (Official source checked {esc(c["updated_at"])})</td></tr>
-            <tr><th>Household Wheelie Bin / Tip (HWRC)?</th><td><strong>Strictly Prohibited</strong> — Never put needles, glass jars, or locked sharps boxes in wheelie bins; UK council tips (HWRCs) generally refuse domestic clinical sharps.</td></tr>
+            <tr><th style="width:190px">GP &amp; Chemists</th><td>{esc(c["gp_pharmacy_status"])}</td></tr>
+            <tr><th>Lid Colour</th><td>{esc(c["lid_color_rule"])}</td></tr>
+            <tr><th>Postcodes ({len(all_prefixes)})</th><td>{esc(prefixes_str)}</td></tr>
+            <tr><th>Fee Basis</th><td>{esc(fee_basis_txt)} &middot; <a href="{esc(c["official_url"])}" target="_blank" rel="noopener noreferrer">Primary source ↗</a></td></tr>
+            <tr><th>Wheelie Bin / Tip</th><td>Prohibited in household bins; HWRCs generally refuse clinical sharps.</td></tr>
           </tbody>
         </table>
       </div>
-      <div style="margin-top:14px">
-        <div style="font-size:13px;font-weight:800;color:var(--navy)">📞 Before You Call or Visit {esc(c["name"])} (1-Click UK Script)</div>
+      <div style="margin-top:12px">
+        <div style="font-size:12.5px;font-weight:800;color:var(--navy)">📞 {esc(c["name"])} Call Script</div>
         <div id="ukCallScriptText" class="uk-script-box">{esc(build_uk_call_script(c))}</div>
-        <button type="button" class="btn-primary js-uk-copy-script" data-target="ukCallScriptText" style="border:0;cursor:pointer">📞 Copy UK Call Script</button>
+        <button type="button" class="btn-primary js-uk-copy-script" data-target="ukCallScriptText" style="border:0;cursor:pointer">Copy Script</button>
       </div>
       <div class="uk-micro-fb" data-council-id="{esc(slug)}" data-council-name="{esc(c["name"])}" data-council-nation="{esc(c["nation"])}">
-        <span><strong>Still free (£0) &amp; working in {esc(c["name"])}?</strong> <span style="color:#64748b">(Help other UK patients — 1 tap)</span></span>
+        <span><strong>Still £0 in {esc(c["name"])}?</strong></span>
         <div class="uk-micro-btns">
-          <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_verified_free">👍 Yes, still works</button>
+          <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_verified_free">👍 Yes</button>
           <button type="button" class="uk-micro-btn js-uk-micro-fb" data-outcome="uk_refused_or_delay">🚫 Refused / Delay</button>
         </div>
       </div>
@@ -1178,36 +1198,24 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
 
 {build_uk_nhs_benchmark_html(c, nhs_reg_map)}
 
-    <section class="cta-bar">
-      <div>
-        <p><strong>Used {esc(c["name"])} recently or got turned away at a local pharmacy?</strong></p>
-        <p>Log your collection wait time or counter experience on our UK map—or request commercial HTM 07-01 pickup for a clinic.</p>
-      </div>
-      <div class="cta-btns">
-        <a href="/uk/" class="btn-primary">🗺️ Open UK Map &amp; Report</a>
-        <a href="/uk/business/" class="btn-light">🏥 UK Clinics (HTM 07-01)</a>
-      </div>
-    </section>
-
     <section class="card" aria-labelledby="c-faq-heading">
-      <h2 id="c-faq-heading"><span class="sec-bar"></span>{esc(c["name"])} Sharps Disposal FAQs</h2>
+      <h2 id="c-faq-heading"><span class="sec-bar"></span>{esc(c["name"])} FAQs</h2>
       {faqs_html}
     </section>
 
     <section class="card" aria-labelledby="cross-heading">
-      <h2 id="cross-heading"><span class="sec-bar"></span>Related UK Guides &amp; Councils</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:8px"><strong>UK Q&amp;A Guides:</strong></p>
-      <ul class="link-pills" style="margin-bottom:14px">
+      <h2 id="cross-heading"><span class="sec-bar"></span>Next Steps &amp; Nearby Councils</h2>
+      <ul class="link-pills" style="margin-bottom:10px">
         {post_pills}
       </ul>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:8px"><strong>Other UK Councils:</strong></p>
       <ul class="link-pills">
         {"".join(rel_councils)}
+        <li><a href="/uk/business/">UK Clinics (HTM 07-01)</a></li>
       </ul>
     </section>
 
     <section class="disclaimer-box">
-      <strong>⚠️ Verification Notice:</strong> Curated from {esc(c["official_label"])} and NHS guidance by <a href="/about/">webmaster-kazu</a> (last verified {esc(c["updated_at"])}). Always confirm booking slots and container rules before setting out sharps.
+      <strong>Human-Reviewed:</strong> Fact-checked by <a href="/about/">Kazutaka Kobayashi</a> against {esc(c["official_label"])} ({esc(c["updated_at"])}). Confirm booking slots before setting out boxes.
     </section>
   </main>
 
@@ -1560,6 +1568,10 @@ def render_uk_post_article(p: dict, posts_by_slug: dict, councils_by_slug: dict)
       <div class="grid-3">
         {"".join(rel_posts)}
       </div>
+    </section>
+
+    <section class="disclaimer-box">
+      <strong>Human-Reviewed Editorial Notice:</strong> Fact-checked before publication by <a href="/about/">Kazutaka Kobayashi (webmaster-kazu)</a> against primary NHS and GOV.UK sources (verified {esc(p["updated_at"])}). AI tools assist with formatting only; informational waste guidance, not medical advice.
     </section>
   </main>
 

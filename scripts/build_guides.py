@@ -356,8 +356,8 @@ def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_c
 
   <title>{esc(g["seo_title"])}</title>
   <meta name="description" content="{esc(g["meta_description"])}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <link rel="canonical" href="{esc(page_url)}" />
+  <meta name="robots" content="{"noindex, follow" if g.get("index_hold") else "index, follow, max-image-preview:large, max-snippet:-1"}" />
+  <link rel="canonical" href="{esc(g.get("canonical_override") or page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="US Sharps &amp; GLP-1 Pen Disposal Map — Guides &amp; State Law Updates" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <meta property="og:title" content="{esc(g["seo_title"])}" />
@@ -473,7 +473,7 @@ def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_c
     </section>
 
     <section class="disclaimer-box">
-      <strong>⚠️ Verification &amp; Safety Notice:</strong> Researched and curated from primary US agency sources by <a href="/about/">webmaster-kazu</a> (last verified {esc(g["updated_at"])}). This guide provides public waste-disposal information only—not medical or legal advice. Always confirm local kiosk hours, fees, and municipal ordinances before transporting sharps. If you experience an accidental needlestick injury, wash immediately with soap and water and seek prompt medical evaluation.
+      <strong>Human-Reviewed Editorial Notice:</strong> Fact-checked before publication by <a href="/about/">Kazutaka Kobayashi (webmaster-kazu)</a> against primary FDA, manufacturer IFU, and state agency sources (verified {esc(g["updated_at"])}). AI tools assist formatting only; informational waste guidance, not medical or legal advice. Always confirm local kiosk hours, fees, and municipal ordinances before transporting sharps. If you experience an accidental needlestick injury, wash immediately with soap and water and seek prompt medical evaluation.
     </section>
   </main>
 

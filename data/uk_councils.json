@@ -252,7 +252,8 @@
       "three-rivers"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "LONDON"
+    "nhs_region": "LONDON",
+    "index_hold": true
   },
   {
     "slug": "southend-on-sea",
@@ -296,7 +297,8 @@
       "three-rivers"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "EAST OF ENGLAND"
+    "nhs_region": "EAST OF ENGLAND",
+    "index_hold": true
   },
   {
     "slug": "cornwall",
@@ -551,7 +553,8 @@
       "edinburgh"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "NORTH EAST AND YORKSHIRE"
+    "nhs_region": "NORTH EAST AND YORKSHIRE",
+    "index_hold": true
   },
   {
     "slug": "liverpool",
@@ -720,7 +723,8 @@
       "birmingham"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "SOUTH WEST"
+    "nhs_region": "SOUTH WEST",
+    "index_hold": true
   },
   {
     "slug": "westminster",
@@ -1006,7 +1010,8 @@
       "kensington-and-chelsea"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "LONDON"
+    "nhs_region": "LONDON",
+    "index_hold": true
   },
   {
     "slug": "islington",
@@ -1051,7 +1056,8 @@
       "westminster"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "LONDON"
+    "nhs_region": "LONDON",
+    "index_hold": true
   },
   {
     "slug": "nottingham",
@@ -1076,9 +1082,9 @@
     "meta_description": "Book free household sharps container collection with Nottingham City Council. Check City vs. Nottinghamshire County borders and GP prescription rules.",
     "collection_status": "free_collection",
     "collection_badge": "✅ Free Nottingham City Council Collection (£0)",
-    "fee_label": "Free (£0) — Nottingham City Council clinical waste booking",
-    "booking_rule": "Request a free household clinical/sharps waste collection online or via 0115 915 2000 with Nottingham City Council once your sharps box is 3/4 full and locked.",
-    "gp_pharmacy_status": "Nottingham GP surgeries issue empty bins on FP10 prescription, while full bins are collected by the local council rather than chemists.",
+    "fee_label": "Free (£0) — Nottingham City Council pre-booked doorstep pickup",
+    "booking_rule": "Book a free domestic sharps pickup with Nottingham City Council online or on 0115 915 2000 after clicking the lid permanently shut (verify you live inside City Council boundaries, not county boroughs).",
+    "gp_pharmacy_status": "Empty sharps containers come from your Nottingham GP on FP10 prescription; retail pharmacies generally do not accept full boxes back over the counter.",
     "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
     "contradiction_title": "Nottingham Border Check: Nottingham City Council vs. Gedling, Broxtowe & Rushcliffe",
     "contradiction_detail": "NG postcodes span Nottingham City Council and surrounding Nottinghamshire borough councils (Gedling, Broxtowe, Rushcliffe)—verify your council tax authority before submitting your collection request.",
@@ -1087,7 +1093,7 @@
     "faqs": [
       {
         "q": "Is sharps bin collection free in Nottingham?",
-        "a": "Yes—Nottingham City Council collects sealed residential sharps containers free of charge when pre-booked."
+        "a": "Yes—within Nottingham City Council boundaries, pre-booked household sharps box pickups carry no charge (£0)."
       },
       {
         "q": "Can I take a sharps bin to Lenton Lane Household Waste Recycling Centre?",
@@ -1100,7 +1106,8 @@
       "birmingham"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "MIDLANDS"
+    "nhs_region": "MIDLANDS",
+    "index_hold": true
   },
   {
     "slug": "newcastle-upon-tyne",
@@ -1148,7 +1155,8 @@
       "manchester"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "NORTH EAST AND YORKSHIRE"
+    "nhs_region": "NORTH EAST AND YORKSHIRE",
+    "index_hold": true
   },
   {
     "slug": "brighton-and-hove",
@@ -1236,7 +1244,8 @@
       "lambeth"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "SOUTH EAST"
+    "nhs_region": "SOUTH EAST",
+    "index_hold": true
   },
   {
     "slug": "coventry",
@@ -1257,10 +1266,10 @@
     "meta_description": "Book free household sharps box collection with Coventry City Council. Check GP FP10 prescription steps, pharmacy rules and yellow-lid container guidance.",
     "collection_status": "free_collection",
     "collection_badge": "✅ Free Coventry City Council Collection (£0)",
-    "fee_label": "Free (£0) — Coventry City Council clinical waste booking",
-    "booking_rule": "Request a free household clinical/sharps waste collection online or via 08085 834333 with Coventry City Council once your box is 3/4 full and locked.",
-    "gp_pharmacy_status": "Coventry GP surgeries prescribe empty bins on FP10, while Coventry City Council collects sealed full boxes.",
-    "lid_color_rule": "Yellow-lid sharps bin for insulin and GLP-1 pens; orange lid for non-medicated lancets.",
+    "fee_label": "Free (£0) via Coventry Freephone 08085 834333 or online form",
+    "booking_rule": "Arrange free doorstep collection through Coventry City Council's clinical waste form or Freephone 08085 834333 once your rigid sharps box reaches the three-quarters fill mark.",
+    "gp_pharmacy_status": "GPs in Coventry issue replacement empty sharps boxes via FP10; full locked containers go through the council's clinical collection team rather than local chemists.",
+    "lid_color_rule": "Yellow lid for medicinal insulin/GLP-1 pens and needles; orange lid strictly for blood-glucose lancets.",
     "contradiction_title": "Coventry Guidance: Never Place Locked Sharps Bins in Green-Lid or Brown-Lid Wheelie Bins",
     "contradiction_detail": "Coventry City Council strictly prohibits medical sharps in domestic wheelie bins and London Road tip—use the council's free pre-booked clinical waste collection.",
     "official_url": "https://www.coventry.gov.uk/bins-rubbish/clinical-waste",
@@ -1268,7 +1277,7 @@
     "faqs": [
       {
         "q": "Is sharps bin collection free in Coventry?",
-        "a": "Yes—Coventry City Council collects sealed residential sharps containers free of charge when pre-booked."
+        "a": "Yes. Domestic clinical sharps collections are £0 for Coventry residents after booking via the council portal or 08085 834333."
       },
       {
         "q": "Can I take a sharps box to London Road Household Recycling Centre?",
@@ -1281,6 +1290,7 @@
       "nottingham"
     ],
     "updated_at": "2026-12-19",
-    "nhs_region": "MIDLANDS"
+    "nhs_region": "MIDLANDS",
+    "index_hold": true
   }
 ]

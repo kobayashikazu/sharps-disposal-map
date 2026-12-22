@@ -107,7 +107,7 @@ export async function onRequestGet({ request, env }) {
 
   if (Array.isArray(allGuides)) {
     for (const g of allGuides) {
-      if (g && g.slug && g.seo_title && Array.isArray(g.steps) && g.steps.length > 0) {
+      if (g && g.slug && g.seo_title && !g.index_hold && Array.isArray(g.steps) && g.steps.length > 0) {
         urls.push({
           loc: `${SITE_ORIGIN}/guides/${g.slug}/`,
           lastmod: maxIsoDate([g.updated_at]),
@@ -132,7 +132,7 @@ export async function onRequestGet({ request, env }) {
   }
   if (Array.isArray(ukCouncils)) {
     for (const c of ukCouncils) {
-      if (c && c.slug && c.seo_title) {
+      if (c && c.slug && c.seo_title && !c.index_hold) {
         urls.push({
           loc: `${SITE_ORIGIN}/uk/councils/${c.slug}/`,
           lastmod: maxIsoDate([c.updated_at]),

@@ -131,6 +131,10 @@ export async function onRequestGet(context) {
     .on("#dynamicH1", { element(el) { el.setInnerContent(h1Text); } })
     .on("#resultCount", { element(el) { el.setInnerContent(String(citySpots.length)); } })
     .on("#dynamicLead", { element(el) { el.setInnerContent(leadText); } })
+    // v6.0 Doorway Recovery: strip homepage hreflang, duplicate base JSON-LD & 2,800w homepage boilerplate
+    .on('link[rel="alternate"][hreflang]', { element(el) { el.remove(); } })
+    .on("#base-webapp-jsonld, #base-howto-jsonld, #base-faq-jsonld", { element(el) { el.remove(); } })
+    .on("#decisionRoutePanel, #home-tools-strip, #container-calc, #mailback-compare, #myth-hub, #qa-guides, #us-faq, #home-travel-privacy, #report-site", { element(el) { el.remove(); } })
     .on("#ssr-city-content", { element(el) { el.setInnerContent(localContentHtml, { html: true }); } });
 
   const rewritten = rewriter.transform(baseHtmlRes);
@@ -138,6 +142,7 @@ export async function onRequestGet(context) {
   headers.set("Content-Type", "text/html; charset=utf-8");
   headers.set("Cache-Control", "public, max-age=300, s-maxage=3600");
   headers.set("X-City-Quality-Gate", quality.isIndexable ? "PASS" : `NOINDEX:${quality.reasons.join(",")}`);
+  if (!quality.isIndexable) headers.set("X-Robots-Tag", "noindex, follow");
 
   return new Response(rewritten.body, { status: 200, headers });
 }

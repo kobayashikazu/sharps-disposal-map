@@ -2343,7 +2343,9 @@
       "walgreens-sharps-disposal-policy",
       "medication-drop-off-box-vs-sharps",
       "does-cvs-walgreens-accept-used-needles"
-    ]
+    ],
+    "index_hold": true,
+    "canonical_override": "https://sharps-disposal-map.webmaster-kazu.com/guides/does-cvs-walgreens-accept-used-needles/"
   },
   {
     "slug": "walgreens-sharps-disposal-policy",
@@ -2469,7 +2471,9 @@
       "cvs-sharps-disposal-policy",
       "medication-drop-off-box-vs-sharps",
       "full-sharps-container-what-now"
-    ]
+    ],
+    "index_hold": true,
+    "canonical_override": "https://sharps-disposal-map.webmaster-kazu.com/guides/does-cvs-walgreens-accept-used-needles/"
   },
   {
     "slug": "medication-drop-off-box-vs-sharps",

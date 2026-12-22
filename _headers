@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/spots.json
+  Cache-Control: public, max-age=60, must-revalidate
+  X-Robots-Tag: noindex
+
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+  X-Robots-Tag: noindex

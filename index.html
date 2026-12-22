@@ -41,7 +41,7 @@
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- JSON-LD Structured Data: WebApplication, HowTo, FAQPage -->
-  <script type="application/ld+json">
+  <script id="base-webapp-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -55,7 +55,7 @@
   }
   </script>
 
-  <script type="application/ld+json">
+  <script id="base-howto-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -91,7 +91,7 @@
   }
   </script>
 
-  <script type="application/ld+json">
+  <script id="base-faq-jsonld" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -894,7 +894,7 @@
   </section>
 
   <!-- Below-the-Fold Interactive Tools: Device Rules + 50-State Law Checker -->
-  <section class="tools-strip" aria-label="Device Guide and 50-State Law Checker">
+  <section id="home-tools-strip" class="tools-strip" aria-label="Device Guide and 50-State Law Checker">
     <div class="tool-card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap">
         <strong style="font-size:13.5px;color:var(--navy)">Device-Specific Disposal Rules</strong>
@@ -1287,7 +1287,7 @@
     </section>
 
     <!-- P2 Bonus: Quick Travel (TSA) & Apartment Privacy Guide -->
-    <section class="card" aria-labelledby="travel-privacy-heading">
+    <section class="card" id="home-travel-privacy" aria-labelledby="travel-privacy-heading">
       <div class="sec-head">
         <span class="sec-bar" style="background:var(--navy)"></span>
         <h2 id="travel-privacy-heading">Quick Guide: Traveling With GLP-1 Pens (TSA) &amp; Apartment Privacy</h2>
@@ -1439,6 +1439,7 @@
     // P0-1: Instant 3-Layer State Law + $0 Route Verdict
     function renderStateLaw(code) {
       const box = el('lawResultBox');
+      if (!box) return;
       const info = stateLaws[code];
       if (!info) {
         box.className = 'law-result';
@@ -1467,6 +1468,7 @@
 
     // P1-1: Interactive Container Fit & Fill-Rate Calculator
     function updateContainerCalc() {
+      if (!el('calcDevice') || !el('calcContainer') || !el('calcUsed') || !el('calcOutput')) return;
       const dev = el('calcDevice').value;
       const cont = el('calcContainer').value;
       const used = Math.max(0, parseInt(el('calcUsed').value || '0', 10) || 0);
@@ -1897,12 +1899,14 @@
       el('stateSelect').innerHTML = `<option value="all">All Mapped States (${states.length})</option>` + states.map((st) => `<option value="${st}">${st}</option>`).join('');
       el('dataSourceBadge').textContent = `${allSpots.length} Sites (Fees Shown) + 50 States`;
 
-      // Init Container Fit Calculator
-      ['calcDevice', 'calcContainer', 'calcUsed'].forEach((id) => {
-        el(id).addEventListener('change', updateContainerCalc);
-        el(id).addEventListener('input', updateContainerCalc);
-      });
-      updateContainerCalc();
+      // Init Container Fit Calculator (present on homepage; stripped on /:city/ pages)
+      if (el('calcDevice') && el('calcContainer') && el('calcUsed')) {
+        ['calcDevice', 'calcContainer', 'calcUsed'].forEach((id) => {
+          el(id).addEventListener('change', updateContainerCalc);
+          el(id).addEventListener('input', updateContainerCalc);
+        });
+        updateContainerCalc();
+      }
 
       // Device switcher
       document.querySelectorAll('.device-btn').forEach((btn) => {
@@ -1915,12 +1919,16 @@
         });
       });
 
-      // 50-State Law Checker
-      el('lawStateSelect').addEventListener('change', (e) => renderStateLaw(e.target.value));
+      // 50-State Law Checker (present on homepage; stripped on /:city/ pages)
+      if (el('lawStateSelect')) {
+        el('lawStateSelect').addEventListener('change', (e) => renderStateLaw(e.target.value));
+      }
       if (window.__CITY_CONTEXT__ && window.__CITY_CONTEXT__.state) {
         state.cityContextActive = true;
-        el('lawStateSelect').value = window.__CITY_CONTEXT__.state;
-        renderStateLaw(window.__CITY_CONTEXT__.state);
+        if (el('lawStateSelect')) {
+          el('lawStateSelect').value = window.__CITY_CONTEXT__.state;
+          renderStateLaw(window.__CITY_CONTEXT__.state);
+        }
       }
 
       // Filters & clicks

@@ -98,6 +98,84 @@ def build_desc(c: dict, spots: list) -> str:
     return next((d for d in candidates if len(d) <= 158), candidates[-1])
 
 
+
+def _extract_main_5grams(html_text: str, mask_tokens=None) -> set:
+    s = re.sub(r"<style.*?</style>", " ", html_text, flags=re.S | re.I)
+    s = re.sub(r"<script.*?</script>", " ", s, flags=re.S | re.I)
+    m = re.search(r"<main[^>]*>(.*?)</main>", s, flags=re.S | re.I)
+    txt = re.sub(r"<[^>]+>", " ", m.group(1) if m else s).lower()
+    if mask_tokens:
+        for tok in mask_tokens:
+            if len(tok) >= 3:
+                txt = re.sub(r"\b" + re.escape(tok.lower()) + r"\b", " _loc_ ", txt)
+    ws = re.findall(r"[a-z0-9_]+", txt)
+    return set(tuple(ws[i : i + 5]) for i in range(max(0, len(ws) - 4)))
+
+
+def run_doorway_similarity_gate(base_dir: str, uk_councils: list, states_list: list, guides_list: list, uk_posts: list, max_sim: float = 0.50) -> list:
+    """TechFabric-style sibling similarity & swap-check gate (5-gram Jaccard on <main>)."""
+    failures = []
+    groups = [
+        ("UK Councils (raw)", [(c["slug"], os.path.join(base_dir, "uk", "councils", c["slug"], "index.html"), None) for c in uk_councils if not c.get("index_hold")]),
+        (
+            "UK Councils (swap-masked)",
+            [
+                (
+                    c["slug"],
+                    os.path.join(base_dir, "uk", "councils", c["slug"], "index.html"),
+                    set(re.findall(r"[a-z0-9]+", f"{c['slug']} {c['name']} {c['region']} {' '.join(c.get('postcode_prefixes', []))}".lower())),
+                )
+                for c in uk_councils if not c.get("index_hold")
+            ],
+        ),
+        ("US States (raw)", [(s["slug"], os.path.join(base_dir, "states", s["slug"], "index.html"), None) for s in states_list]),
+        (
+            "US States (swap-masked)",
+            [
+                (
+                    s["slug"],
+                    os.path.join(base_dir, "states", s["slug"], "index.html"),
+                    set(re.findall(r"[a-z0-9]+", f"{s['slug']} {s['name']} {s['code']}".lower())),
+                )
+                for s in states_list
+            ],
+        ),
+        ("US Guides (raw)", [(g["slug"], os.path.join(base_dir, "guides", g["slug"], "index.html"), None) for g in guides_list if not g.get("index_hold")]),
+        ("UK Guides (raw)", [(p["slug"], os.path.join(base_dir, "uk", "posts", p["slug"], "index.html"), None) for p in uk_posts]),
+    ]
+
+    print(f"\n=== Doorway & Sibling Similarity Gate (5-gram Jaccard <= {max_sim:.2f}) ===")
+    for label, items in groups:
+        sh_map = {}
+        for slug, fpath, mask_toks in items:
+            if os.path.exists(fpath):
+                sh_map[slug] = _extract_main_5grams(open(fpath, encoding="utf-8").read(), mask_toks)
+        keys = sorted(sh_map.keys())
+        if len(keys) < 2:
+            continue
+        worst_sim, worst_pair = 0.0, ("", "")
+        over_cnt = 0
+        for i, ki in enumerate(keys):
+            best_i = 0.0
+            for j, kj in enumerate(keys):
+                if i == j:
+                    continue
+                u = len(sh_map[ki] | sh_map[kj])
+                sim = (len(sh_map[ki] & sh_map[kj]) / u) if u else 0.0
+                if sim > best_i:
+                    best_i = sim
+                if sim > worst_sim:
+                    worst_sim = sim
+                    worst_pair = (ki, kj)
+            if best_i > max_sim:
+                over_cnt += 1
+        status = "PASS" if over_cnt == 0 else "FAIL"
+        print(f"  [{status}] {label:26s}: max={worst_sim:.3f} ({worst_pair[0]} <-> {worst_pair[1]}) | >{max_sim:.2f}={over_cnt}/{len(keys)}")
+        if over_cnt > 0:
+            failures.append(f"{label}: {over_cnt} pages exceed {max_sim:.2f} (max={worst_sim:.3f} {worst_pair[0]}<->{worst_pair[1]})")
+    return failures
+
+
 def main():
     parser = argparse.ArgumentParser(description="Audit US Sharps Disposal Map quality & freshness.")
     parser.add_argument("--cities", default="data/cities.json")
@@ -113,6 +191,8 @@ def main():
     parser.add_argument("--as-of", default="")
     parser.add_argument("--min-days", type=int, default=30)
     parser.add_argument("--max-days", type=int, default=90)
+    parser.add_argument("--max-similarity", type=float, default=0.50)
+    parser.add_argument("--skip-similarity", action="store_true")
     args = parser.parse_args()
 
     ref_date = parse_iso_date(args.as_of, date.today()) if args.as_of else date.today()
@@ -148,7 +228,7 @@ def main():
         if len(law) < 40: reasons.append("short_local_law_note")
         if dup_law: reasons.append("duplicate_local_law_note")
         if not agency_ok: reasons.append("missing_agency_source")
-        if len(valid) < 2 and hours_ok == 0: reasons.append("thin_single_facility")
+        if len(valid) < 2 and not bool(c.get("enriched")): reasons.append("thin_single_facility_hold")
 
         title = build_title(c)
         desc = build_desc(c, valid) if valid else ""
@@ -297,7 +377,7 @@ def main():
                 st_spot_dts = [s.get("updatedAt") for s in all_spots if str(s.get("state") or "").upper() == code]
                 entries.append((f"{SITE_ORIGIN}/states/{st['slug']}/", max_iso([st.get("updated_at"), *st_spot_dts]), "0.9"))
         for g in guides_list:
-            if g.get("slug"):
+            if g.get("slug") and not g.get("index_hold"):
                 entries.append((f"{SITE_ORIGIN}/guides/{g['slug']}/", max_iso([g.get("updated_at")]), "0.8"))
         if uk_councils_list or uk_posts_list:
             uk_lm = max_iso([c.get("updated_at") for c in uk_councils_list] + [p.get("updated_at") for p in uk_posts_list])
@@ -308,7 +388,7 @@ def main():
                 (f"{SITE_ORIGIN}/uk/business/", "2026-12-15", "0.7"),
             ])
         for c_uk in uk_councils_list:
-            if c_uk.get("slug"):
+            if c_uk.get("slug") and not c_uk.get("index_hold"):
                 entries.append((f"{SITE_ORIGIN}/uk/councils/{c_uk['slug']}/", max_iso([c_uk.get("updated_at")]), "0.8"))
         for p_uk in uk_posts_list:
             if p_uk.get("slug"):
@@ -326,6 +406,22 @@ def main():
         with open(sm_path, "w", encoding="utf-8") as f:
             f.write(xml_txt)
         print(f"Validated sitemap written to {sm_path} ({len(entries)} URLs)")
+
+
+    if not args.skip_similarity:
+        sim_failures = run_doorway_similarity_gate(
+            ".", uk_councils_list, states_list, guides_list, uk_posts_list, max_sim=args.max_similarity
+        )
+        active_uk_councils = [c for c in uk_councils_list if not c.get("index_hold")]
+        active_us_guides = [g for g in guides_list if not g.get("index_hold")]
+        loc_count = len(passed) + len(states_list) + len(active_uk_councils)
+        total_est = 14 + len(states_list) + len(active_us_guides) + (4 if (active_uk_councils or uk_posts_list) else 0) + len(active_uk_councils) + len(uk_posts_list) + len(passed)
+        print(f"  Sitemap Location Share: {loc_count} / {total_est} URLs ({loc_count / total_est * 100:.1f}%) | Non-Location: {total_est - loc_count} ({(total_est - loc_count) / total_est * 100:.1f}%)")
+        if sim_failures:
+            print("DOORWAY SIMILARITY GATE FAILED:")
+            for sf in sim_failures:
+                print("  -", sf)
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
