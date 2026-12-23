@@ -2,7 +2,7 @@
 # Production bindings & secrets can be configured directly in Cloudflare Pages Dashboard:
 #   Workers & Pages > (your project) > Settings > Bindings / Variables and Secrets
 
-name = "us-sharps-locator"
+name = "sharps-disposal-map"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "."
 

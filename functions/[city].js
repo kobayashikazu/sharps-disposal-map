@@ -1,11 +1,6 @@
 /**
  * Cloudflare Pages Function: /:city (and /:city/)
- * v6.1 First-Principles Fix:
- *  - Fetches `/` (200 OK) instead of `/index.html` (which returns 308 on Cloudflare Pages and bypassed SSR!)
- *  - Validates `cityMeta` and `validSpotCount > 0` BEFORE any 301 redirect (eliminates 301 -> 404 chains)
- *  - Normalizes both case and trailing slash in 1 hop (`url.pathname !== /${cityMeta.slug}/` -> 301)
- *  - Returns styled 404.html with `X-Robots-Tag: noindex, follow` for unknown single-segment paths
- *  - Passes `allSpots` into `renderLocalContentHtml` so `otherCities` never links to noindex cities
+ * Edge SSR via HTMLRewriter using /spots.json + /data/cities.json + /data/mailback_partners.json.
  */
 
 import {
@@ -35,38 +30,11 @@ const RESERVED_PATHS = new Set([
   "api",
   "spots.json",
   "index.html",
-  "404.html",
   "robots.txt",
   "sitemap.xml",
   "feed.xml",
   "favicon.ico",
 ]);
-
-async function buildNotFoundResponse(env, origin) {
-  try {
-    const res404 = await env.ASSETS.fetch(new Request(`${origin}/404.html`));
-    if (res404.ok) {
-      return new Response(res404.body, {
-        status: 404,
-        headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "X-Robots-Tag": "noindex, follow",
-          "Cache-Control": "public, max-age=300",
-        },
-      });
-    }
-  } catch (_) {}
-  return new Response(
-    '<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><title>404 Not Found</title></head><body><h1>404 — Page Not Found</h1><p><a href="/">Return to US Sharps Disposal Map</a></p></body></html>',
-    {
-      status: 404,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "X-Robots-Tag": "noindex, follow",
-      },
-    }
-  );
-}
 
 export async function onRequestGet(context) {
   const { request, params, env, next } = context;
@@ -77,22 +45,29 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(request.url);
+  if (!url.pathname.endsWith("/")) {
+    return Response.redirect(`${SITE_ORIGIN}/${rawSlug}/`, 301);
+  }
 
   const [citiesRes, spotsRes, baseHtmlRes, mailbackRes] = await Promise.all([
     env.ASSETS.fetch(new Request(`${url.origin}/data/cities.json`)),
     env.ASSETS.fetch(new Request(`${url.origin}/spots.json`)),
-    env.ASSETS.fetch(new Request(`${url.origin}/`)),
+    env.ASSETS.fetch(new Request(`${url.origin}/index.html`)),
     env.ASSETS.fetch(new Request(`${url.origin}/data/mailback_partners.json`)).catch(() => null),
   ]);
 
   if (!citiesRes.ok || !baseHtmlRes.ok) {
-    return buildNotFoundResponse(env, url.origin);
+    return next();
   }
 
   const allCities = await citiesRes.json();
   const cityMeta = allCities[rawSlug];
+
   if (!cityMeta) {
-    return buildNotFoundResponse(env, url.origin);
+    return new Response("City sharps disposal page not found.", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
   }
 
   const rawSpots = spotsRes.ok ? await spotsRes.json() : [];
@@ -101,14 +76,10 @@ export async function onRequestGet(context) {
 
   const quality = evaluateCityQuality(cityMeta, citySpots);
   if (quality.validSpotCount === 0) {
-    return buildNotFoundResponse(env, url.origin);
-  }
-
-  const expectedPath = `/${cityMeta.slug}/`;
-  if (url.pathname !== expectedPath) {
-    const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
-    const destOrigin = isLocal ? url.origin : SITE_ORIGIN;
-    return Response.redirect(`${destOrigin}${expectedPath}`, 301);
+    return new Response("No verified drop-off locations available for this city yet.", {
+      status: 404,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
   }
 
   let mailbackData = {};
@@ -118,7 +89,7 @@ export async function onRequestGet(context) {
 
   const seoTitle = buildSeoTitle(cityMeta);
   const seoDesc = buildMetaDescription(cityMeta, citySpots);
-  const canonicalUrl = `${SITE_ORIGIN}${expectedPath}`;
+  const canonicalUrl = `${SITE_ORIGIN}/${cityMeta.slug}/`;
   const titleLoc = formatCityLocation(cityMeta);
   const h1Text = cityMeta.h1_override
     ? `${cityMeta.h1_override} (${citySpots.length} Mapped Site${citySpots.length > 1 ? "s" : ""})`
@@ -126,7 +97,7 @@ export async function onRequestGet(context) {
   const leadText = `${cityMeta.trash_label}. ${cityMeta.fee_summary}`;
   const robotsMeta = quality.isIndexable ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow";
   const jsonLdHtml = renderJsonLdScripts(cityMeta, citySpots);
-  const localContentHtml = renderLocalContentHtml(cityMeta, citySpots, allCities, Date.now(), mailbackData, allSpots);
+  const localContentHtml = renderLocalContentHtml(cityMeta, citySpots, allCities, Date.now(), mailbackData);
 
   const cityContextScript = `<script>window.__CITY_CONTEXT__=${JSON.stringify({
     slug: cityMeta.slug,
@@ -160,6 +131,7 @@ export async function onRequestGet(context) {
     .on("#dynamicH1", { element(el) { el.setInnerContent(h1Text); } })
     .on("#resultCount", { element(el) { el.setInnerContent(String(citySpots.length)); } })
     .on("#dynamicLead", { element(el) { el.setInnerContent(leadText); } })
+    // v6.0 Doorway Recovery: strip homepage hreflang, duplicate base JSON-LD & 2,800w homepage boilerplate
     .on('link[rel="alternate"][hreflang]', { element(el) { el.remove(); } })
     .on("#base-webapp-jsonld, #base-howto-jsonld, #base-faq-jsonld", { element(el) { el.remove(); } })
     .on("#decisionRoutePanel, #home-tools-strip, #container-calc, #mailback-compare, #myth-hub, #qa-guides, #us-faq, #home-travel-privacy, #report-site", { element(el) { el.remove(); } })
