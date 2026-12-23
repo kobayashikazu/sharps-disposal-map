@@ -18,7 +18,7 @@ import math
 import os
 import statistics
 
-SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com"
+SITE_ORIGIN = "https://us-sharps-locator.pages.dev"
 
 
 def esc(val) -> str:
@@ -695,7 +695,7 @@ def render_cms_partd_article(cms_rows: list, today: str) -> str:
         <strong>Public-Domain Attribution &amp; Trademarks:</strong><br>
         1. Centers for Medicare &amp; Medicaid Services (CMS). <em>Medicare Part D Prescribers – by Geography and Drug</em> (RY2026 / DY2024, file <code>MUP_DPR_RY26_P04_V10_DY24_Geo.csv</code>), U.S. Department of Health and Human Services (HHS), <code>https://data.cms.gov/</code> (Public domain under 17 U.S.C. &sect; 105).<br>
         2. Centers for Disease Control and Prevention (CDC). <em>Behavioral Risk Factor Surveillance System (BRFSS) 2024</em> (compiled via Rural Health Information Hub, <code>https://www.ruralhealthinfo.org/charts/37</code>; public domain under 17 U.S.C. &sect; 105).<br>
-        3. Independent analysis by webmaster-kazu (<code>https://sharps-disposal-map.webmaster-kazu.com/</code>); not affiliated with or endorsed by CMS, HHS, CDC, or any pharmaceutical manufacturer. Ozempic®, Wegovy®, and Rybelsus® are registered trademarks of Novo Nordisk A/S. Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Informational purposes only—confirm current local ordinances and manufacturer Instructions for Use (IFU) before disposing of sharps.
+        3. Independent analysis by webmaster-kazu (<code>https://us-sharps-locator.pages.dev/</code>); not affiliated with or endorsed by CMS, HHS, CDC, or any pharmaceutical manufacturer. Ozempic®, Wegovy®, and Rybelsus® are registered trademarks of Novo Nordisk A/S. Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Informational purposes only—confirm current local ordinances and manufacturer Instructions for Use (IFU) before disposing of sharps.
       </div>
       <div class="cite-box">
         Kobayashi, K. (webmaster-kazu). (2026). <em>Where Injectable GLP-1 Prescriptions Are Highest vs. Where US Sharps Disposal Laws Are Strictest (2026)</em>. US &amp; UK Sharps Disposal Map. {esc(page_url)}
@@ -1383,8 +1383,10 @@ def render_uk_nhsbsa_article(yr_rows: list, reg_rows: list, today: str) -> str:
             "SOUTH EAST": [("brighton-and-hove", "Brighton"), ("southampton", "Southampton")],
             "LONDON": [("westminster", "Westminster"), ("lambeth", "Lambeth"), ("camden", "Camden"), ("islington", "Islington"), ("tower-hamlets", "Tower Hamlets"), ("kensington-and-chelsea", "K&C")],
         }
+        held_uk_set = {"bristol", "camden", "coventry", "islington", "kensington-and-chelsea", "leeds", "newcastle-upon-tyne", "nottingham", "southampton", "southend-on-sea"}
         c_links_html = " &middot; ".join(
-            f'<a href="/uk/councils/{cs}/">{cl}</a>' for cs, cl in region_council_links.get(rname, [])
+            (cl if cs in held_uk_set else f'<a href="/uk/councils/{cs}/">{cl}</a>')
+            for cs, cl in region_council_links.get(rname, [])
         )
         reg_trs.append(
             f'<tr>'
@@ -1756,10 +1758,14 @@ def render_us_acs_novehicle_article(acs_rows: list, today: str) -> str:
         slug_first = r["city_slugs"].split(";")[0]
         k24_lbl = f'<span class="pill pill-ok">{k24} &times; 24/7</span>' if k24 > 0 else '<span class="pill pill-muted">0</span>'
         search_txt = f"{mname} {reg} {r['city_slugs']}".lower()
+        if slug_first in ("tucson-az", "columbus-oh", "providence-ri"):
+            msa_cell = f'<strong>{esc(mname)}</strong>'
+        else:
+            msa_cell = f'<a href="/{esc(slug_first)}/" style="font-weight:700">{esc(mname)}</a>'
         msa_trs.append(
             f'<tr class="js-acs34-row" data-regime="{esc(reg)}" data-search="{esc(search_txt)}">'
             f'<td>{idx}</td>'
-            f'<td><a href="/{esc(slug_first)}/" style="font-weight:700">{esc(mname)}</a></td>'
+            f'<td>{msa_cell}</td>'
             f'<td><span class="pill {b_cls}">{esc(reg)}</span></td>'
             f'<td><strong>{nv:.2f}%</strong></td>'
             f'<td>{rnv:.2f}%</td>'

@@ -10,7 +10,7 @@ import html
 import json
 import os
 
-SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com"
+SITE_ORIGIN = "https://us-sharps-locator.pages.dev"
 
 
 def esc(val) -> str:
@@ -259,8 +259,6 @@ def render_uk_footer() -> str:
         <a href="/about/">About &amp; Method</a>
         <span>|</span>
         <a href="/feed.xml">📡 RSS</a>
-        <span>|</span>
-        <a href="https://www.battery-disposal-map.com/uk/" target="_blank" rel="noopener noreferrer">🔋 UK Battery Map</a>
       </div>
       <div>© 2026 webmaster-kazu All rights reserved.</div>
     </div>
@@ -552,13 +550,14 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
             "gp": c["gp_pharmacy_status"],
             "url": c["official_url"],
             "updated": c["updated_at"],
+            "hasGuide": not bool(c.get("index_hold")),
         }
         for c in councils
     ]
 
     council_pills = "\n          ".join(
         f'<li><a href="/uk/councils/{esc(c["slug"])}/">{esc(c["name"])} ({esc(c["nation"])})</a></li>'
-        for c in sorted(councils, key=lambda x: (x["nation"], x["name"]))
+        for c in sorted([x for x in councils if not x.get("index_hold")], key=lambda x: (x["nation"], x["name"]))
     )
 
     post_cards = "\n        ".join(
@@ -597,11 +596,11 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
   <meta property="og:url" content="{esc(page_url)}" />
   <meta property="og:site_name" content="UK Sharps Bin &amp; Pen Disposal Map" />
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta property="og:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta name="twitter:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
 
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
@@ -871,7 +870,7 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
           <div style="margin-bottom:4px"><strong>Cost:</strong> ${{match.fee}}</div>
           <div style="margin-bottom:4px"><strong>Collection / Return Rule:</strong> ${{match.booking}}</div>
           <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;font-weight:700">
-            <a href="/uk/councils/${{match.slug}}/">Open Full ${{match.name}} Guide &rarr;</a>
+            ${{match.hasGuide ? `<a href="/uk/councils/${{match.slug}}/">Open Full ${{match.name}} Guide &rarr;</a>` : ""}}
             <a href="${{match.url}}" target="_blank" rel="noopener noreferrer">Official Council Page ↗</a>
           </div>
           <div class="uk-micro-fb" data-council-id="${{match.slug}}" data-council-name="${{match.name}}" data-council-nation="${{match.nation}}">
@@ -958,10 +957,10 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
             <span class="pill ${{c.status === 'free_collection' ? 'pill-ok' : 'pill-warn'}}">${{c.nation}}</span>
             <span style="font-size:11.5px;font-weight:700;color:#0f766e">${{c.fee}}</span>
           </div>
-          <div style="font-weight:800;font-size:13.5px;margin-bottom:3px"><a href="/uk/councils/${{c.slug}}/">${{c.name}}</a></div>
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:3px">${{c.hasGuide ? `<a href="/uk/councils/${{c.slug}}/">${{c.name}}</a>` : c.name}}</div>
           <div style="font-size:12px;color:#475569;margin-bottom:6px">${{c.booking}}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700">
-            <a href="/uk/councils/${{c.slug}}/">Council Guide &rarr;</a>
+            ${{c.hasGuide ? `<a href="/uk/councils/${{c.slug}}/">Council Guide &rarr;</a>` : `<a href="${{c.url}}" target="_blank" rel="noopener noreferrer">Official Site ↗</a>`}}
             <button type="button" class="btn-outline js-uk-report" data-id="uk_${{c.slug}}" data-name="${{c.name}}" style="padding:2px 8px;font-size:11px">Verify / Report</button>
           </div>
         </div>
@@ -1035,7 +1034,7 @@ def render_uk_home(councils: list, posts: list, today: str) -> str:
               <strong>${{c.name}}</strong> (${{c.nation}})<br>
               <span style="color:#0f766e;font-weight:700">${{c.fee}}</span><br>
               <div style="margin:4px 0">${{c.booking}}</div>
-              <a href="/uk/councils/${{c.slug}}/" style="font-weight:700">Open Council Guide &rarr;</a>
+              ${{c.hasGuide ? `<a href="/uk/councils/${{c.slug}}/" style="font-weight:700">Open Council Guide &rarr;</a>` : `<a href="${{c.url}}" target="_blank" rel="noopener noreferrer" style="font-weight:700">Official Council Site ↗</a>`}}
             </div>
           `);
         }});
@@ -1096,7 +1095,7 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
 
     rel_councils = [
         f'<li><a href="/uk/councils/{esc(rs)}/">{esc(councils_by_slug[rs]["name"])}</a></li>'
-        for rs in c.get("related_councils", []) if rs in councils_by_slug
+        for rs in c.get("related_councils", []) if rs in councils_by_slug and not councils_by_slug[rs].get("index_hold")
     ]
     rel_councils.append('<li><a href="/uk/councils/">All 25 UK Councils &rarr;</a></li>')
 
@@ -1127,11 +1126,11 @@ def render_uk_council_page(c: dict, councils_by_slug: dict, posts: list, nhs_reg
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{esc(page_url)}" />
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta property="og:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta name="twitter:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
 
   {ld_scripts}
 
@@ -1248,10 +1247,10 @@ def render_uk_councils_hub(councils: list, today: str) -> str:
         "description": desc,
         "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": len(councils),
+            "numberOfItems": sum(1 for x in councils if not x.get("index_hold")),
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": c["name"], "url": f"{SITE_ORIGIN}/uk/councils/{c['slug']}/"}
-                for i, c in enumerate(councils)
+                for i, c in enumerate([x for x in councils if not x.get("index_hold")])
             ],
         },
     }
@@ -1265,13 +1264,19 @@ def render_uk_councils_hub(councils: list, today: str) -> str:
         pcls = status_pill_cls(c["collection_status"])
         prefixes = ", ".join(c["postcode_prefixes"][:6])
         search_blob = f"{c['name']} {c['nation']} {c['region']} {' '.join(c['postcode_prefixes'])} {c['booking_rule']}".lower()
+        if c.get("index_hold"):
+            name_cell = f'<strong>{esc(c["name"])}</strong>'
+            act_cell = f'<a href="{esc(c["official_url"])}" target="_blank" rel="noopener noreferrer" style="font-weight:700">Official ↗</a>'
+        else:
+            name_cell = f'<a href="/uk/councils/{esc(c["slug"])}/" style="font-weight:800">{esc(c["name"])}</a>'
+            act_cell = f'<a href="/uk/councils/{esc(c["slug"])}/" style="font-weight:700">Guide &rarr;</a>'
         rows.append(
             f'<tr class="js-ukc-row" data-nation="{esc(c["nation"])}" data-search="{esc(search_blob)}">'
-            f'<td><a href="/uk/councils/{esc(c["slug"])}/" style="font-weight:800">{esc(c["name"])}</a><br><span style="font-size:11.5px;color:#64748b">{esc(c["region"])} ({esc(prefixes)})</span></td>'
+            f'<td>{name_cell}<br><span style="font-size:11.5px;color:#64748b">{esc(c["region"])} ({esc(prefixes)})</span></td>'
             f'<td><span class="pill {pcls}">{esc(c["nation"])}</span></td>'
             f'<td><strong>{esc(c["fee_label"])}</strong></td>'
             f'<td>{esc(c["booking_rule"])}</td>'
-            f'<td style="white-space:nowrap"><a href="/uk/councils/{esc(c["slug"])}/" style="font-weight:700">Guide &rarr;</a></td>'
+            f'<td style="white-space:nowrap">{act_cell}</td>'
             f'</tr>'
         )
 
@@ -1443,7 +1448,7 @@ def render_uk_post_article(p: dict, posts_by_slug: dict, councils_by_slug: dict)
     )
     rel_councils = [
         f'<li><a href="/uk/councils/{esc(cs)}/">{esc(councils_by_slug[cs]["name"])}</a></li>'
-        for cs in p.get("related_councils", []) if cs in councils_by_slug
+        for cs in p.get("related_councils", []) if cs in councils_by_slug and not councils_by_slug[cs].get("index_hold")
     ]
     rel_councils.append('<li><a href="/uk/councils/">All UK Councils Directory &rarr;</a></li>')
 
@@ -1471,11 +1476,11 @@ def render_uk_post_article(p: dict, posts_by_slug: dict, councils_by_slug: dict)
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{esc(page_url)}" />
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta property="og:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sharps-disposal-map.webmaster-kazu.com/assets/og/og-uk-map.png" />
+  <meta name="twitter:image" content="https://us-sharps-locator.pages.dev/assets/og/og-uk-map.png" />
 
   {ld_scripts}
 
@@ -1627,7 +1632,7 @@ def render_uk_posts_hub(posts: list, councils: list, today: str) -> str:
 
     council_pills = "".join(
         f'<li><a href="/uk/councils/{esc(c["slug"])}/">{esc(c["name"])}</a></li>'
-        for c in councils[:8]
+        for c in [x for x in councils if not x.get("index_hold")][:8]
     ) + '<li><a href="/uk/councils/">All UK Councils &rarr;</a></li>'
 
     return f"""<!DOCTYPE html>

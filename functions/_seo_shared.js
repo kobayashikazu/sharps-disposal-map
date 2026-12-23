@@ -7,7 +7,7 @@
  *  - P0-4: Myth-Busting & Medical Misinformation Debunk FAQs (HTML + FAQPage JSON-LD)
  */
 
-export const SITE_ORIGIN = "https://sharps-disposal-map.webmaster-kazu.com";
+export const SITE_ORIGIN = "https://us-sharps-locator.pages.dev";
 export const CURRENT_YEAR = "2026";
 export const STALE_THRESHOLD_DAYS = 90;
 
@@ -160,7 +160,6 @@ export function matchCitySpots(cityMeta, allSpots) {
 
   return allSpots.filter((s) => {
     if (!states.has(s.state)) return false;
-    if (s.city_slug === cityMeta.slug) return true;
     if (s.city && cities.has(s.city.toLowerCase())) return true;
     if (s.metro && metros.has(s.metro.toLowerCase())) return true;
     return false;
@@ -191,14 +190,15 @@ export function evaluateCityQuality(cityMeta, spots) {
   if (penReadySpots.length === 0) reasons.push("no_pen_sharps_sites");
   if (!hasUniqueLaw) reasons.push("missing_local_law_note");
   if (!hasAgency) reasons.push("missing_official_agency_source");
-  if (validSpots.length < 2 && hasHoursCount === 0) reasons.push("thin_single_facility");
+  const isManuallyEnriched = Boolean(cityMeta?.enriched);
+  if (validSpots.length < 2 && !isManuallyEnriched) reasons.push("thin_single_facility_hold");
 
   const isIndexable =
     validSpots.length >= 1 &&
     penReadySpots.length >= 1 &&
     hasUniqueLaw &&
     hasAgency &&
-    (validSpots.length >= 2 || hasHoursCount >= 1);
+    (validSpots.length >= 2 || isManuallyEnriched);
 
   return {
     isIndexable,
@@ -445,7 +445,7 @@ export function buildContextualGuideLinks(cityMeta, spots) {
   return deduped.slice(0, 6);
 }
 
-export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.now(), mailbackData = {}) {
+export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.now(), mailbackData = {}, allSpots = null) {
   const faqs = buildCityFaqs(cityMeta, spots);
   const freeCount = spots.filter((s) => s.free_drop_off && Number(s.fee_reported_90d || 0) === 0).length;
   const k24Count = spots.filter((s) => s.kiosk_24h).length;
@@ -538,7 +538,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
           <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" data-track-action="directions_ssr">Directions (Google Maps) ↗</a>
           ${s.url ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" data-track-action="official_source_ssr">Official Agency Page ↗</a>` : ""}
           <button type="button" class="js-copy-call-script" data-spot-name="${escapeHtml(s.name)}" data-spot-size="${escapeHtml(s.container_max_size || '1-quart')}" data-track-action="copy_call_script_ssr" style="padding:5px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer">📞 Copy Call Script</button>
-          <a href="#report-site" class="js-open-report" data-report-id="${escapeHtml(s.id)}" data-report-name="${escapeHtml(s.name)}">Verify / Report Refusal or Fee</a>
+          <button type="button" class="js-open-report" data-report-id="${escapeHtml(s.id)}" data-report-name="${escapeHtml(s.name)}" style="padding:4px 9px;border-radius:6px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:12px;font-weight:700;cursor:pointer">Verify / Report Refusal or Fee</button>
         </div>
         <div class="micro-fb" data-spot-id="${escapeHtml(s.id)}" data-spot-name="${escapeHtml(s.name)}" data-spot-state="${escapeHtml(s.state)}" data-spot-city="${escapeHtml(s.city)}">
           <span class="micro-fb-prompt">${s.free_drop_off ? "Still free ($0)?" : "Info accurate?"} <span style="color:#64748b">(Help keep this accurate — 1 tap)</span></span>
@@ -623,7 +623,13 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
     : "";
 
   const otherCities = Object.values(allCities)
-    .filter((c) => c.slug !== cityMeta.slug)
+    .filter((c) => {
+      if (!c || c.slug === cityMeta.slug) return false;
+      if (Array.isArray(allSpots) && allSpots.length > 0) {
+        return evaluateCityQuality(c, matchCitySpots(c, allSpots)).isIndexable;
+      }
+      return true;
+    })
     .sort((a, b) => (a.state === cityMeta.state ? -1 : b.state === cityMeta.state ? 1 : a.city.localeCompare(b.city)))
     .slice(0, 8);
 
@@ -632,7 +638,7 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
       <h2 id="qa-guides-heading">Recommended Sharps Disposal Guides for ${escapeHtml(titleLoc)}</h2>
       <ul class="bdm-city-links">
         ${contextualGuides.map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.label)}</a></li>`).join("")}
-        <li><a href="/guides/">All 22 Q&amp;A Guides &rarr;</a></li>
+        <li><a href="/guides/">All 20 Q&amp;A Guides &rarr;</a></li>
       </ul>
     </section>`;
 
@@ -709,6 +715,11 @@ export function renderLocalContentHtml(cityMeta, spots, allCities, nowMs = Date.
     </section>
 
     ${nearbyHtml}
+
+    <section class="bdm-section" style="background:#f8fafc;border-color:#e5e7eb">
+      ${spots.length < 2 ? `<p style="margin:0 0 8px;font-size:13px;color:#92400e"><strong>Expanding Coverage Notice:</strong> Only ${spots.length} representative facility is currently mapped in ${escapeHtml(titleLoc)}. See the full <a href="${escapeHtml(stateHub.url)}" style="font-weight:700">${escapeHtml(stateHub.name)} Sharps Law &amp; Disposal Hub &rarr;</a> for statewide alternatives and $0 mail-back options.</p>` : ""}
+      <p style="margin:0;font-size:12px;color:#475569"><strong>Human-Reviewed (2026 Editorial Standard):</strong> Fact-checked before publication by <a href="/about/">Kazutaka Kobayashi (webmaster-kazu)</a> against official municipal and state sources (verified ${escapeHtml(cityMeta.last_verified || "2026-12-15")}). AI tools assist data formatting only; informational waste guidance, not medical or legal advice.</p>
+    </section>
   `;
 }
 

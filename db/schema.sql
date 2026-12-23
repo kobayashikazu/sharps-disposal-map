@@ -1,4 +1,4 @@
--- Cloudflare D1 Schema for sharps-disposal-map.webmaster-kazu.com (v3.2)
+-- Cloudflare D1 Schema for us-sharps-locator.pages.dev (v3.2)
 -- Compatible with existing v3.0 / v3.1 tables (no ALTER TABLE required!).
 -- Status lifecycle: 'new' -> 'reviewed' -> 'applied' -> 'resolved' (or 'spam')
 --   * 'applied':  synced into spots.json; stays active for sticky Type B/D & Fee warnings

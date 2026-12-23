@@ -5,7 +5,7 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
-  "https://sharps-disposal-map.webmaster-kazu.com",
+  "https://us-sharps-locator.pages.dev",
   "https://www.battery-disposal-map.com",
 ]);
 
