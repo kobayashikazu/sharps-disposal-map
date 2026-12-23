@@ -227,6 +227,10 @@ def render_footer() -> str:
         <a href="/about/">About &amp; Developer</a>
         <span>|</span>
         <a href="/feed.xml">📡 RSS</a>
+        <span>|</span>
+        <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
+        <span>|</span>
+        <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">Blog / Lab</a>
       </div>
       <div>© 2026 webmaster-kazu All rights reserved.</div>
     </div>
@@ -241,7 +245,7 @@ def format_city_loc(c: dict) -> str:
     return f"{city}, {st}"
 
 
-def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_count: int, indexable_city_slugs: set = None) -> str:
+def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_count: int) -> str:
     slug = g["slug"]
     page_url = f"{SITE_ORIGIN}/guides/{slug}/"
     status_cls = g.get("quick_answer_status", "info")
@@ -328,14 +332,14 @@ def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_c
 
     rel_city_items = []
     for cslug in g.get("related_cities", []):
-        if cslug in cities_map and (indexable_city_slugs is None or cslug in indexable_city_slugs):
+        if cslug in cities_map:
             rel_city_items.append(f'<li><a href="/{esc(cslug)}/">{esc(format_city_loc(cities_map[cslug]))}</a></li>')
     rel_city_items.append('<li><a href="/">All 50 States Law Checker &amp; Map →</a></li>')
 
     rel_guide_cards = []
     for rslug in g.get("related_guides", []):
         rg = guides_by_slug.get(rslug)
-        if rg and not rg.get("index_hold"):
+        if rg:
             rel_guide_cards.append(
                 f'<article class="guide-card">'
                 f'<div><span class="pill pill-muted">{esc(rg["category"])}</span></div>'
@@ -353,7 +357,7 @@ def render_guide_article(g: dict, guides_by_slug: dict, cities_map: dict, spot_c
   <title>{esc(g["seo_title"])}</title>
   <meta name="description" content="{esc(g["meta_description"])}" />
   <meta name="robots" content="{"noindex, follow" if g.get("index_hold") else "index, follow, max-image-preview:large, max-snippet:-1"}" />
-  <link rel="canonical" href="{esc(page_url)}" />
+  <link rel="canonical" href="{esc(g.get("canonical_override") or page_url)}" />
   <link rel="alternate" type="application/rss+xml" title="US Sharps &amp; GLP-1 Pen Disposal Map — Guides &amp; State Law Updates" href="https://sharps-disposal-map.webmaster-kazu.com/feed.xml" />
 
   <meta property="og:title" content="{esc(g["seo_title"])}" />
@@ -632,31 +636,21 @@ def main():
     with open(args.spots, "r", encoding="utf-8") as f:
         spots = json.load(f)
 
-    active_guides = [g for g in guides if not g.get("index_hold")]
-    guides_by_slug = {g["slug"]: g for g in active_guides}
-    latest_date = max((g.get("updated_at", "2026-12-14") for g in active_guides), default="2026-12-14")
-
-    indexable_city_slugs = set()
-    for cslug, cm in cities_map.items():
-        sts = {x.upper() for x in (cm.get("match_states") or [cm["state"]])}
-        cts = {x.lower() for x in (cm.get("match_cities") or [cm["city"]])}
-        mts = {x.lower() for x in (cm.get("match_metros") or [])}
-        cnt = sum(1 for sp in spots if str(sp.get("state") or "").upper() in sts and (str(sp.get("city") or "").lower() in cts or str(sp.get("metro") or "").lower() in mts))
-        if cnt >= 2 or bool(cm.get("enriched")):
-            indexable_city_slugs.add(cslug)
+    guides_by_slug = {g["slug"]: g for g in guides}
+    latest_date = max((g.get("updated_at", "2026-12-14") for g in guides), default="2026-12-14")
 
     os.makedirs(args.out_dir, exist_ok=True)
     hub_path = os.path.join(args.out_dir, "index.html")
     with open(hub_path, "w", encoding="utf-8") as f:
-        f.write(render_guides_hub(active_guides, cities_map, len(spots), latest_date))
+        f.write(render_guides_hub(guides, cities_map, len(spots), latest_date))
 
-    for g in active_guides:
+    for g in guides:
         gdir = os.path.join(args.out_dir, g["slug"])
         os.makedirs(gdir, exist_ok=True)
         with open(os.path.join(gdir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_guide_article(g, guides_by_slug, cities_map, len(spots), indexable_city_slugs))
+            f.write(render_guide_article(g, guides_by_slug, cities_map, len(spots)))
 
-    print(f"Built {args.out_dir}/index.html + {len(active_guides)} active guide pages ({len(active_guides) + 1} HTML files; {len(guides) - len(active_guides)} redirected).")
+    print(f"Built {args.out_dir}/index.html + {len(guides)} guide pages ({len(guides) + 1} HTML files).")
 
 
 if __name__ == "__main__":

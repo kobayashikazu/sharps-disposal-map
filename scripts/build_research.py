@@ -1383,10 +1383,8 @@ def render_uk_nhsbsa_article(yr_rows: list, reg_rows: list, today: str) -> str:
             "SOUTH EAST": [("brighton-and-hove", "Brighton"), ("southampton", "Southampton")],
             "LONDON": [("westminster", "Westminster"), ("lambeth", "Lambeth"), ("camden", "Camden"), ("islington", "Islington"), ("tower-hamlets", "Tower Hamlets"), ("kensington-and-chelsea", "K&C")],
         }
-        held_uk_set = {"bristol", "camden", "coventry", "islington", "kensington-and-chelsea", "leeds", "newcastle-upon-tyne", "nottingham", "southampton", "southend-on-sea"}
         c_links_html = " &middot; ".join(
-            (cl if cs in held_uk_set else f'<a href="/uk/councils/{cs}/">{cl}</a>')
-            for cs, cl in region_council_links.get(rname, [])
+            f'<a href="/uk/councils/{cs}/">{cl}</a>' for cs, cl in region_council_links.get(rname, [])
         )
         reg_trs.append(
             f'<tr>'
@@ -1758,14 +1756,10 @@ def render_us_acs_novehicle_article(acs_rows: list, today: str) -> str:
         slug_first = r["city_slugs"].split(";")[0]
         k24_lbl = f'<span class="pill pill-ok">{k24} &times; 24/7</span>' if k24 > 0 else '<span class="pill pill-muted">0</span>'
         search_txt = f"{mname} {reg} {r['city_slugs']}".lower()
-        if slug_first in ("tucson-az", "columbus-oh", "providence-ri"):
-            msa_cell = f'<strong>{esc(mname)}</strong>'
-        else:
-            msa_cell = f'<a href="/{esc(slug_first)}/" style="font-weight:700">{esc(mname)}</a>'
         msa_trs.append(
             f'<tr class="js-acs34-row" data-regime="{esc(reg)}" data-search="{esc(search_txt)}">'
             f'<td>{idx}</td>'
-            f'<td>{msa_cell}</td>'
+            f'<td><a href="/{esc(slug_first)}/" style="font-weight:700">{esc(mname)}</a></td>'
             f'<td><span class="pill {b_cls}">{esc(reg)}</span></td>'
             f'<td><strong>{nv:.2f}%</strong></td>'
             f'<td>{rnv:.2f}%</td>'
