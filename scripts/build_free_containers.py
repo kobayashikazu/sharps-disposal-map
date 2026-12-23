@@ -564,8 +564,6 @@ def render_page(mailback_data: dict, local_sites: list, spot_count: int, today: 
         <a href="/about/">About &amp; Developer</a>
         <span>|</span>
         <a href="/feed.xml">📡 RSS</a>
-        <span>|</span>
-        <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
       </div>
       <div>© 2026 webmaster-kazu All rights reserved.</div>
     </div>

@@ -31,7 +31,7 @@ export async function onRequestGet({ request, env }) {
 
   if (Array.isArray(allGuides)) {
     for (const g of allGuides) {
-      if (!g || !g.slug || !g.question_h1) continue;
+      if (!g || !g.slug || !g.question_h1 || g.index_hold) continue;
       const dateStr = String(g.updated_at || g.published_at || "2026-12-15").slice(0, 10);
       items.push({
         title: g.question_h1,

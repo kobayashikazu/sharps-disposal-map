@@ -247,8 +247,6 @@
       "houston-tx"
     ],
     "related_guides": [
-      "cvs-sharps-disposal-policy",
-      "walgreens-sharps-disposal-policy",
       "medication-drop-off-box-vs-sharps"
     ]
   },
@@ -1233,7 +1231,7 @@
     "related_guides": [
       "zepbound-pen-disposal",
       "ozempic-pen-disposal",
-      "walgreens-sharps-disposal-policy"
+      "does-cvs-walgreens-accept-used-needles"
     ]
   },
   {
@@ -1353,7 +1351,7 @@
     "related_guides": [
       "ozempic-pen-disposal",
       "saxenda-pen-disposal",
-      "cvs-sharps-disposal-policy"
+      "does-cvs-walgreens-accept-used-needles"
     ]
   },
   {
@@ -2103,7 +2101,7 @@
     "related_guides": [
       "wegovy-pen-disposal",
       "saxenda-pen-disposal",
-      "cvs-sharps-disposal-policy"
+      "does-cvs-walgreens-accept-used-needles"
     ]
   },
   {
@@ -2340,9 +2338,8 @@
       "chicago-il"
     ],
     "related_guides": [
-      "walgreens-sharps-disposal-policy",
-      "medication-drop-off-box-vs-sharps",
-      "does-cvs-walgreens-accept-used-needles"
+      "does-cvs-walgreens-accept-used-needles",
+      "medication-drop-off-box-vs-sharps"
     ],
     "index_hold": true,
     "canonical_override": "https://sharps-disposal-map.webmaster-kazu.com/guides/does-cvs-walgreens-accept-used-needles/"
@@ -2468,7 +2465,7 @@
       "tampa-bay-fl"
     ],
     "related_guides": [
-      "cvs-sharps-disposal-policy",
+      "does-cvs-walgreens-accept-used-needles",
       "medication-drop-off-box-vs-sharps",
       "full-sharps-container-what-now"
     ],
@@ -2596,8 +2593,7 @@
       "denver-co"
     ],
     "related_guides": [
-      "cvs-sharps-disposal-policy",
-      "walgreens-sharps-disposal-policy",
+      "does-cvs-walgreens-accept-used-needles",
       "expired-insulin-vials-pens-disposal"
     ]
   },

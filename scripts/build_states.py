@@ -242,10 +242,6 @@ def render_footer() -> str:
         <a href="/about/">About &amp; Developer</a>
         <span>|</span>
         <a href="/feed.xml">📡 RSS</a>
-        <span>|</span>
-        <a href="https://www.battery-disposal-map.com/en/" target="_blank" rel="noopener noreferrer">🔋 Battery Disposal Map</a>
-        <span>|</span>
-        <a href="https://www.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">Blog / Lab</a>
       </div>
       <div>© 2026 webmaster-kazu All rights reserved.</div>
     </div>
@@ -549,7 +545,7 @@ def render_state_page(st: dict, state_spots: list, state_cities: list, states_by
     </section>
 
     <section class="disclaimer-box">
-      <strong>⚠️ Verification &amp; Legal Disclaimer:</strong> Curated from primary {esc(name)} agency sources by <a href="/about/">webmaster-kazu</a> (last verified {esc(st["updated_at"])}). Waste ordinances, hospital intake desks, and counter fees can change—always verify before transporting sharps. This page is informational only and not legal or medical advice.
+      <strong>Human-Reviewed Editorial Notice:</strong> Fact-checked before publication by <a href="/about/">Kazutaka Kobayashi (webmaster-kazu)</a> against primary {esc(name)} statutes and agency sources (verified {esc(st["updated_at"])}). AI tools assist formatting only; informational guidance, not legal or medical advice. Always confirm local desk hours before driving.
     </section>
   </main>
 
@@ -741,7 +737,7 @@ def render_states_master_hub(states_list: list, state_laws: dict, spots: list, c
     </section>
 
     <section class="disclaimer-box">
-      <strong>⚠️ Legal Disclaimer:</strong> Maintained independently by <a href="/about/">webmaster-kazu</a> (last verified {esc(today)}). Municipal ordinances and waste-hauler policies can be stricter than state law—always check county rules and never place sharps in curbside recycling bins.
+      <strong>Human-Reviewed Editorial Notice:</strong> Fact-checked before publication by <a href="/about/">Kazutaka Kobayashi (webmaster-kazu)</a> against primary 50-state statutory sources (verified {esc(today)}). AI tools assist table formatting only; confirm county ordinances before placing sharps in household trash.
     </section>
   </main>
 
@@ -804,10 +800,16 @@ def main():
     for st in states_list:
         code = st["code"].upper()
         st_spots = [sp for sp in spots if str(sp.get("state") or "").upper() == code]
-        st_cities = [
-            c for c in cities_map.values()
-            if code in {x.upper() for x in (c.get("match_states") or [c["state"]])}
-        ]
+        st_cities = []
+        for c in cities_map.values():
+            if code not in {x.upper() for x in (c.get("match_states") or [c["state"]])}:
+                continue
+            c_sts = {x.upper() for x in (c.get("match_states") or [c["state"]])}
+            c_cts = {x.lower() for x in (c.get("match_cities") or [c["city"]])}
+            c_mts = {x.lower() for x in (c.get("match_metros") or [])}
+            c_cnt = sum(1 for sp in spots if str(sp.get("state") or "").upper() in c_sts and (str(sp.get("city") or "").lower() in c_cts or str(sp.get("metro") or "").lower() in c_mts))
+            if c_cnt >= 2 or bool(c.get("enriched")):
+                st_cities.append(c)
         st_cities.sort(key=lambda c: c["city"])
 
         sdir = os.path.join(args.out_dir, st["slug"])
