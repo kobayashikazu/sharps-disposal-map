@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /cdn-cgi/
-
-Sitemap: https://sharps-disposal-map.webmaster-kazu.com/sitemap.xml
